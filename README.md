@@ -4,19 +4,20 @@ The Atlas of ETL Languages and Syntax: a test corpus and set of schemas for **pr
 (Synapse serverless, Fabric Warehouse, Snowflake, Teradata BTEQ, ...) and **ETL definition formats**
 (Azure Data Factory JSON, SSIS `.dtsx`, Informatica PowerCenter XML, ...). It is built to test and benchmark
 lineage parsers such as [sqllineage](https://github.com/reata/sqllineage),
-[FlowScope](https://github.com/pondpilot/flowscope) and [sqlparse](https://github.com/andialbrecht/sqlparse),
+[FlowScope](https://github.com/pondpilot/flowscope), [sqlparse](https://github.com/andialbrecht/sqlparse) and
+[sqlglot](https://github.com/tobymao/sqlglot),
 without favouring any of them.
 
 Each **case** holds an input (a SQL script or an exported ETL artifact), the schema context it needs, and expected
 results in layers. Each tool is scored only on the layers it supports:
 
-| Layer | What is checked | sqlparse | sqllineage | FlowScope |
-|---|---|---|---|---|
-| L0 | parses without error | ✓ | ✓ | ✓ |
-| L1 | statement split + statement type (`split.yaml`) | ✓ | – | ✓ |
-| L2 | token spot-checks (`lexical.yaml`) | ✓ | – | – |
-| L3 | table lineage (`expected.yaml`) | – | ✓ | ✓ |
-| L4 | column lineage (`expected.yaml`) | – | ✓ | ✓ |
+| Layer | What is checked | sqlparse | sqllineage | FlowScope | sqlglot |
+|---|---|---|---|---|---|
+| L0 | parses without error | ✓ | ✓ | ✓ | ✓ |
+| L1 | statement split + statement type (`split.yaml`) | ✓ | – | ✓ | ✓ |
+| L2 | token spot-checks (`lexical.yaml`) | ✓ | – | – | ✓ |
+| L3 | table lineage (`expected.yaml`) | – | ✓ | ✓ | ✓ |
+| L4 | column lineage (`expected.yaml`) | – | ✓ | ✓ | ✓ |
 
 ## Layout
 
@@ -37,7 +38,7 @@ docs/              case-format.md, authoring-guide.md, coverage.md (generated)
 uv sync
 uv run etlatlas validate                       # schemas, cross-references, spans, secrets
 uv run etlatlas list --dialect synapse-serverless
-uv run etlatlas export --target sqllineage --out out/   # also: flowscope, sqlparse, openlineage, bundle
+uv run etlatlas export --target sqllineage --out out/   # also: flowscope, sqlparse, openlineage, bundle, profiles
 uv run etlatlas extract --tool adf path/to/adf-repo     # find embedded SQL in any ADF git export
 uv sync --extra bench && uv run etlatlas bench          # score the parsers (FlowScope needs Node 22)
 ```

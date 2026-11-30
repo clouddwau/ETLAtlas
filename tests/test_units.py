@@ -60,3 +60,29 @@ def test_openlineage_events():
     f = out["facets"]["columnLineage"]["fields"]["name"]["inputFields"][0]
     assert f["field"] == "name" and f["transformations"] == [{"type": "DIRECT", "subtype": "IDENTITY"}]
     assert ev["job"]["facets"]["sql"]["query"].startswith("MERGE")
+
+
+def test_sqlglot_adapter_lineage():
+    pytest.importorskip("sqlglot")
+    from etlatlas.adapters import sqlglot as g
+    tsql = {"parser_dialects": {"sqlglot": "tsql"}}
+    cat = {"tables": [{"name": "stg.o", "columns": ["id int", "amt int"]}]}
+    r = g.run_sql("INSERT INTO dw.f (id, total) SELECT id, amt * 2 FROM stg.o;\nUPDATE d SET total = 0 FROM dw.f AS d",
+                  tsql, cat)
+    assert r["ok"], r["error"]
+    assert [s["type"] for s in r["statements"]] == ["insert", "update"]
+    assert ("read", "stg.o") in r["tables"] and ("write", "dw.f") in r["tables"]
+    assert ("stg.o", "amt", "dw.f", "total") in r["columns"]
+    assert g.run_sql("SELECT 1", {"parser_dialects": {}})["ok"] is False  # no sqlglot dialect: skipped by the bench
+
+
+def test_profiles_export(tmp_path):
+    import json
+
+    from etlatlas.export import profiles
+    d = json.loads(profiles(tmp_path).read_text(encoding="utf-8"))
+    serverless = d["dialects"]["synapse-serverless"]
+    assert serverless["extends"] == "tsql"
+    assert serverless["lexical"]["batch_separator"] == "GO"  # inherited from tsql
+    assert "OPENROWSET" in serverless["lexical"]["extra_keywords"]
+    assert d["statement_types"]["insert"]["maps"]["sqlparse"] == "INSERT"

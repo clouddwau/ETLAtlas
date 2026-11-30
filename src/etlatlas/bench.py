@@ -14,6 +14,7 @@ RUNNERS = {  # name -> (adapter module, kwargs, layers)
     "sqlparse-profile": ("sqlparse", {"profile": True}, {"L1", "L2"}),
     "sqllineage": ("sqllineage", {}, {"L3", "L4"}),
     "flowscope": ("flowscope", {}, {"L1", "L3", "L4"}),
+    "sqlglot": ("sqlglot", {}, {"L1", "L2", "L3", "L4"}),
 }
 
 
@@ -99,7 +100,7 @@ def run_runner(name: str, cases) -> dict:
         res = {u["key"]: mod.run_sql(u["sql"], u["dialect"], u["catalog"], **kw) for u in us}
     total, by_dialect, per = Agg(), defaultdict(Agg), {}
     for u in us:
-        s = score_unit(u, res[u["key"]], mod.NAME, layers)
+        s = score_unit(u, res[u["key"]], "canonical" if getattr(mod, "CANONICAL_TYPES", False) else mod.NAME, layers)
         per[u["key"]] = s
         total.add(s)
         by_dialect[u["dialect_id"]].add(s)

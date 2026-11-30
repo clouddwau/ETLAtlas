@@ -37,7 +37,10 @@ def cmd_list(a):
 
 
 def cmd_export(a):
-    from .export import export
+    from .export import export, profiles
+    if a.target == "profiles":
+        print(f"wrote {profiles(Path(a.out))}")
+        return 0
     n = export(_cases(a), a.target, Path(a.out))
     print(f"exported {n} case(s) to {a.out}")
     return 0
@@ -99,7 +102,7 @@ def main(argv=None) -> int:
     _filters(p)
     p.set_defaults(fn=cmd_list)
     p = sub.add_parser("export", help="export cases for a consumer")
-    p.add_argument("--target", required=True, choices=["sqlparse", "sqllineage", "flowscope", "openlineage", "bundle"])
+    p.add_argument("--target", required=True, choices=["sqlparse", "sqllineage", "flowscope", "openlineage", "bundle", "profiles"])
     p.add_argument("--out", default="out")
     _filters(p)
     p.set_defaults(fn=cmd_export)
@@ -111,7 +114,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("coverage", help="write docs/coverage.md")
     p.set_defaults(fn=cmd_coverage)
     p = sub.add_parser("bench", help="score parsers against the corpus")
-    p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqllineage, flowscope")
+    p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqllineage, flowscope, sqlglot")
     p.add_argument("--out", default=str(root() / "bench" / "results"))
     _filters(p)
     p.set_defaults(fn=cmd_bench)

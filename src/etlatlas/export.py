@@ -111,6 +111,19 @@ def bundle(cases, out: Path) -> Path:
     return p
 
 
+def profiles(out: Path) -> Path:
+    """Dialect lexical profiles (extends resolved) and statement types: the registry slice a splitter or
+    tokenizer needs, small enough for a parser to vendor a pinned copy. `lexical` follows dialect.schema.json."""
+    out.mkdir(parents=True, exist_ok=True)
+    p = out / f"etlatlas-profiles-{__version__}.json"
+    keep = ("name", "extends", "status", "parser_dialects", "lexical")
+    _w(p, {"version": __version__, "schema_version": "v1",
+           "dialects": {i: {k: d[k] for k in keep if k in d} for i, d in sorted(dialects().items())},
+           "statement_types": {i: {k: t[k] for k in ("category", "maps") if k in t}
+                               for i, t in statement_types().items()}})
+    return p
+
+
 TARGETS = {"sqlparse": to_sqlparse, "sqllineage": to_sqllineage, "flowscope": to_flowscope}
 
 

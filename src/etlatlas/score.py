@@ -73,7 +73,8 @@ def score_split(expected: list[dict], actual: list[dict], tool: str, batch_separ
             continue
         i = hit.pop(0)
         c.tp += 1
-        want = statement_types().get(s["type"], {}).get("maps", {}).get(tool)
+        # "canonical": the adapter reports ETLAtlas statement type ids itself
+        want = s["type"] if tool == "canonical" else statement_types().get(s["type"], {}).get("maps", {}).get(tool)
         if want is not None and act[i].get("type") is not None:
             total += 1
             ok += str(act[i]["type"]).upper() == want.upper()
