@@ -1,0 +1,11 @@
+datasets: {e: raw.events_json, t: stg.event_items}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [e]
+    writes: [t]
+    columns:
+      - {to: t.event_id, from: [e.v], transform: direct/transformation}
+      - {to: t.sku, from: [e.v], transform: direct/transformation}
+      - {to: t.qty, from: [e.v], transform: direct/transformation}

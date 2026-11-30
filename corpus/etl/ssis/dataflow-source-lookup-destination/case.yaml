@@ -1,0 +1,10 @@
+id: etl/ssis/dataflow-source-lookup-destination
+title: "Execute SQL truncate, then a data flow: OLE DB source query, lookup query, OLE DB destination"
+tool: ssis
+features: [ssis-execute-sql-task, ssis-data-flow-task, ssis-oledb-source-sqlcommand, ssis-lookup-sql-command, ssis-oledb-destination-openrowset, ssis-column-mapping, ssis-connection-managers]
+tier: standard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "mssql://sqlsrv01:1433"
+provenance: {origin: authored, author: Claude, reviewed: false}

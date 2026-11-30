@@ -1,0 +1,2 @@
+statements:
+  - {lines: "1-7", type: create_table_as_select}

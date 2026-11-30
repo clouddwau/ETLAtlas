@@ -1,0 +1,10 @@
+id: etl/ssis/execute-sql-go-parameters
+title: "Execute SQL Task: GO-separated batch with ? parameters bound to a package variable"
+tool: ssis
+features: [ssis-execute-sql-task, ssis-package-variables, batch-separator]
+tier: hard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "mssql://sqlsrv01:1433"
+provenance: {origin: authored, author: Claude, reviewed: false}

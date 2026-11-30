@@ -1,0 +1,2 @@
+# Both ? markers are bound to User::LoadDate (2024-01-01).
+replace: {"?": "'2024-01-01'"}

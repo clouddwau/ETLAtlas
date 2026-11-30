@@ -1,0 +1,7 @@
+id: sql/redshift/copy-from-s3
+title: "COPY from S3 Parquet with an IAM role"
+dialect: redshift
+features: [redshift-copy-s3]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

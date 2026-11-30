@@ -1,0 +1,7 @@
+id: sql/snowflake/copy-into-from-stage
+title: "CREATE STAGE over S3, then COPY INTO a VARIANT table from the stage"
+dialect: snowflake
+features: [snowflake-copy-into-stage, snowflake-stage-reference, create-or-replace]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

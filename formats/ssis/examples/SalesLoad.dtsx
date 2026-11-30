@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask"
+  DTS:refId="Package" DTS:ExecutableType="Microsoft.Package" DTS:CreationDate="2026-01-15T09:00:00"
+  DTS:CreatorName="EXAMPLE\analyst" DTS:DTSID="{11111111-2222-3333-4444-555555555555}"
+  DTS:ObjectName="SalesLoad" DTS:PackageFormatVersion="8" DTS:VersionBuild="12">
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[SalesDb]" DTS:CreationName="OLEDB"
+      DTS:DTSID="{AAAAAAAA-0000-0000-0000-000000000001}" DTS:ObjectName="SalesDb">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=SQLSRV-EXAMPLE;Initial Catalog=SalesDemo;Provider=MSOLEDBSQL;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{BBBBBBBB-0000-0000-0000-000000000002}" DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User" DTS:ObjectName="StageTable">
+      <DTS:VariableValue DTS:DataType="8">stg.SalesOrders</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Truncate Stage" DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task" DTS:DTSID="{CCCCCCCC-0000-0000-0000-000000000003}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Truncate Stage">
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"TRUNCATE TABLE " + @[User::StageTable] + ";"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{AAAAAAAA-0000-0000-0000-000000000001}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.SalesOrders;" SQLTask:ResultType="None" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Load Orders" DTS:CreationName="Microsoft.Pipeline"
+      DTS:DTSID="{DDDDDDDD-0000-0000-0000-000000000004}" DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:ObjectName="Load Orders">
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\Load Orders\OLE DB Source" componentClassID="Microsoft.OLEDBSource" name="OLE DB Source">
+              <properties>
+                <property name="SqlCommand" dataType="System.String">SELECT o.OrderId, o.CustomerCode, o.Amount FROM dbo.SourceOrders AS o WHERE o.Status = 'OPEN'</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Load Orders\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SalesDb]" name="OleDbConnection" />
+              </connections>
+            </component>
+            <component refId="Package\Load Orders\Lookup Customer" componentClassID="Microsoft.Lookup" name="Lookup Customer">
+              <properties>
+                <property name="SqlCommand" dataType="System.String">SELECT CustomerCode, CustomerKey FROM dbo.DimCustomer</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Load Orders\Lookup Customer.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SalesDb]" name="OleDbConnection" />
+              </connections>
+            </component>
+            <component refId="Package\Load Orders\OLE DB Source Table" componentClassID="Microsoft.OLEDBSource" name="OLE DB Source Table">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">dbo.RegionCodes</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Load Orders\OLE DB Source Table.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SalesDb]" name="OleDbConnection" />
+              </connections>
+            </component>
+            <component refId="Package\Load Orders\Derived Column" componentClassID="Microsoft.DerivedColumn" name="Derived Column">
+              <outputs>
+                <output refId="Package\Load Orders\Derived Column.Outputs[Derived Column Output]" name="Derived Column Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Load Orders\Derived Column.Outputs[Derived Column Output].Columns[LoadDate]"
+                      name="LoadDate" dataType="dbTimeStamp">
+                      <properties>
+                        <property name="Expression" dataType="System.String">GETDATE()</property>
+                        <property name="FriendlyExpression" dataType="System.String">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Load Orders\OLE DB Destination" componentClassID="Microsoft.OLEDBDestination" name="OLE DB Destination">
+              <properties>
+                <property name="OpenRowset" dataType="System.String">[stg].[SalesOrders]</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Load Orders\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SalesDb]" name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\Load Orders\OLE DB Destination.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input">
+                  <externalMetadataColumns>
+                    <externalMetadataColumn refId="Package\Load Orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[OrderId]"
+                      name="OrderId" dataType="i4" />
+                    <externalMetadataColumn refId="Package\Load Orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CustomerKey]"
+                      name="CustomerKey" dataType="i4" />
+                    <externalMetadataColumn refId="Package\Load Orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Amount]"
+                      name="Amount" dataType="numeric" />
+                    <externalMetadataColumn refId="Package\Load Orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      name="LoadDate" dataType="dbTimeStamp" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:From="Package\Truncate Stage" DTS:To="Package\Load Orders" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

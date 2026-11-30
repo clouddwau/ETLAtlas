@@ -1,0 +1,7 @@
+id: sql/databricks/view-qualify-backticks
+title: "View with backtick identifiers and QUALIFY"
+dialect: databricks
+features: [create-or-replace, create-view, qualify, quoted-identifiers]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

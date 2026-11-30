@@ -1,0 +1,8 @@
+id: sql/databricks/insert-overwrite-time-travel
+title: "INSERT OVERWRITE from a Delta time-travel snapshot with SELECT *"
+dialect: databricks
+features: [databricks-insert-overwrite, delta-time-travel, select-star]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}
+notes: "Column lineage needs the catalog to expand SELECT *."

@@ -1,0 +1,14 @@
+datasets: {o: dbo.orders, s: stg.orders}
+processes:
+  - id: refresh
+    kind: activity
+    type: ExecuteSQLTask
+    name: RefreshStage.Refresh orders
+    reads: [o]
+    writes: [s]
+    columns:
+      - {to: s.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: s.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: s.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: s.amount, from: [o.amount], transform: direct/identity}
+      - {to: s.status, from: [o.status], transform: direct/identity}

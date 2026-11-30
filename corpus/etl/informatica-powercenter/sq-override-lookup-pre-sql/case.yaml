@@ -1,0 +1,10 @@
+id: etl/informatica-powercenter/sq-override-lookup-pre-sql
+title: "Mapping with Source Qualifier SQL override, lookup override, expression port and session Pre SQL using a mapping parameter"
+tool: informatica-powercenter
+features: [pc-source-qualifier-sql-override, pc-lookup-sql-override, pc-expression-transformation, pc-connector-port-links, pc-session-pre-post-sql, pc-mapping-parameters, pc-workflow-session-task]
+tier: standard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "mssql://sqlsrv01:1433"
+provenance: {origin: authored, author: Claude, reviewed: false}

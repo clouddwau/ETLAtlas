@@ -35,3 +35,4 @@ statement_types:
   - {id: transaction, category: utility, title: BEGIN/COMMIT/ROLLBACK, maps: {sqlparse: UNKNOWN}}
   - {id: anonymous_block, category: procedural, title: "BEGIN ... END block (PL/SQL, Snowflake Scripting, BigQuery scripting)", maps: {sqlparse: UNKNOWN}}
   - {id: script_command, category: utility, title: "Client/script command (BTEQ dot-command, sqlcmd directive)", maps: {sqlparse: UNKNOWN}}
+  - {id: unload, category: dml, title: "UNLOAD / EXPORT DATA query results to files", maps: {sqlparse: UNKNOWN}}

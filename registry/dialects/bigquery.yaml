@@ -1,0 +1,32 @@
+id: bigquery
+name: GoogleSQL (BigQuery)
+aka: [BigQuery, GoogleSQL, Standard SQL]
+vendor: Google
+status: current
+phase: 2
+description: BigQuery's GoogleSQL dialect, including scripting, EXECUTE IMMEDIATE, wildcard tables and project.dataset.table names.
+docs:
+  - https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical
+  - https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language
+  - https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax
+default_namespace: bigquery://{project}
+parser_dialects: {sqlfluff: bigquery, sqllineage: bigquery, flowscope: bigquery, sqlglot: bigquery, sqlparse: null}
+lexical:
+  identifier_quotes: ['``']
+  string_quotes: ["''", '""', "'''", '"""']
+  string_prefixes: [r, b, rb]
+  comments: ['#', '--', '/* */']
+  variables: ['@@']
+  parameters: ['@name', '?']
+  temp_table_prefixes: []
+  terminator: {char: ';', required: false}
+  batch_separator: null
+  block_delimiters: ['BEGIN/END', 'IF/END IF', 'WHILE/END WHILE', 'LOOP/END LOOP', 'REPEAT/END REPEAT']
+  identifier_case: sensitive
+  extra_keywords: [DECLARE, EXECUTE, IMMEDIATE, UNNEST, STRUCT, QUALIFY, SAFE_CAST, TABLESAMPLE, MERGE, PIVOT, UNPIVOT, WINDOW, ITERATE, LEAVE, BREAK, RAISE]
+notes:
+  - Backtick-quoted names may hold dashes and dots, for example `my-project.sales.orders`, so a splitter must not split on dots inside backticks.
+  - Table names are case-sensitive while column and function names are not; identifier_case is therefore a simplification.
+  - Multiple statements need semicolons; a single statement sent through the API does not.
+  - Query parameters cannot mix @name and ? styles within one query.
+  - System variables (@@name) and the exact grammar of IF/LOOP/REPEAT blocks were not verified in full.

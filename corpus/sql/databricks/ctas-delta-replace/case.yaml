@@ -1,0 +1,7 @@
+id: sql/databricks/ctas-delta-replace
+title: "CREATE OR REPLACE TABLE ... USING DELTA AS SELECT"
+dialect: databricks
+features: [create-or-replace, create-table-as-select, join, aggregate]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

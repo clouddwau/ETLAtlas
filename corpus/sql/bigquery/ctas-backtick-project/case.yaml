@@ -1,0 +1,7 @@
+id: sql/bigquery/ctas-backtick-project
+title: "CTAS with project-qualified backtick names, mixed quoting and JOIN USING"
+dialect: bigquery
+features: [bigquery-backtick-table-names, create-or-replace, create-table-as-select, three-part-names, aggregate]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:ExecutableType="Microsoft.Package" DTS:ObjectName="LoadFactSales" DTS:CreationName="Microsoft.Package">
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[SalesDW]" DTS:CreationName="OLEDB" DTS:ObjectName="SalesDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=sqlsrv01;Initial Catalog=SalesDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Truncate fact" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:ObjectName="Truncate fact">
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="Package.ConnectionManagers[SalesDW]" SQLTask:SqlStatementSource="TRUNCATE TABLE dw.fact_sales" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Load fact" DTS:ExecutableType="Microsoft.Pipeline" DTS:CreationName="Microsoft.Pipeline" DTS:ObjectName="Load fact">
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\Load fact\Orders source" componentClassID="Microsoft.OLEDBSource" name="Orders source">
+              <properties>
+                <property name="SqlCommand">SELECT order_id, customer_id, order_date, amount FROM dbo.orders WHERE status &lt;&gt; 'void'</property>
+                <property name="AccessMode">2</property>
+              </properties>
+              <connections><connection refId="Package\Load fact\Orders source.Connections[OleDbConnection]" connectionManagerRefId="Package.ConnectionManagers[SalesDW]" name="OleDbConnection" /></connections>
+              <outputs>
+                <output refId="Package\Load fact\Orders source.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[order_id]" name="order_id" lineageId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[order_id]" />
+                    <outputColumn refId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[customer_id]" name="customer_id" lineageId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[customer_id]" />
+                    <outputColumn refId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[order_date]" name="order_date" lineageId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[order_date]" />
+                    <outputColumn refId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[amount]" name="amount" lineageId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[amount]" />
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Load fact\Customer key" componentClassID="Microsoft.Lookup" name="Customer key">
+              <properties>
+                <property name="SqlCommand">SELECT customer_key, customer_id FROM dw.dim_customer WHERE is_current = 1</property>
+              </properties>
+              <outputs>
+                <output refId="Package\Load fact\Customer key.Outputs[Lookup Match Output]" name="Lookup Match Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Load fact\Customer key.Outputs[Lookup Match Output].Columns[customer_key]" name="customer_key" lineageId="Package\Load fact\Customer key.Outputs[Lookup Match Output].Columns[customer_key]" />
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Load fact\Fact destination" componentClassID="Microsoft.OLEDBDestination" name="Fact destination">
+              <properties>
+                <property name="OpenRowset">[dw].[fact_sales]</property>
+                <property name="AccessMode">3</property>
+              </properties>
+              <inputs>
+                <input refId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn cachedName="order_id" lineageId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[order_id]" externalMetadataColumnId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input].ExternalColumns[order_id]" />
+                    <inputColumn cachedName="customer_key" lineageId="Package\Load fact\Customer key.Outputs[Lookup Match Output].Columns[customer_key]" externalMetadataColumnId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]" />
+                    <inputColumn cachedName="order_date" lineageId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[order_date]" externalMetadataColumnId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input].ExternalColumns[order_date]" />
+                    <inputColumn cachedName="amount" lineageId="Package\Load fact\Orders source.Outputs[OLE DB Source Output].Columns[amount]" externalMetadataColumnId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input].ExternalColumns[amount]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input].ExternalColumns[order_id]" name="order_id" />
+                    <externalMetadataColumn refId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]" name="customer_key" />
+                    <externalMetadataColumn refId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input].ExternalColumns[order_date]" name="order_date" />
+                    <externalMetadataColumn refId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input].ExternalColumns[amount]" name="amount" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\Load fact.Paths[OLE DB Source Output]" startId="Package\Load fact\Orders source.Outputs[OLE DB Source Output]" endId="Package\Load fact\Customer key.Inputs[Lookup Input]" name="OLE DB Source Output" />
+            <path refId="Package\Load fact.Paths[Lookup Match Output]" startId="Package\Load fact\Customer key.Outputs[Lookup Match Output]" endId="Package\Load fact\Fact destination.Inputs[OLE DB Destination Input]" name="Lookup Match Output" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:From="Package\Truncate fact" DTS:To="Package\Load fact" DTS:ObjectName="Constraint" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

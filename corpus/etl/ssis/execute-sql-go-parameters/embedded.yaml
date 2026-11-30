@@ -1,0 +1,14 @@
+fragments:
+  - id: refresh
+    file: input/RefreshStage.dtsx
+    locator: "//dts:Executable[@dts:ObjectName='Refresh orders']//sqltask:SqlTaskData/@sqltask:SqlStatementSource"
+    locator_ref: execute-sql-statement
+    role: script
+    dialect: tsql
+    sql: fragments/refresh.sql
+    split:
+      statements:
+        - {lines: "1", type: delete, batch: 1}
+        - {lines: "3-4", type: insert, batch: 2}
+    process: refresh
+  - {id: load-date, file: input/RefreshStage.dtsx, locator: "//dts:Variable[@dts:ObjectName='LoadDate']/dts:VariableValue", locator_ref: package-variable-value, role: other}

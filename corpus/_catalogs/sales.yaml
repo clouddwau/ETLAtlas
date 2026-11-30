@@ -11,3 +11,8 @@ tables:
   - {name: dw.fact_sales, columns: [order_id int, customer_key int, order_date date, amount "decimal(18,2)"]}
   - {name: dw.daily_sales, columns: [order_date date, region varchar(20), total_amount "decimal(18,2)", order_count int]}
   - {name: etl.control, columns: [table_name varchar(100), enabled bit]}
+  # raw landing tables used by the cloud warehouse cases
+  - {name: raw.orders, columns: [order_id int, customer_id int, order_date date, amount "decimal(18,2)", status varchar(10)]}
+  - {name: raw.events_json, columns: [v variant]}
+  - {name: raw.events, columns: [event_id int, user_id int, event_ts timestamp, items "array<struct<sku string, qty int>>"]}
+  - {name: stg.customers, columns: [customer_id int, name varchar(100), region varchar(20), updated_at timestamp]}

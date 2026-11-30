@@ -1,0 +1,11 @@
+datasets: {c: stg.customers, v: {name: dw.v_current_customer, kind: view}}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [c]
+    writes: [v]
+    columns:
+      - {to: v.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: v.name, from: [c.name], transform: direct/identity}
+      - {to: v.region, from: [c.region], transform: direct/identity}

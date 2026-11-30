@@ -1,0 +1,6 @@
+datasets:
+  stage: {name: "@raw.orders_stage/2024/", kind: stage}
+  t: raw.events_json
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1, reads: [stage], writes: [t]}

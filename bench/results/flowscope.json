@@ -7,31 +7,31 @@
   "L4"
  ],
  "totals": {
-  "units": 21,
-  "parse_ok": 12,
+  "units": 40,
+  "parse_ok": 29,
   "split": {
-   "tp": 23,
+   "tp": 46,
    "fp": 3,
-   "fn": 8,
-   "precision": 0.885,
-   "recall": 0.742,
-   "f1": 0.807
+   "fn": 9,
+   "precision": 0.939,
+   "recall": 0.836,
+   "f1": 0.885
   },
   "tables": {
-   "tp": 12,
-   "fp": 2,
-   "fn": 23,
-   "precision": 0.857,
-   "recall": 0.343,
-   "f1": 0.49
+   "tp": 27,
+   "fp": 3,
+   "fn": 34,
+   "precision": 0.9,
+   "recall": 0.443,
+   "f1": 0.593
   },
   "columns": {
-   "tp": 8,
-   "fp": 1,
-   "fn": 29,
-   "precision": 0.889,
-   "recall": 0.216,
-   "f1": 0.348
+   "tp": 21,
+   "fp": 4,
+   "fn": 44,
+   "precision": 0.84,
+   "recall": 0.323,
+   "f1": 0.467
   }
  },
  "by_dialect": {
@@ -63,6 +63,62 @@
     "f1": 0.727
    }
   },
+  "bigquery": {
+   "units": 3,
+   "parse_ok": 3,
+   "split": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.714,
+    "f1": 0.833
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   }
+  },
+  "databricks": {
+   "units": 3,
+   "parse_ok": 2,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.571,
+    "f1": 0.727
+   },
+   "columns": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.889,
+    "recall": 0.727,
+    "f1": 0.8
+   }
+  },
   "fabric-warehouse": {
    "units": 2,
    "parse_ok": 1,
@@ -89,6 +145,62 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
+   }
+  },
+  "redshift": {
+   "units": 3,
+   "parse_ok": 2,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857
+   },
+   "tables": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.75,
+    "recall": 0.5,
+    "f1": 0.6
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "snowflake": {
+   "units": 3,
+   "parse_ok": 3,
+   "split": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
    }
   },
   "synapse-dedicated": {
@@ -148,15 +260,15 @@
    }
   },
   "tsql": {
-   "units": 5,
-   "parse_ok": 2,
+   "units": 12,
+   "parse_ok": 9,
    "split": {
-    "tp": 5,
+    "tp": 13,
     "fp": 2,
     "fn": 5,
-    "precision": 0.714,
-    "recall": 0.5,
-    "f1": 0.588
+    "precision": 0.867,
+    "recall": 0.722,
+    "f1": 0.788
    },
    "tables": {
     "tp": 4,
@@ -238,6 +350,111 @@
    ]
   },
   "etl/adf/lookup-foreach-script#script": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/informatica-powercenter/sq-override-lookup-pre-sql#sq-query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/informatica-powercenter/sq-override-lookup-pre-sql#lookup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/informatica-powercenter/sq-override-lookup-pre-sql#pre-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/ssis/dataflow-source-lookup-destination#truncate": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/ssis/dataflow-source-lookup-destination#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/ssis/dataflow-source-lookup-destination#lookup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/ssis/execute-sql-go-parameters#refresh": {
    "ok": true,
    "split": {
     "tp": 2,
@@ -360,6 +577,193 @@
     "f1": 1.0
    }
   },
+  "sql/bigquery/ctas-backtick-project": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/bigquery/declare-execute-immediate": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/bigquery/unnest-wildcard-tables": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.333,
+    "f1": 0.5
+   }
+  },
+  "sql/databricks/ctas-delta-replace": {
+   "ok": false,
+   "error": "Parse error: Parse error at line 2, column 1: sql parser error: Expected: end of statement, found: USING at Line: 2, Column: 1",
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/databricks/insert-overwrite-time-travel": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.833,
+    "recall": 1.0,
+    "f1": 0.909
+   }
+  },
+  "sql/databricks/view-qualify-backticks": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/fabric-warehouse/copy-into-onelake": {
    "ok": false,
    "error": "Parse error: Parse error at line 1, column 11: sql parser error: Expected: FROM or TO, found: stg at Line: 1, Column: 11",
@@ -421,6 +825,193 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
+   }
+  },
+  "sql/redshift/copy-from-s3": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/redshift/spectrum-super-navigation": {
+   "ok": false,
+   "error": "Parse error: Parse error at line 1, column 17: sql parser error: Expected: TABLE, found: SCHEMA at Line: 1, Column: 17",
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/redshift/unload-query-to-s3": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/copy-into-from-stage": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/lateral-flatten-variant": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/snowflake/merge-qualify-dedupe": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
    }
   },
   "sql/synapse-dedicated/copy-into-from-lake": {

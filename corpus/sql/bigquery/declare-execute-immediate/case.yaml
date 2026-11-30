@@ -1,0 +1,8 @@
+id: sql/bigquery/declare-execute-immediate
+title: "Scripting DECLARE/SET and EXECUTE IMMEDIATE with a triple-quoted string"
+dialect: bigquery
+features: [bigquery-scripting-declare-set, bigquery-execute-immediate, dynamic-sql, variables]
+tier: hard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}
+notes: "Lineage is what the formatted string evaluates to."

@@ -1,0 +1,2 @@
+checks:
+  - {at: "6:6", text: "@raw.orders_stage/2024/", class: identifier}

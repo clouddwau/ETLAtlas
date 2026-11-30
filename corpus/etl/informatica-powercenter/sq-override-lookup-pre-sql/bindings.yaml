@@ -1,0 +1,2 @@
+# Value from the parameter file: [SALES.WF:wf_load_fact_sales] $$LOAD_DATE=2024-01-01
+replace: {"$$LOAD_DATE": "2024-01-01"}
