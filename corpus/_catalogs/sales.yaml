@@ -1,0 +1,13 @@
+# Shared schema context for sales cases. Names are unqualified by catalog so every dialect can use them.
+default_schema: dbo
+case_sensitivity: insensitive
+tables:
+  - {name: dbo.customers, columns: [customer_id int, name varchar(100), region varchar(20), created_at datetime2]}
+  - {name: dbo.orders, columns: [order_id int, customer_id int, order_date date, amount "decimal(18,2)", status varchar(10)]}
+  - {name: dbo.events, columns: [event_id int, payload nvarchar(max)]}
+  - {name: stg.orders, columns: [order_id int, customer_id int, order_date date, amount "decimal(18,2)", status varchar(10)]}
+  - {name: stg.event_items, columns: [event_id int, sku varchar(20), qty int]}
+  - {name: dw.dim_customer, columns: [customer_key int, customer_id int, name varchar(100), region varchar(20), valid_from date, valid_to date, is_current bit]}
+  - {name: dw.fact_sales, columns: [order_id int, customer_key int, order_date date, amount "decimal(18,2)"]}
+  - {name: dw.daily_sales, columns: [order_date date, region varchar(20), total_amount "decimal(18,2)", order_count int]}
+  - {name: etl.control, columns: [table_name varchar(100), enabled bit]}

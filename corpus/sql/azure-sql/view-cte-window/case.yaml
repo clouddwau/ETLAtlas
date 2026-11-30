@@ -1,0 +1,7 @@
+id: sql/azure-sql/view-cte-window
+title: CREATE VIEW over a CTE with ROW_NUMBER to keep the latest order
+dialect: azure-sql
+features: [create-view, cte, window-function]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

@@ -1,0 +1,7 @@
+id: sql/synapse-dedicated/copy-into-from-lake
+title: "COPY INTO a staging table from Parquet in ADLS"
+dialect: synapse-dedicated
+features: [copy-into]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

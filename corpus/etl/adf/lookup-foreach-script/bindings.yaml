@@ -1,0 +1,4 @@
+# One iteration of the ForEach, unrolled for the item the control table returns first.
+item: {table_name: orders}
+activity:
+  GetTables: {output: {value: [{table_name: orders}]}}

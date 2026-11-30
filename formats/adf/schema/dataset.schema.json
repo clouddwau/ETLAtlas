@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:adf:dataset",
+  "title": "ADF dataset JSON (lineage-relevant subset)",
+  "type": "object",
+  "required": ["name", "properties"],
+  "properties": {
+    "name": {"type": "string"},
+    "properties": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"type": "string", "description": "Dataset type, for example AzureSqlTable or AzureSqlDWTable"},
+        "linkedServiceName": {
+          "type": "object",
+          "properties": {
+            "referenceName": {"type": "string"},
+            "type": {"const": "LinkedServiceReference"}
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {"type": {"type": "string"}, "defaultValue": {}}
+          }
+        },
+        "typeProperties": {
+          "type": "object",
+          "properties": {
+            "schema": {"description": "String or expression object"},
+            "table": {"description": "String or expression object"}
+          }
+        }
+      }
+    }
+  }
+}

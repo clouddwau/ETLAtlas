@@ -1,0 +1,35 @@
+{
+  "name": "pl_refresh_tables",
+  "properties": {
+    "activities": [
+      {
+        "name": "GetTables",
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {"type": "AzureSqlSource", "sqlReaderQuery": "SELECT table_name FROM etl.control WHERE enabled = 1"},
+          "dataset": {"referenceName": "DsSqlTable", "type": "DatasetReference", "parameters": {"schemaName": "etl", "tableName": "control"}},
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "EachTable",
+        "type": "ForEach",
+        "dependsOn": [{"activity": "GetTables", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "items": {"value": "@activity('GetTables').output.value", "type": "Expression"},
+          "isSequential": true,
+          "activities": [
+            {
+              "name": "RefreshStage",
+              "type": "Script",
+              "linkedServiceName": {"referenceName": "LsAzureSql", "type": "LinkedServiceReference"},
+              "typeProperties": {
+                "scripts": [{"type": "NonQuery", "text": {"value": "TRUNCATE TABLE stg.@{item().table_name};\nINSERT INTO stg.@{item().table_name} SELECT * FROM dbo.@{item().table_name};", "type": "Expression"}}]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

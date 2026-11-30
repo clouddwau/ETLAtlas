@@ -1,0 +1,4 @@
+datasets:
+  f: {namespace: "https://contoso.dfs.core.windows.net", name: "/lake/raw/customers.csv", kind: file}
+processes:
+  - {id: s0, kind: statement, statement: 0, reads: [f]}

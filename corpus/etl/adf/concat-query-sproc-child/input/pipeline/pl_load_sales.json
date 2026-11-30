@@ -1,0 +1,34 @@
+{
+  "name": "pl_load_sales",
+  "properties": {
+    "parameters": {"schema": {"type": "String", "defaultValue": "dbo"}, "loadDate": {"type": "String"}},
+    "activities": [
+      {
+        "name": "CopyCustomers",
+        "type": "Copy",
+        "inputs": [{"referenceName": "DsSqlTable", "type": "DatasetReference", "parameters": {"schemaName": "dbo", "tableName": "customers"}}],
+        "outputs": [{"referenceName": "DsSqlTable", "type": "DatasetReference", "parameters": {"dbName": "dw", "schemaName": "dw", "tableName": "dim_customer"}}],
+        "typeProperties": {
+          "source": {"type": "AzureSqlSource", "sqlReaderQuery": {"value": "@concat('SELECT customer_id, name, region FROM ', pipeline().parameters.schema, '.customers')", "type": "Expression"}},
+          "sink": {"type": "AzureSqlSink", "writeBehavior": "upsert", "upsertSettings": {"keys": ["customer_id"]}}
+        }
+      },
+      {
+        "name": "LoadFact",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [{"activity": "CopyCustomers", "dependencyConditions": ["Succeeded"]}],
+        "linkedServiceName": {"referenceName": "LsAzureSql", "type": "LinkedServiceReference", "parameters": {"dbName": "dw"}},
+        "typeProperties": {
+          "storedProcedureName": "[dw].[usp_load_fact_sales]",
+          "storedProcedureParameters": {"load_date": {"value": {"value": "@pipeline().parameters.loadDate", "type": "Expression"}, "type": "String"}}
+        }
+      },
+      {
+        "name": "RunAudit",
+        "type": "ExecutePipeline",
+        "dependsOn": [{"activity": "LoadFact", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {"pipeline": {"referenceName": "pl_audit", "type": "PipelineReference"}, "waitOnCompletion": true}
+      }
+    ]
+  }
+}

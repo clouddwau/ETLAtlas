@@ -1,0 +1,7 @@
+id: sql/azure-sql/update-from-join
+title: UPDATE through a table alias with FROM ... JOIN
+dialect: azure-sql
+features: [update-from-join, join]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

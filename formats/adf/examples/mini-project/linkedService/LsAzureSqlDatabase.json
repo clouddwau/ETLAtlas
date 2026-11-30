@@ -1,0 +1,16 @@
+{
+  "name": "LsAzureSqlDatabase",
+  "properties": {
+    "type": "AzureSqlDatabase",
+    "parameters": {
+      "databaseName": {"type": "String", "defaultValue": "sales"}
+    },
+    "annotations": [],
+    "typeProperties": {
+      "server": "<server>.database.windows.net",
+      "database": {"value": "@linkedService().databaseName", "type": "Expression"},
+      "encrypt": "mandatory",
+      "authenticationType": "SystemAssignedManagedIdentity"
+    }
+  }
+}

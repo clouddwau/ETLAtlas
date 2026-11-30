@@ -1,0 +1,8 @@
+id: sql/tsql/dynamic-sql-sp-executesql
+title: INSERT built as a string and run with sp_executesql
+dialect: tsql
+features: [dynamic-sql, sp-executesql, variables, no-terminators]
+tier: hard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}
+notes: Lineage is what the string evaluates to with the literal variable values in the script.

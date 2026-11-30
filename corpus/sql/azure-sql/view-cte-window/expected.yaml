@@ -1,0 +1,12 @@
+datasets: {o: dbo.orders, v: {name: dw.v_latest_order, kind: view}}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [v]
+    columns:
+      - {to: v.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: v.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: v.amount, from: [o.amount], transform: direct/identity}
+      - {to: v.order_id, from: [o.order_date], transform: indirect/window}

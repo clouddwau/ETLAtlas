@@ -1,0 +1,10 @@
+id: etl/synapse-pipelines/sqlscript-and-pool-sproc
+title: "Workspace SQL script artifact (CTAS) and a SqlPoolStoredProcedure activity"
+tool: synapse-pipelines
+features: [script-activity, stored-procedure-activity]
+tier: standard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "mssql://syn-contoso.sql.azuresynapse.net:1433"
+provenance: {origin: authored, author: Claude, reviewed: false}

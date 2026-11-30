@@ -1,0 +1,7 @@
+id: sql/tsql/insert-select-no-semicolons
+title: TRUNCATE then INSERT ... SELECT with no statement terminators
+dialect: tsql
+features: [insert-select, no-terminators, multi-statement-script]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

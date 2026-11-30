@@ -1,0 +1,7 @@
+id: sql/synapse-serverless/openrowset-csv-with-schema
+title: "Ad-hoc SELECT over OPENROWSET CSV with an explicit WITH schema"
+dialect: synapse-serverless
+features: [openrowset-bulk, select-basic]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

@@ -1,0 +1,20 @@
+fragments:
+  - id: lookup
+    file: input/pipeline/pl_refresh_tables.json
+    locator: /properties/activities/0/typeProperties/source/sqlReaderQuery
+    locator_ref: lookup-sql-reader-query
+    role: lookup_query
+    dialect: azure-sql
+    sql: fragments/lookup.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: lookup
+  - id: script
+    file: input/pipeline/pl_refresh_tables.json
+    locator: /properties/activities/1/typeProperties/activities/0/typeProperties/scripts/0/text
+    locator_ref: script-activity-text
+    role: script
+    dialect: azure-sql
+    sql: fragments/script.sql
+    split: {statements: [{lines: "1", type: truncate_table}, {lines: "2", type: insert}]}
+    process: script
+  - {id: items, file: input/pipeline/pl_refresh_tables.json, locator: /properties/activities/1/typeProperties/items, locator_ref: foreach-items-expression, role: expression}

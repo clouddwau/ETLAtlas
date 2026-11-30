@@ -1,0 +1,415 @@
+{
+ "runner": "sqlparse",
+ "version": "0.6.1",
+ "layers": [
+  "L1",
+  "L2"
+ ],
+ "totals": {
+  "units": 21,
+  "parse_ok": 21,
+  "split": {
+   "tp": 19,
+   "fp": 7,
+   "fn": 12,
+   "precision": 0.731,
+   "recall": 0.613,
+   "f1": 0.667
+  },
+  "type_accuracy": 1.0,
+  "lexical_accuracy": 0.8
+ },
+ "by_dialect": {
+  "azure-sql": {
+   "units": 8,
+   "parse_ok": 8,
+   "split": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "type_accuracy": 1.0
+  },
+  "fabric-warehouse": {
+   "units": 2,
+   "parse_ok": 2,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "type_accuracy": 1.0
+  },
+  "synapse-dedicated": {
+   "units": 3,
+   "parse_ok": 3,
+   "split": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.667,
+    "recall": 0.4,
+    "f1": 0.5
+   },
+   "type_accuracy": 1.0
+  },
+  "synapse-serverless": {
+   "units": 3,
+   "parse_ok": 3,
+   "split": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.6,
+    "recall": 0.6,
+    "f1": 0.6
+   },
+   "type_accuracy": 1.0
+  },
+  "tsql": {
+   "units": 5,
+   "parse_ok": 5,
+   "split": {
+    "tp": 3,
+    "fp": 4,
+    "fn": 7,
+    "precision": 0.429,
+    "recall": 0.3,
+    "f1": 0.353
+   },
+   "type_accuracy": 1.0,
+   "lexical_accuracy": 0.8
+  }
+ },
+ "units": {
+  "etl/adf/concat-query-sproc-child#source-query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/adf/copy-incremental-pre-script#source-query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/adf/copy-incremental-pre-script#pre-copy": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/adf/lookup-foreach-script#lookup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/adf/lookup-foreach-script#script": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "etl/synapse-pipelines/sqlscript-and-pool-sproc#script": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/azure-sql/cross-apply-openjson": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/azure-sql/update-from-join": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/azure-sql/view-cte-window": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/fabric-warehouse/copy-into-onelake": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/fabric-warehouse/cross-database-ctas": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/synapse-dedicated/copy-into-from-lake": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/synapse-dedicated/ctas-hash-distribution": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/synapse-serverless/cetas-external-objects": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/synapse-serverless/openrowset-csv-with-schema": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/synapse-serverless/openrowset-view-filepath": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/tsql/delete-output-into": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/tsql/dynamic-sql-sp-executesql": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    1,
+    2
+   ]
+  },
+  "sql/tsql/go-batches-temp-table": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    3,
+    3
+   ]
+  },
+  "sql/tsql/insert-select-no-semicolons": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/tsql/merge-scd1": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  }
+ }
+}

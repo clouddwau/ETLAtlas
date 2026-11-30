@@ -1,0 +1,58 @@
+id: adf
+name: Azure Data Factory
+aka: [ADF]
+vendor: Microsoft
+status: current
+phase: 1
+description: Cloud ETL/ELT orchestration service. Pipelines hold activities (Copy, Lookup, Script, stored procedure, ForEach) that run SQL against linked services through parameterized datasets. Mapping data flows are a separate Spark-based artifact type.
+docs:
+  - https://learn.microsoft.com/azure/data-factory/introduction
+  - https://learn.microsoft.com/azure/data-factory/copy-activity-overview
+  - https://learn.microsoft.com/azure/data-factory/control-flow-expression-language-functions
+  - https://learn.microsoft.com/azure/data-factory/source-control
+artifact:
+  syntax: json
+  extensions: [json]
+  layout: "Git repository root with one folder per resource type: pipeline/, dataset/, linkedService/, dataflow/, trigger/, integrationRuntime/, factory/ (one JSON file per resource, named after the resource). Each file has a top-level name and properties object."
+  export: "Git integration (Azure DevOps or GitHub repository linked to the factory). ARM template export is also available but nests the same definitions in one file."
+embedded_sql: [tsql]
+concepts:
+  - name: Pipeline
+    role: process
+    description: Ordered or parallel set of activities; the unit of orchestration and the usual entry point for lineage.
+  - name: Activity
+    role: process
+    description: A step inside a pipeline (Copy, Lookup, Script, SqlServerStoredProcedure, ForEach, ExecutePipeline, ...). Container activities such as ForEach nest further activities.
+  - name: Dataset
+    role: dataset
+    description: Named, typed view of data in a linked service (for example one SQL table or one file path). Can take parameters.
+  - name: LinkedService
+    role: connection
+    description: Connection definition to a data store or compute service. Can take parameters and secrets from Key Vault.
+  - name: IntegrationRuntime
+    role: connection
+    description: Compute that executes activities (Azure, self-hosted or managed VNet).
+  - name: Trigger
+    role: process
+    description: Schedule, tumbling-window, event or manual start that runs one or more pipelines with parameter values.
+  - name: DataFlow
+    role: mapping
+    description: Mapping data flow graph (sources, transformations, sinks) that references datasets by name.
+  - name: Parameter
+    role: parameter
+    description: Typed input on a pipeline, dataset, linked service or data flow. Supplied by a trigger, a parent pipeline or the caller.
+  - name: Expression
+    role: expression
+    description: Dynamic content written in the ADF expression language, either as a full expression value or inline in a string with the at-brace interpolation form.
+  - name: ColumnMapping
+    role: mapping
+    description: Source-to-sink column pairs on a Copy activity translator (mappings array, or a legacy columnMappings string).
+  - name: Folder
+    role: container
+    description: Organizational grouping of pipelines and data flows in the authoring UI. Stored in the JSON as a folder property.
+notes:
+  - "Lineage source of truth is the git layout, not the live factory: the same definitions exist as JSON files after git integration."
+  - "Copy sqlReaderQuery and Lookup queries are SQL strings (tsql for Azure SQL and dedicated SQL pool sources); embedded at-brace expressions must be resolved or treated as opaque."
+  - "Mapping data flows generate Spark code at runtime; their graph is in the dataflow/ JSON, not SQL."
+  - "Dataset and linked service property names vary by connector type; the examples follow AzureSqlTable, AzureSqlDWTable, AzureSqlDatabase, AzureSqlDW and AzureBlobFS only."
+  - "Unverified: exact activity type names for newer connectors and the legacy columnMappings string form should be rechecked before depending on them."

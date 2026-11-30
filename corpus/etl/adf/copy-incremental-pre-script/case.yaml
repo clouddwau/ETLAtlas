@@ -1,0 +1,10 @@
+id: etl/adf/copy-incremental-pre-script
+title: "Copy activity: parameterised source query, pre-copy DELETE, explicit column mapping"
+tool: adf
+features: [copy-activity, copy-sql-reader-query, copy-pre-script, copy-column-mapping, pipeline-parameters, dynamic-content-expressions, parameterized-datasets]
+tier: standard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
+provenance: {origin: authored, author: Claude, reviewed: false}

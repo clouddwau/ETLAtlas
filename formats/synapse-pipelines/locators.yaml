@@ -1,0 +1,84 @@
+tool: synapse-pipelines
+syntax: json
+locators:
+  - id: sqlscript-query
+    description: SQL text of a workspace SQL script artifact
+    select: "$.properties.content.query"
+    role: script
+    dialect_from: "tsql (dedicated SQL pool or serverless SQL, from currentConnection)"
+  - id: copy-source-sql-reader-query
+    description: SQL text read by a Copy activity source
+    select: "$..activities[?(@.type == 'Copy')].typeProperties.source.sqlReaderQuery"
+    role: source_query
+    dialect_from: "tsql for SqlDWSource and AzureSqlSource"
+  - id: copy-sink-pre-copy-script
+    description: SQL run on the sink before rows are written
+    select: "$..activities[?(@.type == 'Copy')].typeProperties.sink.preCopyScript"
+    role: pre_script
+    dialect_from: "tsql for SqlDWSink"
+  - id: copy-translator-mappings
+    description: Column pairs in the translator mappings array
+    select: "$..activities[?(@.type == 'Copy')].typeProperties.translator.mappings[*]"
+    role: column_mapping
+  - id: copy-translator-column-mappings-legacy
+    description: Legacy column mapping string form on the translator
+    select: "$..activities[?(@.type == 'Copy')].typeProperties.translator.columnMappings"
+    role: column_mapping
+    notes: "Legacy string form 'src: dst, ...'. Same as ADF."
+  - id: copy-input-dataset-ref
+    description: Dataset name(s) read by a Copy activity
+    select: "$..activities[?(@.type == 'Copy')].inputs[*].referenceName"
+    role: dataset_ref
+  - id: copy-output-dataset-ref
+    description: Dataset name(s) written by a Copy activity
+    select: "$..activities[?(@.type == 'Copy')].outputs[*].referenceName"
+    role: dataset_ref
+  - id: lookup-sql-reader-query
+    description: Query used by a Lookup activity
+    select: "$..activities[?(@.type == 'Lookup')].typeProperties.source.sqlReaderQuery"
+    role: lookup_query
+    dialect_from: "tsql"
+  - id: lookup-dataset-ref
+    description: Dataset read by a Lookup activity (table form, no query)
+    select: "$..activities[?(@.type == 'Lookup')].typeProperties.dataset.referenceName"
+    role: dataset_ref
+  - id: script-activity-text
+    description: Ad hoc SQL batch text in a Script activity
+    select: "$..activities[?(@.type == 'Script')].typeProperties.scripts[*].text"
+    role: script
+    dialect_from: "tsql; use the linked service type of the Script activity"
+  - id: sql-pool-stored-procedure-name
+    description: Stored procedure called by a SqlPoolStoredProcedure activity (dedicated SQL pool)
+    select: "$..activities[?(@.type == 'SqlPoolStoredProcedure')].typeProperties.storedProcedureName"
+    role: stored_procedure_call
+    dialect_from: "tsql"
+    notes: "Unverified activity type name; recheck against Synapse docs. ADF-style SqlServerStoredProcedure is covered in formats/adf/locators.yaml."
+  - id: foreach-items-expression
+    description: Expression that supplies the ForEach items list
+    select: "$..activities[?(@.type == 'ForEach')].typeProperties.items.value"
+    role: expression
+  - id: execute-pipeline-child
+    description: Child pipeline called by an ExecutePipeline activity
+    select: "$..activities[?(@.type == 'ExecutePipeline')].typeProperties.pipeline.referenceName"
+    role: other
+    notes: "Lineage continues in the child pipeline; not SQL text."
+  - id: dataflow-source-dataset-ref
+    description: Dataset read by a mapping data flow source
+    select: "$..sources[*].dataset.referenceName"
+    role: dataset_ref
+  - id: dataflow-sink-dataset-ref
+    description: Dataset written by a mapping data flow sink
+    select: "$..sinks[*].dataset.referenceName"
+    role: dataset_ref
+  - id: dataset-schema
+    description: Schema name of a dataset, often an expression over dataset parameters
+    select: "$.properties.typeProperties.schema"
+    role: table_ref
+  - id: dataset-table
+    description: Table name of a dataset, often an expression over dataset parameters
+    select: "$.properties.typeProperties.table"
+    role: table_ref
+  - id: dynamic-expression-value
+    description: "Any at-brace expression object ({value, type: Expression}) used as a property value"
+    select: "$..*[?(@.type == 'Expression')].value"
+    role: expression

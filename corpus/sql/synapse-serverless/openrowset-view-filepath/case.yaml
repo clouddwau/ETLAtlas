@@ -1,0 +1,7 @@
+id: sql/synapse-serverless/openrowset-view-filepath
+title: "View over OPENROWSET(BULK) Parquet with filepath() partition column"
+dialect: synapse-serverless
+features: [openrowset-bulk, filepath-filename, create-view]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

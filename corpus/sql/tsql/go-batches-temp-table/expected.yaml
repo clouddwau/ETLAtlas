@@ -1,0 +1,24 @@
+datasets:
+  o: dbo.orders
+  tmp: {name: "#cust_totals", kind: temp_table}
+  c: dbo.customers
+  ds: dw.daily_sales
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [tmp]
+    columns:
+      - {to: tmp.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: tmp.total, from: [o.amount], transform: direct/aggregation}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [tmp, c]
+    writes: [ds]
+    columns:
+      - {to: ds.region, from: [c.region], transform: direct/identity}
+      - {to: ds.total_amount, from: [tmp.total], transform: direct/aggregation}
+      - {to: ds.region, from: [tmp.customer_id], transform: indirect/join}
+  - {id: s2, kind: statement, statement: 2}

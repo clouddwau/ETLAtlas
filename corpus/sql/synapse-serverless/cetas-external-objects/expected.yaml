@@ -1,0 +1,14 @@
+datasets:
+  v: {name: dbo.v_orders_raw, kind: view}
+  x: {name: dbo.daily_sales_ext, kind: external_table}
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [v]
+    writes: [x]
+    columns:
+      - {to: x.order_year, from: [v.order_year], transform: direct/identity}
+      - {to: x.total_amount, from: [v.amount], transform: direct/aggregation}

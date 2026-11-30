@@ -1,0 +1,22 @@
+{
+  "name": "df_sales_clean",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {
+          "dataset": {"referenceName": "DsSynapseSqlTable", "type": "DatasetReference"},
+          "name": "srcSales"
+        }
+      ],
+      "sinks": [
+        {
+          "dataset": {"referenceName": "DsSynapseSqlTable", "type": "DatasetReference"},
+          "name": "sinkSales"
+        }
+      ],
+      "transformations": [],
+      "scriptLines": []
+    }
+  }
+}

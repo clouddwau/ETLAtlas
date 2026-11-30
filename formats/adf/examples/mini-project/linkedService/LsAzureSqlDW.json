@@ -1,0 +1,14 @@
+{
+  "name": "LsAzureSqlDW",
+  "properties": {
+    "type": "AzureSqlDW",
+    "annotations": [],
+    "typeProperties": {
+      "connectionString": {
+        "type": "AzureKeyVaultSecret",
+        "store": {"referenceName": "LsKeyVault", "type": "LinkedServiceReference"},
+        "secretName": "dw-connection-string"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-6", type: create_table_as_select}
+  - {lines: "7", type: rename_table}
+  - {lines: "8", type: rename_table}

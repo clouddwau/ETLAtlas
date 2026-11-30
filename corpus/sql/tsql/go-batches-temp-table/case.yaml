@@ -1,0 +1,7 @@
+id: sql/tsql/go-batches-temp-table
+title: SELECT INTO a #temp table, GO batches, bracketed identifiers
+dialect: tsql
+features: [batch-separator, temp-table, select-into, aggregate, quoted-identifiers, join]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

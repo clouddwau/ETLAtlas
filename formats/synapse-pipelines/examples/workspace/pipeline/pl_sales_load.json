@@ -1,0 +1,141 @@
+{
+  "name": "pl_sales_load",
+  "properties": {
+    "description": "Demo Synapse pipeline: watermark lookup, log script, copy, stored procedure on a dedicated pool, then per-store loop.",
+    "activities": [
+      {
+        "name": "LookupWatermark",
+        "type": "Lookup",
+        "dependsOn": [],
+        "typeProperties": {
+          "source": {
+            "type": "SqlDWSource",
+            "sqlReaderQuery": "SELECT MAX(loaded_at) AS Watermark FROM dbo.load_watermark WHERE table_name = 'sales'"
+          },
+          "dataset": {
+            "referenceName": "DsSynapseSqlTable",
+            "type": "DatasetReference",
+            "parameters": {"schemaName": "dbo", "tableName": "load_watermark"}
+          },
+          "firstRowOnly": true
+        }
+      },
+      {
+        "name": "LogStart",
+        "type": "Script",
+        "dependsOn": [{"activity": "LookupWatermark", "dependencyConditions": ["Succeeded"]}],
+        "linkedServiceName": {"referenceName": "LsSynapseSqlPool", "type": "LinkedServiceReference"},
+        "typeProperties": {
+          "scripts": [
+            {"type": "NonQuery", "text": "INSERT INTO audit.load_log (step_name, load_date) VALUES ('start', '@{pipeline().parameters.loadDate}')"}
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        }
+      },
+      {
+        "name": "CopySales",
+        "type": "Copy",
+        "dependsOn": [{"activity": "LogStart", "dependencyConditions": ["Succeeded"]}],
+        "inputs": [
+          {
+            "referenceName": "DsSynapseSqlTable",
+            "type": "DatasetReference",
+            "parameters": {"schemaName": "dbo", "tableName": "sales"}
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "DsSynapseSqlTable",
+            "type": "DatasetReference",
+            "parameters": {"schemaName": "stg", "tableName": "sales"}
+          }
+        ],
+        "typeProperties": {
+          "source": {
+            "type": "SqlDWSource",
+            "sqlReaderQuery": "SELECT sale_id, store_id, amount, sold_at FROM dbo.sales WHERE sold_at > '@{activity('LookupWatermark').output.firstRow.Watermark}'"
+          },
+          "sink": {
+            "type": "SqlDWSink",
+            "preCopyScript": "DELETE FROM stg.sales WHERE load_date = '@{pipeline().parameters.loadDate}'"
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {"source": {"name": "sale_id", "type": "Int64"}, "sink": {"name": "sale_id", "type": "Int64"}},
+              {"source": {"name": "store_id", "type": "Int32"}, "sink": {"name": "store_id", "type": "Int32"}},
+              {"source": {"name": "amount", "type": "Decimal"}, "sink": {"name": "amount", "type": "Decimal"}},
+              {"source": {"name": "sold_at", "type": "DateTime"}, "sink": {"name": "sold_at", "type": "DateTime"}}
+            ]
+          }
+        }
+      },
+      {
+        "name": "RefreshAggregates",
+        "type": "SqlPoolStoredProcedure",
+        "dependsOn": [{"activity": "CopySales", "dependencyConditions": ["Succeeded"]}],
+        "linkedServiceName": {"referenceName": "LsSynapseSqlPool", "type": "LinkedServiceReference"},
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[usp_refresh_daily_sales]",
+          "storedProcedureParameters": {
+            "load_date": {
+              "value": {"value": "@pipeline().parameters.loadDate", "type": "Expression"},
+              "type": "String"
+            }
+          }
+        }
+      },
+      {
+        "name": "ForEachStore",
+        "type": "ForEach",
+        "dependsOn": [{"activity": "RefreshAggregates", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "isSequential": false,
+          "items": {"value": "@pipeline().parameters.storeList", "type": "Expression"},
+          "activities": [
+            {
+              "name": "CopyStoreFile",
+              "type": "Copy",
+              "inputs": [
+                {
+                  "referenceName": "DsSynapseSqlTable",
+                  "type": "DatasetReference",
+                  "parameters": {"schemaName": "dbo", "tableName": "@item().table"}
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "DsSynapseSqlTable",
+                  "type": "DatasetReference",
+                  "parameters": {"schemaName": "stg", "tableName": "@item().table"}
+                }
+              ],
+              "typeProperties": {
+                "source": {
+                  "type": "SqlDWSource",
+                  "sqlReaderQuery": "SELECT store_id, region FROM [@{item().schema}].[@{item().table}]"
+                },
+                "sink": {"type": "SqlDWSink"},
+                "translator": {"type": "TabularTranslator", "columnMappings": "store_id: store_id, region: region"}
+              }
+            },
+            {
+              "name": "CallChildLog",
+              "type": "ExecutePipeline",
+              "typeProperties": {
+                "pipeline": {"referenceName": "pl_sales_child_log", "type": "PipelineReference"},
+                "waitOnCompletion": true,
+                "parameters": {"storeId": "@item().store_id"}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "parameters": {
+      "loadDate": {"type": "String", "defaultValue": "2026-01-01"},
+      "storeList": {"type": "Array", "defaultValue": [{"schema": "dbo", "table": "stores", "store_id": 1}]}
+    },
+    "annotations": []
+  }
+}

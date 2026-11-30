@@ -1,0 +1,142 @@
+{
+  "name": "pl_copy_orders_demo",
+  "properties": {
+    "description": "Demo pipeline: read a watermark, prepare a log row, copy changed orders, mark the load, then loop over tables.",
+    "activities": [
+      {
+        "name": "LookupWatermark",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {"timeout": "0.00:10:00", "retry": 0},
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": "SELECT MAX(modified_at) AS Watermark FROM dbo.load_watermark WHERE table_name = 'orders'"
+          },
+          "dataset": {
+            "referenceName": "DsAzureSqlTable",
+            "type": "DatasetReference",
+            "parameters": {"schemaName": "dbo", "tableName": "load_watermark"}
+          },
+          "firstRowOnly": true
+        }
+      },
+      {
+        "name": "LogStart",
+        "type": "Script",
+        "dependsOn": [{"activity": "LookupWatermark", "dependencyConditions": ["Succeeded"]}],
+        "linkedServiceName": {"referenceName": "LsAzureSqlDW", "type": "LinkedServiceReference"},
+        "typeProperties": {
+          "scripts": [
+            {"type": "NonQuery", "text": "INSERT INTO audit.load_log (step_name, load_date) VALUES ('start', '@{pipeline().parameters.loadDate}')"}
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        }
+      },
+      {
+        "name": "CopyOrders",
+        "type": "Copy",
+        "dependsOn": [{"activity": "LogStart", "dependencyConditions": ["Succeeded"]}],
+        "inputs": [
+          {
+            "referenceName": "DsAzureSqlTable",
+            "type": "DatasetReference",
+            "parameters": {"schemaName": "dbo", "tableName": "orders"}
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "DsAzureSqlDWTable",
+            "type": "DatasetReference",
+            "parameters": {"schemaName": "stg", "tableName": "orders"}
+          }
+        ],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": "SELECT order_id, customer_id, amount, modified_at FROM dbo.orders WHERE modified_at > '@{activity('LookupWatermark').output.firstRow.Watermark}'"
+          },
+          "sink": {
+            "type": "SqlDWSink",
+            "preCopyScript": "DELETE FROM stg.orders WHERE load_date = '@{pipeline().parameters.loadDate}'"
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {"source": {"name": "order_id", "type": "Int32"}, "sink": {"name": "order_id", "type": "Int32"}},
+              {"source": {"name": "customer_id", "type": "Int32"}, "sink": {"name": "customer_id", "type": "Int32"}},
+              {"source": {"name": "amount", "type": "Decimal"}, "sink": {"name": "amount_usd", "type": "Decimal"}},
+              {"source": {"name": "modified_at", "type": "DateTime"}, "sink": {"name": "modified_at", "type": "DateTime"}}
+            ]
+          }
+        }
+      },
+      {
+        "name": "MarkLoaded",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [{"activity": "CopyOrders", "dependencyConditions": ["Succeeded"]}],
+        "linkedServiceName": {"referenceName": "LsAzureSqlDW", "type": "LinkedServiceReference"},
+        "typeProperties": {
+          "storedProcedureName": "[stg].[usp_mark_loaded]",
+          "storedProcedureParameters": {
+            "load_date": {
+              "value": {"value": "@pipeline().parameters.loadDate", "type": "Expression"},
+              "type": "String"
+            }
+          }
+        }
+      },
+      {
+        "name": "ForEachTable",
+        "type": "ForEach",
+        "dependsOn": [{"activity": "MarkLoaded", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "isSequential": true,
+          "items": {"value": "@pipeline().parameters.tableList", "type": "Expression"},
+          "activities": [
+            {
+              "name": "CopyTableRows",
+              "type": "Copy",
+              "inputs": [
+                {
+                  "referenceName": "DsAzureSqlTable",
+                  "type": "DatasetReference",
+                  "parameters": {"schemaName": "@item().schema", "tableName": "@item().table"}
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "DsAzureSqlDWTable",
+                  "type": "DatasetReference",
+                  "parameters": {"schemaName": "stg", "tableName": "@item().table"}
+                }
+              ],
+              "typeProperties": {
+                "source": {
+                  "type": "AzureSqlSource",
+                  "sqlReaderQuery": "SELECT id, name FROM [@{item().schema}].[@{item().table}]"
+                },
+                "sink": {"type": "SqlDWSink"},
+                "translator": {"type": "TabularTranslator", "columnMappings": "id: id, name: name"}
+              }
+            },
+            {
+              "name": "CallAuditPipeline",
+              "type": "ExecutePipeline",
+              "typeProperties": {
+                "pipeline": {"referenceName": "pl_child_audit", "type": "PipelineReference"},
+                "waitOnCompletion": true,
+                "parameters": {"tableName": "@item().table"}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "parameters": {
+      "loadDate": {"type": "String", "defaultValue": "2026-01-01"},
+      "tableList": {"type": "Array", "defaultValue": [{"schema": "dbo", "table": "customers"}]}
+    },
+    "annotations": ["demo"]
+  }
+}

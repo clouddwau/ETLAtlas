@@ -37,6 +37,8 @@ def norm_name(s) -> str:
 
 def name_match(actual, expected) -> bool:
     """Suffix match on dotted parts, so dbo.t matches lakehouse.dbo.t (tools differ in qualification)."""
+    if "/" in str(expected):  # file paths: the tool may report a full URL
+        return norm_name(actual).rstrip("/").endswith(norm_name(expected).rstrip("/"))
     a = [x for x in norm_name(actual).split(".") if x and x != "<default>"]
     e = [x for x in norm_name(expected).split(".") if x]
     n = min(len(a), len(e))

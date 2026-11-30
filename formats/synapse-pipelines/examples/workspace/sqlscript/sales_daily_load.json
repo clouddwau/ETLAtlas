@@ -1,0 +1,14 @@
+{
+  "name": "sales_daily_load",
+  "properties": {
+    "folder": {"name": "loads"},
+    "content": {
+      "query": "INSERT INTO dbo.daily_sales (sale_date, store_id, total_amount) SELECT CAST(sold_at AS date), store_id, SUM(amount) FROM stg.sales GROUP BY CAST(sold_at AS date), store_id;",
+      "currentConnection": {
+        "databaseName": "salesdw",
+        "poolName": "SQLPOOL1"
+      }
+    },
+    "type": "SqlQuery"
+  }
+}

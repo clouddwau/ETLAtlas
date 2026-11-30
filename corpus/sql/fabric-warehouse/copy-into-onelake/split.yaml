@@ -1,0 +1,2 @@
+statements:
+  - {lines: "1-3", type: copy_into}

@@ -1,0 +1,12 @@
+fragments:
+  - id: source-query
+    file: input/pipeline/pl_load_sales.json
+    locator: /properties/activities/0/typeProperties/source/sqlReaderQuery
+    locator_ref: copy-source-sql-reader-query
+    role: source_query
+    dialect: azure-sql
+    sql: fragments/source-query.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: copy
+  - {id: sproc, file: input/pipeline/pl_load_sales.json, locator: /properties/activities/1/typeProperties/storedProcedureName, locator_ref: stored-procedure-name, role: stored_procedure_call, process: sproc}
+  - {id: child, file: input/pipeline/pl_load_sales.json, locator: /properties/activities/2/typeProperties/pipeline/referenceName, locator_ref: execute-pipeline-child, role: other, process: child}

@@ -1,0 +1,10 @@
+datasets: {o: dbo.orders, t: stg.orders}
+processes:
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [o]
+    writes: [t]
+    columns:
+      - {to: t.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: t.amount, from: [o.amount], transform: direct/identity}

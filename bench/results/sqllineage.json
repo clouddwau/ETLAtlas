@@ -1,0 +1,420 @@
+{
+ "runner": "sqllineage",
+ "version": "1.5.9",
+ "layers": [
+  "L3",
+  "L4"
+ ],
+ "totals": {
+  "units": 21,
+  "parse_ok": 20,
+  "tables": {
+   "tp": 21,
+   "fp": 0,
+   "fn": 12,
+   "precision": 1.0,
+   "recall": 0.636,
+   "f1": 0.778
+  },
+  "columns": {
+   "tp": 19,
+   "fp": 10,
+   "fn": 18,
+   "precision": 0.655,
+   "recall": 0.514,
+   "f1": 0.576
+  }
+ },
+ "by_dialect": {
+  "azure-sql": {
+   "units": 8,
+   "parse_ok": 8,
+   "tables": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.714,
+    "recall": 0.714,
+    "f1": 0.714
+   }
+  },
+  "fabric-warehouse": {
+   "units": 2,
+   "parse_ok": 2,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "synapse-dedicated": {
+   "units": 3,
+   "parse_ok": 2,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "synapse-serverless": {
+   "units": 3,
+   "parse_ok": 3,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.333
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 3,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "tsql": {
+   "units": 5,
+   "parse_ok": 5,
+   "tables": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.643,
+    "f1": 0.783
+   },
+   "columns": {
+    "tp": 11,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.786,
+    "recall": 0.611,
+    "f1": 0.688
+   }
+  }
+ },
+ "units": {
+  "etl/adf/concat-query-sproc-child#source-query": {
+   "ok": true
+  },
+  "etl/adf/copy-incremental-pre-script#source-query": {
+   "ok": true
+  },
+  "etl/adf/copy-incremental-pre-script#pre-copy": {
+   "ok": true
+  },
+  "etl/adf/lookup-foreach-script#lookup": {
+   "ok": true
+  },
+  "etl/adf/lookup-foreach-script#script": {
+   "ok": true
+  },
+  "etl/synapse-pipelines/sqlscript-and-pool-sproc#script": {
+   "ok": true
+  },
+  "sql/azure-sql/cross-apply-openjson": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/azure-sql/update-from-join": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/view-cte-window": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/fabric-warehouse/copy-into-onelake": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/fabric-warehouse/cross-database-ctas": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/synapse-dedicated/copy-into-from-lake": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCOPY INTO stg.orders (order_id, customer_id, order_date, amount, status)\nFROM 'https://contoso.blob.core.windows.net/lake"
+  },
+  "sql/synapse-dedicated/ctas-hash-distribution": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/synapse-serverless/cetas-external-objects": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/synapse-serverless/openrowset-csv-with-schema": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/synapse-serverless/openrowset-view-filepath": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/delete-output-into": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/dynamic-sql-sp-executesql": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/go-batches-temp-table": {
+   "ok": true,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 3,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.75,
+    "f1": 0.6
+   }
+  },
+  "sql/tsql/insert-select-no-semicolons": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/merge-scd1": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  }
+ }
+}

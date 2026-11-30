@@ -1,0 +1,7 @@
+id: sql/fabric-warehouse/copy-into-onelake
+title: "COPY INTO a warehouse table from CSV in OneLake/ADLS"
+dialect: fabric-warehouse
+features: [copy-into]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

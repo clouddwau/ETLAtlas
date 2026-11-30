@@ -1,0 +1,8 @@
+id: sql/fabric-warehouse/cross-database-ctas
+title: "CTAS reading a lakehouse SQL endpoint through a three-part name"
+dialect: fabric-warehouse
+features: [cross-database-query, three-part-names, create-table-as-select, aggregate]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}
+notes: "lakehouse_raw is another item in the same Fabric workspace."

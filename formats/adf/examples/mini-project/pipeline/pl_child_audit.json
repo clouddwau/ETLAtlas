@@ -1,0 +1,22 @@
+{
+  "name": "pl_child_audit",
+  "properties": {
+    "description": "Demo child pipeline that writes one audit row per table.",
+    "activities": [
+      {
+        "name": "LogTable",
+        "type": "Script",
+        "dependsOn": [],
+        "linkedServiceName": {"referenceName": "LsAzureSqlDW", "type": "LinkedServiceReference"},
+        "typeProperties": {
+          "scripts": [
+            {"type": "NonQuery", "text": "INSERT INTO audit.table_log (table_name) VALUES ('@{pipeline().parameters.tableName}')"}
+          ]
+        }
+      }
+    ],
+    "parameters": {
+      "tableName": {"type": "String"}
+    }
+  }
+}

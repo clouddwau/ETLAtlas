@@ -1,0 +1,30 @@
+{
+  "name": "pl_copy_orders",
+  "properties": {
+    "parameters": {"since": {"type": "String", "defaultValue": "2024-01-01"}},
+    "activities": [
+      {
+        "name": "CopyOrders",
+        "type": "Copy",
+        "inputs": [{"referenceName": "DsSqlTable", "type": "DatasetReference", "parameters": {"schemaName": "dbo", "tableName": "orders"}}],
+        "outputs": [{"referenceName": "DsSqlTable", "type": "DatasetReference", "parameters": {"schemaName": "stg", "tableName": "orders"}}],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {"value": "SELECT order_id, customer_id, order_date, amount FROM dbo.orders WHERE order_date >= '@{pipeline().parameters.since}'", "type": "Expression"}
+          },
+          "sink": {"type": "AzureSqlSink", "preCopyScript": "DELETE FROM stg.orders WHERE order_date >= '@{pipeline().parameters.since}'"},
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {"source": {"name": "order_id"}, "sink": {"name": "order_id"}},
+              {"source": {"name": "customer_id"}, "sink": {"name": "customer_id"}},
+              {"source": {"name": "order_date"}, "sink": {"name": "order_date"}},
+              {"source": {"name": "amount"}, "sink": {"name": "amount"}}
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
