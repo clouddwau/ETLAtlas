@@ -1,0 +1,47 @@
+id: adf-mapping-dataflow
+name: Azure Data Factory / Synapse Mapping Data Flow
+aka:
+  - ADF Mapping Data Flow
+  - Synapse Mapping Data Flow
+vendor: Microsoft
+status: current
+phase: 3
+description: "Visual, Spark-based transformation flows in Azure Data Factory and Synapse pipelines. Each flow is stored as JSON whose transformation logic is a Data Flow Script (DSL)."
+docs:
+  - https://learn.microsoft.com/en-us/azure/data-factory/data-flow-script
+  - https://learn.microsoft.com/en-us/azure/templates/microsoft.datafactory/factories/dataflows
+artifact:
+  syntax: json
+  extensions:
+    - .json
+  layout: "ADF Git integration stores each resource as a JSON file in a folder per type (dataflow/, dataset/, pipeline/, linkedService/). Data flows are in dataflow/."
+  export: "ARM template export, ADF Git integration, or the REST and PowerShell APIs."
+embedded_sql: [tsql]
+concepts:
+  - name: Data flow
+    role: process
+    description: MappingDataFlow resource; typeProperties hold sources, sinks, transformations and the script.
+  - name: Source
+    role: mapping
+    description: Source transformation bound to a dataset or inline dataset.
+  - name: Sink
+    role: mapping
+    description: Sink transformation writing to a dataset.
+  - name: Transformation
+    role: expression
+    description: Derive, filter, join, aggregate, window and other steps, each written in the script.
+  - name: Dataset
+    role: dataset
+    description: Dataset resource (table or file) referenced by sources and sinks.
+  - name: Linked service
+    role: connection
+    description: Connection resource that a dataset points to.
+  - name: Data flow script
+    role: expression
+    description: Text DSL (script or scriptLines) that defines the stream graph and expressions.
+  - name: Parameter
+    role: parameter
+    description: Data flow parameters referenced from expressions.
+notes:
+  - "scriptLines is the newer string-array form; legacy flows use a single script string. Both are covered by locators."
+  - "The DSL is not SQL. A lineage parser must join scriptLines and parse the DSL; query: strings inside source definitions can carry SQL."

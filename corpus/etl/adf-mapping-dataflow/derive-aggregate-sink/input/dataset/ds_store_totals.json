@@ -1,0 +1,2 @@
+{"name": "ds_store_totals", "properties": {"type": "AzureSqlTable", "linkedServiceName": {"referenceName": "ls_sales_sql", "type": "LinkedServiceReference"},
+ "typeProperties": {"schema": "dbo", "table": "store_totals"}}}

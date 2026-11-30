@@ -7,33 +7,39 @@
   "L4"
  ],
  "totals": {
-  "units": 40,
-  "parse_ok": 29,
+  "units": 51,
+  "parse_ok": 38,
   "split": {
-   "tp": 46,
-   "fp": 3,
-   "fn": 9,
-   "precision": 0.939,
-   "recall": 0.836,
-   "f1": 0.885
+   "tp": 56,
+   "fp": 6,
+   "fn": 10,
+   "precision": 0.903,
+   "recall": 0.848,
+   "f1": 0.875
   },
   "tables": {
-   "tp": 27,
+   "tp": 30,
    "fp": 3,
-   "fn": 34,
-   "precision": 0.9,
-   "recall": 0.443,
-   "f1": 0.593
+   "fn": 37,
+   "precision": 0.909,
+   "recall": 0.448,
+   "f1": 0.6
   },
   "columns": {
-   "tp": 21,
-   "fp": 4,
-   "fn": 44,
-   "precision": 0.84,
-   "recall": 0.323,
-   "f1": 0.467
-  }
+   "tp": 23,
+   "fp": 5,
+   "fn": 53,
+   "precision": 0.821,
+   "recall": 0.303,
+   "f1": 0.442
+  },
+  "skipped": 3
  },
+ "skipped": [
+  "sql/teradata/multiset-copy-definition",
+  "sql/teradata/volatile-table-short-keywords",
+  "sql/teradata-bteq/dot-commands-export"
+ ],
  "by_dialect": {
   "azure-sql": {
    "units": 8,
@@ -147,6 +153,34 @@
     "f1": 1.0
    }
   },
+  "oracle": {
+   "units": 7,
+   "parse_ok": 5,
+   "split": {
+    "tp": 6,
+    "fp": 3,
+    "fn": 1,
+    "precision": 0.667,
+    "recall": 0.857,
+    "f1": 0.75
+   },
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 9,
+    "precision": 0.667,
+    "recall": 0.182,
+    "f1": 0.286
+   }
+  },
   "redshift": {
    "units": 3,
    "parse_ok": 2,
@@ -176,10 +210,10 @@
    }
   },
   "snowflake": {
-   "units": 3,
-   "parse_ok": 3,
+   "units": 6,
+   "parse_ok": 6,
    "split": {
-    "tp": 4,
+    "tp": 7,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -260,15 +294,15 @@
    }
   },
   "tsql": {
-   "units": 12,
-   "parse_ok": 9,
+   "units": 13,
+   "parse_ok": 10,
    "split": {
-    "tp": 13,
+    "tp": 14,
     "fp": 2,
     "fn": 5,
-    "precision": 0.867,
-    "recall": 0.722,
-    "f1": 0.788
+    "precision": 0.875,
+    "recall": 0.737,
+    "f1": 0.8
    },
    "tables": {
     "tp": 4,
@@ -364,6 +398,96 @@
     0
    ]
   },
+  "etl/adf-mapping-dataflow/derive-aggregate-sink#query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/datastage/dsx-connector-sql#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#lookup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#pre-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#post-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#sq-query": {
    "ok": true,
    "split": {
@@ -395,6 +519,51 @@
    ]
   },
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#pre-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/matillion/orchestration-and-transformation#truncate": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/matillion/orchestration-and-transformation#check": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "etl/matillion/orchestration-and-transformation#input": {
    "ok": true,
    "split": {
     "tp": 1,
@@ -825,6 +994,70 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
+   }
+  },
+  "sql/oracle/insert-all-q-quote": {
+   "ok": false,
+   "error": "Parse error: Parse error at line 2, column 3: sql parser error: Expected: SELECT, VALUES, or a subquery in the query body, found: WHEN at Line: 2, Column: 3",
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/oracle/plsql-block-slash": {
+   "ok": false,
+   "error": "Parse error: Parse error at line 2, column 9: sql parser error: Expected: CURSOR, found: NUMBER at Line: 2, Column: 9; Parse error: Parse error at line 2, column 3: sql parser error: Expected: end of ",
+   "split": {
+    "tp": 0,
+    "fp": 3,
+    "fn": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.667,
+    "recall": 0.667,
+    "f1": 0.667
    }
   },
   "sql/redshift/copy-from-s3": {

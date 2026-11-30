@@ -9,6 +9,7 @@ from ..core import root
 from . import result
 
 NAME = "flowscope"
+DIALECT_AWARE = True
 RUNNER = Path("bench") / "runners" / "flowscope"
 TABLE_TYPES = {"table", "view"}
 FLOW = {"data_flow", "derivation"}

@@ -1,0 +1,23 @@
+id: teradata-bteq
+name: Teradata BTEQ scripts
+aka: [BTEQ, Basic Teradata Query]
+vendor: Teradata
+status: current
+phase: 3
+extends: teradata
+description: BTEQ is Teradata's command-line client. Its script files mix SQL requests with dot-commands that BTEQ itself executes. Dot-commands are not SQL and no SQL parser reads them directly.
+docs:
+  - https://docs.teradata.com/
+parser_dialects: {sqlfluff: null, sqllineage: null, flowscope: null, sqlglot: null, sqlparse: null}
+lexical:
+  terminator: {char: ';', required: true}
+  batch_separator: null
+  extra_keywords: [.LOGON, .LOGOFF, .QUIT, .EXPORT, .IMPORT, .IF, .GOTO, .LABEL, .EXIT, .REPEAT, .REMARK, .RUN, .SET]
+notes:
+  - Dot-commands begin with a period in the first column and end at the end of the line. They are not terminated with a semicolon.
+  - SQL requests are terminated with a semicolon and may span several lines. A splitter must track which mode it is in, because a dot-command can appear between two SQL statements.
+  - .LOGON and .LOGOFF manage the session. A lineage tool should treat a script as one logical session across .LOGON boundaries.
+  - .EXPORT and .IMPORT redirect result sets and input files. .EXPORT is a sink for query output, not a table write.
+  - .IF ERRORCODE and .GOTO / .LABEL form control flow. Treat the branches as control-flow, not as separate lineage paths.
+  - Embedded SQL with a semicolon inside a string literal must not split the request.
+  - "Unverified: the full dot-command list and exact .IF syntax; check the BTEQ reference on docs.teradata.com."

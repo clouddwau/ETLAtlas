@@ -42,3 +42,21 @@ def test_optional_edges_are_neither_missed_nor_false_positives():
         {"to": "t.a", "from": ["s.flag"], "transform": "indirect/filter"}]}]}
     c = score_columns(lin, [("dbo.src", "flag", "dbo.tgt", "a")])
     assert (c.tp, c.fp, c.fn) == (0, 0, 1)
+
+
+def test_talend_java_concat():
+    from etlatlas.extract import resolve
+    v = '"SELECT id FROM " + context.src_schema + ".customers WHERE note = \\"x\\""'
+    assert resolve(v, {"context": {"src_schema": "sales"}}, "talend") == 'SELECT id FROM sales.customers WHERE note = "x"'
+
+
+def test_openlineage_events():
+    from etlatlas import cases
+    from etlatlas.openlineage import events
+    (c,) = cases(ids=["sql/tsql/merge-scd1"])
+    (ev,) = events(c)
+    out = ev["outputs"][0]
+    assert out["name"] == "dw.dim_customer" and ev["inputs"][0]["name"] == "dbo.customers"
+    f = out["facets"]["columnLineage"]["fields"]["name"]["inputFields"][0]
+    assert f["field"] == "name" and f["transformations"] == [{"type": "DIRECT", "subtype": "IDENTITY"}]
+    assert ev["job"]["facets"]["sql"]["query"].startswith("MERGE")

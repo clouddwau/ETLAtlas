@@ -1,0 +1,12 @@
+fragments:
+  - id: query
+    file: input/dataset/ds_sales_query.json
+    locator: '/properties/typeProperties/query'
+    locator_ref: dataset-query
+    role: source_query
+    dialect: tsql
+    sql: fragments/query.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: flow
+  - {id: script, file: input/dataflow/df_store_sales.json, locator: '/properties/typeProperties/scriptLines', locator_ref: dataflow-script-lines, role: script, process: flow}
+  - {id: sink, file: input/dataflow/df_store_sales.json, locator: '/properties/typeProperties/sinks/0/dataset/referenceName', locator_ref: dataflow-sink-dataset, role: dataset_ref, process: flow}

@@ -1,0 +1,24 @@
+{
+  "name": "df_legacy_store_sales",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {
+          "dataset": {"referenceName": "ds_sales_query", "type": "DatasetReference"},
+          "name": "sales"
+        }
+      ],
+      "sinks": [
+        {
+          "dataset": {"referenceName": "ds_store_totals", "type": "DatasetReference"},
+          "name": "totals"
+        }
+      ],
+      "transformations": [
+        {"name": "byStore"}
+      ],
+      "script": "source(output(sale_id as integer, store_id as integer, amount as decimal(10,2)), allowSchemaDrift: true, validateSchema: false) ~> sales\nsales aggregate(groupBy(store_id), total_amount = sum(amount)) ~> byStore\nbyStore sink(allowSchemaDrift: true, validateSchema: false) ~> totals"
+    }
+  }
+}

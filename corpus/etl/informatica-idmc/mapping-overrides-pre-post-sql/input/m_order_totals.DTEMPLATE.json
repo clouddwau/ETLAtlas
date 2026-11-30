@@ -1,0 +1,64 @@
+{
+  "name": "m_order_totals",
+  "type": "MAPPING",
+  "parameters": [
+    {"name": "$$LOAD_DATE", "type": "string", "defaultValue": "2026-01-01"}
+  ],
+  "transformations": [
+    {
+      "name": "SQ_ORDERS",
+      "type": "Source",
+      "properties": {
+        "connection": "CONN_ORDERS_DB",
+        "tableName": "raw.orders",
+        "sqlQuery": "SELECT order_id, customer_id, amount FROM raw.orders WHERE load_date = '$$LOAD_DATE'"
+      }
+    },
+    {
+      "name": "LKP_CUSTOMER",
+      "type": "Lookup",
+      "properties": {
+        "connection": "CONN_ORDERS_DB",
+        "lookupSql": "SELECT customer_id, region FROM ref.customers"
+      }
+    },
+    {
+      "name": "EXP_CALC",
+      "type": "Expression",
+      "properties": {
+        "fields": [{"name": "net_amount", "expression": "amount * 0.9"}]
+      }
+    },
+    {
+      "name": "AGG_TOTALS",
+      "type": "Aggregator",
+      "properties": {
+        "groupBy": ["customer_id"],
+        "fields": [{"name": "total_amount", "expression": "SUM(net_amount)"}]
+      }
+    },
+    {
+      "name": "SP_AUDIT",
+      "type": "StoredProcedure",
+      "properties": {
+        "connection": "CONN_ORDERS_DB",
+        "procedureName": "usp_log_load"
+      }
+    },
+    {
+      "name": "TGT_ORDER_TOTALS",
+      "type": "Target",
+      "properties": {
+        "connection": "CONN_MART_DB",
+        "tableName": "mart.order_totals",
+        "preSQL": "DELETE FROM mart.order_totals WHERE load_date = '$$LOAD_DATE'",
+        "postSQL": "UPDATE mart.load_control SET done = 1"
+      }
+    }
+  ],
+  "links": [
+    {"from": "SQ_ORDERS.customer_id", "to": "LKP_CUSTOMER.customer_id"},
+    {"from": "SQ_ORDERS.amount", "to": "EXP_CALC.amount"},
+    {"from": "AGG_TOTALS.total_amount", "to": "TGT_ORDER_TOTALS.total_amount"}
+  ]
+}

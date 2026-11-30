@@ -1,0 +1,45 @@
+id: matillion
+name: Matillion Data Productivity Cloud (DPC)
+aka:
+  - Matillion DPC
+  - Matillion Designer
+vendor: Matillion
+status: current
+phase: 3
+description: "Cloud ELT tool. Orchestration and transformation pipelines are stored in Git as YAML files and deployed per branch."
+docs:
+  - https://docs.matillion.com/data-productivity-cloud/designer/docs/git-overview
+  - https://docs.matillion.com/data-productivity-cloud/security/docs/git-integration
+artifact:
+  syntax: yaml
+  extensions:
+    - .orch.yaml
+    - .tran.yaml
+  layout: "Git repository per project; orchestration and transformation pipelines live in the repo with one file per pipeline. Work happens on branches; the platform requires pipelines to belong to a branch."
+  export: "Git sync to a Matillion-hosted or customer Git repository; the GitHub Action publishes artifacts."
+embedded_sql: [snowflake, redshift, bigquery, databricks, postgres]
+concepts:
+  - name: Project
+    role: container
+    description: Unit that maps to a Git repository and holds pipelines.
+  - name: Orchestration pipeline
+    role: process
+    description: Control-flow pipeline (.orch.yaml) that runs components in sequence and calls transformation pipelines.
+  - name: Transformation pipeline
+    role: process
+    description: Data-flow pipeline (.tran.yaml) built from input, transform and output components.
+  - name: Component
+    role: mapping
+    description: A step in a pipeline with typed properties (SQL script, table input, table output, aggregate and others).
+  - name: Table
+    role: dataset
+    description: Table referenced by input and output components, often resolved through environment variables.
+  - name: Environment variable
+    role: parameter
+    description: Pipeline or project variable whose value depends on the target environment.
+  - name: Connection
+    role: connection
+    description: Cloud warehouse connection that a pipeline runs against.
+notes:
+  - "The internal YAML structure of .orch.yaml and .tran.yaml is NOT verified against official docs; the examples and locators are our guess and are flagged in the README."
+  - "Matillion ETL (legacy, on-premise) stores jobs in a different format that DPC does not read from Git. It is not covered by this entry."

@@ -1,0 +1,21 @@
+name: build_totals
+type: transformation
+components:
+  - name: Read Orders
+    type: table_input
+    properties:
+      tableName: "raw.orders"
+      sqlOverride: "SELECT order_id, amount FROM raw.orders WHERE status = 'OPEN'"
+  - name: Sum Amount
+    type: aggregate
+    properties:
+      groupBy: [order_id]
+      expressions:
+        total_amount: "SUM(amount)"
+  - name: Write Totals
+    type: table_output
+    properties:
+      tableName: "mart.order_totals"
+      columnMappings:
+        - source: total_amount
+          target: total_amount

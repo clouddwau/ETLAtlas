@@ -1,0 +1,2 @@
+checks:
+  - {at: "7:56", text: "q'[re-open'd]'", class: string}

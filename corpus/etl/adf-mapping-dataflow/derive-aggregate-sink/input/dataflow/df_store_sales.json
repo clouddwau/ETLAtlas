@@ -1,0 +1,39 @@
+{
+  "name": "df_store_sales",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {
+          "dataset": {"referenceName": "ds_sales_query", "type": "DatasetReference"},
+          "name": "sales"
+        }
+      ],
+      "sinks": [
+        {
+          "dataset": {"referenceName": "ds_store_totals", "type": "DatasetReference"},
+          "name": "totals"
+        }
+      ],
+      "transformations": [
+        {"name": "addRegion"},
+        {"name": "byStore"}
+      ],
+      "scriptLines": [
+        "source(output(",
+        "          sale_id as integer,",
+        "          store_id as integer,",
+        "          amount as decimal(10,2)",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false) ~> sales",
+        "sales derive(region = iif(store_id < 100, 'north', 'south'),",
+        "          net_amount = amount * 0.9) ~> addRegion",
+        "addRegion aggregate(groupBy(store_id, region),",
+        "          total_amount = sum(net_amount)) ~> byStore",
+        "byStore sink(allowSchemaDrift: true,",
+        "     validateSchema: false) ~> totals"
+      ]
+    }
+  }
+}

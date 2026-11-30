@@ -4,6 +4,7 @@ from __future__ import annotations
 from . import catalog_tables, result
 
 NAME = "sqllineage"
+DIALECT_AWARE = True
 
 
 def version() -> str:

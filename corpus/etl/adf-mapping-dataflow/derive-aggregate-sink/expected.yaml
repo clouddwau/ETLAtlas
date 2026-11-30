@@ -1,0 +1,12 @@
+datasets: {s: dbo.sales, t: dbo.store_totals}
+processes:
+  - id: flow
+    kind: job
+    name: df_store_sales
+    reads: [s]
+    writes: [t]
+    columns:
+      - {to: t.store_id, from: [s.store_id], transform: direct/identity}
+      - {to: t.region, from: [s.store_id], transform: direct/transformation}
+      - {to: t.total_amount, from: [s.amount], transform: direct/aggregation}
+      - {to: t.total_amount, from: [s.store_id], transform: indirect/group_by}

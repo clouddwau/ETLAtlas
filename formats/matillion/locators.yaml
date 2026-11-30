@@ -1,0 +1,31 @@
+tool: matillion
+syntax: yaml
+locators:
+  - id: orch-sql-script
+    description: SQL run by an orchestration SQL script component
+    select: "$.components[?(@.type == 'sql_script')].properties.sql"
+    role: script
+    dialect_from: connection of the enclosing project or component
+  - id: orch-stored-procedure
+    select: "$.components[?(@.type == 'stored_procedure')].properties.procedureName"
+    role: stored_procedure_call
+  - id: orch-run-transformation
+    description: Reference to another transformation pipeline by name
+    select: "$.components[?(@.type == 'transformation')].properties.transformation"
+    role: other
+    notes: Resolve to the matching .tran.yaml file in the same project
+  - id: tran-table-input
+    select: "$.components[?(@.type == 'table_input')].properties.tableName"
+    role: table_ref
+  - id: tran-table-input-sql
+    select: "$.components[?(@.type == 'table_input')].properties.sqlOverride"
+    role: source_query
+  - id: tran-table-output
+    select: "$.components[?(@.type == 'table_output')].properties.tableName"
+    role: table_ref
+  - id: tran-output-column-mapping
+    select: "$.components[?(@.type == 'table_output')].properties.columnMappings[*]"
+    role: column_mapping
+  - id: tran-aggregate-expressions
+    select: "$.components[?(@.type == 'aggregate')].properties.expressions"
+    role: expression

@@ -126,9 +126,33 @@ def resolve(value, bindings: dict | None, tool: str | None = None) -> str:
             value = str(adf_eval(value[1:], b))
         else:
             value = re.sub(r"@\{(.*?)\}", lambda m: str(adf_eval(m.group(1), b)), value, flags=re.S)
+    elif tool == "talend" and value.lstrip().startswith(("\"", "context.")):
+        value = java_concat(value, b)
     for k, v in (b.get("replace") or {}).items():
         value = value.replace(k, str(v))
     return value
+
+
+_JAVA_TOK = re.compile(r'\s*(?:"((?:\\.|[^"\\])*)"|context\.(\w+)|\+)\s*')
+_JAVA_ESC = {"n": "\n", "t": "\t"}
+
+
+def java_concat(expr: str, b: dict) -> str:
+    """Evaluate a Talend Java string expression made of literals, context.<name> and +."""
+    out, pos = [], 0
+    while pos < len(expr):
+        m = _JAVA_TOK.match(expr, pos)
+        if not m or m.end() == pos:
+            raise Unresolved(expr[pos:pos + 40])
+        if m.group(1) is not None:
+            out.append(re.sub(r"\\(.)", lambda e: _JAVA_ESC.get(e.group(1), e.group(1)), m.group(1)))
+        elif m.group(2):
+            ctx = b.get("context", {})
+            if m.group(2) not in ctx:
+                raise Unresolved(f"context.{m.group(2)}")
+            out.append(str(ctx[m.group(2)]))
+        pos = m.end()
+    return "".join(out)
 
 
 # ---- locating values ----------------------------------------------------------------------
@@ -137,10 +161,11 @@ def load_doc(path: Path):
         return json.loads(path.read_text(encoding="utf-8-sig"))
     if path.suffix.lower() in YAML_EXT:
         return read_yaml(path)
-    if path.suffix.lower() in XML_EXT:
+    text = path.read_text(encoding="utf-8-sig")
+    if path.suffix.lower() in XML_EXT and text.lstrip().startswith("<"):  # .dsx may be the classic text export
         from lxml import etree
         return etree.parse(str(path))
-    return path.read_text(encoding="utf-8")
+    return text
 
 
 def json_pointer(doc, ptr: str):

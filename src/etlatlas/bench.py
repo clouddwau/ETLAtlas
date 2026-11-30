@@ -89,6 +89,10 @@ def run_runner(name: str, cases) -> dict:
     modname, kw, layers = RUNNERS[name]
     mod = importlib.import_module(f".adapters.{modname}", __package__)
     us = [u for c in cases for u in units(c)]
+    skipped = []
+    if getattr(mod, "DIALECT_AWARE", False):  # no parser dialect for this tool: not a parse failure
+        skipped = [u["key"] for u in us if not (u["dialect"] or {}).get("parser_dialects", {}).get(mod.NAME)]
+        us = [u for u in us if u["key"] not in skipped]
     if hasattr(mod, "run_many"):
         res = mod.run_many(us, **kw)
     else:
@@ -99,7 +103,7 @@ def run_runner(name: str, cases) -> dict:
         per[u["key"]] = s
         total.add(s)
         by_dialect[u["dialect_id"]].add(s)
-    return {"runner": name, "version": mod.version(), "layers": sorted(layers), "totals": total.as_dict(),
+    return {"runner": name, "version": mod.version(), "layers": sorted(layers), "totals": {**total.as_dict(), "skipped": len(skipped)}, "skipped": skipped,
             "by_dialect": {k: v.as_dict() for k, v in sorted(by_dialect.items())}, "units": per}
 
 
@@ -117,6 +121,9 @@ def scoreboard(results: list[dict]) -> str:
         t = r["totals"]
         out.append(f"| {r['runner']} | {r['version']} | {t['units']} | {t['parse_ok']} | {_f(t, 'split')} | "
                    f"{t.get('type_accuracy', '–')} | {t.get('lexical_accuracy', '–')} | {_f(t, 'tables')} | {_f(t, 'columns')} |")
+    skip = [f"{r['runner']} {r['totals']['skipped']}" for r in results if r["totals"].get("skipped")]
+    if skip:
+        out += ["", "Units skipped because the tool has no parser for the dialect: " + ", ".join(skip) + "."]
     ds = sorted({d for r in results for d in r["by_dialect"]})
     out += ["", "## By dialect", "", "Main metric per runner: split F1 for sqlparse, column F1 (else table F1) for lineage tools.", "",
             "| Dialect | " + " | ".join(r["runner"] for r in results) + " |", "|---|" + "---|" * len(results)]

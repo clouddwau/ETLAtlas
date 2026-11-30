@@ -1,0 +1,13 @@
+features:
+  - {id: datastage-dsx-text-export, title: "DataStage job export as text .dsx", kind: etl, lineage_impact: none, tools: [datastage], docs: ["https://www.ibm.com/docs/en/DSXDOC/dstage/dsnav/topics/download-import-flows.html"]}
+  - {id: datastage-isx-xml-export, title: "DataStage job export as XML .isx", kind: etl, lineage_impact: none, tools: [datastage], docs: ["https://www.ibm.com/docs/SSQNUZ_5.4.x/dstage/dsnav/topics/migration.html"]}
+  - {id: datastage-connector-sql, title: "Connector stage SQLStatement property", kind: etl, lineage_impact: source, tools: [datastage]}
+  - {id: datastage-connector-before-after-sql, title: "Connector stage BeforeSQL and AfterSQL properties", kind: etl, lineage_impact: control-flow, tools: [datastage]}
+  - {id: datastage-connector-table-target, title: "Connector stage writing to a TableName target", kind: etl, lineage_impact: target, tools: [datastage]}
+  - {id: datastage-transformer-derivation, title: "Transformer stage column derivations", kind: etl, lineage_impact: column-mapping, tools: [datastage]}
+  - {id: datastage-transformer-stage-variables, title: "Transformer stage variables reused across derivations", kind: etl, lineage_impact: column-mapping, tools: [datastage]}
+  - {id: datastage-parameter-set-reference, title: "Parameter set values referenced as #name# in SQL and derivations", kind: etl, lineage_impact: dynamic, tools: [datastage]}
+  - {id: datastage-shared-container, title: "Shared container hiding stages inside another job", kind: etl, lineage_impact: none, tools: [datastage]}
+  - {id: datastage-sequence-job, title: "Sequence job ordering jobs and activities", kind: etl, lineage_impact: control-flow, tools: [datastage]}
+  - {id: datastage-command-activity, title: "Sequence activity running an external command", kind: etl, lineage_impact: dynamic, tools: [datastage]}
+  - {id: datastage-nextgen-flow-zip, title: "NextGen flow export as ZIP on Cloud Pak for Data", kind: etl, lineage_impact: none, tools: [datastage], docs: ["https://www.ibm.com/docs/en/DSXDOC/dstage/dsnav/topics/download-import-flows.html"]}

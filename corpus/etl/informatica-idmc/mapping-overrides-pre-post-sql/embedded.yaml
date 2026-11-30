@@ -1,0 +1,38 @@
+fragments:
+  - id: source
+    file: input/m_order_totals.DTEMPLATE.json
+    locator: '/transformations/0/properties/sqlQuery'
+    locator_ref: source-sql-query
+    role: source_query
+    dialect: oracle
+    sql: fragments/source.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: mapping
+  - id: lookup
+    file: input/m_order_totals.DTEMPLATE.json
+    locator: '/transformations/1/properties/lookupSql'
+    locator_ref: lookup-sql
+    role: lookup_query
+    dialect: oracle
+    sql: fragments/lookup.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: mapping
+  - id: pre-sql
+    file: input/m_order_totals.DTEMPLATE.json
+    locator: '/transformations/5/properties/preSQL'
+    locator_ref: target-pre-sql
+    role: pre_script
+    dialect: oracle
+    sql: fragments/pre-sql.sql
+    split: {statements: [{lines: "1", type: delete}]}
+    process: pre-sql
+  - id: post-sql
+    file: input/m_order_totals.DTEMPLATE.json
+    locator: '/transformations/5/properties/postSQL'
+    locator_ref: target-post-sql
+    role: post_script
+    dialect: oracle
+    sql: fragments/post-sql.sql
+    split: {statements: [{lines: "1", type: update}]}
+    process: post-sql
+  - {id: aggregate, file: input/m_order_totals.DTEMPLATE.json, locator: '/transformations/3/properties/fields/0/expression', locator_ref: aggregator-fields, role: expression, process: mapping}

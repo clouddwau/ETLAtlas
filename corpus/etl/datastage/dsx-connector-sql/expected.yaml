@@ -1,0 +1,5 @@
+datasets: {o: SALES.ORDERS, t: {namespace: "db2://stg-db:50000", name: STG.ORDERS_TMP}}
+processes:
+  - {id: before, kind: statement, name: tgt_orders.BeforeSQL, parent: job, writes: [t]}
+  - {id: job, kind: job, name: LoadOrders, reads: [o], writes: [t]}
+  - {id: after, kind: statement, name: tgt_orders.AfterSQL, parent: job}

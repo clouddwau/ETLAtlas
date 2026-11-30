@@ -61,4 +61,6 @@ processes:                       # one per SQL statement, or per ETL activity / 
   `split`, and the `process` it belongs to. `etlatlas validate` checks that each locator resolves to text equal to `sql`.
 - `bindings.yaml` gives parameter values: `parameters`, `variables`, `item`, `dataset`, `linkedService`,
   `globalParameters`, `functions` (for ADF expressions) and `replace` (literal substitutions such as `$$LOAD_DATE`).
+  For Talend, `context` holds context variables, and Java string expressions (`"..." + context.x + "..."`) are
+  evaluated. Activity outputs for ADF go under `activity.<name>`.
 - SQL-only tools are scored on fragments at L1. `expected.yaml` describes the whole job for ETL-aware tools.

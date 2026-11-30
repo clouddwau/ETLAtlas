@@ -1,0 +1,11 @@
+datasets: {sd: stg.orders_daily, o: raw.orders, t: mart.order_totals}
+processes:
+  - {id: truncate, kind: activity, name: "load_orders.components[1]", writes: [sd]}
+  - id: build
+    kind: job
+    name: build_totals
+    reads: [o]
+    writes: [t]
+    columns:
+      - {to: t.total_amount, from: [o.amount], transform: direct/aggregation}
+  - {id: check, kind: activity, name: "load_orders.components[4]", reads: [t]}

@@ -6,19 +6,21 @@
   "L2"
  ],
  "totals": {
-  "units": 40,
-  "parse_ok": 40,
+  "units": 54,
+  "parse_ok": 54,
   "split": {
-   "tp": 42,
-   "fp": 8,
-   "fn": 13,
-   "precision": 0.84,
-   "recall": 0.764,
-   "f1": 0.8
+   "tp": 56,
+   "fp": 14,
+   "fn": 25,
+   "precision": 0.8,
+   "recall": 0.691,
+   "f1": 0.742
   },
-  "type_accuracy": 0.905,
-  "lexical_accuracy": 0.714
+  "type_accuracy": 0.911,
+  "lexical_accuracy": 0.7,
+  "skipped": 0
  },
+ "skipped": [],
  "by_dialect": {
   "azure-sql": {
    "units": 8,
@@ -73,6 +75,20 @@
    },
    "type_accuracy": 1.0
   },
+  "oracle": {
+   "units": 7,
+   "parse_ok": 7,
+   "split": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.857,
+    "f1": 0.8
+   },
+   "type_accuracy": 1.0,
+   "lexical_accuracy": 0.0
+  },
   "redshift": {
    "units": 3,
    "parse_ok": 3,
@@ -87,17 +103,17 @@
    "type_accuracy": 1.0
   },
   "snowflake": {
-   "units": 3,
-   "parse_ok": 3,
+   "units": 6,
+   "parse_ok": 6,
    "split": {
-    "tp": 4,
+    "tp": 7,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.75,
+   "type_accuracy": 0.857,
    "lexical_accuracy": 0.0
   },
   "synapse-dedicated": {
@@ -126,16 +142,42 @@
    },
    "type_accuracy": 1.0
   },
-  "tsql": {
-   "units": 12,
-   "parse_ok": 12,
+  "teradata": {
+   "units": 2,
+   "parse_ok": 2,
    "split": {
-    "tp": 10,
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "type_accuracy": 0.75,
+   "lexical_accuracy": 1.0
+  },
+  "teradata-bteq": {
+   "units": 1,
+   "parse_ok": 1,
+   "split": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 11,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "tsql": {
+   "units": 13,
+   "parse_ok": 13,
+   "split": {
+    "tp": 11,
     "fp": 5,
     "fn": 8,
-    "precision": 0.667,
-    "recall": 0.556,
-    "f1": 0.606
+    "precision": 0.688,
+    "recall": 0.579,
+    "f1": 0.629
    },
    "type_accuracy": 1.0,
    "lexical_accuracy": 0.8
@@ -217,6 +259,96 @@
     2
    ]
   },
+  "etl/adf-mapping-dataflow/derive-aggregate-sink#query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/datastage/dsx-connector-sql#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#lookup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#pre-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#post-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#sq-query": {
    "ok": true,
    "split": {
@@ -248,6 +380,51 @@
    ]
   },
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#pre-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/matillion/orchestration-and-transformation#truncate": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/matillion/orchestration-and-transformation#check": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/matillion/orchestration-and-transformation#input": {
    "ok": true,
    "split": {
     "tp": 1,
@@ -506,6 +683,40 @@
     1
    ]
   },
+  "sql/oracle/insert-all-q-quote": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    0,
+    1
+   ]
+  },
+  "sql/oracle/plsql-block-slash": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
   "sql/redshift/copy-from-s3": {
    "ok": true,
    "split": {
@@ -673,6 +884,55 @@
    "types": [
     1,
     1
+   ]
+  },
+  "sql/teradata/multiset-copy-definition": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/teradata/volatile-table-short-keywords": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
+   ],
+   "lexical": [
+    2,
+    2
+   ]
+  },
+  "sql/teradata-bteq/dot-commands-export": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 11,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
    ]
   },
   "sql/tsql/delete-output-into": {

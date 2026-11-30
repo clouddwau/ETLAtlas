@@ -1,0 +1,10 @@
+id: etl/matillion/orchestration-and-transformation
+title: "Orchestration SQL scripts and stored procedure around a transformation job with a SQL override"
+tool: matillion
+features: [matillion-orchestration-sql-script, matillion-orchestration-run-transformation, matillion-stored-procedure-call, matillion-table-input-sql-override, matillion-table-output-component, matillion-output-column-mapping, matillion-aggregate-expressions]
+tier: standard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "snowflake://contoso.snowflakecomputing.com"
+provenance: {origin: adapted-from-docs, reference: "formats/matillion/examples", author: Claude, reviewed: false}

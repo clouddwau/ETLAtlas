@@ -1,0 +1,10 @@
+id: etl/talend/tmap-lookup-java-query
+title: "Job item: tDBInput query built with Java string concatenation, tMap lookup, tDBOutput, tDBRow truncate"
+tool: talend
+features: [talend-job-item-xml, talend-tdbinput-query, talend-tdboutput-table, talend-tdbrow-script, talend-tmap-expression, talend-context-variables, talend-java-string-concatenation]
+tier: standard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "postgres://db.example.internal:5432"
+provenance: {origin: adapted-from-docs, reference: "formats/talend/examples", author: Claude, reviewed: false}

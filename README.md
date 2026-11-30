@@ -60,7 +60,7 @@ Other languages can use the JSON bundle attached to each release (`etlatlas expo
 - [x] Phase 0: schemas v1, tooling, CI
 - [x] Phase 1: Microsoft stack (T-SQL, Azure SQL, Synapse dedicated/serverless, Fabric Warehouse; ADF, Synapse pipelines)
 - [x] Phase 2: Snowflake, Databricks, BigQuery, Redshift; SSIS, Informatica PowerCenter
-- [ ] Phase 3: Teradata (+BTEQ), Oracle; Informatica IDMC, Talend, DataStage, Matillion, ADF Mapping Data Flow; OpenLineage export
+- [x] Phase 3: Teradata (+BTEQ), Oracle; Informatica IDMC, Talend, DataStage, Matillion, ADF Mapping Data Flow; OpenLineage export
 
 See [docs/coverage.md](docs/coverage.md) for what is covered and [docs/scoreboard.md](docs/scoreboard.md) for how
 each parser does. Registry and format entries marked "unverified" in their `notes` still need checking against

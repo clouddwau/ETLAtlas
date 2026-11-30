@@ -1,0 +1,47 @@
+id: informatica-idmc
+name: Informatica Intelligent Data Management Cloud (IDMC) Data Integration
+aka:
+  - IICS
+  - Informatica Cloud Data Integration
+vendor: Informatica
+status: current
+phase: 3
+description: "Cloud data integration: mappings, mapping tasks and taskflows. Assets are exported as JSON packages through the export REST API or the UI."
+docs:
+  - https://onlinehelp.informatica.com/IICS/prod/CDI/en/tt-cloud-rest-api/Exporting_objects.html
+  - https://onlinehelp.informatica.com/IICS/prod/dq/en/eq-cloud-asset-management/Asset_export.html
+artifact:
+  syntax: json
+  extensions:
+    - .zip
+    - .json
+  layout: "Export package (ZIP) holding one JSON document per exported asset plus per-asset metadata; a CSV lists the objects in the package. Mapping names carry a type suffix inside the package."
+  export: "REST API POST /public/core/v3/export, then poll and download the package; or UI asset export."
+concepts:
+  - name: Mapping
+    role: process
+    description: Graph of transformations that moves and reshapes data from sources to targets.
+  - name: Transformation
+    role: mapping
+    description: A node in a mapping (Source, Target, Lookup, Expression, Aggregator, Stored Procedure and others).
+  - name: Source
+    role: dataset
+    description: Source transformation reading a table, file or SQL override.
+  - name: Target
+    role: dataset
+    description: Target transformation writing a table, with optional pre and post SQL.
+  - name: Connection
+    role: connection
+    description: Named connection object referenced by transformations.
+  - name: Mapping task
+    role: process
+    description: Runtime wrapper that executes a mapping with session-level overrides.
+  - name: Parameter
+    role: parameter
+    description: Mapping or task parameter ($$NAME) and parameter files supplying values.
+  - name: Export package
+    role: container
+    description: ZIP unit of asset transfer between organizations or environments.
+notes:
+  - "Package internals (file names, JSON shape of a mapping, .DTEMPLATE suffix) come from search summaries and the REST reference, not from an exported file. The examples here are our own shape guesses and are marked unverified in the README."
+  - "Export limits differ between sources (UI guide 800 objects per file, REST reference 1000)."
