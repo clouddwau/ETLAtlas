@@ -1,0 +1,37 @@
+# Canonical statement types. maps.sqlparse = what sqlparse's Statement.get_type() should return
+# (the leading DML/DDL keyword, or UNKNOWN).
+statement_types:
+  - {id: select, category: query, maps: {sqlparse: SELECT}}
+  - {id: insert, category: dml, maps: {sqlparse: INSERT}}
+  - {id: update, category: dml, maps: {sqlparse: UPDATE}}
+  - {id: delete, category: dml, maps: {sqlparse: DELETE}}
+  - {id: merge, category: dml, maps: {sqlparse: MERGE}}
+  - {id: select_into, category: dml, title: SELECT ... INTO new table, maps: {sqlparse: SELECT}}
+  - {id: copy_into, category: dml, title: COPY INTO (bulk load/unload), maps: {sqlparse: UNKNOWN}}
+  - {id: create_table, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_table_as_select, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_external_table, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_external_table_as_select, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_view, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_materialized_view, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_procedure, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_function, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_schema, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_stage, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_external_data_source, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_file_format, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: alter_table, category: ddl, maps: {sqlparse: ALTER}}
+  - {id: rename_table, category: ddl, maps: {sqlparse: ALTER}}
+  - {id: drop_table, category: ddl, maps: {sqlparse: DROP}}
+  - {id: drop_view, category: ddl, maps: {sqlparse: DROP}}
+  - {id: truncate_table, category: ddl, maps: {sqlparse: TRUNCATE}}
+  - {id: declare, category: control, maps: {sqlparse: UNKNOWN}}
+  - {id: set_variable, category: control, maps: {sqlparse: UNKNOWN}}
+  - {id: if, category: control, maps: {sqlparse: UNKNOWN}}
+  - {id: execute, category: control, title: EXEC/CALL a procedure, maps: {sqlparse: UNKNOWN}}
+  - {id: execute_dynamic, category: control, title: Execute a string as SQL, maps: {sqlparse: UNKNOWN}}
+  - {id: use, category: utility, maps: {sqlparse: UNKNOWN}}
+  - {id: set_option, category: utility, maps: {sqlparse: UNKNOWN}}
+  - {id: transaction, category: utility, title: BEGIN/COMMIT/ROLLBACK, maps: {sqlparse: UNKNOWN}}
+  - {id: anonymous_block, category: procedural, title: "BEGIN ... END block (PL/SQL, Snowflake Scripting, BigQuery scripting)", maps: {sqlparse: UNKNOWN}}
+  - {id: script_command, category: utility, title: "Client/script command (BTEQ dot-command, sqlcmd directive)", maps: {sqlparse: UNKNOWN}}

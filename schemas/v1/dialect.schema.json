@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:dialect",
+  "title": "ETLAtlas SQL dialect registry entry (registry/dialects/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "vendor", "phase"],
+  "properties": {
+    "id": {"$ref": "#/$defs/slug"},
+    "name": {"type": "string"},
+    "aka": {"$ref": "#/$defs/strings"},
+    "vendor": {"type": "string"},
+    "extends": {"$ref": "#/$defs/slug", "description": "Parent dialect id; lexical keys are inherited and may be overridden, extra_keywords are concatenated."},
+    "status": {"enum": ["current", "legacy", "deprecated"]},
+    "phase": {"type": "integer", "minimum": 1, "maximum": 3},
+    "description": {"type": "string"},
+    "docs": {"type": "array", "items": {"type": "string", "format": "uri"}},
+    "default_namespace": {"type": "string", "description": "OpenLineage dataset namespace template, e.g. mssql://{server}:1433"},
+    "parser_dialects": {
+      "type": "object",
+      "description": "Dialect name to pass each engine (sqlfluff, sqllineage, flowscope, sqlglot, sqlparse). null = the engine has no fitting dialect.",
+      "additionalProperties": {"type": ["string", "null"]}
+    },
+    "lexical": {"$ref": "#/$defs/lexical"},
+    "notes": {"$ref": "#/$defs/strings"}
+  },
+  "$defs": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "lexical": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identifier_quotes": {"$ref": "#/$defs/strings", "description": "Pairs written open+close, e.g. [] \"\" ``"},
+        "string_quotes": {"$ref": "#/$defs/strings", "description": "e.g. '' $$ q'[]'"},
+        "string_prefixes": {"$ref": "#/$defs/strings", "description": "e.g. N E R B"},
+        "comments": {"$ref": "#/$defs/strings", "description": "e.g. -- /* */ #"},
+        "variables": {"$ref": "#/$defs/strings", "description": "Variable prefixes, e.g. @ @@ $"},
+        "parameters": {"$ref": "#/$defs/strings", "description": "Bind parameter forms, e.g. ? :name $1"},
+        "temp_table_prefixes": {"$ref": "#/$defs/strings"},
+        "terminator": {
+          "type": "object", "additionalProperties": false, "required": ["char"],
+          "properties": {"char": {"type": "string"}, "required": {"type": "boolean"}}
+        },
+        "batch_separator": {"type": ["string", "null"], "description": "Client-side separator such as GO or / on its own line"},
+        "block_delimiters": {"$ref": "#/$defs/strings", "description": "Procedural block forms that contain terminators, e.g. BEGIN/END, $$/$$"},
+        "identifier_case": {"enum": ["insensitive", "sensitive", "upper", "lower"], "description": "How unquoted identifiers are folded/compared"},
+        "extra_keywords": {"$ref": "#/$defs/strings", "description": "Keywords beyond ANSI that a lexer should know"}
+      }
+    }
+  }
+}

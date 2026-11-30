@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:locators",
+  "title": "ETLAtlas format locators (formats/<tool>/locators.yaml): where SQL and dataset references live",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool",
+    "syntax",
+    "locators"
+  ],
+  "properties": {
+    "tool": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "syntax": {
+      "enum": [
+        "json",
+        "xml",
+        "yaml",
+        "text"
+      ]
+    },
+    "locators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "select",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "description": {
+            "type": "string"
+          },
+          "select": {
+            "type": "string",
+            "description": "JSONPath (jsonpath-ng ext syntax) for json/yaml, XPath 1.0 for xml, regex for text"
+          },
+          "role": {
+            "enum": [
+              "source_query",
+              "sink_query",
+              "pre_script",
+              "post_script",
+              "stored_procedure_call",
+              "lookup_query",
+              "script",
+              "sql_override",
+              "table_ref",
+              "dataset_ref",
+              "column_mapping",
+              "expression",
+              "other"
+            ]
+          },
+          "dialect_from": {
+            "type": "string",
+            "description": "How to determine the SQL dialect of the selected value"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "namespaces": {
+      "type": "object",
+      "description": "XML namespace prefix -> URI used by XPath selects",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

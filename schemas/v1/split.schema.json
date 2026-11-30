@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:split",
+  "title": "ETLAtlas expected statement split (L1)",
+  "description": "Statements in source order. Batch separators (GO, /) are never inside a span.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["statements"],
+  "properties": {
+    "statements": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["type"],
+        "properties": {
+          "lines": {"type": "string", "pattern": "^\\d+(-\\d+)?$", "description": "Whole-line span, 1-based inclusive"},
+          "start": {"$ref": "#/$defs/pos"},
+          "end": {"$ref": "#/$defs/pos"},
+          "type": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Id from registry/statement-types.yaml"},
+          "batch": {"type": "integer", "minimum": 1}
+        },
+        "oneOf": [{"required": ["lines"]}, {"required": ["start", "end"]}]
+      }
+    }
+  },
+  "$defs": {"pos": {"type": "string", "pattern": "^\\d+:\\d+$", "description": "line:col, 1-based, end inclusive"}}
+}

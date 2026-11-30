@@ -1,0 +1,64 @@
+# Case format
+
+The JSON Schemas in [`schemas/v1/`](../schemas/v1) are authoritative; this page explains them.
+
+## case.yaml
+
+```yaml
+id: sql/synapse-serverless/cetas-openrowset-parquet   # = path under corpus/, never changes (old ids go in aliases)
+title: CETAS over OPENROWSET with a wildcard path
+dialect: synapse-serverless      # sql cases; etl cases use `tool:`
+features: [cetas, openrowset-bulk]   # ids from registry/features/
+scenario: lake-to-curated        # optional: groups equivalent cases across dialects
+tier: standard                   # smoke | standard | hard
+catalog: ../_catalogs/lake.yaml  # optional schema context
+expect: {level: column}          # none | table | column; file names default to the ones below
+provenance: {origin: authored, reviewed: true, reference: https://learn.microsoft.com/...}
+```
+
+Defaults: `input.sql` (sql) or `input/` (etl), `split.yaml`, `lexical.yaml`, `expected.yaml`, `embedded.yaml`, `bindings.yaml`.
+
+## split.yaml (L1, required for sql cases)
+
+Statements in source order. `lines: "3-9"` covers whole lines; `start`/`end` (`line:col`, 1-based, inclusive) cover
+partial lines. Batch separators (`GO`, `/`) and blank lines sit outside every span. `type` comes from
+[`registry/statement-types.yaml`](../registry/statement-types.yaml), which maps each type to each tool's own label.
+Statements are compared after removing comments, collapsing whitespace and dropping a trailing `;`.
+
+## lexical.yaml (L2, optional)
+
+`checks: [{at: "line:col", text: "@run_date", class: variable}]`. Classes are neutral (keyword, identifier, variable,
+parameter, string, number, comment, operator, function); adapters map them to each tool's token types.
+
+## expected.yaml (L3/L4)
+
+```yaml
+datasets:                        # key -> table name (shorthand) or {namespace, name, kind}
+  src: dbo.sales_staging
+  raw: {namespace: "abfss://raw@lake.dfs.core.windows.net", name: /sales/*.parquet, kind: file}
+processes:                       # one per SQL statement, or per ETL activity / transformation
+  - id: s0
+    kind: statement              # statement | activity | transformation | job
+    statement: 0                 # index into split.yaml
+    reads: [src]
+    writes: [raw]
+    columns:
+      - {to: raw.amount, from: [src.amount], transform: direct/identity}
+      - {to: raw.amount, from: [src.region], transform: indirect/filter}
+```
+
+- Dataset names follow OpenLineage naming; transforms use OpenLineage `DIRECT`/`INDIRECT` types and subtypes.
+- Column edges connect real datasets (tables, files, temp tables), never CTEs or subqueries.
+- `required` defaults to `true` for `direct/*` and `false` for `indirect/*`. Optional edges are neither credited
+  when missing nor penalised when present.
+- Name matching is by dotted suffix, so a tool reporting `dbo.t` matches `lake.dbo.t`.
+
+## ETL cases
+
+- `input/` holds the artifact exactly as exported (e.g. ADF git layout), with secrets replaced by placeholders.
+- `embedded.yaml` lists each SQL fragment: `file`, `locator` (JSON Pointer for JSON/YAML, XPath for XML, regex for
+  text), `role`, `dialect`, `sql` (the fragment after resolving expressions with `bindings.yaml`), optional inline
+  `split`, and the `process` it belongs to. `etlatlas validate` checks that each locator resolves to text equal to `sql`.
+- `bindings.yaml` gives parameter values: `parameters`, `variables`, `item`, `dataset`, `linkedService`,
+  `globalParameters`, `functions` (for ADF expressions) and `replace` (literal substitutions such as `$$LOAD_DATE`).
+- SQL-only tools are scored on fragments at L1. `expected.yaml` describes the whole job for ETL-aware tools.

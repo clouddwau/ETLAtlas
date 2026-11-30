@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:embedded",
+  "title": "ETLAtlas SQL fragments embedded in an ETL artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fragments"],
+  "properties": {
+    "fragments": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "file", "locator", "role"],
+        "properties": {
+          "id": {"type": "string"},
+          "file": {"type": "string", "description": "Path relative to the case directory"},
+          "locator": {"type": "string", "description": "JSON Pointer (JSON files) or XPath 1.0 (XML files) to the exact value"},
+          "locator_ref": {"type": "string", "description": "Id of the generic locator in formats/<tool>/locators.yaml"},
+          "role": {"$ref": "#/$defs/role"},
+          "dialect": {"type": "string"},
+          "sql": {"type": "string", "description": "Path to the fragment as plain SQL after binding resolution"},
+          "split": {"type": "object", "description": "Inline split expectation (split.schema.json shape)"},
+          "process": {"type": "string", "description": "Process id in expected.yaml this fragment belongs to"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "role": {"enum": ["source_query", "sink_query", "pre_script", "post_script", "stored_procedure_call", "lookup_query", "script", "sql_override", "table_ref", "dataset_ref", "column_mapping", "expression", "other"]}
+  }
+}

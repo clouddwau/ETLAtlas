@@ -1,0 +1,32 @@
+features:
+  - {id: select-basic, title: Single-table SELECT, kind: sql, lineage_impact: source}
+  - {id: select-star, title: SELECT * (needs catalog to expand), kind: sql, lineage_impact: column-mapping}
+  - {id: column-alias, title: Column aliases and expressions, kind: sql, lineage_impact: column-mapping}
+  - {id: join, title: Inner/outer joins, kind: sql, lineage_impact: source}
+  - {id: cte, title: Common table expressions (WITH), kind: sql, lineage_impact: column-mapping}
+  - {id: recursive-cte, title: Recursive CTE, kind: sql, lineage_impact: column-mapping}
+  - {id: subquery, title: Subqueries in FROM/WHERE/SELECT, kind: sql, lineage_impact: source}
+  - {id: union, title: UNION / set operations, kind: sql, lineage_impact: column-mapping}
+  - {id: aggregate, title: GROUP BY aggregation, kind: sql, lineage_impact: column-mapping}
+  - {id: qualify, title: "QUALIFY filter on window results (Teradata, Snowflake, Databricks, BigQuery, Redshift)", kind: sql, lineage_impact: column-mapping}
+  - {id: window-function, title: Window functions (OVER), kind: sql, lineage_impact: column-mapping}
+  - {id: case-expression, title: CASE expressions, kind: sql, lineage_impact: column-mapping}
+  - {id: insert-select, title: INSERT ... SELECT, kind: sql, lineage_impact: source-and-target}
+  - {id: insert-values, title: INSERT ... VALUES, kind: sql, lineage_impact: target}
+  - {id: update, title: UPDATE, kind: sql, lineage_impact: target}
+  - {id: update-from-join, title: UPDATE with FROM/JOIN, kind: sql, lineage_impact: source-and-target}
+  - {id: delete, title: DELETE, kind: sql, lineage_impact: target}
+  - {id: merge, title: MERGE / upsert, kind: sql, lineage_impact: source-and-target}
+  - {id: create-table-as-select, title: CREATE TABLE AS SELECT, kind: sql, lineage_impact: source-and-target}
+  - {id: create-view, title: CREATE VIEW, kind: sql, lineage_impact: source-and-target}
+  - {id: temp-table, title: Temporary / intermediate tables, kind: sql, lineage_impact: source-and-target}
+  - {id: multi-statement-script, title: Scripts with several statements, kind: sql, lineage_impact: control-flow}
+  - {id: three-part-names, title: catalog.schema.table names, kind: sql, lineage_impact: source}
+  - {id: quoted-identifiers, title: Quoted / bracketed identifiers, kind: sql, lineage_impact: none}
+  - {id: variables, title: Session/script variables, kind: sql, lineage_impact: none}
+  - {id: dynamic-sql, title: SQL built and executed from strings, kind: sql, lineage_impact: dynamic}
+  - {id: stored-procedure, title: Stored procedure definition or call, kind: sql, lineage_impact: control-flow}
+  - {id: procedural-block, title: "Procedural blocks (BEGIN ... END, IF, loops)", kind: sql, lineage_impact: control-flow}
+  - {id: comments, title: Comments in odd places, kind: sql, lineage_impact: none}
+  - {id: no-terminators, title: Statements without semicolons, kind: sql, lineage_impact: none}
+  - {id: batch-separator, title: "Client batch separators (GO, /)", kind: sql, lineage_impact: none}

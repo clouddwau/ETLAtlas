@@ -1,0 +1,28 @@
+id: tsql
+name: Transact-SQL (Microsoft SQL Server)
+aka: [T-SQL, SQL Server, MSSQL]
+vendor: Microsoft
+status: current
+phase: 1
+description: Base dialect for the Microsoft SQL family. Azure SQL, Synapse and Fabric dialects extend it.
+docs:
+  - https://learn.microsoft.com/sql/t-sql/language-reference
+default_namespace: mssql://{server}:1433
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null}
+lexical:
+  identifier_quotes: ['[]', '""']
+  string_quotes: ["''"]
+  string_prefixes: [N]
+  comments: ['--', '/* */']
+  variables: ['@', '@@']
+  parameters: ['@name']
+  temp_table_prefixes: ['#', '##']
+  terminator: {char: ';', required: false}
+  batch_separator: GO
+  block_delimiters: [BEGIN/END, BEGIN TRY/END TRY, BEGIN CATCH/END CATCH, BEGIN TRANSACTION/COMMIT]
+  identifier_case: insensitive
+  extra_keywords: [APPLY, OUTPUT, PIVOT, UNPIVOT, TOP, OPENQUERY, OPENJSON, OPENROWSET, EXEC, EXECUTE, RAISERROR, THROW]
+notes:
+  - Semicolons are optional, so statements are often separated only by whitespace; this is the hardest case for splitters.
+  - GO is a client-side batch separator (sqlcmd/SSMS), not a T-SQL statement.
+  - SELECT ... INTO creates a table as a side effect of a query.

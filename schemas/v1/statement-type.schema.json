@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:statement-type",
+  "title": "ETLAtlas statement type vocabulary (registry/statement-types.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["statement_types"],
+  "properties": {
+    "statement_types": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "category"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "title": {"type": "string"},
+          "category": {"enum": ["query", "dml", "ddl", "control", "procedural", "utility"]},
+          "maps": {"type": "object", "description": "Tool name -> that tool's label for this statement type", "additionalProperties": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

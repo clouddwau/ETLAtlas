@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:catalog",
+  "title": "ETLAtlas schema context for a case (tables and columns the SQL refers to)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tables"],
+  "properties": {
+    "default_catalog": {"type": "string"},
+    "default_schema": {"type": "string"},
+    "case_sensitivity": {"enum": ["insensitive", "sensitive", "upper", "lower"]},
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name"],
+        "properties": {
+          "name": {"type": "string", "description": "Dotted name, as qualified as known: [catalog.]schema.table"},
+          "kind": {"enum": ["table", "view", "external_table", "temp_table", "file", "stage", "other"]},
+          "columns": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {"type": "string", "pattern": "^\\S+(\\s+.+)?$", "description": "\"name type\" shorthand"},
+                {"type": "object", "additionalProperties": false, "required": ["name"],
+                 "properties": {"name": {"type": "string"}, "type": {"type": "string"}, "pk": {"type": "boolean"}}}
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

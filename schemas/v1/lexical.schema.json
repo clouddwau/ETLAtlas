@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:lexical",
+  "title": "ETLAtlas token spot-checks (L2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checks"],
+  "properties": {
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["at", "text", "class"],
+        "properties": {
+          "at": {"type": "string", "pattern": "^\\d+:\\d+$"},
+          "text": {"type": "string"},
+          "class": {"enum": ["keyword", "identifier", "variable", "parameter", "string", "number", "comment", "operator", "function"]}
+        }
+      }
+    }
+  }
+}
