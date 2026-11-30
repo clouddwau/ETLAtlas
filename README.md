@@ -40,6 +40,7 @@ uv run etlatlas validate                       # schemas, cross-references, span
 uv run etlatlas list --dialect synapse-serverless
 uv run etlatlas export --target sqllineage --out out/   # also: flowscope, sqlparse, openlineage, bundle, profiles
 uv run etlatlas extract --tool adf path/to/adf-repo     # find embedded SQL in any ADF git export
+uv run --extra bench etlatlas survey path/to/sql --dialect tsql --out survey.md   # check your own SQL
 uv sync --extra bench && uv run etlatlas bench          # score the parsers (FlowScope needs Node 22)
 ```
 
@@ -55,6 +56,17 @@ def test_split(case):
 ```
 
 Other languages can use the JSON bundle attached to each release (`etlatlas export --target bundle`).
+
+### Checking your own SQL
+
+`etlatlas survey` reads a folder of SQL files that have no expected results and reports:
+- which registry features the SQL uses, and which of them no ETLAtlas case covers
+- statements that get no ETLAtlas statement type, or that sqlglot cannot parse
+- files that no parser can parse, and files where the parsers disagree
+
+Features are found with the `detect` rule on each entry in `registry/features/`. The report gives file paths,
+line numbers, keywords and counts only: add `--show-sql` to include SQL snippets, table names and parser messages.
+`--strict` exits 1 if anything is not understood, for use in CI, and `--format json` gives the full result.
 
 ## Status
 

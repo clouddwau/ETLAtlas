@@ -267,9 +267,9 @@ def run_sql(sql: str, dialect: dict | None = None, catalog: dict | None = None, 
             e = d.parse(text)[0]
         except Exception as ex:
             errors.append(f"{type(ex).__name__}: {str(ex).splitlines()[0][:160]}")
-            stmts.append({"text": text, "type": "unknown"})
+            stmts.append({"text": text, "type": "unknown", "error": errors[-1]})
             continue
-        stmts.append({"text": text, "type": _type(e) if e is not None else "unknown"})
+        stmts.append({"text": text, "type": _type(e) if e is not None else "unknown", "node": type(e).__name__})
         if e is None:
             continue
         try:

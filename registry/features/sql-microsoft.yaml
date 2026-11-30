@@ -2,6 +2,7 @@ features:
   - id: openrowset-bulk
     title: OPENROWSET(BULK) reading files from storage
     kind: sql
+    detect: '\bOPENROWSET\s*\(\s*BULK\b'
     lineage_impact: source
     description: Reads CSV, Parquet or Delta files from a storage path as a rowset; the path or DATA_SOURCE names the upstream.
     dialects: [synapse-serverless, azure-sql]
@@ -12,6 +13,7 @@ features:
   - id: filepath-filename
     title: filepath() and filename() functions in file queries
     kind: sql
+    detect: '\.\s*(FILEPATH|FILENAME)\s*\(|\b(FILEPATH|FILENAME)\s*\(\s*\d*\s*\)'
     lineage_impact: column-mapping
     description: Return the source file path or name for a row from a wildcard OPENROWSET or external table; useful for per-file lineage and partition hints.
     dialects: [synapse-serverless]
@@ -21,6 +23,7 @@ features:
   - id: external-table-definition
     title: CREATE EXTERNAL TABLE over a data source and file format
     kind: sql
+    detect: '\bCREATE\s+EXTERNAL\s+TABLE\b(?![^;]{0,3000}?\bAS\s+SELECT\b)'
     lineage_impact: source
     description: Declares a table whose rows live in external files; the table name is a logical source for later queries.
     dialects: [synapse-dedicated, synapse-serverless]
@@ -30,6 +33,7 @@ features:
   - id: external-data-source
     title: CREATE EXTERNAL DATA SOURCE, FILE FORMAT and DATABASE SCOPED CREDENTIAL
     kind: sql
+    detect: '\bCREATE\s+(EXTERNAL\s+(DATA\s+SOURCE|FILE\s+FORMAT)|DATABASE\s+SCOPED\s+CREDENTIAL)\b'
     lineage_impact: none
     description: Supporting objects that hold the location, format and credential for external tables and OPENROWSET. They name the storage root, which matters when resolving file lineage.
     dialects: [synapse-dedicated, synapse-serverless]
@@ -40,6 +44,7 @@ features:
   - id: cetas
     title: CREATE EXTERNAL TABLE AS SELECT (CETAS)
     kind: sql
+    detect: '\bCREATE\s+EXTERNAL\s+TABLE\b[^;]{0,3000}?\bAS\s+SELECT\b'
     lineage_impact: source-and-target
     description: Writes a query result to files in external storage and registers an external table over them in one statement. In serverless it is the only write path.
     dialects: [synapse-dedicated, synapse-serverless]
@@ -49,6 +54,7 @@ features:
   - id: copy-into
     title: COPY INTO bulk load
     kind: sql
+    detect: '\bCOPY\s+INTO\s+[\w.\[\]\"]+(\s*\([^)]*\))?\s+FROM\s+'''
     lineage_impact: source-and-target
     description: Loads files from external storage into a dedicated pool table; the FROM clause names the files and the INTO clause the target table.
     dialects: [synapse-dedicated]
@@ -58,6 +64,7 @@ features:
   - id: ctas-distribution-options
     title: CREATE TABLE AS SELECT with DISTRIBUTION and index options
     kind: sql
+    detect: '\bWITH\s*\(\s*(CLUSTERED|HEAP|DISTRIBUTION|PARTITION)\b|\bDISTRIBUTION\s*=\s*(HASH|ROUND_ROBIN|REPLICATE)\b'
     lineage_impact: source-and-target
     description: CTAS in a dedicated pool where the table takes hash, round-robin or replicated distribution and a columnstore or heap layout. The options carry no lineage but the SELECT does.
     dialects: [synapse-dedicated]
@@ -67,6 +74,7 @@ features:
   - id: select-into
     title: SELECT ... INTO new table
     kind: sql
+    detect: '\bSELECT\b(?:(?!\bFROM\b)[^;]){0,3000}?\bINTO\s+[#\w\[]'
     lineage_impact: source-and-target
     description: Creates a table from a query result as a side effect of SELECT. Unverified for synapse-dedicated and fabric-warehouse; confirm against those pages before relying on it.
     dialects: [azure-sql]
@@ -76,6 +84,7 @@ features:
   - id: output-clause
     title: OUTPUT clause on INSERT, UPDATE, DELETE and MERGE
     kind: sql
+    detect: '\bOUTPUT\s+(INSERTED|DELETED)\s*\.|\bOUTPUT\s+\$ACTION\b'
     lineage_impact: source-and-target
     description: Returns affected rows or writes them to a table variable or table; the INTO target is a write target and the inserted/deleted pseudo-tables are sources.
     dialects: [azure-sql]
@@ -85,6 +94,7 @@ features:
   - id: cross-apply-outer-apply
     title: CROSS APPLY and OUTER APPLY
     kind: sql
+    detect: '\b(CROSS|OUTER)\s+APPLY\b'
     lineage_impact: column-mapping
     description: Correlated table expressions in FROM. A table-valued function or derived table on the right side can pull columns from the left side.
     dialects: [azure-sql]
@@ -94,6 +104,7 @@ features:
   - id: openjson-rowset
     title: OPENJSON rowset with WITH schema
     kind: sql
+    detect: '\bOPENJSON\s*\('
     lineage_impact: column-mapping
     description: Shreds JSON text into rows and columns with an optional WITH clause that maps JSON paths to output columns.
     dialects: [azure-sql, synapse-serverless]
@@ -103,6 +114,7 @@ features:
   - id: sp-executesql
     title: sp_executesql dynamic statements with parameters
     kind: sql
+    detect: '\bSP_EXECUTESQL\b'
     lineage_impact: dynamic
     description: Runs a statement built as a string, with typed parameters passed separately. Lineage is only known if the string is resolved statically.
     dialects: [azure-sql, synapse-dedicated, synapse-serverless, fabric-warehouse]
@@ -112,6 +124,7 @@ features:
   - id: cross-database-query
     title: Cross-database three-part names and USE
     kind: sql
+    detect: '^\s*USE\s+[\[\w]|(?<![\w.@:/$''])([A-Za-z_\[`\"][\w\]`\"-]*\.){2}[A-Za-z_\[`\"][\w\]`\"-]*(?![\w.(])'
     lineage_impact: source
     description: A query references db.schema.table in another database on the same server or workspace. Not available in Azure SQL Database, which uses elastic query instead.
     dialects: [synapse-serverless, fabric-warehouse]
@@ -121,6 +134,7 @@ features:
   - id: elastic-query-external-table
     title: Elastic query external table to another Azure SQL database
     kind: sql
+    detect: '\bTYPE\s*=\s*(RDBMS|SHARD_MAP_MANAGER)\b|\bSCHEMA_NAME\s*=|\bOBJECT_NAME\s*='
     lineage_impact: source
     description: An external table in Azure SQL Database that points at a table in another database through a data source; the remote table is the lineage source.
     dialects: [azure-sql]
@@ -130,6 +144,7 @@ features:
   - id: from-first-select
     title: FROM-first query syntax
     kind: sql
+    detect: '(\A|;|^\s*GO\s*$)\s*FROM\s+[^;]{0,3000}?\bSELECT\b'
     lineage_impact: source
     description: Query starts with FROM and SELECT follows. Parsers that expect SELECT first will fail on it.
     dialects: [fabric-warehouse]
@@ -139,6 +154,7 @@ features:
   - id: group-by-all
     title: GROUP BY ALL and ORDER BY ALL without column lists
     kind: sql
+    detect: '\b(GROUP|ORDER)\s+BY\s+ALL\b'
     lineage_impact: column-mapping
     description: Grouping is inferred from the non-aggregate select list, so column lineage for grouping keys depends on the select list rather than an explicit list.
     dialects: [fabric-warehouse]
@@ -148,6 +164,7 @@ features:
   - id: bulk-insert-blob
     title: BULK INSERT from Azure Blob Storage
     kind: sql
+    detect: '\bBULK\s+INSERT\b'
     lineage_impact: source-and-target
     description: Imports a file from Blob Storage into a table; the only file-based import path in Azure SQL Database.
     dialects: [azure-sql]

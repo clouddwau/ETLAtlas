@@ -8,7 +8,7 @@ The JSON Schemas in [`schemas/v1/`](../schemas/v1) are authoritative; this page 
 id: sql/synapse-serverless/cetas-openrowset-parquet   # = path under corpus/, never changes (old ids go in aliases)
 title: CETAS over OPENROWSET with a wildcard path
 dialect: synapse-serverless      # sql cases; etl cases use `tool:`
-features: [cetas, openrowset-bulk]   # ids from registry/features/
+features: [cetas, openrowset-bulk]   # ids from registry/features/; validate checks each one's detect rule matches
 scenario: lake-to-curated        # optional: groups equivalent cases across dialects
 tier: standard                   # smoke | standard | hard
 catalog: ../_catalogs/lake.yaml  # optional schema context

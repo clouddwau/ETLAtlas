@@ -86,3 +86,36 @@ def test_profiles_export(tmp_path):
     assert serverless["lexical"]["batch_separator"] == "GO"  # inherited from tsql
     assert "OPENROWSET" in serverless["lexical"]["extra_keywords"]
     assert d["statement_types"]["insert"]["maps"]["sqlparse"] == "INSERT"
+
+
+def test_detect_rules_respect_comments_and_dialect_family():
+    from etlatlas.detect import detect
+    sql = "-- MERGE INTO x\nSELECT a.* FROM OPENROWSET(BULK 'x.parquet', FORMAT = 'PARQUET') AS a"
+    found = detect(sql, "azure-sql")
+    assert "openrowset-bulk" in found and "select-star" in found
+    assert "merge" not in found  # only in a comment
+    assert "openrowset-bulk" in detect(sql, "tsql")  # same family as synapse-serverless
+    assert "snowflake-lateral-flatten" not in detect("SELECT * FROM t, LATERAL FLATTEN(input => t.v)", "tsql")
+
+
+def test_survey_reports_without_sql(tmp_path):
+    from etlatlas.survey import markdown, survey
+    (tmp_path / "a.sql").write_text("SELECT id FROM secret_tbl UNION SELECT id FROM other_tbl;\n", encoding="utf-8")
+    r = survey(tmp_path, "tsql", runners=())
+    assert r["files"] == 1 and "union" in r["features"]
+    assert r["features"]["union"]["where"] == ["a.sql:1"]
+    assert "secret_tbl" not in markdown(r)
+
+
+def test_survey_with_sqlglot(tmp_path):
+    pytest.importorskip("sqlglot")
+    import json
+
+    from etlatlas.survey import survey
+    (tmp_path / "a.sql").write_text("RAISERROR('x', 16, 1);\nSELECT ( FROM secret_tbl;\nINSERT INTO t SELECT 1;\n",
+                                    encoding="utf-8")
+    r = survey(tmp_path, "tsql", runners=["sqlglot"])
+    assert r["statement_types"]["insert"] == 1
+    assert [h["where"] for h in r["unparsed_statements"]["SELECT"]] == ["a.sql:2"]
+    assert "secret_tbl" not in json.dumps(r)
+    assert "secret_tbl" in json.dumps(survey(tmp_path, "tsql", runners=["sqlglot"], show_sql=True))

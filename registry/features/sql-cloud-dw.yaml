@@ -2,6 +2,7 @@ features:
   - id: snowflake-copy-into-stage
     title: COPY INTO a table from a stage
     kind: sql
+    detect: '\bCOPY\s+INTO\b[^;]{0,3000}?@[~%\w]'
     lineage_impact: source
     description: Loads rows from staged files into a table; the stage and file path are the source, the table the target.
     dialects: [snowflake]
@@ -9,6 +10,7 @@ features:
   - id: snowflake-stage-reference
     title: Stage references and positional $n columns
     kind: sql
+    detect: '(?<![\w$])\$\d+\b|\b(FROM|LIST|PUT|GET|REMOVE)\s+''?@|@~'
     lineage_impact: source
     description: "@stage paths name files; SELECT from a stage addresses columns as $1, $2 and so on, which have no names."
     dialects: [snowflake]
@@ -16,6 +18,7 @@ features:
   - id: snowflake-lateral-flatten
     title: LATERAL FLATTEN over VARIANT arrays and objects
     kind: sql
+    detect: '\bLATERAL\s+FLATTEN\s*\(|\bTABLE\s*\(\s*FLATTEN\s*\('
     lineage_impact: column-mapping
     description: FLATTEN expands a semi-structured value into rows; output columns such as VALUE and KEY carry the mapping.
     dialects: [snowflake]
@@ -23,6 +26,7 @@ features:
   - id: snowflake-variant-path
     title: VARIANT path access (col:a.b)
     kind: sql
+    detect: '(?<![:\w])[A-Za-z_$][\w$]*:[A-Za-z_\"]'
     lineage_impact: column-mapping
     description: Colon and dot notation reach nested keys inside a VARIANT column, with optional casts; the path is a field inside one source column.
     dialects: [snowflake]
@@ -30,6 +34,7 @@ features:
   - id: snowflake-scripting-block
     title: Snowflake Scripting blocks with $$ bodies
     kind: sql
+    detect: '\$\$'
     lineage_impact: control-flow
     description: BEGIN/END blocks with DECLARE sections, used as anonymous blocks or as the body of procedures; $$ hides inner semicolons.
     dialects: [snowflake]
@@ -37,6 +42,7 @@ features:
   - id: create-or-replace
     title: CREATE OR REPLACE for tables, views and procedures
     kind: sql
+    detect: '\bCREATE\s+OR\s+REPLACE\b'
     lineage_impact: target
     description: Replaces an existing object in one statement; the lineage target is the replaced object, and a prior definition is not preserved.
     dialects: [snowflake, databricks, bigquery]
@@ -44,6 +50,7 @@ features:
   - id: delta-time-travel
     title: Delta time travel (VERSION AS OF / TIMESTAMP AS OF)
     kind: sql
+    detect: '\b(VERSION|TIMESTAMP)\s+AS\s+OF\b|@v\d+\b'
     lineage_impact: source
     description: A table reference pinned to an older version or timestamp; the table is still the source, but the snapshot is not.
     dialects: [databricks]
@@ -51,6 +58,7 @@ features:
   - id: databricks-insert-overwrite
     title: INSERT OVERWRITE table and directory forms
     kind: sql
+    detect: '\bINSERT\s+OVERWRITE\b'
     lineage_impact: source-and-target
     description: Replaces table contents (or a partition set) from a query; the directory form writes files to a path instead of a table.
     dialects: [databricks]
@@ -58,6 +66,7 @@ features:
   - id: bigquery-backtick-table-names
     title: Backtick-quoted project.dataset.table names
     kind: sql
+    detect: '`[\w-]+(\.[\w-]+)+`|`[\w-]+`\.`'
     lineage_impact: source
     description: A single quoted path can carry project, dataset and table; dashes and dots inside backticks are part of the name.
     dialects: [bigquery]
@@ -65,6 +74,7 @@ features:
   - id: bigquery-scripting-declare-set
     title: BigQuery scripting with DECLARE and SET
     kind: sql
+    detect: '^\s*(DECLARE|SET)\s+\w+'
     lineage_impact: control-flow
     description: Typed variables and assignments within a script; a SET from a query result can feed later table names.
     dialects: [bigquery]
@@ -72,6 +82,7 @@ features:
   - id: bigquery-execute-immediate
     title: EXECUTE IMMEDIATE with USING parameters
     kind: sql
+    detect: '\bEXECUTE\s+IMMEDIATE\b'
     lineage_impact: dynamic
     description: SQL is built as a string and run at runtime; the tables it touches are invisible unless the string is resolved.
     dialects: [bigquery]
@@ -79,6 +90,7 @@ features:
   - id: bigquery-wildcard-tables
     title: Wildcard tables with _TABLE_SUFFIX
     kind: sql
+    detect: '\b_TABLE_SUFFIX\b|[\w-]\*`'
     lineage_impact: source
     description: A name ending in a star selects many date- or shard-named tables; the concrete set depends on the catalog.
     dialects: [bigquery]
@@ -86,6 +98,7 @@ features:
   - id: bigquery-unnest
     title: UNNEST of arrays and structs in FROM
     kind: sql
+    detect: '\bUNNEST\s*\('
     lineage_impact: column-mapping
     description: UNNEST turns an array column into rows, often with a correlated join back to the parent row.
     dialects: [bigquery]
@@ -93,6 +106,7 @@ features:
   - id: redshift-copy-s3
     title: COPY from S3 with IAM role and manifests
     kind: sql
+    detect: '\bCOPY\b[^;]{0,3000}?\bFROM\s+''s3://'
     lineage_impact: source
     description: Loads files from S3 (or DynamoDB or EMR) into a table; manifests list the real input files.
     dialects: [redshift]
@@ -100,6 +114,7 @@ features:
   - id: redshift-unload
     title: UNLOAD query results to S3
     kind: sql
+    detect: '\bUNLOAD\s*\('
     lineage_impact: source
     description: Writes the result of a query to S3 files; the query's tables are sources and the S3 prefix is an external target.
     dialects: [redshift]
@@ -107,6 +122,7 @@ features:
   - id: redshift-spectrum-external-schema
     title: Spectrum external schemas and tables
     kind: sql
+    detect: '\bCREATE\s+EXTERNAL\s+(SCHEMA|TABLE)\b|\bFROM\s+DATA\s+CATALOG\b'
     lineage_impact: source
     description: External schemas map catalog databases (Glue, Hive, Athena) into Redshift; their tables are read through the external schema name.
     dialects: [redshift]
@@ -114,6 +130,7 @@ features:
   - id: redshift-super-navigation
     title: SUPER data navigation (dot and bracket paths)
     kind: sql
+    detect: '\w\[\d+\]|\bJSON_PARSE\s*\(|\bFROM\b[^;]{0,500}?,\s*[A-Za-z_]\w*\.[A-Za-z_]\w*\s+(AS\s+)?[A-Za-z_]\w*'
     lineage_impact: column-mapping
     description: Dot and bracket paths reach nested values in SUPER columns, with PartiQL-style unnesting in FROM.
     dialects: [redshift]

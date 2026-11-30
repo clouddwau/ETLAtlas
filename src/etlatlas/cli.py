@@ -63,6 +63,22 @@ def cmd_coverage(a):
     return 0
 
 
+def cmd_survey(a):
+    from .core import dialects
+    from .survey import gaps, markdown, survey
+    if a.dialect not in dialects():
+        print(f"unknown dialect {a.dialect}; one of: {', '.join(sorted(dialects()))}", file=sys.stderr)
+        return 2
+    r = survey(Path(a.path), a.dialect, a.runner, a.show_sql, a.glob)
+    text = json.dumps(r, indent=2) + "\n" if a.format == "json" else markdown(r)
+    if a.out:
+        Path(a.out).write_text(text, encoding="utf-8")
+        print(f"wrote {a.out}: {r['files']} file(s), {gaps(r)} gap(s)")
+    else:
+        sys.stdout.write(text)
+    return 1 if a.strict and gaps(r) else 0
+
+
 def cmd_bench(a):
     from .bench import run
     return run(a.runner or None, _cases(a), Path(a.out), write_docs=not a.ids and not a.dialect)
@@ -118,6 +134,16 @@ def main(argv=None) -> int:
     p.add_argument("--out", default=str(root() / "bench" / "results"))
     _filters(p)
     p.set_defaults(fn=cmd_bench)
+    p = sub.add_parser("survey", help="report what ETLAtlas and the parsers understand in a folder of SQL files")
+    p.add_argument("path")
+    p.add_argument("--dialect", required=True)
+    p.add_argument("--runner", action="append", help="default: sqlparse, sqlglot, sqllineage, flowscope")
+    p.add_argument("--glob", default="*.sql", help="file pattern under PATH (default *.sql)")
+    p.add_argument("--format", choices=["md", "json"], default="md")
+    p.add_argument("--out", help="write the report here instead of stdout")
+    p.add_argument("--show-sql", action="store_true", help="include SQL snippets, table names and parser messages")
+    p.add_argument("--strict", action="store_true", help="exit 1 if anything is not understood")
+    p.set_defaults(fn=cmd_survey)
     p = sub.add_parser("draft", help="draft split.yaml from sqlparse output")
     p.add_argument("--case", required=True)
     p.add_argument("--force", action="store_true")

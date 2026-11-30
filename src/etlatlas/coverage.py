@@ -21,9 +21,9 @@ def render() -> str:
     for i, t in sorted(tools().items(), key=lambda x: (x[1].get("phase", 9), x[0])):
         guide = f"[formats/{i}](../formats/{i}/README.md)" if (root() / "formats" / i / "README.md").exists() else "-"
         lines.append(f"| `{i}` | {t.get('phase')} | {t['artifact']['syntax']} | {by_t[i]} | {guide} |")
-    lines += ["", "## Features", "", "| Feature | Kind | Cases |", "|---|---|---|"]
+    lines += ["", "## Features", "", "| Feature | Kind | Cases | Detect rule |", "|---|---|---|---|"]
     for i, f in sorted(features().items(), key=lambda x: (x[1]["kind"], -by_f[x[0]], x[0])):
-        lines.append(f"| `{i}` {f['title']} | {f['kind']} | {by_f[i] or ''} |")
+        lines.append(f"| `{i}` {f['title']} | {f['kind']} | {by_f[i] or ''} | {'yes' if f.get('detect') else ''} |")
     return "\n".join(lines) + "\n"
 
 

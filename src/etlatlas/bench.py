@@ -86,10 +86,10 @@ def score_unit(u: dict, r: dict, tool: str, layers: set[str]) -> dict:
     return s
 
 
-def run_runner(name: str, cases) -> dict:
-    modname, kw, layers = RUNNERS[name]
+def execute(name: str, us: list[dict]):
+    """Run one runner over units; returns (adapter module, {key: result}, keys skipped for want of a dialect)."""
+    modname, kw, _ = RUNNERS[name]
     mod = importlib.import_module(f".adapters.{modname}", __package__)
-    us = [u for c in cases for u in units(c)]
     skipped = []
     if getattr(mod, "DIALECT_AWARE", False):  # no parser dialect for this tool: not a parse failure
         skipped = [u["key"] for u in us if not (u["dialect"] or {}).get("parser_dialects", {}).get(mod.NAME)]
@@ -98,6 +98,14 @@ def run_runner(name: str, cases) -> dict:
         res = mod.run_many(us, **kw)
     else:
         res = {u["key"]: mod.run_sql(u["sql"], u["dialect"], u["catalog"], **kw) for u in us}
+    return mod, res, skipped
+
+
+def run_runner(name: str, cases) -> dict:
+    layers = RUNNERS[name][2]
+    us = [u for c in cases for u in units(c)]
+    mod, res, skipped = execute(name, us)
+    us = [u for u in us if u["key"] not in skipped]
     total, by_dialect, per = Agg(), defaultdict(Agg), {}
     for u in us:
         s = score_unit(u, res[u["key"]], "canonical" if getattr(mod, "CANONICAL_TYPES", False) else mod.NAME, layers)

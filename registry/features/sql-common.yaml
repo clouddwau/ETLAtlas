@@ -1,32 +1,32 @@
 features:
-  - {id: select-basic, title: Single-table SELECT, kind: sql, lineage_impact: source}
-  - {id: select-star, title: SELECT * (needs catalog to expand), kind: sql, lineage_impact: column-mapping}
-  - {id: column-alias, title: Column aliases and expressions, kind: sql, lineage_impact: column-mapping}
-  - {id: join, title: Inner/outer joins, kind: sql, lineage_impact: source}
-  - {id: cte, title: Common table expressions (WITH), kind: sql, lineage_impact: column-mapping}
-  - {id: recursive-cte, title: Recursive CTE, kind: sql, lineage_impact: column-mapping}
-  - {id: subquery, title: Subqueries in FROM/WHERE/SELECT, kind: sql, lineage_impact: source}
-  - {id: union, title: UNION / set operations, kind: sql, lineage_impact: column-mapping}
-  - {id: aggregate, title: GROUP BY aggregation, kind: sql, lineage_impact: column-mapping}
-  - {id: qualify, title: "QUALIFY filter on window results (Teradata, Snowflake, Databricks, BigQuery, Redshift)", kind: sql, lineage_impact: column-mapping}
-  - {id: window-function, title: Window functions (OVER), kind: sql, lineage_impact: column-mapping}
-  - {id: case-expression, title: CASE expressions, kind: sql, lineage_impact: column-mapping}
-  - {id: insert-select, title: INSERT ... SELECT, kind: sql, lineage_impact: source-and-target}
-  - {id: insert-values, title: INSERT ... VALUES, kind: sql, lineage_impact: target}
-  - {id: update, title: UPDATE, kind: sql, lineage_impact: target}
-  - {id: update-from-join, title: UPDATE with FROM/JOIN, kind: sql, lineage_impact: source-and-target}
-  - {id: delete, title: DELETE, kind: sql, lineage_impact: target}
-  - {id: merge, title: MERGE / upsert, kind: sql, lineage_impact: source-and-target}
-  - {id: create-table-as-select, title: CREATE TABLE AS SELECT, kind: sql, lineage_impact: source-and-target}
-  - {id: create-view, title: CREATE VIEW, kind: sql, lineage_impact: source-and-target}
-  - {id: temp-table, title: Temporary / intermediate tables, kind: sql, lineage_impact: source-and-target}
+  - {id: select-basic, title: Single-table SELECT, kind: sql, lineage_impact: source, detect: '\bSEL(ECT)?\b'}
+  - {id: select-star, title: SELECT * (needs catalog to expand), kind: sql, lineage_impact: column-mapping, detect: '\bSEL(ECT)?\s+(ALL\s+|DISTINCT\s+|TOP\s*\(?\s*\d+\s*\)?\s+)?([\w\"\[\]`]+\.)?\*(?!\*)'}
+  - {id: column-alias, title: Column aliases and expressions, kind: sql, lineage_impact: column-mapping, detect: '\bAS\s+(?!SELECT\b|SEL\b|WITH\b|OF\b|BEGIN\b|\(|\$\$)[A-Za-z_\"\[`]'}
+  - {id: join, title: Inner/outer joins, kind: sql, lineage_impact: source, detect: '\bJOIN\b'}
+  - {id: cte, title: Common table expressions (WITH), kind: sql, lineage_impact: column-mapping, detect: '\bWITH\s+(RECURSIVE\s+)?[\w\"\[\]`]+\s*(\([^)]*\)\s*)?AS\s*\('}
+  - {id: recursive-cte, title: Recursive CTE, kind: sql, lineage_impact: column-mapping, detect: '\bWITH\s+RECURSIVE\b'}
+  - {id: subquery, title: Subqueries in FROM/WHERE/SELECT, kind: sql, lineage_impact: source, detect: '(\bFROM|\bJOIN|\bIN|\bEXISTS|\bUSING|[=<>(,])\s*\(\s*SEL(ECT)?\b'}
+  - {id: union, title: UNION / set operations, kind: sql, lineage_impact: column-mapping, detect: '\bUNION\b|\bINTERSECT\b|\bMINUS\b|\bEXCEPT\b(?!\s*\()'}
+  - {id: aggregate, title: GROUP BY aggregation, kind: sql, lineage_impact: column-mapping, detect: '\bGROUP\s+BY\b'}
+  - {id: qualify, title: "QUALIFY filter on window results (Teradata, Snowflake, Databricks, BigQuery, Redshift)", kind: sql, lineage_impact: column-mapping, detect: '\bQUALIFY\b'}
+  - {id: window-function, title: Window functions (OVER), kind: sql, lineage_impact: column-mapping, detect: '\bOVER\s*\('}
+  - {id: case-expression, title: CASE expressions, kind: sql, lineage_impact: column-mapping, detect: '\bCASE\b[^;]{0,3000}?\bWHEN\b'}
+  - {id: insert-select, title: INSERT ... SELECT, kind: sql, lineage_impact: source-and-target, detect: '\bINS(ERT)?\s+(INTO\s+)?(TABLE\s+)?[\w.\[\]`\"@#$-]+(\s*\([^)]*\))?\s*(SEL(ECT)?\b|WITH\b|\(\s*SEL)'}
+  - {id: insert-values, title: INSERT ... VALUES, kind: sql, lineage_impact: target, detect: '\bINS(ERT)?\s+(INTO\s+)?[\w.\[\]`\"@#$-]+(\s*\([^)]*\))?\s*VALUES\b'}
+  - {id: update, title: UPDATE, kind: sql, lineage_impact: target, detect: '\bUPD(ATE)?\s+(?!SET\b)[\w.\[\]`\"@#$-]+(\s+(AS\s+)?(?!SET\b|FROM\b)\w+)?\s+(SET|FROM)\b'}
+  - {id: update-from-join, title: UPDATE with FROM/JOIN, kind: sql, lineage_impact: source-and-target, detect: '\bUPD(ATE)?\s+(?!SET\b)[^;]{0,3000}?\bSET\b[^;]{0,3000}?\bFROM\b|\bUPD(ATE)?\s+[\w.\[\]`\"@#$-]+(\s+(AS\s+)?\w+)?\s+FROM\b'}
+  - {id: delete, title: DELETE, kind: sql, lineage_impact: target, detect: '\bDEL(ETE)?\s+(FROM\s+)?(?!WHERE\b|WHEN\b)[\w.\[\]`\"@#$-]+'}
+  - {id: merge, title: MERGE / upsert, kind: sql, lineage_impact: source-and-target, detect: '\bMERGE\s+(INTO\s+)?[\w.\[\]`\"@#$-]+'}
+  - {id: create-table-as-select, title: CREATE TABLE AS SELECT, kind: sql, lineage_impact: source-and-target, detect: '\b(CREATE|CT)\s+(OR\s+REPLACE\s+)?((GLOBAL|LOCAL|TEMP|TEMPORARY|VOLATILE|MULTISET|SET|TRANSIENT)\s+)*TABLE\s+(IF\s+NOT\s+EXISTS\s+)?[\w.\[\]`\"@#$-]+[^;]{0,3000}?\bAS\s*\(?\s*(SEL(ECT)?|WITH)\b'}
+  - {id: create-view, title: CREATE VIEW, kind: sql, lineage_impact: source-and-target, detect: '\b(CREATE|REPLACE)\s+(OR\s+(REPLACE|ALTER)\s+)?((MATERIALIZED|SECURE|TEMP|TEMPORARY|RECURSIVE)\s+)*VIEW\b'}
+  - {id: temp-table, title: Temporary / intermediate tables, kind: sql, lineage_impact: source-and-target, detect: '(?<![\w#])#{1,2}[A-Za-z_]\w*|\bCREATE\s+((GLOBAL|LOCAL)\s+)?(TEMP|TEMPORARY|VOLATILE)\s+((MULTISET|SET)\s+)?TABLE\b|\bVOLATILE\s+((MULTISET|SET)\s+)?TABLE\b|\bDECLARE\s+@\w+\s+(AS\s+)?TABLE\b'}
   - {id: multi-statement-script, title: Scripts with several statements, kind: sql, lineage_impact: control-flow}
-  - {id: three-part-names, title: catalog.schema.table names, kind: sql, lineage_impact: source}
-  - {id: quoted-identifiers, title: Quoted / bracketed identifiers, kind: sql, lineage_impact: none}
-  - {id: variables, title: Session/script variables, kind: sql, lineage_impact: none}
-  - {id: dynamic-sql, title: SQL built and executed from strings, kind: sql, lineage_impact: dynamic}
-  - {id: stored-procedure, title: Stored procedure definition or call, kind: sql, lineage_impact: control-flow}
-  - {id: procedural-block, title: "Procedural blocks (BEGIN ... END, IF, loops)", kind: sql, lineage_impact: control-flow}
+  - {id: three-part-names, title: catalog.schema.table names, kind: sql, lineage_impact: source, detect: '(?<![\w.@:/$''])([A-Za-z_\[`\"][\w\]`\"-]*\.){2}[A-Za-z_\[`\"][\w\]`\"-]*(?![\w.(])'}
+  - {id: quoted-identifiers, title: Quoted / bracketed identifiers, kind: sql, lineage_impact: none, detect: '\[[A-Za-z_][^\]\n]*\]|`[A-Za-z_][^`\n]*`|(?<![\w''])\"[A-Za-z_][^\"\n]*\"'}
+  - {id: variables, title: Session/script variables, kind: sql, lineage_impact: none, detect: '(?<![\w@])@(?!@)[A-Za-z_]\w*|\bDECLARE\b|^\s*SET\s+\w+\s*=|(?<![:\w]):[A-Za-z_]\w*'}
+  - {id: dynamic-sql, title: SQL built and executed from strings, kind: sql, lineage_impact: dynamic, detect: '\bSP_EXECUTESQL\b|\bEXECUTE\s+IMMEDIATE\b|\bEXEC(UTE)?\s*\(\s*@'}
+  - {id: stored-procedure, title: Stored procedure definition or call, kind: sql, lineage_impact: control-flow, detect: '\b(CREATE|ALTER)\s+(OR\s+(REPLACE|ALTER)\s+)?PROC(EDURE)?\b|\bEXEC(UTE)?\s+(?!IMMEDIATE\b|SP_EXECUTESQL\b|\(|@)[\w.\[\]\"]+|\bCALL\s+[\w.`\"]+\s*\('}
+  - {id: procedural-block, title: "Procedural blocks (BEGIN ... END, IF, loops)", kind: sql, lineage_impact: control-flow, detect: '\bBEGIN\b(?!\s*;|\s+(TRAN|TRANSACTION|DISTRIBUTED|WORK)\b)|\bWHILE\b|\bEND\s+LOOP\b|^\s*IF\b'}
   - {id: comments, title: Comments in odd places, kind: sql, lineage_impact: none}
   - {id: no-terminators, title: Statements without semicolons, kind: sql, lineage_impact: none}
-  - {id: batch-separator, title: "Client batch separators (GO, /)", kind: sql, lineage_impact: none}
+  - {id: batch-separator, title: "Client batch separators (GO, /)", kind: sql, lineage_impact: none, detect: '^\s*GO\s*(\d+\s*)?$|^\s*/\s*$'}

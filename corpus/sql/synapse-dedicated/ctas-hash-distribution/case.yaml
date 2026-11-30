@@ -1,7 +1,7 @@
 id: sql/synapse-dedicated/ctas-hash-distribution
 title: "CTAS with HASH distribution and clustered columnstore, then RENAME OBJECT swap"
 dialect: synapse-dedicated
-features: [create-table-as-select, ctas-distribution-options, join, aggregate, no-terminators, multi-statement-script]
+features: [create-table-as-select, ctas-distribution-options, join, no-terminators, multi-statement-script]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
 provenance: {origin: authored, author: Claude, reviewed: false}

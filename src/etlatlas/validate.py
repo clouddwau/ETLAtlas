@@ -67,6 +67,11 @@ def validate_registry(rep: Report):
                 for x in f.get("tools", []):
                     if x not in tools():
                         rep.err(_rel(p), f"feature {f['id']}: unknown tool {x}")
+                if f.get("detect"):
+                    try:
+                        re.compile(f["detect"])
+                    except re.error as e:
+                        rep.err(_rel(p), f"feature {f['id']}: bad detect rule: {e}")
     _check(rep, "registry/statement-types.yaml", read_yaml(r / "registry" / "statement-types.yaml"), "statement-type")
     for p in sorted((r / "formats").glob("*/locators.yaml")):
         d = read_yaml(p) or {}
@@ -115,6 +120,24 @@ def _check_lineage(rep, where, lin: dict, nstmts: int):
             rep.err(where, f"process {p['id']}: statement {p['statement']} out of range ({nstmts})")
 
 
+def _check_detect(rep, where, c):
+    """Each tagged feature's detect rule must match the case; untagged dialect features that match are flagged."""
+    from .detect import detect, rules
+    try:
+        rules()
+    except re.error:
+        return  # reported by validate_registry
+    text = c.sql() if c.kind == "sql" else "\n".join(f.get("text") or "" for f in c.fragments())
+    found = detect(text, any_dialect=True)
+    for f in c.features:
+        if f in rules() and f not in found:
+            rep.err(where, f"tagged {f}, but its detect rule does not match the input")
+    if c.kind == "sql":
+        for f in detect(text, c.dialect):
+            if f not in c.features and features()[f].get("dialects"):
+                rep.warn(where, f"detect rule for {f} matches but the case is not tagged with it")
+
+
 def validate_case(rep: Report, c):
     where = _rel(c.dir)
     if not _check(rep, where + "/case.yaml", c.manifest, "case"):
@@ -131,6 +154,7 @@ def validate_case(rep: Report, c):
     if not c.input_path.exists():
         rep.err(where, f"missing input {c.input_path.name}")
         return
+    _check_detect(rep, where, c)
     for key in ("catalog", "bindings"):
         rel = c.manifest.get(key)
         if rel and not (c.dir / rel).exists():
