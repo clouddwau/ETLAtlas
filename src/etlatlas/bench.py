@@ -12,6 +12,7 @@ from .score import Counts, score_columns, score_split, score_tables
 RUNNERS = {  # name -> (adapter module, kwargs, layers)
     "sqlparse": ("sqlparse", {}, {"L1", "L2"}),
     "sqlparse-profile": ("sqlparse", {"profile": True}, {"L1", "L2"}),
+    "sqlparser": ("sqlparser", {}, {"L1", "L2"}),
     "sqllineage": ("sqllineage", {}, {"L3", "L4"}),
     "flowscope": ("flowscope", {}, {"L1", "L3", "L4"}),
     "sqlglot": ("sqlglot", {}, {"L1", "L2", "L3", "L4"}),
@@ -108,7 +109,8 @@ def run_runner(name: str, cases) -> dict:
     us = [u for u in us if u["key"] not in skipped]
     total, by_dialect, per = Agg(), defaultdict(Agg), {}
     for u in us:
-        s = score_unit(u, res[u["key"]], "canonical" if getattr(mod, "CANONICAL_TYPES", False) else mod.NAME, layers)
+        tool = "canonical" if getattr(mod, "CANONICAL_TYPES", False) else getattr(mod, "TYPE_TOOL", mod.NAME)
+        s = score_unit(u, res[u["key"]], tool, layers)
         per[u["key"]] = s
         total.add(s)
         by_dialect[u["dialect_id"]].add(s)

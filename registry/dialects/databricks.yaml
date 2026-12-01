@@ -15,14 +15,15 @@ parser_dialects: {sqlfluff: databricks, sqllineage: databricks, flowscope: datab
 lexical:
   identifier_quotes: ['``']
   string_quotes: ["''", '""']
+  string_escapes: ['\']
   string_prefixes: [R, X, U&]
   comments: ['--', '/* */']
   variables: []
   parameters: [':name', '?']
   temp_table_prefixes: []
-  terminator: {char: ';', required: false}
+  terminator: {char: ';', required: true}
   batch_separator: null
-  block_delimiters: ['BEGIN/END']
+  block_delimiters: ['BEGIN/END', 'IF/END IF', 'WHILE/END WHILE', 'LOOP/END LOOP', 'REPEAT/END REPEAT', 'FOR/END FOR', 'CASE/END CASE']
   identifier_case: insensitive
   extra_keywords: [MERGE, OPTIMIZE, ZORDER, VACUUM, VERSION, OVERWRITE, RESTORE, SHALLOW, CLONE, LATERAL, EXPLODE, QUALIFY, PIVOT, UNPIVOT, STREAMING, GENERATED, DECLARE, VARIABLE, TBLPROPERTIES]
 notes:

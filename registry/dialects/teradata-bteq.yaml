@@ -12,6 +12,7 @@ parser_dialects: {sqlfluff: null, sqllineage: null, flowscope: null, sqlglot: nu
 lexical:
   terminator: {char: ';', required: true}
   batch_separator: null
+  line_commands: ['.']
   extra_keywords: [.LOGON, .LOGOFF, .QUIT, .EXPORT, .IMPORT, .IF, .GOTO, .LABEL, .EXIT, .REPEAT, .REMARK, .RUN, .SET]
 notes:
   - Dot-commands begin with a period in the first column and end at the end of the line. They are not terminated with a semicolon.

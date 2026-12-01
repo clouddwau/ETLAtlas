@@ -33,6 +33,7 @@
       "properties": {
         "identifier_quotes": {"$ref": "#/$defs/strings", "description": "Pairs written open+close, e.g. [] \"\" ``"},
         "string_quotes": {"$ref": "#/$defs/strings", "description": "e.g. '' $$ q'[]'"},
+        "string_escapes": {"type": "array", "uniqueItems": true, "items": {"enum": ["''", "\\"]}, "description": "How a quote is written inside a quoted string: '' (doubled) and/or a backslash escape. Omitted = not yet recorded"},
         "string_prefixes": {"$ref": "#/$defs/strings", "description": "e.g. N E R B"},
         "comments": {"$ref": "#/$defs/strings", "description": "e.g. -- /* */ #"},
         "variables": {"$ref": "#/$defs/strings", "description": "Variable prefixes, e.g. @ @@ $"},
@@ -40,9 +41,14 @@
         "temp_table_prefixes": {"$ref": "#/$defs/strings"},
         "terminator": {
           "type": "object", "additionalProperties": false, "required": ["char"],
-          "properties": {"char": {"type": "string"}, "required": {"type": "boolean"}}
+          "properties": {
+            "char": {"type": "string"},
+            "required": {"type": "boolean", "description": "true: every statement but the last ends with char. false: statements may also be separated by whitespace alone, so a splitter must find where one ends without a terminator (e.g. T-SQL)"}
+          }
         },
         "batch_separator": {"type": ["string", "null"], "description": "Client-side separator such as GO or / on its own line"},
+        "batch_statements": {"$ref": "#/$defs/strings", "description": "Statements whose bodies contain terminators, so that each one runs until the batch_separator or the end of the input. Each entry is the statement's leading words: A|B is a choice and words in [ ] may be left out, e.g. CREATE [OR REPLACE] PROCEDURE|FUNCTION"},
+        "line_commands": {"$ref": "#/$defs/strings", "description": "Prefixes of client commands that take one line and are not SQL, e.g. . for BTEQ dot-commands. The prefix starts the line (after optional whitespace) and the command ends at the end of the line, without a terminator"},
         "block_delimiters": {"$ref": "#/$defs/strings", "description": "Procedural block forms that contain terminators, e.g. BEGIN/END, $$/$$"},
         "identifier_case": {"enum": ["insensitive", "sensitive", "upper", "lower"], "description": "How unquoted identifiers are folded/compared"},
         "extra_keywords": {"$ref": "#/$defs/strings", "description": "Keywords beyond ANSI that a lexer should know"}

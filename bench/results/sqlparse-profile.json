@@ -6,18 +6,18 @@
   "L2"
  ],
  "totals": {
-  "units": 54,
-  "parse_ok": 54,
+  "units": 56,
+  "parse_ok": 56,
   "split": {
-   "tp": 56,
-   "fp": 14,
-   "fn": 25,
-   "precision": 0.8,
-   "recall": 0.691,
-   "f1": 0.742
+   "tp": 57,
+   "fp": 15,
+   "fn": 27,
+   "precision": 0.792,
+   "recall": 0.679,
+   "f1": 0.731
   },
-  "type_accuracy": 0.911,
-  "lexical_accuracy": 0.7,
+  "type_accuracy": 0.895,
+  "lexical_accuracy": 0.412,
   "skipped": 0
  },
  "skipped": [],
@@ -36,17 +36,18 @@
    "type_accuracy": 1.0
   },
   "bigquery": {
-   "units": 3,
-   "parse_ok": 3,
+   "units": 4,
+   "parse_ok": 4,
    "split": {
-    "tp": 5,
+    "tp": 6,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.8
+   "type_accuracy": 0.667,
+   "lexical_accuracy": 0.0
   },
   "databricks": {
    "units": 3,
@@ -169,18 +170,18 @@
    }
   },
   "tsql": {
-   "units": 13,
-   "parse_ok": 13,
+   "units": 14,
+   "parse_ok": 14,
    "split": {
     "tp": 11,
-    "fp": 5,
-    "fn": 8,
-    "precision": 0.688,
-    "recall": 0.579,
-    "f1": 0.629
+    "fp": 6,
+    "fn": 10,
+    "precision": 0.647,
+    "recall": 0.524,
+    "f1": 0.579
    },
    "type_accuracy": 1.0,
-   "lexical_accuracy": 0.8
+   "lexical_accuracy": 0.5
   }
  },
  "units": {
@@ -559,6 +560,25 @@
     1
    ]
   },
+  "sql/bigquery/backslash-escapes": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    1
+   ],
+   "lexical": [
+    0,
+    4
+   ]
+  },
   "sql/bigquery/ctas-backtick-project": {
    "ok": true,
    "split": {
@@ -933,6 +953,25 @@
    "types": [
     0,
     0
+   ]
+  },
+  "sql/tsql/backslash-in-string": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    0,
+    3
    ]
   },
   "sql/tsql/delete-output-into": {

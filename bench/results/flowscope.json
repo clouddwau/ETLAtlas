@@ -7,31 +7,31 @@
   "L4"
  ],
  "totals": {
-  "units": 51,
-  "parse_ok": 38,
+  "units": 53,
+  "parse_ok": 40,
   "split": {
-   "tp": 56,
+   "tp": 59,
    "fp": 6,
    "fn": 10,
-   "precision": 0.903,
-   "recall": 0.848,
-   "f1": 0.875
+   "precision": 0.908,
+   "recall": 0.855,
+   "f1": 0.881
   },
   "tables": {
-   "tp": 30,
+   "tp": 37,
    "fp": 3,
    "fn": 37,
-   "precision": 0.909,
-   "recall": 0.448,
-   "f1": 0.6
+   "precision": 0.925,
+   "recall": 0.5,
+   "f1": 0.649
   },
   "columns": {
-   "tp": 23,
-   "fp": 4,
-   "fn": 53,
-   "precision": 0.852,
-   "recall": 0.303,
-   "f1": 0.447
+   "tp": 27,
+   "fp": 6,
+   "fn": 55,
+   "precision": 0.818,
+   "recall": 0.329,
+   "f1": 0.47
   },
   "skipped": 3
  },
@@ -70,10 +70,10 @@
    }
   },
   "bigquery": {
-   "units": 3,
-   "parse_ok": 3,
+   "units": 4,
+   "parse_ok": 4,
    "split": {
-    "tp": 5,
+    "tp": 6,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -81,20 +81,20 @@
     "f1": 1.0
    },
    "tables": {
-    "tp": 5,
+    "tp": 8,
     "fp": 0,
     "fn": 2,
     "precision": 1.0,
-    "recall": 0.714,
-    "f1": 0.833
+    "recall": 0.8,
+    "f1": 0.889
    },
    "columns": {
-    "tp": 4,
+    "tp": 7,
     "fp": 0,
     "fn": 4,
     "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.667
+    "recall": 0.636,
+    "f1": 0.778
    }
   },
   "databricks": {
@@ -294,31 +294,31 @@
    }
   },
   "tsql": {
-   "units": 13,
-   "parse_ok": 10,
+   "units": 14,
+   "parse_ok": 11,
    "split": {
-    "tp": 14,
+    "tp": 16,
     "fp": 2,
     "fn": 5,
-    "precision": 0.875,
-    "recall": 0.737,
-    "f1": 0.8
+    "precision": 0.889,
+    "recall": 0.762,
+    "f1": 0.821
    },
    "tables": {
-    "tp": 4,
+    "tp": 8,
     "fp": 0,
     "fn": 10,
     "precision": 1.0,
-    "recall": 0.286,
-    "f1": 0.444
+    "recall": 0.444,
+    "f1": 0.615
    },
    "columns": {
-    "tp": 1,
-    "fp": 1,
-    "fn": 17,
-    "precision": 0.5,
-    "recall": 0.056,
-    "f1": 0.1
+    "tp": 2,
+    "fp": 3,
+    "fn": 19,
+    "precision": 0.4,
+    "recall": 0.095,
+    "f1": 0.154
    }
   }
  },
@@ -731,6 +731,37 @@
    ],
    "tables": {
     "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/bigquery/backslash-escapes": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 3,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -1405,6 +1436,37 @@
     "precision": 1.0,
     "recall": 0.0,
     "f1": 0.0
+   }
+  },
+  "sql/tsql/backslash-in-string": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
    }
   },
   "sql/tsql/delete-output-into": {

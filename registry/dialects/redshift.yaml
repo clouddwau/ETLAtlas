@@ -20,7 +20,7 @@ lexical:
   variables: []
   parameters: []
   temp_table_prefixes: []
-  terminator: {char: ';', required: false}
+  terminator: {char: ';', required: true}
   batch_separator: null
   block_delimiters: ['BEGIN/END', '$$/$$']
   identifier_case: lower

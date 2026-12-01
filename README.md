@@ -44,6 +44,9 @@ uv run --extra bench etlatlas survey path/to/sql --dialect tsql --out survey.md 
 uv sync --extra bench && uv run etlatlas bench          # score the parsers (FlowScope needs Node 22)
 ```
 
+Runners whose tool is not installed are skipped. The `sqlparser` runner (the clouddwau fork of sqlparse) runs
+once it is installed into the environment, e.g. `uv pip install "clouddw-sqlparser @ git+https://github.com/clouddwau/sqlparse@main"`.
+
 From Python (e.g. in a pytest suite):
 
 ```python

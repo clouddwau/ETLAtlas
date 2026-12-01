@@ -14,14 +14,15 @@ parser_dialects: {sqlfluff: bigquery, sqllineage: bigquery, flowscope: bigquery,
 lexical:
   identifier_quotes: ['``']
   string_quotes: ["''", '""', "'''", '"""']
+  string_escapes: ['\']
   string_prefixes: [r, b, rb]
   comments: ['#', '--', '/* */']
   variables: ['@@']
   parameters: ['@name', '?']
   temp_table_prefixes: []
-  terminator: {char: ';', required: false}
+  terminator: {char: ';', required: true}
   batch_separator: null
-  block_delimiters: ['BEGIN/END', 'IF/END IF', 'WHILE/END WHILE', 'LOOP/END LOOP', 'REPEAT/END REPEAT']
+  block_delimiters: ['BEGIN/END', 'IF/END IF', 'WHILE/END WHILE', 'LOOP/END LOOP', 'REPEAT/END REPEAT', 'FOR/END FOR', 'CASE/END CASE']
   identifier_case: sensitive
   extra_keywords: [DECLARE, EXECUTE, IMMEDIATE, UNNEST, STRUCT, QUALIFY, SAFE_CAST, TABLESAMPLE, MERGE, PIVOT, UNPIVOT, WINDOW, ITERATE, LEAVE, BREAK, RAISE]
 notes:

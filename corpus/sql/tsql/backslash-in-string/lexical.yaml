@@ -1,0 +1,4 @@
+checks:
+  - {at: "2:40", text: '''\''', class: string}
+  - {at: "2:45", text: '''/''', class: string}
+  - {at: "5:46", text: '''%\''', class: string}

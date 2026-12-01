@@ -1,0 +1,10 @@
+id: sql/tsql/backslash-in-string
+title: "Backslash at the end of a string literal (literal in T-SQL, not an escape)"
+dialect: tsql
+features: [insert-select, join, aggregate]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}
+notes: >-
+  T-SQL escapes a quote only by doubling it, so '\' is a one-character string. A lexer that
+  treats the backslash as an escape runs the string on to the next quote and mis-splits the script.
