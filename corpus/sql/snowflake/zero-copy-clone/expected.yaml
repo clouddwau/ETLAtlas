@@ -1,0 +1,33 @@
+datasets: {f: dw.fact_sales, fb: dw.fact_sales_backup, s: stg.orders, sb: stg.orders_before_load}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [f]
+    writes: [fb]
+    columns:
+      - {to: fb.order_id, from: [f.order_id], transform: direct/identity}
+      - {to: fb.customer_key, from: [f.customer_key], transform: direct/identity}
+      - {to: fb.order_date, from: [f.order_date], transform: direct/identity}
+      - {to: fb.amount, from: [f.amount], transform: direct/identity}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [s]
+    writes: [sb]
+    columns:
+      - {to: sb.order_id, from: [s.order_id], transform: direct/identity}
+      - {to: sb.customer_id, from: [s.customer_id], transform: direct/identity}
+      - {to: sb.order_date, from: [s.order_date], transform: direct/identity}
+      - {to: sb.amount, from: [s.amount], transform: direct/identity}
+      - {to: sb.status, from: [s.status], transform: direct/identity}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [sb]
+    writes: [f]
+    columns:
+      - {to: f.order_id, from: [sb.order_id], transform: direct/identity}
+      - {to: f.customer_key, from: [sb.customer_id], transform: direct/identity}
+      - {to: f.order_date, from: [sb.order_date], transform: direct/identity}
+      - {to: f.amount, from: [sb.amount], transform: direct/identity}

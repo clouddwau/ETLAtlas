@@ -1,0 +1,14 @@
+datasets: {l: stg.order_lines, f: dw.order_line_facts}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [l]
+    writes: [f]
+    columns:
+      - {to: f.order_id, from: [l.order_id], transform: direct/identity}
+      - {to: f.line_index, from: [l.line_no], transform: direct/transformation}
+      - {to: f.quantity, from: [l.quantity], transform: direct/identity}
+      - {to: f.price_milli, from: [l.price], transform: direct/transformation}
+      - {to: f.margin, from: [l.price, l.cost, l.discount], transform: direct/transformation}
+      - {to: f.discount_pct, from: [l.discount, l.price], transform: direct/transformation}

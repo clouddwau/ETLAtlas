@@ -1,0 +1,4 @@
+{"name": "DsSqlTable", "properties": {"type": "AzureSqlTable",
+ "linkedServiceName": {"referenceName": "LsAzureSql", "type": "LinkedServiceReference", "parameters": {"dbName": "@dataset().dbName"}},
+ "parameters": {"dbName": {"type": "String", "defaultValue": "sales"}, "schemaName": {"type": "String"}, "tableName": {"type": "String"}},
+ "typeProperties": {"schema": {"value": "@dataset().schemaName", "type": "Expression"}, "table": {"value": "@dataset().tableName", "type": "Expression"}}}}

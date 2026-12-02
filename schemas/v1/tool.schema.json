@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:tool",
+  "title": "ETLAtlas ETL tool registry entry (registry/tools/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "vendor", "phase", "artifact"],
+  "properties": {
+    "id": {"$ref": "#/$defs/slug"},
+    "name": {"type": "string"},
+    "aka": {"$ref": "#/$defs/strings"},
+    "vendor": {"type": "string"},
+    "status": {"enum": ["current", "legacy", "deprecated"]},
+    "phase": {"type": "integer", "minimum": 1, "maximum": 3},
+    "description": {"type": "string"},
+    "docs": {"type": "array", "items": {"type": "string", "format": "uri"}},
+    "artifact": {
+      "type": "object", "additionalProperties": false, "required": ["syntax"],
+      "properties": {
+        "syntax": {"enum": ["json", "xml", "yaml", "text", "mixed"]},
+        "extensions": {"$ref": "#/$defs/strings"},
+        "layout": {"type": "string", "description": "How an exported project is laid out on disk"},
+        "export": {"type": "string", "description": "How users obtain the artifact (git integration, export command, ...)"}
+      }
+    },
+    "embedded_sql": {"type": "array", "items": {"$ref": "#/$defs/slug"}, "description": "Dialect ids commonly embedded in this tool's artifacts"},
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "role"],
+        "properties": {
+          "name": {"type": "string"},
+          "role": {"enum": ["process", "dataset", "connection", "container", "mapping", "expression", "parameter"]},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "notes": {"$ref": "#/$defs/strings"}
+  },
+  "$defs": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "strings": {"type": "array", "items": {"type": "string"}}
+  }
+}

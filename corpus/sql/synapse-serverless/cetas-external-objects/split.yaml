@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-2", type: create_external_data_source, batch: 1}
+  - {lines: "4", type: create_file_format, batch: 2}
+  - {lines: "6-11", type: create_external_table_as_select, batch: 3}

@@ -1,0 +1,3 @@
+statements:
+  - {lines: "1-4", type: create_stage}
+  - {lines: "5-8", type: copy_into}

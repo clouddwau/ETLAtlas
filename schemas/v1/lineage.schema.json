@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:lineage",
+  "title": "ETLAtlas expected lineage (L3 table, L4 column)",
+  "description": "Datasets use OpenLineage naming (namespace + name). Column transforms use OpenLineage DIRECT/INDIRECT types and subtypes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["datasets", "processes"],
+  "properties": {
+    "datasets": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+      "additionalProperties": {"oneOf": [{"type": "string", "description": "Shorthand: table name in the case's default namespace"}, {"$ref": "#/$defs/dataset"}]}
+    },
+    "processes": {"type": "array", "items": {"$ref": "#/$defs/process"}}
+  },
+  "$defs": {
+    "colref": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\..+$", "description": "<dataset key>.<column>"},
+    "dataset": {
+      "type": "object", "additionalProperties": false, "required": ["name"],
+      "properties": {
+        "namespace": {"type": "string"},
+        "name": {"type": "string"},
+        "kind": {"enum": ["table", "view", "external_table", "temp_table", "file", "stage", "cte", "other"]}
+      }
+    },
+    "process": {
+      "type": "object", "additionalProperties": false, "required": ["id"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["statement", "activity", "transformation", "job"]},
+        "statement": {"type": "integer", "minimum": 0, "description": "0-based index into split.yaml statements"},
+        "type": {"type": "string"},
+        "name": {"type": "string"},
+        "parent": {"type": "string"},
+        "reads": {"type": "array", "items": {"type": "string"}},
+        "writes": {"type": "array", "items": {"type": "string"}},
+        "columns": {"type": "array", "items": {"$ref": "#/$defs/edge"}}
+      }
+    },
+    "edge": {
+      "type": "object", "additionalProperties": false, "required": ["to", "from"],
+      "properties": {
+        "to": {"$ref": "#/$defs/colref"},
+        "from": {"type": "array", "items": {"$ref": "#/$defs/colref"}},
+        "transform": {"enum": ["direct/identity", "direct/transformation", "direct/aggregation", "indirect/join", "indirect/group_by", "indirect/filter", "indirect/sort", "indirect/window", "indirect/conditional"]},
+        "required": {"type": "boolean", "description": "false = parsers may reasonably omit; scored separately"}
+      }
+    }
+  }
+}

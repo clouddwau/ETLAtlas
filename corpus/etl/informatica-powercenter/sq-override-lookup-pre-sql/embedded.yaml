@@ -1,0 +1,29 @@
+fragments:
+  - id: sq-query
+    file: input/wf_load_fact_sales.xml
+    locator: "//TRANSFORMATION[@NAME='SQ_orders']/TABLEATTRIBUTE[@NAME='Sql Query']/@VALUE"
+    locator_ref: source-qualifier-sql-query
+    role: sql_override
+    dialect: tsql
+    sql: fragments/sq-query.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: mapping
+  - id: lookup
+    file: input/wf_load_fact_sales.xml
+    locator: "//TRANSFORMATION[@NAME='LKP_dim_customer']/TABLEATTRIBUTE[@NAME='Lookup Sql Override']/@VALUE"
+    locator_ref: lookup-sql-override
+    role: lookup_query
+    dialect: tsql
+    sql: fragments/lookup.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: mapping
+  - id: pre-sql
+    file: input/wf_load_fact_sales.xml
+    locator: "//SESSION[@NAME='s_m_load_fact_sales']//ATTRIBUTE[@NAME='Pre SQL']/@VALUE"
+    locator_ref: session-pre-sql
+    role: pre_script
+    dialect: tsql
+    sql: fragments/pre-sql.sql
+    split: {statements: [{lines: "1", type: delete}]}
+    process: pre-sql
+  - {id: expression, file: input/wf_load_fact_sales.xml, locator: "//TRANSFORMATION[@NAME='EXP_round']/TRANSFORMFIELD[@NAME='o_amount']/@EXPRESSION", locator_ref: expression-port, role: expression, process: mapping}

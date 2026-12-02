@@ -1,0 +1,23 @@
+fragments:
+- id: query
+  file: input/Load_Customers_0.1.item
+  locator: //*[local-name()='node'][@componentName='tDBInput']/*[local-name()='elementParameter'][@name='QUERY']/@value
+  locator_ref: talend-tdbinput-query
+  role: source_query
+  sql: fragments/query.sql
+  process: job
+  notes: PostgreSQL source (DRIVER=POSTGRE); no postgres dialect in the registry yet, so this is resolved and checked but not benchmarked.
+- id: truncate
+  file: input/Load_Customers_0.1.item
+  locator: //*[local-name()='node'][@componentName='tDBRow']/*[local-name()='elementParameter'][@name='QUERY']/@value
+  locator_ref: talend-tdbrow-script
+  role: script
+  sql: fragments/truncate.sql
+  process: truncate
+  notes: PostgreSQL source (DRIVER=POSTGRE); no postgres dialect in the registry yet, so this is resolved and checked but not benchmarked.
+- id: target
+  file: input/Load_Customers_0.1.item
+  locator: //*[local-name()='node'][@componentName='tDBOutput']/*[local-name()='elementParameter'][@name='TABLE']/@value
+  locator_ref: talend-tdboutput-table
+  role: table_ref
+  process: job

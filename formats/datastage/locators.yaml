@@ -1,0 +1,32 @@
+tool: datastage
+syntax: text
+locators:
+  - id: datastage-connector-sql
+    description: "SQLStatement property of a connector stage, as a single quoted value."
+    select: 'Name "SQLStatement"\s+Value "([^"]*)"'
+    role: source_query
+    dialect_from: "ConnectorName sub-record on the same stage (for example Oracle, Db2)"
+    notes: "Layout reconstructed from exports, unverified against the IBM spec. Embedded double quotes may be escaped differently."
+  - id: datastage-connector-table
+    description: "TableName property of a connector stage, used as a target or source table."
+    select: 'Name "TableName"\s+Value "([^"]*)"'
+    role: table_ref
+    notes: "Direction (read or write) comes from the link the stage is attached to."
+  - id: datastage-connector-before-sql
+    description: "BeforeSQL property run before the connector stage loads."
+    select: 'Name "BeforeSQL"\s+Value "([^"]*)"'
+    role: pre_script
+  - id: datastage-connector-after-sql
+    description: "AfterSQL property run after the connector stage loads."
+    select: 'Name "AfterSQL"\s+Value "([^"]*)"'
+    role: post_script
+  - id: datastage-transformer-derivation
+    description: "Derivation property of a Transformer output column."
+    select: 'Name "Derivation"\s+Value "([^"]*)"'
+    role: column_mapping
+    notes: "Expressions use BASIC-style functions and link names such as lnk_src.COLUMN. Stage variables appear as Derivation values too and need the stage variables block to tell them apart."
+  - id: datastage-sequence-command
+    description: "Command property of a sequence activity that runs an external program."
+    select: 'Name "Command"\s+Value "([^"]*)"'
+    role: script
+    notes: "Shell commands are opaque to lineage parsers; record them but do not parse them as SQL."

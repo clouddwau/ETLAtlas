@@ -1,0 +1,7 @@
+id: sql/teradata/multiset-copy-definition
+title: "MULTISET table copied from another definition WITH NO DATA, then INSERT SELECT *"
+dialect: teradata
+features: [teradata-set-multiset-table, select-star, insert-select]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

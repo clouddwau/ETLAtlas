@@ -1,0 +1,16 @@
+datasets:
+  c: dbo.customers
+  d: {namespace: "mssql://sqlsrv-sales.database.windows.net:1433", name: dw.dw.dim_customer}
+processes:
+  - id: copy
+    kind: activity
+    type: Copy
+    name: pl_load_sales.CopyCustomers
+    reads: [c]
+    writes: [d]
+    columns:
+      - {to: d.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: d.name, from: [c.name], transform: direct/identity}
+      - {to: d.region, from: [c.region], transform: direct/identity}
+  - {id: sproc, kind: activity, type: SqlServerStoredProcedure, name: pl_load_sales.LoadFact}
+  - {id: child, kind: activity, type: ExecutePipeline, name: pl_load_sales.RunAudit}

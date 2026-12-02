@@ -1,0 +1,15 @@
+{
+  "name": "LsAzureBlobFS",
+  "properties": {
+    "type": "AzureBlobFS",
+    "annotations": [],
+    "typeProperties": {
+      "url": "https://<storageaccount>.dfs.core.windows.net",
+      "accountKey": {
+        "type": "AzureKeyVaultSecret",
+        "store": {"referenceName": "LsKeyVault", "type": "LinkedServiceReference"},
+        "secretName": "adls-account-key"
+      }
+    }
+  }
+}

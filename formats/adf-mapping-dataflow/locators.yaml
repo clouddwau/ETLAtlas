@@ -1,0 +1,28 @@
+tool: adf-mapping-dataflow
+syntax: json
+locators:
+  - id: dataflow-script-lines
+    description: Data Flow Script lines (newer form); parse as DSL, not SQL
+    select: "$.properties.typeProperties.scriptLines[*]"
+    role: script
+    notes: Join lines with newlines before parsing the DSL
+  - id: dataflow-script-legacy
+    description: Data Flow Script as one string (legacy form)
+    select: "$.properties.typeProperties.script"
+    role: script
+  - id: dataflow-source-dataset
+    select: "$.properties.typeProperties.sources[*].dataset.referenceName"
+    role: dataset_ref
+    notes: Resolve to dataset/<name>.json for table or query
+  - id: dataflow-sink-dataset
+    select: "$.properties.typeProperties.sinks[*].dataset.referenceName"
+    role: dataset_ref
+  - id: dataset-query
+    description: Query property on a dataset file (SQL-backed datasets)
+    select: "$.properties.typeProperties.query"
+    role: source_query
+    dialect_from: linked service type
+  - id: dataset-table
+    select: "$.properties.typeProperties.tableName"
+    role: table_ref
+    dialect_from: linked service type

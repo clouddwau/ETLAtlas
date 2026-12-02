@@ -1,0 +1,10 @@
+id: etl/adf-mapping-dataflow/derive-aggregate-sink
+title: "Data flow script: source query dataset, derive, aggregate, sink to a table dataset"
+tool: adf-mapping-dataflow
+features: [adf-dataflow-script-lines, adf-dataflow-source-dataset, adf-dataflow-sink-dataset, adf-dataflow-source-query, adf-dataflow-derive-expression]
+tier: standard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
+provenance: {origin: adapted-from-docs, reference: "formats/adf-mapping-dataflow/examples", author: Claude, reviewed: false}

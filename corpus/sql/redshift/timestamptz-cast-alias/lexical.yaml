@@ -1,0 +1,4 @@
+checks:
+  - {at: "4:16", text: "::", class: operator}
+  - {at: "4:46", text: "event_ts_utc", class: identifier}
+  - {at: "5:26", text: "event_date", class: identifier}

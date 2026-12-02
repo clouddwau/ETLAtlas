@@ -1,0 +1,25 @@
+id: synapse-dedicated
+name: Azure Synapse dedicated SQL pool
+aka: [dedicated SQL pool, SQL DW, Azure SQL Data Warehouse, Synapse DW]
+vendor: Microsoft
+extends: tsql
+status: current
+phase: 1
+description: Provisioned MPP data warehouse in Azure Synapse. Tables are distributed across compute nodes, so T-SQL DDL carries distribution and index options. Successor path is Fabric Warehouse.
+docs:
+  - https://learn.microsoft.com/azure/synapse-analytics/sql/overview-features
+  - https://learn.microsoft.com/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-overview-what-is
+default_namespace: mssql://{workspace}.sql.azuresynapse.net:1433
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null}
+lexical:
+  extra_keywords: [DISTRIBUTION, HASH, ROUND_ROBIN, REPLICATE, CLUSTERED, COLUMNSTORE, HEAP, RESULT_SET_CACHING, LABEL, COPY, CREDENTIAL, EXTERNAL]
+notes:
+  - Supports tables, views, procedures, temp tables, CTAS and CETAS, COPY INTO and external tables over ADLS or Blob.
+  - "Table DDL options: DISTRIBUTION = HASH(col) | ROUND_ROBIN | REPLICATE, and clustered columnstore, heap or clustered index. These do not affect lineage but must parse."
+  - OPENROWSET is not supported in dedicated pools; reading external files uses external tables, COPY INTO or CETAS.
+  - OFFSET/FETCH, FOR XML and FOR JSON, MATCH and some query hints are not supported. Some aggregates and operators (CHECKSUM_AGG, GROUPING_ID, !> and !<) are not supported.
+  - No triggers and no table variables (use temp tables). Scalar and inline UDFs are supported as CREATE FUNCTION.
+  - Row-level security and dynamic data masking are supported; Azure SQL features such as TDE and ATP are also available in the service, but are not lineage-relevant.
+  - MERGE is in preview here.
+  - Labels (OPTION (LABEL = ...)) are supported and carry no lineage.
+  - "Unverified: whether SELECT INTO and OUTPUT are supported; not confirmed against the pool-specific pages."

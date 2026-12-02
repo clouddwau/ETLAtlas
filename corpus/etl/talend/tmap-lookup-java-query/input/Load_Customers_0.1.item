@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ProcessType xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" name="load_customers" version="0.1" defaultContext="Default">
+  <context name="Default">
+    <contextParam name="db_host" value="db.example.internal" type="id_String"/>
+    <contextParam name="db_password" value="&lt;secret&gt;" type="id_Password"/>
+    <contextParam name="src_schema" value="sales" type="id_String"/>
+  </context>
+  <node componentName="tDBInput" componentVersion="0.102" uniqueName="tDBInput_1" posX="48" posY="96">
+    <elementParameter field="CLOSED_LIST" name="DRIVER" value="POSTGRE"/>
+    <elementParameter field="TEXT" name="HOST" value="context.db_host"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT id, name, region FROM &quot; + context.src_schema + &quot;.customers WHERE active = TRUE&quot;"/>
+    <metadata connector="FLOW" label="customers" name="customers">
+      <column name="id" talendType="id_Integer" nullable="false" key="true"/>
+      <column name="name" talendType="id_String" nullable="true"/>
+      <column name="region" talendType="id_String" nullable="true"/>
+    </metadata>
+  </node>
+  <node componentName="tDBInput" componentVersion="0.102" uniqueName="tDBInput_2" posX="48" posY="256">
+    <elementParameter field="TEXT" name="TABLE" value="&quot;regions&quot;"/>
+    <metadata connector="FLOW" label="regions" name="regions">
+      <column name="region" talendType="id_String" nullable="true"/>
+      <column name="region_label" talendType="id_String" nullable="true"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="0.1" uniqueName="tMap_1" posX="304" posY="176">
+    <mapperTableEntries name="customer_key" expression="row1.id"/>
+    <mapperTableEntries name="full_name" expression="row1.name.trim().toUpperCase()"/>
+    <mapperTableEntries name="region_label" expression="row2.region_label"/>
+  </node>
+  <node componentName="tDBOutput" componentVersion="0.102" uniqueName="tDBOutput_1" posX="560" posY="176">
+    <elementParameter field="TEXT" name="TABLE" value="&quot;dim_customer&quot;"/>
+    <elementParameter field="CLOSED_LIST" name="ACTION_ON_TABLE" value="NONE"/>
+  </node>
+  <node componentName="tDBRow" componentVersion="0.102" uniqueName="tDBRow_1" posX="48" posY="20">
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;TRUNCATE TABLE staging.customers_tmp&quot;"/>
+  </node>
+  <connection source="tDBInput_1" target="tMap_1" connectorName="FLOW" label="out1" metaname="customers" lineStyle="0"/>
+  <connection source="tDBInput_2" target="tMap_1" connectorName="FLOW" label="out2" metaname="regions" lineStyle="0"/>
+  <connection source="tMap_1" target="tDBOutput_1" connectorName="FLOW" label="out1" metaname="out1" lineStyle="0"/>
+  <connection source="tDBRow_1" target="tDBInput_1" connectorName="OnSubjobOk" label="OnSubjobOk" metaname="tDBRow_1" lineStyle="4"/>
+</talendfile:ProcessType>

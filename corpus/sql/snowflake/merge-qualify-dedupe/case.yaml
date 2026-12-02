@@ -1,0 +1,7 @@
+id: sql/snowflake/merge-qualify-dedupe
+title: "MERGE from a QUALIFY-deduplicated subquery"
+dialect: snowflake
+features: [merge, qualify, window-function, subquery]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

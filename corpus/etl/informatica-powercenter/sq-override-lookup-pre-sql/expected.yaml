@@ -1,0 +1,16 @@
+datasets: {o: dbo.orders, d: dw.dim_customer, f: dw.fact_sales}
+processes:
+  - {id: session, kind: activity, type: Session, name: wf_load_fact_sales.s_m_load_fact_sales}
+  - {id: pre-sql, kind: statement, name: s_m_load_fact_sales.fact_sales.Pre SQL, parent: session, writes: [f]}
+  - id: mapping
+    kind: job
+    name: m_load_fact_sales
+    parent: session
+    reads: [o, d]
+    writes: [f]
+    columns:
+      - {to: f.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: f.customer_key, from: [d.customer_key], transform: direct/identity}
+      - {to: f.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: f.amount, from: [o.amount], transform: direct/transformation}
+      - {to: f.customer_key, from: [o.customer_id], transform: indirect/join}

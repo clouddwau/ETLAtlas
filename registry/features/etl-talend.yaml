@@ -1,0 +1,11 @@
+features:
+  - {id: talend-job-item-xml, title: "Talend job design stored as .item XML", kind: etl, lineage_impact: none, tools: [talend], docs: ["https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2024-05/exporting-job.md"]}
+  - {id: talend-tdbinput-query, title: "tDBInput reading a custom SQL QUERY", kind: etl, lineage_impact: source, tools: [talend], docs: ["https://help.qlik.com/talend/en-US/components/8.0/jdbc/tjdbcinput-standard-properties"]}
+  - {id: talend-tdbinput-table, title: "tDBInput reading a whole table by TABLE name", kind: etl, lineage_impact: source, tools: [talend]}
+  - {id: talend-tdboutput-table, title: "tDBOutput writing rows to a TABLE", kind: etl, lineage_impact: target, tools: [talend]}
+  - {id: talend-tdbrow-script, title: "tDBRow executing free-form SQL statements", kind: etl, lineage_impact: dynamic, tools: [talend]}
+  - {id: talend-tmap-expression, title: "tMap column expressions between input and output tables", kind: etl, lineage_impact: column-mapping, tools: [talend]}
+  - {id: talend-context-variables, title: "Context groups and context.<name> references in SQL", kind: etl, lineage_impact: dynamic, tools: [talend]}
+  - {id: talend-java-string-concatenation, title: "SQL assembled by Java string concatenation in QUERY", kind: etl, lineage_impact: dynamic, tools: [talend]}
+  - {id: talend-subjob-triggers, title: "OnSubjobOk and OnComponentOk trigger connections", kind: etl, lineage_impact: control-flow, tools: [talend]}
+  - {id: talend-repository-connection, title: "Shared repository database connection used by components", kind: etl, lineage_impact: none, tools: [talend]}

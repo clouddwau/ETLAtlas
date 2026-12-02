@@ -1,0 +1,25 @@
+id: synapse-serverless
+name: Azure Synapse serverless SQL pool
+aka: [serverless SQL pool, SQL on-demand, SQL on demand]
+vendor: Microsoft
+extends: tsql
+status: current
+phase: 1
+description: Pay-per-query T-SQL endpoint over files in Azure Data Lake and other external storage. It has no user-storage tables and no DML on those files; reads go through OPENROWSET, external tables and views.
+docs:
+  - https://learn.microsoft.com/azure/synapse-analytics/sql/overview-features
+  - https://learn.microsoft.com/azure/synapse-analytics/sql/develop-openrowset
+  - https://learn.microsoft.com/azure/synapse-analytics/sql/develop-tables-external-tables
+default_namespace: mssql://{workspace}-ondemand.sql.azuresynapse.net:1433
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null}
+lexical:
+  extra_keywords: [FILEPATH, FILENAME, PARSER_VERSION, HEADER_ROW, FIELDTERMINATOR, ROWTERMINATOR, FIELDQUOTE, ESCAPE_CHAR, EXTERNAL, CREDENTIAL, DATA_SOURCE, FILE_FORMAT, FORMAT, MAXERRORS]
+notes:
+  - No regular tables. Only external tables, views, inline TVFs and stored procedures can exist. CREATE TABLE of a normal table is rejected.
+  - No INSERT, UPDATE, DELETE or MERGE, no CTAS. Data is written out with CETAS (Parquet or CSV) only; a write to a table appears as a CETAS target.
+  - No table variables, no scalar UDFs, no triggers, no materialized views, no table distribution or index options, no result set caching, no labels.
+  - No CHOOSE, PARSE, FOR XML, OFFSET/FETCH, GROUPING SETS or query hints; a SELECT in a WHILE condition is not supported.
+  - OPENXML, OPENDATASOURCE and OPENQUERY are not available. OPENROWSET reads files; cross-database references use three-part names within the same workspace only.
+  - Row-level security and data masking are not built in; use views as a workaround.
+  - Reads files as the caller's Entra identity, SAS, or database-scoped credential; this is a security concern, not lineage.
+  - "Unverified: exact set of unsupported procedures."

@@ -1,0 +1,5 @@
+datasets:
+  f: {namespace: "s3://contoso-lake", name: "/raw/orders/", kind: file}
+  t: stg.orders
+processes:
+  - {id: s0, kind: statement, statement: 0, reads: [f], writes: [t]}

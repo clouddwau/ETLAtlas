@@ -1,0 +1,42 @@
+tool: informatica-powercenter
+syntax: xml
+locators:
+  - id: source-qualifier-sql-query
+    description: Sql Query override on a Source Qualifier transformation.
+    select: "//TRANSFORMATION[@TYPE='Source Qualifier']/TABLEATTRIBUTE[@NAME='Sql Query']/@VALUE"
+    role: sql_override
+    dialect_from: Database type of the SOURCE definition feeding the Source Qualifier (DATABASETYPE).
+  - id: source-qualifier-source-table
+    description: Source table definitions read by the mapping.
+    select: "//SOURCE/@NAME"
+    role: table_ref
+    notes: Name of the source definition; physical table is OWNERNAME.NAME unless a DBDNAME override applies.
+  - id: lookup-sql-override
+    description: Lookup Sql Override on a Lookup transformation.
+    select: "//TRANSFORMATION[@TYPE='Lookup Procedure']/TABLEATTRIBUTE[@NAME='Lookup Sql Override']/@VALUE"
+    role: lookup_query
+    dialect_from: Database type of the connection assigned to the lookup in the session.
+  - id: expression-port
+    description: Output port expression of an Expression transformation.
+    select: "//TRANSFORMATION[@TYPE='Expression']/TRANSFORMFIELD/@EXPRESSION"
+    role: expression
+    notes: Port expressions are PowerCenter expression language, not SQL; the attribute name is EXPRESSION as seen in exports, unverified against all releases.
+  - id: connector-port-link
+    description: Port-to-port connectors inside a mapping (column lineage).
+    select: "//MAPPING/CONNECTOR"
+    role: column_mapping
+    notes: Match FROMINSTANCE/FROMFIELD to TOINSTANCE/TOFIELD; instance names may differ from transformation names.
+  - id: target-table
+    description: Target definitions written by the mapping.
+    select: "//TARGET/@NAME"
+    role: table_ref
+  - id: session-pre-sql
+    description: Pre-SQL attribute on the session, run against the source or target connection before the load.
+    select: "//SESSION//ATTRIBUTE[@NAME='Pre SQL']/@VALUE"
+    role: pre_script
+    dialect_from: Database type of the connection named by the SESSIONEXTENSION that carries the attribute.
+  - id: session-post-sql
+    description: Post-SQL attribute on the session, run after the load.
+    select: "//SESSION//ATTRIBUTE[@NAME='Post SQL']/@VALUE"
+    role: post_script
+    dialect_from: Database type of the connection named by the SESSIONEXTENSION that carries the attribute.

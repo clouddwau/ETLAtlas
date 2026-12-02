@@ -1,0 +1,6 @@
+checks:
+  - {at: "1:8", text: "TOP", class: keyword}
+  - {at: "4:8", text: "TOP", class: keyword}
+  - {at: "4:22", text: "TIES", class: keyword}
+  - {at: "10:1", text: "OFFSET", class: keyword}
+  - {at: "10:16", text: "FETCH", class: keyword}

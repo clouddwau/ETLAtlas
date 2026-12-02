@@ -1,0 +1,53 @@
+id: talend
+name: Talend Data Integration (Talend Open Studio)
+aka: [Talend Open Studio, TOS, Talend Studio, Qlik Talend Studio]
+vendor: Qlik (formerly Talend)
+status: current
+phase: 3
+description: Eclipse-based visual ETL designer. A job is a graph of components (nodes) joined by connections, with SQL held in component parameters and column mappings held in tMap.
+docs:
+  - https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2024-05/exporting-job.md
+  - https://help.qlik.com/talend/en-US/components/8.0/jdbc/tjdbcinput-standard-properties
+artifact:
+  syntax: xml
+  extensions: [.item, .properties, .screenshot, .java]
+  layout: "Workspace/<project>/process/<Job>_<version>.item with sibling .properties and .screenshot; generated Java under the project's code folder is derived and should be ignored for lineage"
+  export: "Export Items or Export Job from Studio (ZIP archive), or read the project folder from source control"
+embedded_sql:
+  - postgres
+  - mysql
+  - tsql
+  - oracle
+  - snowflake
+concepts:
+  - name: "Job (process)"
+    role: process
+    description: "A .item file of type talendfile:ProcessType holding nodes, connections and contexts."
+  - name: "Node (component instance)"
+    role: process
+    description: "A node element with componentName such as tDBInput, tDBOutput, tMap or tDBRow and a uniqueName."
+  - name: "Connection"
+    role: connection
+    description: "Connection elements with source and target node names. connectorName FLOW carries rows; OnSubjobOk and OnComponentOk carry triggers."
+  - name: "Metadata schema"
+    role: dataset
+    description: "The metadata element on a node that lists the columns of a FLOW connector."
+  - name: "Table reference"
+    role: dataset
+    description: "The TABLE parameter of an input or output component, or a table name typed into a query."
+  - name: "Repository connection"
+    role: connection
+    description: "A shared database connection stored as its own item and referenced from components."
+  - name: "Context group"
+    role: parameter
+    description: "Named context with contextParam values, referenced in parameters as context.<name>. Passwords may be stored encrypted."
+  - name: "tMap mapping"
+    role: mapping
+    description: "Input and output tables inside tMap, with a mapperTableEntries element per output column."
+  - name: "Java expression"
+    role: expression
+    description: "Java code in tMap expressions and in string concatenation inside QUERY parameters."
+notes:
+  - "Generated Java (.java) is derived from the .item file and is not a source of truth for lineage."
+  - "Element names and attributes below were taken from exported samples and public docs, not from the Talend XSD; treat locators as unverified until checked against a real export."
+  - "Talend Cloud and Talend Management Console artifacts may omit the .item source; see the format README."

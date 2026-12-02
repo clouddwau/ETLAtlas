@@ -1,0 +1,20 @@
+fragments:
+  - id: source-query
+    file: input/pipeline/pl_copy_orders.json
+    locator: /properties/activities/0/typeProperties/source/sqlReaderQuery
+    locator_ref: copy-source-sql-reader-query
+    role: source_query
+    dialect: azure-sql
+    sql: fragments/source-query.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: copy
+  - id: pre-copy
+    file: input/pipeline/pl_copy_orders.json
+    locator: /properties/activities/0/typeProperties/sink/preCopyScript
+    locator_ref: copy-sink-pre-copy-script
+    role: pre_script
+    dialect: azure-sql
+    sql: fragments/pre-copy.sql
+    split: {statements: [{lines: "1", type: delete}]}
+    process: pre-copy
+  - {id: mapping, file: input/pipeline/pl_copy_orders.json, locator: /properties/activities/0/typeProperties/translator/mappings, locator_ref: copy-translator-mappings, role: column_mapping, process: copy}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:feature",
+  "title": "ETLAtlas feature taxonomy file (registry/features/*.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["features"],
+  "properties": {
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "title", "kind"],
+        "properties": {
+          "id": {"$ref": "#/$defs/slug"},
+          "title": {"type": "string"},
+          "kind": {"enum": ["sql", "etl"]},
+          "description": {"type": "string"},
+          "detect": {"type": "string", "description": "Python regex, matched case-insensitively per line against SQL with comments blanked; a match means the feature is used. Checked against every case tagged with the feature."},
+          "lineage_impact": {"enum": ["source", "target", "source-and-target", "column-mapping", "control-flow", "dynamic", "none"]},
+          "dialects": {"type": "array", "items": {"$ref": "#/$defs/slug"}},
+          "tools": {"type": "array", "items": {"$ref": "#/$defs/slug"}},
+          "docs": {"type": "array", "items": {"type": "string", "format": "uri"}}
+        }
+      }
+    }
+  },
+  "$defs": {"slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}}
+}

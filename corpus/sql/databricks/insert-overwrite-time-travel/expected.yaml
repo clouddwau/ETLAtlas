@@ -1,0 +1,13 @@
+datasets: {r: raw.orders, s: stg.orders}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [r]
+    writes: [s]
+    columns:
+      - {to: s.order_id, from: [r.order_id], transform: direct/identity}
+      - {to: s.customer_id, from: [r.customer_id], transform: direct/identity}
+      - {to: s.order_date, from: [r.order_date], transform: direct/identity}
+      - {to: s.amount, from: [r.amount], transform: direct/identity}
+      - {to: s.status, from: [r.status], transform: direct/identity}

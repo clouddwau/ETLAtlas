@@ -1,0 +1,22 @@
+{
+  "name": "df_orders_clean",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {
+          "dataset": {"referenceName": "DsAzureSqlTable", "type": "DatasetReference"},
+          "name": "srcOrders"
+        }
+      ],
+      "sinks": [
+        {
+          "dataset": {"referenceName": "DsAzureSqlDWTable", "type": "DatasetReference"},
+          "name": "sinkOrders"
+        }
+      ],
+      "transformations": [],
+      "scriptLines": []
+    }
+  }
+}

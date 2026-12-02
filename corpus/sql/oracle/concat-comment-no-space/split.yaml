@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-6", type: insert}
+  - {lines: "7", type: update}
+  - {lines: "8", type: transaction}

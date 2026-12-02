@@ -1,0 +1,36 @@
+id: ssis
+name: SQL Server Integration Services
+aka: [SSIS, DTSX]
+vendor: Microsoft
+status: current
+phase: 2
+description: >-
+  ETL and control-flow platform shipped with SQL Server. A package (.dtsx) holds a control flow of tasks,
+  optional data flows built from pipeline components, connection managers and variables. Package format
+  version 8 (SQL Server 2012 and later) is the target here.
+docs:
+  - https://learn.microsoft.com/en-us/sql/integration-services/
+  - https://learn.microsoft.com/en-us/openspecs/sql_data_portability/ms-dtsx/2f75e739-ae6d-4b82-9a89-e70f60083362
+  - https://learn.microsoft.com/en-us/sql/integration-services/packages/dtexec-utility
+artifact:
+  syntax: xml
+  extensions: [.dtsx]
+  layout: >-
+    One .dtsx per package. Inside a project (.dtproj) packages sit beside Project.params and .conmgr
+    connection manager files. Deployed projects keep the same XML inside an .ispac archive.
+  export: >-
+    Saved from Visual Studio (SSDT) or copied from the file system. Packages deployed to SSISDB are stored
+    in the catalog and must be extracted or read back as XML before lineage parsing.
+embedded_sql: [tsql]
+concepts:
+  - {name: Package, role: process, description: "Root DTS:Executable of type Microsoft.Package; owns variables, connection managers and executables."}
+  - {name: Executable (task), role: process, description: "A control-flow node such as Execute SQL Task or Data Flow Task."}
+  - {name: Data flow task, role: mapping, description: "Microsoft.Pipeline executable holding components (sources, transformations, destinations) and their column metadata."}
+  - {name: Pipeline component, role: mapping, description: "Source, transformation or destination inside a data flow, identified by componentClassID."}
+  - {name: Connection manager, role: connection, description: "Named connection (OLEDB, ADO.NET, flat file) referenced by components and tasks."}
+  - {name: Variable, role: parameter, description: "User or system variable (User::Name) read and written by tasks and expressions."}
+  - {name: Project parameter, role: parameter, description: "Deployment-time parameter (Project.params) referenced as $Project::Name."}
+  - {name: Property expression, role: expression, description: "DTS:PropertyExpression that overrides a property at run time, often a SQL string built from variables."}
+notes:
+  - Only lineage-relevant parts are described; the rest of the DTS object model is omitted.
+  - Lineage depends on the connection manager provider to pick a dialect, which is not stored on the SQL text itself.

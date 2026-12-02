@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-4", type: select_into, batch: 1}
+  - {lines: "6-10", type: insert, batch: 2}
+  - {lines: "12", type: drop_table, batch: 3}

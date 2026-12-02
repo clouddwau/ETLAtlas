@@ -1,0 +1,10 @@
+id: etl/adf/lookup-foreach-script
+title: "Lookup a control table, ForEach over rows, Script activity built from item()"
+tool: adf
+features: [lookup-activity, foreach, script-activity, dynamic-content-expressions]
+tier: standard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
+provenance: {origin: authored, author: Claude, reviewed: false}

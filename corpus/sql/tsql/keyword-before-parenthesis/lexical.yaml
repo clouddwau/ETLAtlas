@@ -1,0 +1,5 @@
+checks:
+  - {at: "4:1", text: "JOIN", class: keyword}
+  - {at: "4:6", text: "SELECT", class: keyword}
+  - {at: "8:1", text: "SELECT", class: keyword}
+  - {at: "8:8", text: "SELECT", class: keyword}

@@ -1,0 +1,2 @@
+statements:
+  - {lines: "1-6", type: create_view}

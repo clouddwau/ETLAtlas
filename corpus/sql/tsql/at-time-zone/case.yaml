@@ -1,0 +1,9 @@
+id: sql/tsql/at-time-zone
+title: "AT TIME ZONE chained twice, with the zone names as string literals"
+dialect: tsql
+features: [at-time-zone, insert-select, join]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/queries/at-time-zone-transact-sql"}
+notes: >-
+  The zone names are string data and must keep their case and spaces; only AT TIME ZONE is syntax.

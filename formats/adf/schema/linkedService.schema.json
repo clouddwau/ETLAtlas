@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:adf:linkedService",
+  "title": "ADF linked service JSON (lineage-relevant subset)",
+  "type": "object",
+  "required": ["name", "properties"],
+  "properties": {
+    "name": {"type": "string"},
+    "properties": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"type": "string", "description": "Service type, for example AzureSqlDatabase, AzureSqlDW or AzureBlobFS"},
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {"type": {"type": "string"}, "defaultValue": {}}
+          }
+        },
+        "typeProperties": {
+          "type": "object",
+          "description": "Connection details. Secrets are expected as Key Vault references, not inline values."
+        }
+      }
+    }
+  }
+}

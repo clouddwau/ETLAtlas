@@ -1,0 +1,9 @@
+id: sql/tsql/values-derived-table
+title: "Table value constructor (VALUES ...) joined as a derived table with column aliases"
+dialect: tsql
+features: [table-value-constructor, join, insert-select]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/queries/table-value-constructor-transact-sql"}
+notes: >-
+  v is built from literals, so it is not a dataset; amount still comes from stg.orders.amount.

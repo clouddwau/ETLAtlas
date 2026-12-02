@@ -1,0 +1,33 @@
+id: snowflake
+name: Snowflake SQL
+aka: [Snowflake]
+vendor: Snowflake
+status: current
+phase: 2
+description: Snowflake cloud data warehouse SQL, including stages, semi-structured VARIANT access and Snowflake Scripting blocks.
+docs:
+  - https://docs.snowflake.com/en/sql-reference/intro-summary-sql
+  - https://docs.snowflake.com/en/sql-reference/identifiers-syntax
+  - https://docs.snowflake.com/en/developer-guide/snowflake-scripting/blocks
+default_namespace: snowflake://{account}
+parser_dialects: {sqlfluff: snowflake, sqllineage: snowflake, flowscope: snowflake, sqlglot: snowflake, sqlparse: null}
+lexical:
+  identifier_quotes: ['""']
+  string_quotes: ["''", '$$']
+  string_escapes: ["''", '\']
+  string_prefixes: []
+  comments: ['--', '//', '/* */']
+  variables: ['$']
+  parameters: [':name', '?']
+  temp_table_prefixes: []
+  terminator: {char: ';', required: true}
+  batch_separator: null
+  block_delimiters: ['BEGIN/END', 'IF/END IF', 'WHILE/END WHILE', 'LOOP/END LOOP', 'REPEAT/END REPEAT', 'FOR/END FOR', 'CASE/END CASE', '$$/$$']
+  identifier_case: upper
+  extra_keywords: [QUALIFY, FLATTEN, LATERAL, VARIANT, STAGE, COPY, RESULTSET, IMMEDIATE, ILIKE, CLONE, UNDROP, TRANSIENT, PUT, GET, REMOVE, PIVOT, UNPIVOT]
+notes:
+  - Unquoted identifiers are stored and resolved in upper case; double-quoted identifiers keep their case, so "x" and X differ.
+  - The $$ delimiter wraps stored procedure and UDF bodies and EXECUTE IMMEDIATE text so that inner semicolons are not read as terminators.
+  - Session variables use a $ prefix (SET v = 1; then $v) and are a common source of unresolved names in lineage.
+  - Staged-file queries address columns positionally as $1, $2 inside COPY INTO and SELECT from @stage.
+  - Single-quoted string escapes and the exact parameter forms accepted by each client were not fully verified against the docs; treat the parameters list as a hint.

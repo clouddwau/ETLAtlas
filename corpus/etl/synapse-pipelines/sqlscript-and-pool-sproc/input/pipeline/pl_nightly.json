@@ -1,0 +1,13 @@
+{
+  "name": "pl_nightly",
+  "properties": {
+    "activities": [
+      {
+        "name": "MarkLoaded",
+        "type": "SqlPoolStoredProcedure",
+        "sqlPool": {"referenceName": "sqlpool01", "type": "SqlPoolReference"},
+        "typeProperties": {"storedProcedureName": "[etl].[usp_mark_loaded]"}
+      }
+    ]
+  }
+}

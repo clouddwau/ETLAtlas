@@ -1,0 +1,25 @@
+id: fabric-warehouse
+name: Microsoft Fabric Warehouse and SQL analytics endpoint
+aka: [Fabric Data Warehouse, Fabric Warehouse, SQL analytics endpoint]
+vendor: Microsoft
+extends: tsql
+status: current
+phase: 1
+description: T-SQL warehouse in Microsoft Fabric on OneLake Delta tables. The Warehouse item is read-write; the SQL analytics endpoint over a Lakehouse is read-only for tables and is queried with the same dialect.
+docs:
+  - https://learn.microsoft.com/fabric/data-warehouse/tsql-surface-area
+  - https://learn.microsoft.com/fabric/data-warehouse/data-warehousing
+default_namespace: mssql://{workspace}.datawarehouse.fabric.microsoft.com:1433
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: fabric, sqlparse: null}
+lexical:
+  extra_keywords: [QUALIFY, MEDIAN, QUANTILE, APPROX_MEDIAN, APPROX_QUANTILE, IDENTITY]
+notes:
+  - Supports tables, views, procedures, functions, permissions and roles. Identity columns and TRUNCATE TABLE are supported.
+  - MERGE is generally available. Nested CTEs are preview. Session #temp tables are supported.
+  - Supports FROM-first syntax (FROM t SELECT ...), GROUP BY ALL, ORDER BY ALL and QUALIFY; these need parser support that tsql-only parsers lack.
+  - "Not supported: BULK LOAD (bcp is preview), CREATE USER, FOR XML, FOR JSON inside subqueries, materialized views, PREDICT, recursive queries, synonyms, triggers, SET ROWCOUNT, SET TRANSACTION ISOLATION LEVEL, sp_showspaceused, system and user table queries."
+  - "ALTER TABLE is limited: nullable ADD, DROP COLUMN, constraints only with NOT ENFORCED; ALTER COLUMN is preview."
+  - "SQL analytics endpoint: no CREATE/ALTER/DROP TABLE, no INSERT/UPDATE/DELETE. Views, functions and procedures can still be created over Delta tables."
+  - Schema and table names cannot contain / or \.
+  - Regex scalar functions are preview; regex table-valued functions are not available. Vector type is not supported.
+  - "Unverified: whether OPENROWSET(BULK) and CTAS options are supported here; not confirmed against the surface-area page."

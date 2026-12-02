@@ -1,0 +1,9 @@
+id: sql/snowflake/select-list-scalar-aliases
+title: "Select list with CURRENT_DATE AS, a string with a bare alias, and date-part names as aliases"
+dialect: snowflake
+features: [keyword-identifiers, column-alias, insert-select]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/reserved-keywords"}
+notes: >-
+  year, month and day are not reserved, so they can be aliases with or without AS. Every select item is its own column; the constants have no source column.

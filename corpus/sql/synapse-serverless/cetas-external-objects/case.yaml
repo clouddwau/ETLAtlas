@@ -1,0 +1,7 @@
+id: sql/synapse-serverless/cetas-external-objects
+title: "External data source and file format, then CETAS aggregate to the lake"
+dialect: synapse-serverless
+features: [external-data-source, cetas, aggregate, batch-separator]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

@@ -1,0 +1,6 @@
+checks:
+  - {at: "11:3", text: "END", class: keyword}
+  - {at: "11:8", text: "IF", class: keyword}
+  - {at: "14:3", text: "END", class: keyword}
+  - {at: "15:3", text: "IF", class: keyword}
+  - {at: "17:1", text: "CALL", class: keyword}

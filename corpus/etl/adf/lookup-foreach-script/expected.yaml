@@ -1,0 +1,17 @@
+datasets: {ctl: etl.control, src: dbo.orders, stg: stg.orders}
+processes:
+  - {id: lookup, kind: activity, type: Lookup, name: pl_refresh_tables.GetTables, reads: [ctl]}
+  - {id: foreach, kind: activity, type: ForEach, name: pl_refresh_tables.EachTable}
+  - id: script
+    kind: activity
+    type: Script
+    name: pl_refresh_tables.EachTable.RefreshStage
+    parent: foreach
+    reads: [src]
+    writes: [stg]
+    columns:
+      - {to: stg.order_id, from: [src.order_id], transform: direct/identity}
+      - {to: stg.customer_id, from: [src.customer_id], transform: direct/identity}
+      - {to: stg.order_date, from: [src.order_date], transform: direct/identity}
+      - {to: stg.amount, from: [src.amount], transform: direct/identity}
+      - {to: stg.status, from: [src.status], transform: direct/identity}

@@ -1,0 +1,7 @@
+id: sql/teradata/volatile-table-short-keywords
+title: "VOLATILE table built with SEL and QUALIFY, then INS from it"
+dialect: teradata
+features: [teradata-volatile-table, teradata-short-keywords, qualify, create-table-as-select, temp-table]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

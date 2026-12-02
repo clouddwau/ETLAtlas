@@ -1,0 +1,11 @@
+features:
+  - {id: matillion-orchestration-sql-script, title: Orchestration SQL script component, kind: etl, lineage_impact: control-flow, tools: [matillion], docs: ["https://docs.matillion.com/data-productivity-cloud/designer/docs/git-overview"]}
+  - {id: matillion-orchestration-run-transformation, title: Orchestration calling a transformation pipeline, kind: etl, lineage_impact: control-flow, tools: [matillion]}
+  - {id: matillion-stored-procedure-call, title: Stored procedure call component, kind: etl, lineage_impact: control-flow, tools: [matillion]}
+  - {id: matillion-table-input-component, title: Table input component reading a table, kind: etl, lineage_impact: source, tools: [matillion]}
+  - {id: matillion-table-input-sql-override, title: Table input with custom SQL override, kind: etl, lineage_impact: source, tools: [matillion]}
+  - {id: matillion-table-output-component, title: Table output component writing a table, kind: etl, lineage_impact: target, tools: [matillion]}
+  - {id: matillion-output-column-mapping, title: Column mapping on table output, kind: etl, lineage_impact: column-mapping, tools: [matillion]}
+  - {id: matillion-aggregate-expressions, title: Aggregate component expressions, kind: etl, lineage_impact: column-mapping, tools: [matillion]}
+  - {id: matillion-environment-variables, title: Environment variables resolving table and schema names, kind: etl, lineage_impact: dynamic, tools: [matillion]}
+  - {id: matillion-branch-per-pipeline, title: Pipelines assigned to Git branches, kind: etl, lineage_impact: none, tools: [matillion]}

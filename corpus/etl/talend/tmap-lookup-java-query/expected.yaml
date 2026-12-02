@@ -1,0 +1,12 @@
+datasets: {c: sales.customers, r: regions, t: dim_customer, tmp: staging.customers_tmp}
+processes:
+  - {id: truncate, kind: activity, type: tDBRow, name: Load_Customers.tDBRow_1, writes: [tmp]}
+  - id: job
+    kind: job
+    name: Load_Customers
+    reads: [c, r]
+    writes: [t]
+    columns:
+      - {to: t.customer_key, from: [c.id], transform: direct/identity}
+      - {to: t.full_name, from: [c.name], transform: direct/transformation}
+      - {to: t.region_label, from: [r.region_label], transform: direct/identity}

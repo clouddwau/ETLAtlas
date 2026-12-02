@@ -1,0 +1,29 @@
+fragments:
+  - id: truncate
+    file: input/LoadFactSales.dtsx
+    locator: "//dts:Executable[@dts:ObjectName='Truncate fact']//sqltask:SqlTaskData/@sqltask:SqlStatementSource"
+    locator_ref: execute-sql-statement
+    role: script
+    dialect: tsql
+    sql: fragments/truncate.sql
+    split: {statements: [{lines: "1", type: truncate_table}]}
+    process: truncate
+  - id: source
+    file: input/LoadFactSales.dtsx
+    locator: "//component[@name='Orders source']/properties/property[@name='SqlCommand']"
+    locator_ref: oledb-source-sqlcommand
+    role: source_query
+    dialect: tsql
+    sql: fragments/source.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: dataflow
+  - id: lookup
+    file: input/LoadFactSales.dtsx
+    locator: "//component[@name='Customer key']/properties/property[@name='SqlCommand']"
+    locator_ref: lookup-sql-command
+    role: lookup_query
+    dialect: tsql
+    sql: fragments/lookup.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: dataflow
+  - {id: destination, file: input/LoadFactSales.dtsx, locator: "//component[@name='Fact destination']/properties/property[@name='OpenRowset']", locator_ref: oledb-destination-table, role: table_ref, process: dataflow}

@@ -1,0 +1,11 @@
+{
+  "name": "build_fact_sales",
+  "properties": {
+    "content": {
+      "query": "CREATE TABLE dw.fact_sales\nWITH (DISTRIBUTION = HASH(customer_key))\nAS\nSELECT o.order_id, d.customer_key, o.order_date, o.amount\nFROM stg.orders AS o\nJOIN dw.dim_customer AS d ON d.customer_id = o.customer_id",
+      "metadata": {"language": "sql"},
+      "currentConnection": {"databaseName": "sqlpool01", "poolName": "sqlpool01"}
+    },
+    "type": "SqlQuery"
+  }
+}

@@ -1,0 +1,8 @@
+id: sql/teradata-bteq/dot-commands-export
+title: "BTEQ script: dot-commands between SQL requests, error checks and .EXPORT to a file"
+dialect: teradata-bteq
+features: [bteq-dot-commands, teradata-short-keywords, multi-statement-script]
+tier: hard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}
+notes: "Logon details are kept in an external file run with .RUN. The .EXPORT makes the next SELECT write to a file."

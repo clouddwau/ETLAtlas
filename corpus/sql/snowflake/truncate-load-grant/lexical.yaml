@@ -1,0 +1,4 @@
+checks:
+  - {at: "1:1", text: "TRUNCATE", class: keyword}
+  - {at: "5:1", text: "GRANT", class: keyword}
+  - {at: "6:1", text: "REVOKE", class: keyword}

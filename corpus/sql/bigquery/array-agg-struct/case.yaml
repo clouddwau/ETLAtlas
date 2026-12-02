@@ -1,0 +1,9 @@
+id: sql/bigquery/array-agg-struct
+title: "ARRAY_AGG of a STRUCT with ORDER BY and LIMIT, ANY_VALUE and SAFE_CAST"
+dialect: bigquery
+features: [bigquery-array-struct, create-or-replace, create-table-as-select, join, aggregate, column-alias]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions"}
+notes: >-
+  ARRAY_AGG, ANY_VALUE and SAFE_CAST are function calls, not keywords. recent_orders is built from three stg.orders columns.

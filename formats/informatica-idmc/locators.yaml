@@ -1,0 +1,44 @@
+tool: informatica-idmc
+syntax: json
+locators:
+  - id: source-sql-query
+    description: SQL override on a Source transformation
+    select: "$.transformations[?(@.type == 'Source')].properties.sqlQuery"
+    role: source_query
+    dialect_from: connection type of the referenced connection
+  - id: source-table
+    select: "$.transformations[?(@.type == 'Source')].properties.tableName"
+    role: table_ref
+  - id: source-connection
+    select: "$.transformations[?(@.type == 'Source')].properties.connection"
+    role: dataset_ref
+    notes: Connection name, resolve through the connection object
+  - id: lookup-sql
+    select: "$.transformations[?(@.type == 'Lookup')].properties.lookupSql"
+    role: lookup_query
+  - id: expression-fields
+    select: "$.transformations[?(@.type == 'Expression')].properties.fields[*].expression"
+    role: expression
+  - id: aggregator-fields
+    select: "$.transformations[?(@.type == 'Aggregator')].properties.fields[*].expression"
+    role: expression
+  - id: target-table
+    select: "$.transformations[?(@.type == 'Target')].properties.tableName"
+    role: table_ref
+  - id: target-pre-sql
+    select: "$.transformations[?(@.type == 'Target')].properties.preSQL"
+    role: pre_script
+  - id: target-post-sql
+    select: "$.transformations[?(@.type == 'Target')].properties.postSQL"
+    role: post_script
+  - id: stored-procedure-call
+    select: "$.transformations[?(@.type == 'StoredProcedure')].properties.procedureName"
+    role: stored_procedure_call
+  - id: field-links
+    description: Port-to-port links used for column lineage
+    select: "$.links[*]"
+    role: column_mapping
+  - id: parameter-default
+    select: "$.parameters[*].defaultValue"
+    role: other
+    notes: Default value of a mapping parameter; may be a SQL fragment

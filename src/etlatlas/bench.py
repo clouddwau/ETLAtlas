@@ -1,0 +1,169 @@
+"""Run parsers over the corpus and score them layer by layer."""
+from __future__ import annotations
+
+import importlib
+import json
+from collections import defaultdict
+from pathlib import Path
+
+from .core import dialects, root, span_text
+from .score import Counts, score_columns, score_split, score_tables
+
+RUNNERS = {  # name -> (adapter module, kwargs, layers)
+    "sqlparse": ("sqlparse", {}, {"L1", "L2"}),
+    "sqlparse-profile": ("sqlparse", {"profile": True}, {"L1", "L2"}),
+    "sqlparser": ("sqlparser", {}, {"L1", "L2"}),
+    "sqllineage": ("sqllineage", {}, {"L3", "L4"}),
+    "flowscope": ("flowscope", {}, {"L1", "L3", "L4"}),
+    "sqlglot": ("sqlglot", {}, {"L1", "L2", "L3", "L4"}),
+}
+
+
+def units(c) -> list[dict]:
+    if c.kind == "sql":
+        lin = c.load("lineage") if c.level != "none" else None
+        return [{"key": c.id, "case": c, "sql": c.sql(), "dialect_id": c.dialect, "dialect": dialects().get(c.dialect),
+                 "catalog": c.load("catalog"), "statements": c.statements(), "lineage": lin, "level": c.level,
+                 "lexical": (c.load("lexical") or {}).get("checks", [])}]
+    out = []
+    for f in c.fragments():
+        if f.get("text") and f.get("split") and f.get("dialect"):
+            out.append({"key": f"{c.id}#{f['id']}", "case": c, "sql": f["text"], "dialect_id": f["dialect"],
+                        "dialect": dialects().get(f["dialect"]), "catalog": None, "lineage": None, "level": "none",
+                        "lexical": [], "statements": [{**s, "text": span_text(f["text"], s)} for s in f["split"]["statements"]]})
+    return out
+
+
+def _offset(text: str, at: str) -> int:
+    ln, col = map(int, at.split(":"))
+    lines = text.split("\n")
+    return sum(len(x) + 1 for x in lines[:ln - 1]) + col - 1
+
+
+class Agg:
+    def __init__(self):
+        self.n = self.ok = self.type_ok = self.type_n = self.lex_ok = self.lex_n = 0
+        self.split, self.tables, self.columns = Counts(), Counts(), Counts()
+
+    def add(self, s: dict):
+        self.n += 1
+        self.ok += s["ok"]
+        for k in ("split", "tables", "columns"):
+            if k in s:
+                getattr(self, k).add(Counts(**{x: s[k][x] for x in ("tp", "fp", "fn")}))
+        if "types" in s:
+            self.type_ok, self.type_n = self.type_ok + s["types"][0], self.type_n + s["types"][1]
+        if "lexical" in s:
+            self.lex_ok, self.lex_n = self.lex_ok + s["lexical"][0], self.lex_n + s["lexical"][1]
+
+    def as_dict(self) -> dict:
+        d = {"units": self.n, "parse_ok": self.ok}
+        for k in ("split", "tables", "columns"):
+            c = getattr(self, k)
+            if c.tp + c.fp + c.fn:
+                d[k] = c.as_dict()
+        if self.type_n:
+            d["type_accuracy"] = round(self.type_ok / self.type_n, 3)
+        if self.lex_n:
+            d["lexical_accuracy"] = round(self.lex_ok / self.lex_n, 3)
+        return d
+
+
+def score_unit(u: dict, r: dict, tool: str, layers: set[str]) -> dict:
+    s: dict = {"ok": bool(r["ok"])}
+    if r.get("error"):
+        s["error"] = r["error"]
+    if "L1" in layers and u["statements"] and r["statements"] is not None:
+        sep = (u["dialect"] or {}).get("lexical", {}).get("batch_separator")
+        c, ok, total = score_split(u["statements"], r["statements"], tool, sep)
+        s["split"], s["types"] = c.as_dict(), [ok, total]
+    if "L2" in layers and u["lexical"] and r["tokens"]:
+        hits = sum(chk["class"] in r["tokens"](_offset(u["sql"], chk["at"]), chk["text"]) for chk in u["lexical"])
+        s["lexical"] = [hits, len(u["lexical"])]
+    if "L3" in layers and u["lineage"] and r["tables"] is not None:
+        s["tables"] = score_tables(u["lineage"], r["tables"]).as_dict()
+    if "L4" in layers and u["lineage"] and u["level"] == "column" and r["columns"] is not None:
+        s["columns"] = score_columns(u["lineage"], r["columns"]).as_dict()
+    return s
+
+
+def execute(name: str, us: list[dict]):
+    """Run one runner over units; returns (adapter module, {key: result}, keys skipped for want of a dialect)."""
+    modname, kw, _ = RUNNERS[name]
+    mod = importlib.import_module(f".adapters.{modname}", __package__)
+    skipped = []
+    if getattr(mod, "DIALECT_AWARE", False):  # no parser dialect for this tool: not a parse failure
+        skipped = [u["key"] for u in us if not (u["dialect"] or {}).get("parser_dialects", {}).get(mod.NAME)]
+        us = [u for u in us if u["key"] not in skipped]
+    if hasattr(mod, "run_many"):
+        res = mod.run_many(us, **kw)
+    else:
+        res = {u["key"]: mod.run_sql(u["sql"], u["dialect"], u["catalog"], **kw) for u in us}
+    return mod, res, skipped
+
+
+def run_runner(name: str, cases) -> dict:
+    layers = RUNNERS[name][2]
+    us = [u for c in cases for u in units(c)]
+    mod, res, skipped = execute(name, us)
+    us = [u for u in us if u["key"] not in skipped]
+    total, by_dialect, per = Agg(), defaultdict(Agg), {}
+    for u in us:
+        tool = "canonical" if getattr(mod, "CANONICAL_TYPES", False) else getattr(mod, "TYPE_TOOL", mod.NAME)
+        s = score_unit(u, res[u["key"]], tool, layers)
+        per[u["key"]] = s
+        total.add(s)
+        by_dialect[u["dialect_id"]].add(s)
+    return {"runner": name, "version": mod.version(), "layers": sorted(layers), "totals": {**total.as_dict(), "skipped": len(skipped)}, "skipped": skipped,
+            "by_dialect": {k: v.as_dict() for k, v in sorted(by_dialect.items())}, "units": per}
+
+
+def _f(d: dict, k: str) -> str:
+    return f"{d[k]['f1']:.2f} ({d[k]['precision']:.2f}/{d[k]['recall']:.2f})" if k in d else "–"
+
+
+def scoreboard(results: list[dict]) -> str:
+    out = ["# Scoreboard", "", "Generated by `etlatlas bench`; do not edit. F1 (precision/recall). "
+           "L1 = statement split, L2 = token checks, L3 = tables, L4 = columns. ETL cases contribute their SQL "
+           "fragments at L1 only.", "",
+           "| Runner | Version | Units | Parsed | L1 split | L1 type acc. | L2 tokens | L3 tables | L4 columns |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for r in results:
+        t = r["totals"]
+        out.append(f"| {r['runner']} | {r['version']} | {t['units']} | {t['parse_ok']} | {_f(t, 'split')} | "
+                   f"{t.get('type_accuracy', '–')} | {t.get('lexical_accuracy', '–')} | {_f(t, 'tables')} | {_f(t, 'columns')} |")
+    skip = [f"{r['runner']} {r['totals']['skipped']}" for r in results if r["totals"].get("skipped")]
+    if skip:
+        out += ["", "Units skipped because the tool has no parser for the dialect: " + ", ".join(skip) + "."]
+    ds = sorted({d for r in results for d in r["by_dialect"]})
+    out += ["", "## By dialect", "", "Main metric per runner: split F1 for sqlparse, column F1 (else table F1) for lineage tools.", "",
+            "| Dialect | " + " | ".join(r["runner"] for r in results) + " |", "|---|" + "---|" * len(results)]
+    for d in ds:
+        cells = []
+        for r in results:
+            x = r["by_dialect"].get(d)
+            key = "split" if r["runner"].startswith("sqlparse") else ("columns" if x and "columns" in x else "tables")
+            cells.append(f"{x[key]['f1']:.2f}" if x and key in x else "–")
+        out.append(f"| `{d}` | " + " | ".join(cells) + " |")
+    fails = [(r["runner"], k, u["error"]) for r in results for k, u in r["units"].items() if u.get("error")]
+    if fails:
+        out += ["", "## Parse failures", "", "| Runner | Case | Error |", "|---|---|---|"]
+        out += [f"| {a} | `{b}` | {c.replace('|', '/').replace(chr(10), ' ')[:120]} |" for a, b, c in fails]
+    return "\n".join(out) + "\n"
+
+
+def run(names, cases, out: Path, write_docs: bool = True) -> int:
+    out.mkdir(parents=True, exist_ok=True)
+    results = []
+    for name in names or list(RUNNERS):
+        try:
+            r = run_runner(name, cases)
+        except (ImportError, FileNotFoundError) as e:
+            print(f"skip {name}: {e}")
+            continue
+        (out / f"{name}.json").write_text(json.dumps(r, indent=1) + "\n", encoding="utf-8")
+        results.append(r)
+        print(name, r["version"], json.dumps(r["totals"]))
+    if write_docs and results:
+        (root() / "docs" / "scoreboard.md").write_text(scoreboard(results), encoding="utf-8")
+    return 0

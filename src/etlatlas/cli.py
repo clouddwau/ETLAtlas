@@ -1,0 +1,156 @@
+"""etlatlas command line."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .core import cases, load_case, root
+
+
+def _filters(p):
+    for f in ("kind", "dialect", "tool", "feature", "tier"):
+        p.add_argument(f"--{f}")
+    p.add_argument("ids", nargs="*", help="case ids or id prefixes")
+
+
+def _cases(a):
+    return cases(kind=a.kind, dialect=a.dialect, tool=a.tool, feature=a.feature, tier=a.tier, ids=a.ids or None)
+
+
+def cmd_validate(a):
+    from .validate import validate_all
+    rep = validate_all()
+    for w in rep.warnings if a.warnings else []:
+        print("warning:", w)
+    for e in rep.errors:
+        print("error:", e)
+    print(f"{len(rep.errors)} error(s), {len(rep.warnings)} warning(s), {len(cases())} case(s)")
+    return 1 if rep.errors else 0
+
+
+def cmd_list(a):
+    for c in _cases(a):
+        print(f"{c.id}\t{c.tier}\t{','.join(c.features)}")
+    return 0
+
+
+def cmd_export(a):
+    from .export import export, profiles
+    if a.target == "profiles":
+        print(f"wrote {profiles(Path(a.out))}")
+        return 0
+    n = export(_cases(a), a.target, Path(a.out))
+    print(f"exported {n} case(s) to {a.out}")
+    return 0
+
+
+def cmd_extract(a):
+    from .extract import extract_case, scan
+    if a.case:
+        data = [{k: v for k, v in f.items() if k in ("id", "role", "dialect", "resolved", "error")}
+                for f in extract_case(load_case(root() / "corpus" / a.case))]
+    else:
+        data = scan(a.tool, Path(a.path))
+    print(json.dumps(data, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_coverage(a):
+    from .coverage import write
+    print("wrote", write())
+    return 0
+
+
+def cmd_survey(a):
+    from .core import dialects
+    from .survey import gaps, markdown, survey
+    if a.dialect not in dialects():
+        print(f"unknown dialect {a.dialect}; one of: {', '.join(sorted(dialects()))}", file=sys.stderr)
+        return 2
+    r = survey(Path(a.path), a.dialect, a.runner, a.show_sql, a.glob)
+    text = json.dumps(r, indent=2) + "\n" if a.format == "json" else markdown(r)
+    if a.out:
+        Path(a.out).write_text(text, encoding="utf-8")
+        print(f"wrote {a.out}: {r['files']} file(s), {gaps(r)} gap(s)")
+    else:
+        sys.stdout.write(text)
+    return 1 if a.strict and gaps(r) else 0
+
+
+def cmd_bench(a):
+    from .bench import run
+    return run(a.runner or None, _cases(a), Path(a.out), write_docs=not a.ids and not a.dialect)
+
+
+def cmd_draft(a):
+    """Draft split.yaml from sqlparse output for a human to correct."""
+    import sqlparse
+    c = load_case(root() / "corpus" / a.case)
+    target = c.dir / "split.yaml"
+    if target.exists() and not a.force:
+        print("split.yaml exists (use --force)")
+        return 1
+    text, pos, out = c.sql(), 0, ["# DRAFT from sqlparse: check every span and type, then delete this line", "statements:"]
+    rev = {"SELECT": "select", "INSERT": "insert", "UPDATE": "update", "DELETE": "delete", "MERGE": "merge",
+           "CREATE": "create_table", "ALTER": "alter_table", "DROP": "drop_table", "TRUNCATE": "truncate_table"}
+    for s in sqlparse.split(text):
+        st = s.strip()
+        if not st:
+            continue
+        i = text.index(st, pos)
+        a1, a2 = text.count("\n", 0, i) + 1, text.count("\n", 0, i + len(st)) + 1
+        pos = i + len(st)
+        out.append(f"  - {{lines: \"{a1}-{a2}\", type: {rev.get(sqlparse.parse(st)[0].get_type(), 'execute')}}}")
+    target.write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("wrote", target)
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="etlatlas")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("validate", help="validate registry, formats and corpus")
+    p.add_argument("--warnings", action="store_true")
+    p.set_defaults(fn=cmd_validate)
+    p = sub.add_parser("list", help="list cases")
+    _filters(p)
+    p.set_defaults(fn=cmd_list)
+    p = sub.add_parser("export", help="export cases for a consumer")
+    p.add_argument("--target", required=True, choices=["sqlparse", "sqllineage", "flowscope", "openlineage", "bundle", "profiles"])
+    p.add_argument("--out", default="out")
+    _filters(p)
+    p.set_defaults(fn=cmd_export)
+    p = sub.add_parser("extract", help="extract embedded SQL from an ETL case or any artifact")
+    p.add_argument("--case")
+    p.add_argument("--tool")
+    p.add_argument("path", nargs="?")
+    p.set_defaults(fn=cmd_extract)
+    p = sub.add_parser("coverage", help="write docs/coverage.md")
+    p.set_defaults(fn=cmd_coverage)
+    p = sub.add_parser("bench", help="score parsers against the corpus")
+    p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, flowscope, sqlglot")
+    p.add_argument("--out", default=str(root() / "bench" / "results"))
+    _filters(p)
+    p.set_defaults(fn=cmd_bench)
+    p = sub.add_parser("survey", help="report what ETLAtlas and the parsers understand in a folder of SQL files")
+    p.add_argument("path")
+    p.add_argument("--dialect", required=True)
+    p.add_argument("--runner", action="append", help="default: sqlparse, sqlglot, sqllineage, flowscope")
+    p.add_argument("--glob", default="*.sql", help="file pattern under PATH (default *.sql)")
+    p.add_argument("--format", choices=["md", "json"], default="md")
+    p.add_argument("--out", help="write the report here instead of stdout")
+    p.add_argument("--show-sql", action="store_true", help="include SQL snippets, table names and parser messages")
+    p.add_argument("--strict", action="store_true", help="exit 1 if anything is not understood")
+    p.set_defaults(fn=cmd_survey)
+    p = sub.add_parser("draft", help="draft split.yaml from sqlparse output")
+    p.add_argument("--case", required=True)
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(fn=cmd_draft)
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,7 @@
+id: sql/oracle/plsql-block-slash
+title: "Anonymous PL/SQL block with EXECUTE IMMEDIATE, ended by a slash line"
+dialect: oracle
+features: [oracle-plsql-block, oracle-slash-terminator, oracle-execute-immediate, procedural-block, aggregate]
+tier: hard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

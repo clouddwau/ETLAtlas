@@ -1,0 +1,7 @@
+id: sql/tsql/delete-output-into
+title: "DELETE ... OUTPUT DELETED columns INTO an archive table"
+dialect: tsql
+features: [output-clause]
+tier: hard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

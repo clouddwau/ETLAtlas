@@ -1,0 +1,11 @@
+fragments:
+  - id: script
+    file: input/sqlscript/build_fact_sales.json
+    locator: /properties/content/query
+    locator_ref: sqlscript-query
+    role: script
+    dialect: synapse-dedicated
+    sql: fragments/script.sql
+    split: {statements: [{lines: "1-6", type: create_table_as_select}]}
+    process: script
+  - {id: sproc, file: input/pipeline/pl_nightly.json, locator: /properties/activities/0/typeProperties/storedProcedureName, locator_ref: sql-pool-stored-procedure-name, role: stored_procedure_call, process: sproc}

@@ -1,0 +1,8 @@
+id: sql/tsql/merge-scd1
+title: MERGE upsert into a dimension (type 1 changes)
+dialect: tsql
+features: [merge, subquery]
+scenario: dimension-upsert
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

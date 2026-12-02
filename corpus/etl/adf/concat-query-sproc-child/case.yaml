@@ -1,0 +1,10 @@
+id: etl/adf/concat-query-sproc-child
+title: "Query built with concat(), stored procedure with parameters, ExecutePipeline child"
+tool: adf
+features: [copy-sql-reader-query, stored-procedure-activity, execute-pipeline, dynamic-content-expressions, linked-service-parameters]
+tier: hard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
+provenance: {origin: authored, author: Claude, reviewed: false}

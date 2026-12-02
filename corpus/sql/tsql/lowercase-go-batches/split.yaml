@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1", type: create_table, batch: 1}
+  - {lines: "3-6", type: insert, batch: 2}
+  - {lines: "8-11", type: update, batch: 3}

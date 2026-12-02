@@ -1,0 +1,53 @@
+tool: ssis
+syntax: xml
+namespaces:
+  dts: www.microsoft.com/SqlServer/Dts
+  sqltask: www.microsoft.com/sqlserver/dts/tasks/sqltask
+locators:
+  - id: execute-sql-statement
+    description: SQL text of an Execute SQL Task (SqlStatementSource attribute).
+    select: "//dts:Executable[@dts:ExecutableType='Microsoft.ExecuteSQLTask']//sqltask:SqlTaskData/@sqltask:SqlStatementSource"
+    role: script
+    dialect_from: Connection manager provider of SQLTask:Connection (MSOLEDBSQL or SQLNCLI means tsql).
+  - id: execute-sql-property-expression
+    description: Property expression that rewrites the Execute SQL statement at run time.
+    select: "//dts:PropertyExpression[@dts:Name='SqlStatementSource']"
+    role: expression
+    notes: Expression text is SSIS expression language that builds SQL from variables; resolve variables before parsing.
+  - id: oledb-source-sqlcommand
+    description: SQL command of an OLE DB Source component.
+    select: "//component[@componentClassID='Microsoft.OLEDBSource']/properties/property[@name='SqlCommand']"
+    role: source_query
+    dialect_from: Connection manager provider referenced from the component connections element.
+  - id: oledb-source-table
+    description: Table or view read by an OLE DB Source in table mode.
+    select: "//component[@componentClassID='Microsoft.OLEDBSource']/properties/property[@name='OpenRowset']"
+    role: table_ref
+  - id: lookup-sql-command
+    description: SQL command of a Lookup transformation reference query.
+    select: "//component[@componentClassID='Microsoft.Lookup']/properties/property[@name='SqlCommand']"
+    role: lookup_query
+    dialect_from: Connection manager provider referenced from the component connections element.
+  - id: oledb-destination-table
+    description: Table written by an OLE DB Destination (OpenRowset).
+    select: "//component[@componentClassID='Microsoft.OLEDBDestination']/properties/property[@name='OpenRowset']"
+    role: table_ref
+  - id: destination-column-mapping
+    description: Destination columns that receive input columns through externalMetadataColumn names.
+    select: "//component[@componentClassID='Microsoft.OLEDBDestination']//externalMetadataColumn/@name"
+    role: column_mapping
+    notes: Mapping from upstream lineage IDs to these names is held in inputColumn/externalMetadataColumnId; resolve by refId.
+  - id: derived-column-expression
+    description: Expression that computes an output column in a Derived Column transformation.
+    select: "//component[@componentClassID='Microsoft.DerivedColumn']//outputColumn/properties/property[@name='Expression']"
+    role: expression
+  - id: package-variable-value
+    description: Value of a package variable; may hold a table name or SQL fragment used by SQL text.
+    select: "//dts:Variable/dts:VariableValue"
+    role: other
+    notes: Values are only meaningful together with expressions or Execute SQL text that reference User::Name.
+  - id: connection-string
+    description: Connection string of an OLE DB connection manager.
+    select: "//dts:ConnectionManager/dts:ObjectData/dts:ConnectionManager/@dts:ConnectionString"
+    role: other
+    notes: Used only to determine the server and database; secrets must not be stored in the file. Treat as sensitive.

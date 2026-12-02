@@ -1,0 +1,15 @@
+{
+  "name": "DsAzureSqlTable",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": {"referenceName": "LsAzureSqlDatabase", "type": "LinkedServiceReference"},
+    "parameters": {
+      "schemaName": {"type": "String"},
+      "tableName": {"type": "String"}
+    },
+    "typeProperties": {
+      "schema": {"value": "@dataset().schemaName", "type": "Expression"},
+      "table": {"value": "@dataset().tableName", "type": "Expression"}
+    }
+  }
+}

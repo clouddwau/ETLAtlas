@@ -1,0 +1,7 @@
+id: sql/bigquery/unnest-wildcard-tables
+title: "UNNEST an ARRAY<STRUCT> over wildcard date-sharded tables"
+dialect: bigquery
+features: [bigquery-unnest, bigquery-wildcard-tables, insert-select]
+tier: hard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

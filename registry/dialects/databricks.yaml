@@ -1,0 +1,34 @@
+id: databricks
+name: Databricks SQL (Spark SQL on Delta Lake)
+aka: [Databricks, Spark SQL, sparksql, Delta SQL]
+vendor: Databricks
+status: current
+phase: 2
+description: Databricks SQL and Spark SQL as used on Delta Lake tables, Unity Catalog three-level names and Delta-specific statements.
+docs:
+  - https://docs.databricks.com/aws/en/sql/language-manual/
+  - https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-identifiers
+  - https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-literals
+  - https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into
+default_namespace: databricks://{workspace}
+parser_dialects: {sqlfluff: databricks, sqllineage: databricks, flowscope: databricks, sqlglot: databricks, sqlparse: null}
+lexical:
+  identifier_quotes: ['``']
+  string_quotes: ["''", '""']
+  string_escapes: ['\']
+  string_prefixes: [R, X, U&]
+  comments: ['--', '/* */']
+  variables: []
+  parameters: [':name', '?']
+  temp_table_prefixes: []
+  terminator: {char: ';', required: true}
+  batch_separator: null
+  block_delimiters: ['BEGIN/END', 'IF/END IF', 'WHILE/END WHILE', 'LOOP/END LOOP', 'REPEAT/END REPEAT', 'FOR/END FOR', 'CASE/END CASE']
+  identifier_case: insensitive
+  extra_keywords: [MERGE, OPTIMIZE, ZORDER, VACUUM, VERSION, OVERWRITE, RESTORE, SHALLOW, CLONE, LATERAL, EXPLODE, QUALIFY, PIVOT, UNPIVOT, STREAMING, GENERATED, DECLARE, VARIABLE, TBLPROPERTIES]
+notes:
+  - Delimited identifiers use backticks; a backtick inside one is doubled.
+  - Unity Catalog names are catalog.schema.table; two-part and one-part names resolve against session defaults (USE CATALOG, USE SCHEMA), so lineage needs that context.
+  - Delta time travel is written as VERSION AS OF or TIMESTAMP AS OF after a table reference; the table is still the source.
+  - SQL scripting and session variables (DECLARE VARIABLE) were not verified in detail; the block_delimiters entry is unverified.
+  - Whether double quotes are accepted as string delimiters in every context was not verified against the docs.

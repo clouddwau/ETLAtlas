@@ -1,0 +1,7 @@
+statements:
+  - {lines: "1-7", type: create_table}
+  - {lines: "8-9", type: insert}
+  - {lines: "10", type: create_table_clone}
+  - {lines: "11", type: create_table_clone}
+  - {lines: "12", type: optimize}
+  - {lines: "13", type: repair_table}

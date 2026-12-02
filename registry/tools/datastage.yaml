@@ -1,0 +1,56 @@
+id: datastage
+name: IBM InfoSphere DataStage
+aka: [DataStage, IBM DataStage, IBM DataStage NextGen, IBM Cloud Pak for Data DataStage]
+vendor: IBM
+status: current
+phase: 3
+description: Enterprise ETL designer. Jobs are graphs of stages joined by links. Connector stages carry SQL, and Transformer stages carry column derivations. Exported as text (.dsx) or XML (.isx) on classic InfoSphere; NextGen on Cloud Pak for Data exports flows as ZIP archives.
+docs:
+  - https://www.ibm.com/docs/en/DSXDOC/dstage/dsnav/topics/download-import-flows.html
+  - https://www.ibm.com/docs/SSQNUZ_5.4.x/dstage/dsnav/topics/migration.html
+artifact:
+  syntax: mixed
+  extensions: [.dsx, .isx, .zip]
+  layout: "Classic: one .dsx text file (or .isx XML) per export, containing a HEADER block then DSJOB and DSRECORD blocks, one per job, sequence, container or table definition. NextGen: a ZIP of the project flows and their dependencies."
+  export: "Classic: DataStage Designer export, or istool/ISTOOL command line. NextGen: export flow as ZIP from the project or cpdctl dsjob export-zip."
+embedded_sql:
+  - oracle
+  - tsql
+  - postgres
+  - snowflake
+  - mysql
+concepts:
+  - name: "Project"
+    role: container
+    description: "The container of jobs, shared containers, table definitions and parameter sets."
+  - name: "Parallel job"
+    role: process
+    description: "A job whose stages pass rows over links. Stages are the executable units."
+  - name: "Sequence job"
+    role: process
+    description: "A control-flow job that runs jobs and activities such as commands in order."
+  - name: "Stage"
+    role: process
+    description: "A named stage instance, for example a connector stage or a Transformer stage, with properties."
+  - name: "Link"
+    role: connection
+    description: "A row flow between two stages, with a column set."
+  - name: "Table definition"
+    role: dataset
+    description: "A reusable column definition, also referenced by connector stages."
+  - name: "Connector stage SQL"
+    role: expression
+    description: "SQL or table properties on a connector stage (SQLStatement, TableName, BeforeSQL, AfterSQL)."
+  - name: "Transformer derivation"
+    role: expression
+    description: "The Derivation property on each output column of a Transformer stage."
+  - name: "Parameter set"
+    role: parameter
+    description: "Named parameters referenced as #name# inside SQL and derivations."
+  - name: "Shared container"
+    role: container
+    description: "Reusable sub-flow whose stages are nested inside another job."
+notes:
+  - "The .dsx property layout in the locators is reconstructed from exported samples and is not checked against an IBM specification. Validate it on a real export before relying on it."
+  - "XML (.isx) is the alternative export; the locators here target .dsx only."
+  - "NextGen flows on Cloud Pak for Data are exported as ZIP archives; their contents were not inspected for this entry."

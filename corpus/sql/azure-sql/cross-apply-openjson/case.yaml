@@ -1,0 +1,7 @@
+id: sql/azure-sql/cross-apply-openjson
+title: Shred a JSON column with CROSS APPLY OPENJSON ... WITH
+dialect: azure-sql
+features: [cross-apply-outer-apply, openjson-rowset, insert-select]
+tier: hard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

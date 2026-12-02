@@ -1,0 +1,13 @@
+features:
+  - {id: pc-source-qualifier-sql-override, title: "Source Qualifier with Sql Query override", kind: etl, lineage_impact: source, tools: [informatica-powercenter], docs: ["https://docs.informatica.com/data-integration/powercenter/10-5/transformation-guide/source-qualifier-transformation/adding-an-sql-query.html"]}
+  - {id: pc-lookup-sql-override, title: "Lookup transformation with Lookup Sql Override", kind: etl, lineage_impact: source, tools: [informatica-powercenter]}
+  - {id: pc-expression-transformation, title: "Expression transformation with port expressions", kind: etl, lineage_impact: column-mapping, tools: [informatica-powercenter]}
+  - {id: pc-connector-port-links, title: "Port-to-port connectors inside a mapping", kind: etl, lineage_impact: column-mapping, tools: [informatica-powercenter]}
+  - {id: pc-session-pre-post-sql, title: "Session pre-SQL and post-SQL on target connection", kind: etl, lineage_impact: control-flow, tools: [informatica-powercenter], docs: ["https://docs.informatica.com/data-integration/powercenter/10-5/workflow-basics-guide/appendix-a--session-properties-reference/mapping-tab--transformations-view-/sources-node.html"]}
+  - {id: pc-workflow-session-task, title: "Workflow ordering sessions as task instances", kind: etl, lineage_impact: control-flow, tools: [informatica-powercenter]}
+  - {id: pc-instance-overrides, title: "Instance-level database and owner overrides", kind: etl, lineage_impact: source-and-target, tools: [informatica-powercenter]}
+  - {id: pc-mapping-parameters, title: "Mapping and session parameters ($$ and $) in SQL", kind: etl, lineage_impact: dynamic, tools: [informatica-powercenter]}
+  - {id: pc-parameter-file, title: "Parameter files supplying runtime values", kind: etl, lineage_impact: dynamic, tools: [informatica-powercenter]}
+  - {id: pc-mapplet-reuse, title: "Mapplets reused across mappings", kind: etl, lineage_impact: column-mapping, tools: [informatica-powercenter]}
+  - {id: pc-sql-transformation, title: "SQL transformation running scripts per row", kind: etl, lineage_impact: dynamic, tools: [informatica-powercenter]}
+  - {id: pc-update-strategy, title: "Update Strategy transformation choosing insert, update, delete or reject", kind: etl, lineage_impact: target, tools: [informatica-powercenter]}

@@ -1,0 +1,121 @@
+import pytest
+
+from etlatlas.core import norm_sql, span_text
+from etlatlas.extract import Unresolved, resolve
+from etlatlas.score import name_match, score_columns, score_split
+
+B = {"parameters": {"schema": "stg", "table": "orders"}, "item": {"name": "x"}, "variables": {"v": "1"}}
+
+
+def test_resolve_interpolation_and_whole_expressions():
+    assert resolve("SELECT * FROM @{pipeline().parameters.schema}.@{pipeline().parameters.table}", B) == "SELECT * FROM stg.orders"
+    assert resolve("@concat('TRUNCATE TABLE ', pipeline().parameters.schema, '.', item().name)", B) == "TRUNCATE TABLE stg.x"
+    assert resolve({"value": "@variables('v')", "type": "Expression"}, B) == "1"
+    assert resolve("@@literal", B) == "@literal"
+    assert resolve("WHERE d = '$$LOAD_DATE'", {"replace": {"$$LOAD_DATE": "2024-01-01"}}, "informatica-powercenter") == "WHERE d = '2024-01-01'"
+    with pytest.raises(Unresolved):
+        resolve("@{utcnow()}", B)
+
+
+def test_spans_and_normalisation():
+    text = "SELECT 1\nGO\nSELECT a,\n  b FROM t;"
+    assert span_text(text, {"lines": "3-4"}) == "SELECT a,\n  b FROM t;"
+    assert span_text(text, {"start": "3:8", "end": "4:10"}) == "a,\n  b FROM t"
+    assert norm_sql("-- c\nSELECT  a /* x */ FROM t ;") == "SELECT a FROM t"
+
+
+def test_name_match():
+    assert name_match("dbo.t", "lakehouse.dbo.t") and name_match("<default>.T", "t")
+    assert name_match("[dbo].[t]", "dbo.t") and not name_match("dbo.t", "dbo.u")
+
+
+def test_score_split_ignores_batch_separator():
+    exp = [{"text": "SELECT 1", "type": "select"}, {"text": "SELECT 2", "type": "select"}]
+    act = [{"text": "SELECT 1\n", "type": "SELECT"}, {"text": "GO", "type": None}, {"text": "SELECT 2;", "type": "SELECT"}]
+    c, ok, total = score_split(exp, act, "sqlparse", "GO")
+    assert (c.tp, c.fp, c.fn, ok, total) == (2, 0, 0, 2, 2)
+
+
+def test_optional_edges_are_neither_missed_nor_false_positives():
+    lin = {"datasets": {"s": "dbo.src", "t": "dbo.tgt"}, "processes": [{"id": "p", "columns": [
+        {"to": "t.a", "from": ["s.a"], "transform": "direct/identity"},
+        {"to": "t.a", "from": ["s.flag"], "transform": "indirect/filter"}]}]}
+    c = score_columns(lin, [("dbo.src", "flag", "dbo.tgt", "a")])
+    assert (c.tp, c.fp, c.fn) == (0, 0, 1)
+
+
+def test_talend_java_concat():
+    from etlatlas.extract import resolve
+    v = '"SELECT id FROM " + context.src_schema + ".customers WHERE note = \\"x\\""'
+    assert resolve(v, {"context": {"src_schema": "sales"}}, "talend") == 'SELECT id FROM sales.customers WHERE note = "x"'
+
+
+def test_openlineage_events():
+    from etlatlas import cases
+    from etlatlas.openlineage import events
+    (c,) = cases(ids=["sql/tsql/merge-scd1"])
+    (ev,) = events(c)
+    out = ev["outputs"][0]
+    assert out["name"] == "dw.dim_customer" and ev["inputs"][0]["name"] == "dbo.customers"
+    f = out["facets"]["columnLineage"]["fields"]["name"]["inputFields"][0]
+    assert f["field"] == "name" and f["transformations"] == [{"type": "DIRECT", "subtype": "IDENTITY"}]
+    assert ev["job"]["facets"]["sql"]["query"].startswith("MERGE")
+
+
+def test_sqlglot_adapter_lineage():
+    pytest.importorskip("sqlglot")
+    from etlatlas.adapters import sqlglot as g
+    tsql = {"parser_dialects": {"sqlglot": "tsql"}}
+    cat = {"tables": [{"name": "stg.o", "columns": ["id int", "amt int"]}]}
+    r = g.run_sql("INSERT INTO dw.f (id, total) SELECT id, amt * 2 FROM stg.o;\nUPDATE d SET total = 0 FROM dw.f AS d",
+                  tsql, cat)
+    assert r["ok"], r["error"]
+    assert [s["type"] for s in r["statements"]] == ["insert", "update"]
+    assert ("read", "stg.o") in r["tables"] and ("write", "dw.f") in r["tables"]
+    assert ("stg.o", "amt", "dw.f", "total") in r["columns"]
+    assert g.run_sql("SELECT 1", {"parser_dialects": {}})["ok"] is False  # no sqlglot dialect: skipped by the bench
+
+
+def test_profiles_export(tmp_path):
+    import json
+
+    from etlatlas.export import profiles
+    d = json.loads(profiles(tmp_path).read_text(encoding="utf-8"))
+    serverless = d["dialects"]["synapse-serverless"]
+    assert serverless["extends"] == "tsql"
+    assert serverless["lexical"]["batch_separator"] == "GO"  # inherited from tsql
+    assert "OPENROWSET" in serverless["lexical"]["extra_keywords"]
+    assert d["statement_types"]["insert"]["maps"]["sqlparse"] == "INSERT"
+
+
+def test_detect_rules_respect_comments_and_dialect_family():
+    from etlatlas.detect import detect
+    sql = "-- MERGE INTO x\nSELECT a.* FROM OPENROWSET(BULK 'x.parquet', FORMAT = 'PARQUET') AS a"
+    found = detect(sql, "azure-sql")
+    assert "openrowset-bulk" in found and "select-star" in found
+    assert "merge" not in found  # only in a comment
+    assert "openrowset-bulk" in detect(sql, "tsql")  # same family as synapse-serverless
+    assert "snowflake-lateral-flatten" not in detect("SELECT * FROM t, LATERAL FLATTEN(input => t.v)", "tsql")
+
+
+def test_survey_reports_without_sql(tmp_path):
+    from etlatlas.survey import markdown, survey
+    (tmp_path / "a.sql").write_text("SELECT id FROM secret_tbl UNION SELECT id FROM other_tbl;\n", encoding="utf-8")
+    r = survey(tmp_path, "tsql", runners=())
+    assert r["files"] == 1 and "union" in r["features"]
+    assert r["features"]["union"]["where"] == ["a.sql:1"]
+    assert "secret_tbl" not in markdown(r)
+
+
+def test_survey_with_sqlglot(tmp_path):
+    pytest.importorskip("sqlglot")
+    import json
+
+    from etlatlas.survey import survey
+    (tmp_path / "a.sql").write_text("RAISERROR('x', 16, 1);\nSELECT ( FROM secret_tbl;\nINSERT INTO t SELECT 1;\n",
+                                    encoding="utf-8")
+    r = survey(tmp_path, "tsql", runners=["sqlglot"])
+    assert r["statement_types"]["insert"] == 1
+    assert [h["where"] for h in r["unparsed_statements"]["SELECT"]] == ["a.sql:2"]
+    assert "secret_tbl" not in json.dumps(r)
+    assert "secret_tbl" in json.dumps(survey(tmp_path, "tsql", runners=["sqlglot"], show_sql=True))

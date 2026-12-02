@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:adf:pipeline",
+  "title": "ADF pipeline JSON (lineage-relevant subset)",
+  "type": "object",
+  "required": ["name", "properties"],
+  "properties": {
+    "name": {"type": "string"},
+    "properties": {
+      "type": "object",
+      "properties": {
+        "description": {"type": "string"},
+        "activities": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/activity"}
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "type": {"type": "string"},
+              "defaultValue": {}
+            }
+          }
+        },
+        "annotations": {"type": "array"}
+      }
+    }
+  },
+  "$defs": {
+    "activity": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": {"type": "string"},
+        "type": {"type": "string"},
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "activity": {"type": "string"},
+              "dependencyConditions": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "inputs": {"type": "array", "items": {"$ref": "#/$defs/datasetReference"}},
+        "outputs": {"type": "array", "items": {"$ref": "#/$defs/datasetReference"}},
+        "linkedServiceName": {"$ref": "#/$defs/linkedServiceReference"},
+        "typeProperties": {"type": "object"}
+      }
+    },
+    "datasetReference": {
+      "type": "object",
+      "required": ["referenceName", "type"],
+      "properties": {
+        "referenceName": {"type": "string"},
+        "type": {"const": "DatasetReference"},
+        "parameters": {"type": "object"}
+      }
+    },
+    "linkedServiceReference": {
+      "type": "object",
+      "required": ["referenceName", "type"],
+      "properties": {
+        "referenceName": {"type": "string"},
+        "type": {"const": "LinkedServiceReference"},
+        "parameters": {"type": "object"}
+      }
+    }
+  }
+}

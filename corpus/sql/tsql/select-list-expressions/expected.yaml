@@ -1,0 +1,23 @@
+datasets: {r: stg.sales_reps, rr: dw.rep_region, ol: stg.order_lines, m: dw.order_line_margin}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [r]
+    writes: [rr]
+    columns:
+      - {to: rr.rep_id, from: [r.rep_id], transform: direct/identity}
+      - {to: rr.rep_name, from: [r.name], transform: direct/identity}
+      - {to: rr.role, from: [r.role], transform: direct/identity}
+      - {to: rr.region, from: [r.region], transform: direct/identity}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [ol]
+    writes: [m]
+    columns:
+      - {to: m.order_id, from: [ol.order_id], transform: direct/identity}
+      - {to: m.line_no, from: [ol.line_no], transform: direct/identity}
+      - {to: m.line_total, from: [ol.price, ol.quantity], transform: direct/transformation}
+      - {to: m.margin, from: [ol.price, ol.cost, ol.quantity], transform: direct/transformation}
+      - {to: m.abs_margin, from: [ol.price, ol.cost, ol.discount, ol.quantity], transform: direct/transformation}

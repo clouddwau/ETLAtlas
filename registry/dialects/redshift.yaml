@@ -1,0 +1,33 @@
+id: redshift
+name: Amazon Redshift SQL
+aka: [Redshift]
+vendor: Amazon Web Services
+status: current
+phase: 2
+description: Amazon Redshift SQL, a PostgreSQL-derived dialect with COPY and UNLOAD, Spectrum external schemas and SUPER semi-structured data.
+docs:
+  - https://docs.aws.amazon.com/redshift/latest/dg/c_redshift-sql.html
+  - https://docs.aws.amazon.com/redshift/latest/dg/r_names.html
+  - https://docs.aws.amazon.com/redshift/latest/dg/r_COPY_command_examples.html
+  - https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html
+default_namespace: redshift://{cluster}:5439
+parser_dialects: {sqlfluff: redshift, sqllineage: redshift, flowscope: redshift, sqlglot: redshift, sqlparse: null}
+lexical:
+  identifier_quotes: ['""']
+  string_quotes: ["''"]
+  string_prefixes: [E]
+  comments: ['--', '/* */']
+  variables: []
+  parameters: []
+  temp_table_prefixes: []
+  terminator: {char: ';', required: true}
+  batch_separator: null
+  block_delimiters: ['BEGIN/END', '$$/$$']
+  identifier_case: lower
+  extra_keywords: [COPY, UNLOAD, SUPER, DISTKEY, SORTKEY, DISTSTYLE, IDENTITY, ENCODE, VARBYTE, LISTAGG, QUALIFY, MERGE, CREDENTIALS, IAM_ROLE, MATERIALIZED, REFRESH, CALL, PROCEDURE, SPECTRUM, DELIMITER]
+notes:
+  - Unquoted identifiers fold to lower case; delimited identifiers are case-insensitive by default unless enable_case_sensitive_identifier is set.
+  - A double quote inside a delimited identifier is doubled.
+  - Stored procedure bodies are commonly written between $$ markers with BEGIN/END inside; the exact procedure grammar was not verified.
+  - Python UDFs are being retired after June 30, 2026, per the Redshift docs; they should not be treated as current syntax.
+  - Parameter markers and session variables are not documented in the sections checked; the lists are empty on purpose.

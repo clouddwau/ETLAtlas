@@ -1,0 +1,9 @@
+id: sql/redshift/refresh-materialized-view
+title: "CREATE MATERIALIZED VIEW, REFRESH it, then load from it"
+dialect: redshift
+features: [refresh-materialized-view, create-view, join, aggregate, column-alias, insert-select, multi-statement-script]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-refresh-sql-command.html"}
+notes: >-
+  REFRESH MATERIALIZED VIEW recomputes the view from its base tables, so it reads stg.orders and stg.customers and writes the view.

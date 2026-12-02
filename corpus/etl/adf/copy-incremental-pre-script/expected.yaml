@@ -1,0 +1,15 @@
+datasets: {src: dbo.orders, stg: stg.orders}
+processes:
+  - {id: pre-copy, kind: statement, name: CopyOrders.preCopyScript, parent: copy, writes: [stg]}
+  - id: copy
+    kind: activity
+    type: Copy
+    name: pl_copy_orders.CopyOrders
+    reads: [src]
+    writes: [stg]
+    columns:
+      - {to: stg.order_id, from: [src.order_id], transform: direct/identity}
+      - {to: stg.customer_id, from: [src.customer_id], transform: direct/identity}
+      - {to: stg.order_date, from: [src.order_date], transform: direct/identity}
+      - {to: stg.amount, from: [src.amount], transform: direct/identity}
+      - {to: stg.order_id, from: [src.order_date], transform: indirect/filter}

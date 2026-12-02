@@ -1,0 +1,43 @@
+features:
+  - {id: select-basic, title: Single-table SELECT, kind: sql, lineage_impact: source, detect: '\bSEL(ECT)?\b'}
+  - {id: select-star, title: SELECT * (needs catalog to expand), kind: sql, lineage_impact: column-mapping, detect: '\bSEL(ECT)?\s+(ALL\s+|DISTINCT\s+|TOP\s*\(?\s*\d+\s*\)?\s+)?([\w\"\[\]`]+\.)?\*(?!\*)'}
+  - {id: column-alias, title: Column aliases and expressions, kind: sql, lineage_impact: column-mapping, detect: '\bAS\s+(?!SELECT\b|SEL\b|WITH\b|OF\b|BEGIN\b|\(|\$\$)[A-Za-z_\"\[`]'}
+  - {id: join, title: Inner/outer joins, kind: sql, lineage_impact: source, detect: '\bJOIN\b'}
+  - {id: cte, title: Common table expressions (WITH), kind: sql, lineage_impact: column-mapping, detect: '\bWITH\s+(RECURSIVE\s+)?[\w\"\[\]`]+\s*(\([^)]*\)\s*)?AS\s*\('}
+  - {id: recursive-cte, title: Recursive CTE, kind: sql, lineage_impact: column-mapping, detect: '\bWITH\s+RECURSIVE\b'}
+  - {id: subquery, title: Subqueries in FROM/WHERE/SELECT, kind: sql, lineage_impact: source, detect: '(\bFROM|\bJOIN|\bIN|\bEXISTS|\bUSING|[=<>(,])\s*\(\s*SEL(ECT)?\b'}
+  - {id: union, title: UNION / set operations, kind: sql, lineage_impact: column-mapping, detect: '\bUNION\b|\bINTERSECT\b|\bMINUS\b|\bEXCEPT\b(?!\s*\()'}
+  - {id: aggregate, title: GROUP BY aggregation, kind: sql, lineage_impact: column-mapping, detect: '\bGROUP\s+BY\b'}
+  - {id: qualify, title: "QUALIFY filter on window results (Teradata, Snowflake, Databricks, BigQuery, Redshift)", kind: sql, lineage_impact: column-mapping, detect: '\bQUALIFY\b'}
+  - {id: window-function, title: Window functions (OVER), kind: sql, lineage_impact: column-mapping, detect: '\bOVER\s*\('}
+  - {id: case-expression, title: CASE expressions, kind: sql, lineage_impact: column-mapping, detect: '\bCASE\b[^;]{0,3000}?\bWHEN\b'}
+  - {id: insert-select, title: INSERT ... SELECT, kind: sql, lineage_impact: source-and-target, detect: '\bINS(ERT)?\s+(INTO\s+)?(TABLE\s+)?[\w.\[\]`\"@#$-]+(\s*\([^)]*\))?\s*(SEL(ECT)?\b|WITH\b|\(\s*SEL)'}
+  - {id: insert-values, title: INSERT ... VALUES, kind: sql, lineage_impact: target, detect: '\bINS(ERT)?\s+(INTO\s+)?[\w.\[\]`\"@#$-]+(\s*\([^)]*\))?\s*VALUES\b'}
+  - {id: update, title: UPDATE, kind: sql, lineage_impact: target, detect: '\bUPD(ATE)?\s+(?!SET\b)[\w.\[\]`\"@#$-]+(\s+(AS\s+)?(?!SET\b|FROM\b)\w+)?\s+(SET|FROM)\b'}
+  - {id: update-from-join, title: UPDATE with FROM/JOIN, kind: sql, lineage_impact: source-and-target, detect: '\bUPD(ATE)?\s+(?!SET\b)[^;]{0,3000}?\bSET\b[^;]{0,3000}?\bFROM\b|\bUPD(ATE)?\s+[\w.\[\]`\"@#$-]+(\s+(AS\s+)?\w+)?\s+FROM\b'}
+  - {id: delete, title: DELETE, kind: sql, lineage_impact: target, detect: '\bDEL(ETE)?\s+(FROM\s+)?(?!WHERE\b|WHEN\b)[\w.\[\]`\"@#$-]+'}
+  - {id: merge, title: MERGE / upsert, kind: sql, lineage_impact: source-and-target, detect: '\bMERGE\s+(INTO\s+)?[\w.\[\]`\"@#$-]+'}
+  - {id: create-table-as-select, title: CREATE TABLE AS SELECT, kind: sql, lineage_impact: source-and-target, detect: '\b(CREATE|CT)\s+(OR\s+REPLACE\s+)?((GLOBAL|LOCAL|TEMP|TEMPORARY|VOLATILE|MULTISET|SET|TRANSIENT)\s+)*TABLE\s+(IF\s+NOT\s+EXISTS\s+)?[\w.\[\]`\"@#$-]+[^;]{0,3000}?\bAS\s*\(?\s*(SEL(ECT)?|WITH)\b'}
+  - {id: create-view, title: CREATE VIEW, kind: sql, lineage_impact: source-and-target, detect: '\b(CREATE|REPLACE)\s+(OR\s+(REPLACE|ALTER)\s+)?((MATERIALIZED|SECURE|TEMP|TEMPORARY|RECURSIVE)\s+)*VIEW\b'}
+  - {id: temp-table, title: Temporary / intermediate tables, kind: sql, lineage_impact: source-and-target, detect: '(?<![\w#])#{1,2}[A-Za-z_]\w*|\bCREATE\s+((GLOBAL|LOCAL)\s+)?(TEMP|TEMPORARY|VOLATILE)\s+((MULTISET|SET)\s+)?TABLE\b|\bVOLATILE\s+((MULTISET|SET)\s+)?TABLE\b|\bDECLARE\s+@\w+\s+(AS\s+)?TABLE\b'}
+  - {id: multi-statement-script, title: Scripts with several statements, kind: sql, lineage_impact: control-flow}
+  - {id: three-part-names, title: catalog.schema.table names, kind: sql, lineage_impact: source, detect: '(?<![\w.@:/$''])([A-Za-z_\[`\"][\w\]`\"-]*\.){2}[A-Za-z_\[`\"][\w\]`\"-]*(?![\w.(])'}
+  - {id: quoted-identifiers, title: Quoted / bracketed identifiers, kind: sql, lineage_impact: none, detect: '\[[A-Za-z_][^\]\n]*\]|`[A-Za-z_][^`\n]*`|(?<![\w''])\"[A-Za-z_][^\"\n]*\"'}
+  - {id: variables, title: Session/script variables, kind: sql, lineage_impact: none, detect: '(?<![\w@])@(?!@)[A-Za-z_]\w*|\bDECLARE\b|^\s*SET\s+\w+\s*=|(?<![:\w]):[A-Za-z_]\w*'}
+  - {id: dynamic-sql, title: SQL built and executed from strings, kind: sql, lineage_impact: dynamic, detect: '\bSP_EXECUTESQL\b|\bEXECUTE\s+IMMEDIATE\b|\bEXEC(UTE)?\s*\(\s*@'}
+  - {id: stored-procedure, title: Stored procedure definition or call, kind: sql, lineage_impact: control-flow, detect: '\b(CREATE|ALTER)\s+(OR\s+(REPLACE|ALTER)\s+)?PROC(EDURE)?\b|\bEXEC(UTE)?\s+(?!IMMEDIATE\b|SP_EXECUTESQL\b|\(|@)[\w.\[\]\"]+|\bCALL\s+[\w.`\"]+\s*\('}
+  - {id: procedural-block, title: "Procedural blocks (BEGIN ... END, IF, loops)", kind: sql, lineage_impact: control-flow, detect: '\bBEGIN\b(?!\s*;|\s+(TRAN|TRANSACTION|DISTRIBUTED|WORK|READ|ISOLATION)\b)|\bWHILE\b|\bEND\s+LOOP\b|^\s*IF\b'}
+  - {id: transaction-control, title: "Transaction control (BEGIN/START TRANSACTION with modes, COMMIT, ROLLBACK)", kind: sql, lineage_impact: control-flow, detect: '^\s*(BEGIN|START)\s+(TRAN(SACTION)?|WORK|READ\s+(WRITE|ONLY)|ISOLATION\s+LEVEL)\b|^\s*BEGIN\s*;|^\s*(COMMIT|ROLLBACK)\b'}
+  - {id: truncate-table, title: TRUNCATE TABLE, kind: sql, lineage_impact: target, detect: '\bTRUNCATE\s+(TABLE\s+)?[\w.\[\]`\"#]+'}
+  - {id: grant-revoke, title: GRANT and REVOKE privileges, kind: sql, lineage_impact: none, detect: '^\s*(GRANT|REVOKE)\b'}
+  - {id: at-time-zone, title: AT TIME ZONE conversion with a zone name string, kind: sql, lineage_impact: column-mapping, detect: '\bAT\s+TIME\s+ZONE\b'}
+  - {id: operators-without-spaces, title: Arithmetic operators without spaces and signed exponents, kind: sql, lineage_impact: column-mapping, detect: '(?<![\w.''"/:])\b[A-Za-z_]\w*[-+*/]\d|\d[eE][-+]\d'}
+  - {id: keyword-before-parenthesis, title: "Keyword directly followed by a parenthesised subquery (JOIN(SELECT, SELECT(SELECT)", kind: sql, lineage_impact: source, detect: '\b(SELECT|JOIN|FROM|IN|EXISTS|WHERE|AND|OR|ON)\(\s*SELECT\b'}
+  - {id: keyword-identifiers, title: "Non-reserved keywords as column names and aliases (year, month, day, role)", kind: sql, lineage_impact: column-mapping, detect: '\bAS\s+(YEAR|MONTH|DAY|HOUR|ROLE|TYPE|VALUE|KEY|DATA)\b|[\w\]"]\.(YEAR|MONTH|DAY|ROLE|TYPE|VALUE|KEY|DATA)\b|,\s*(YEAR|MONTH|DAY|ROLE)\s*(,|\bFROM\b)'}
+  - {id: mixed-join-syntax, title: "Comma-separated FROM item after an explicit JOIN ... ON", kind: sql, lineage_impact: source, detect: '\bJOIN\b[^;]{0,500}?\bON\b[^;,()]{0,500},\s*[A-Za-z_\[\"`][\w.\[\]\"`]*\s+(AS\s+)?[A-Za-z_]\w*\s*(\bWHERE\b|$|;)'}
+  - {id: within-group-aggregate, title: "Ordered-set aggregates with WITHIN GROUP (ORDER BY ...)", kind: sql, lineage_impact: column-mapping, detect: '\bWITHIN\s+GROUP\s*\('}
+  - {id: table-value-constructor, title: VALUES list used as a derived table, kind: sql, lineage_impact: column-mapping, detect: '\(\s*VALUES\s*\('}
+  - {id: row-limits, title: "Row limits (TOP, OFFSET ... FETCH, LIMIT)", kind: sql, lineage_impact: none, detect: '\bTOP\s*\(?\s*\d+|\bOFFSET\s+\d+\s+ROWS?\b|\bFETCH\s+(FIRST|NEXT)\b|\bLIMIT\s+\d+'}
+  - {id: comments, title: Comments in odd places, kind: sql, lineage_impact: none}
+  - {id: no-terminators, title: Statements without semicolons, kind: sql, lineage_impact: none}
+  - {id: batch-separator, title: "Client batch separators (GO, /)", kind: sql, lineage_impact: none, detect: '^\s*GO\s*(\d+\s*)?$|^\s*/\s*$'}

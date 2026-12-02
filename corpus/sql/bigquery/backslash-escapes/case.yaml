@@ -1,0 +1,10 @@
+id: sql/bigquery/backslash-escapes
+title: "Backslash escapes and double-quoted strings in BigQuery"
+dialect: bigquery
+features: [create-or-replace, create-table-as-select, join, aggregate, bigquery-backtick-table-names]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}
+notes: >-
+  BigQuery escapes with a backslash: '\\' is a single backslash and \' does not end the string.
+  Double quotes delimit strings here, not identifiers.

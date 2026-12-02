@@ -1,0 +1,11 @@
+datasets: {e: "contoso-dw.raw.events_2024*", t: stg.event_items}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [e]
+    writes: [t]
+    columns:
+      - {to: t.event_id, from: [e.event_id], transform: direct/identity}
+      - {to: t.sku, from: [e.items], transform: direct/identity}
+      - {to: t.qty, from: [e.items], transform: direct/identity}

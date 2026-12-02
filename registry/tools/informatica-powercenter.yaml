@@ -1,0 +1,35 @@
+id: informatica-powercenter
+name: Informatica PowerCenter
+aka: [PowerCenter, PowerMart, pmrep]
+vendor: Informatica
+status: current
+phase: 2
+description: >-
+  Enterprise ETL platform with a metadata repository. Mappings hold sources, targets, transformations and
+  connectors; sessions and workflows run them. Repository objects can be exported as a POWERMART XML document.
+docs:
+  - https://docs.informatica.com/data-integration/powercenter/10-5/repository-guide/exporting-and-importing-objects/exporting-objects.html
+  - https://docs.informatica.com/data-integration/powercenter/10-5/transformation-guide/source-qualifier-transformation/adding-an-sql-query.html
+  - https://docs.informatica.com/data-integration/powercenter/10-4-1/command-reference/pmrep-command-reference/objectexport.html
+artifact:
+  syntax: xml
+  extensions: [.xml]
+  layout: >-
+    One XML file per export (folder or object selection). Objects are grouped under REPOSITORY and FOLDER
+    elements; mappings, sessions and workflows sit in the same folder.
+  export: >-
+    Exported from Designer or Repository Manager, or with the pmrep objectexport command. Exports follow the
+    POWERMART document type of the release in use.
+embedded_sql: [oracle, tsql, postgres, db2, teradata, mysql]
+concepts:
+  - {name: Repository and folder, role: container, description: "REPOSITORY holds FOLDER elements; objects are scoped to a folder."}
+  - {name: Source and target definition, role: dataset, description: "SOURCE and TARGET define table or file structures with database name and owner."}
+  - {name: Mapping, role: mapping, description: "Dataflow graph of instances and transformations joined by connectors."}
+  - {name: Transformation, role: expression, description: "Typed transformation (Source Qualifier, Expression, Lookup, and others) with ports and optional SQL attributes."}
+  - {name: Instance, role: dataset, description: "A placement of a source, target or transformation inside a mapping."}
+  - {name: Connector, role: mapping, description: "Port-to-port link inside a mapping that carries column lineage."}
+  - {name: Session, role: process, description: "Runtime configuration of one mapping, including pre and post SQL and connection mapping."}
+  - {name: Workflow, role: process, description: "Ordered tasks (sessions and others) executed together."}
+  - {name: Parameter file, role: parameter, description: "Values for $$ mapping parameters and $ session parameters, read at run time."}
+notes:
+  - Element and attribute names below follow the export layout as observed in exports; check against the DTD shipped with your release before relying on an exact name.

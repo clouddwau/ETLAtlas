@@ -1,0 +1,11 @@
+{
+  "name": "ds_sales_query",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": {"referenceName": "ls_sales_db", "type": "LinkedServiceReference"},
+    "typeProperties": {
+      "tableName": "dbo.sales",
+      "query": "SELECT sale_id, store_id, amount FROM dbo.sales WHERE sale_year = 2026"
+    }
+  }
+}

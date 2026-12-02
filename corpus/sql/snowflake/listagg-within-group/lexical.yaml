@@ -1,0 +1,4 @@
+checks:
+  - {at: "3:45", text: "WITHIN", class: keyword}
+  - {at: "3:85", text: "products", class: identifier}
+  - {at: "4:25", text: "total_quantity", class: identifier}

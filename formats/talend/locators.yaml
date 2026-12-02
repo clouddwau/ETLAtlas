@@ -1,0 +1,40 @@
+tool: talend
+syntax: xml
+locators:
+  - id: talend-tdbinput-query
+    description: "Custom SQL in tDBInput QUERY parameter. May contain Java concatenation and context references."
+    select: "//*[local-name()='node'][@componentName='tDBInput']/*[local-name()='elementParameter'][@name='QUERY']/@value"
+    role: source_query
+    dialect_from: "DRIVER parameter on the same node (for example POSTGRE, MYSQL, MSSQL)"
+    notes: "Value is an XML-escaped Java expression, not plain SQL. Resolve context.* and string concatenation before parsing."
+  - id: talend-tdbinput-table
+    description: "Table read by tDBInput TABLE parameter."
+    select: "//*[local-name()='node'][@componentName='tDBInput']/*[local-name()='elementParameter'][@name='TABLE']/@value"
+    role: table_ref
+    notes: "Value is a quoted Java string literal such as a plain table name."
+  - id: talend-tdboutput-table
+    description: "Table written by tDBOutput TABLE parameter."
+    select: "//*[local-name()='node'][@componentName='tDBOutput']/*[local-name()='elementParameter'][@name='TABLE']/@value"
+    role: table_ref
+    notes: "Target of lineage for the connected tMap output."
+  - id: talend-tdbrow-script
+    description: "Free-form SQL executed by tDBRow QUERY."
+    select: "//*[local-name()='node'][@componentName='tDBRow']/*[local-name()='elementParameter'][@name='QUERY']/@value"
+    role: script
+    dialect_from: "DRIVER parameter on the same node"
+    notes: "May hold several statements or DDL; statements are executed per row trigger."
+  - id: talend-tmap-expression
+    description: "Column expression for each tMap output column."
+    select: "//*[local-name()='node'][@componentName='tMap']//*[local-name()='mapperTableEntries']/@expression"
+    role: column_mapping
+    notes: "Java expressions referencing row1, row2 and so on. Map each name to the mapperTableEntries name attribute."
+  - id: talend-context-param
+    description: "Context parameter values, referenced from SQL as context.<name>."
+    select: "//*[local-name()='contextParam']/@value"
+    role: other
+    notes: "Used to resolve context.* references. Password-typed values may be encrypted and must not be decoded into the corpus."
+  - id: talend-metadata-column
+    description: "Column names of a FLOW metadata schema on a node."
+    select: "//*[local-name()='metadata']/*[local-name()='column']/@name"
+    role: other
+    notes: "Gives the output column list for SELECT * expansion and for tMap column resolution."

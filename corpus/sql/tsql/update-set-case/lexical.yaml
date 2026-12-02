@@ -1,0 +1,3 @@
+checks:
+  - {at: "2:12", text: "CASE", class: keyword}
+  - {at: "3:16", text: "CASE", class: keyword}

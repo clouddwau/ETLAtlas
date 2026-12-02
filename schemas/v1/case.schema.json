@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "etlatlas:v1:case",
+  "title": "ETLAtlas case manifest (corpus/<sql|etl>/<dialect|tool>/<slug>/case.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "features", "tier", "provenance"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^(sql|etl)/[a-z0-9-]+/[a-z0-9-]+$", "description": "Equals the path under corpus/; never changes"},
+    "title": {"type": "string"},
+    "dialect": {"$ref": "#/$defs/slug"},
+    "tool": {"$ref": "#/$defs/slug"},
+    "features": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/slug"}},
+    "scenario": {"$ref": "#/$defs/slug", "description": "Groups equivalent cases across dialects/tools"},
+    "tier": {"enum": ["smoke", "standard", "hard"]},
+    "input": {"type": "string", "description": "Default input.sql (sql) or input/ (etl)"},
+    "catalog": {"type": "string"},
+    "bindings": {"type": "string", "description": "ETL parameter values used to resolve expressions"},
+    "embedded": {"type": "string", "description": "Default embedded.yaml (etl)"},
+    "default_namespace": {"type": "string", "description": "Namespace for shorthand dataset names in expected lineage"},
+    "expect": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "parse": {"enum": ["ok", "error"]},
+        "split": {"type": "string"},
+        "lexical": {"type": "string"},
+        "lineage": {"type": "string"},
+        "level": {"enum": ["none", "table", "column"]}
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false, "required": ["origin"],
+      "properties": {
+        "origin": {"enum": ["authored", "adapted-from-docs", "anonymized", "generated"]},
+        "reference": {"type": "string", "format": "uri"},
+        "author": {"type": "string"},
+        "reviewed": {"type": "boolean"}
+      }
+    },
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"id": {"pattern": "^sql/"}}}, "then": {"required": ["dialect"]}},
+    {"if": {"properties": {"id": {"pattern": "^etl/"}}}, "then": {"required": ["tool"]}}
+  ],
+  "$defs": {"slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}}
+}

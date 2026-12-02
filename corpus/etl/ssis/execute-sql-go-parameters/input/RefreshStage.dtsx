@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:ExecutableType="Microsoft.Package" DTS:ObjectName="RefreshStage" DTS:CreationName="Microsoft.Package">
+  <DTS:Variables>
+    <DTS:Variable DTS:Namespace="User" DTS:ObjectName="LoadDate" DTS:refId="Package.Variables[User::LoadDate]">
+      <DTS:VariableValue DTS:DataType="8">2024-01-01</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Refresh orders" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:ObjectName="Refresh orders">
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="Package.ConnectionManagers[SalesDW]" SQLTask:SqlStatementSource="DELETE FROM stg.orders WHERE order_date &gt;= ?&#xA;GO&#xA;INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status)&#xA;SELECT order_id, customer_id, order_date, amount, status FROM dbo.orders WHERE order_date &gt;= ?">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::LoadDate" SQLTask:ParameterDirection="Input" SQLTask:DataType="133" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::LoadDate" SQLTask:ParameterDirection="Input" SQLTask:DataType="133" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+</DTS:Executable>

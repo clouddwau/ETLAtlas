@@ -1,0 +1,29 @@
+id: teradata
+name: Teradata SQL
+aka: [Teradata Vantage SQL, Teradata]
+vendor: Teradata
+status: current
+phase: 3
+description: Teradata Vantage SQL dialect. Adds volatile tables, QUALIFY, MULTISET/SET table semantics and short statement keywords on top of ANSI. Scripts run through BTEQ are covered by the teradata-bteq dialect.
+docs:
+  - https://docs.teradata.com/
+default_namespace: teradata://{host}
+parser_dialects: {sqlfluff: teradata, sqllineage: teradata, flowscope: null, sqlglot: teradata, sqlparse: null}
+lexical:
+  identifier_quotes: ['""']
+  string_quotes: ["''"]
+  string_escapes: ["''"]
+  comments: ['--', '/* */']
+  parameters: ['?']
+  terminator: {char: ';', required: true}
+  batch_separator: null
+  block_delimiters: ['BEGIN/END', 'IF/END IF', 'WHILE/END WHILE', 'LOOP/END LOOP', 'REPEAT/END REPEAT', 'FOR/END FOR', 'CASE/END CASE']
+  identifier_case: insensitive
+  extra_keywords: [SEL, INS, UPD, DEL, QUALIFY, VOLATILE, MULTISET, FALLBACK, LOCKING, COLLECT, STATISTICS, SAMPLE, MERGE, FASTLOAD, MLOAD, CASESPECIFIC, NOT CASESPECIFIC]
+notes:
+  - SEL, INS, UPD and DEL are documented abbreviations of SELECT, INSERT, UPDATE and DELETE. A lineage parser must map them to the full statement type.
+  - Volatile tables are created with CREATE VOLATILE TABLE. They are session-scoped and are dropped when the session ends. Lineage tools should treat them like temp tables, not as persistent targets.
+  - QUALIFY filters on window function results. It is not standard ANSI; it is evaluated after window functions.
+  - SET and MULTISET describe duplicate-row semantics of the table, not the query. The keyword appears in CREATE TABLE.
+  - Teradata accepts ';' as a request terminator in multi-statement requests, but it is optional for a single statement sent from a client.
+  - "Unverified: exact list of keywords that a lexer needs for every Vantage release; check the Teradata SQL reference before relying on the list."

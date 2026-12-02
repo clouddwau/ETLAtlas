@@ -1,0 +1,82 @@
+BEGIN HEADER
+  CharacterSet "CP1252"
+  ExportingTool "IBM InfoSphere DataStage Export"
+  ToolVersion "11.7"
+  ServerName "DSSERVER01"
+  ToolInstanceID "EXPORT01"
+  MDISVersion "11.7"
+END HEADER
+BEGIN DSJOB
+  Identifier "LoadOrders"
+  DateModified "2026-01-15"
+  TimeModified "10:15:00"
+  BEGIN DSRECORD
+    Identifier "ROOT"
+    OLEType "CJobDefn"
+    Name "LoadOrders"
+    Description "Example: copy open orders into a staging table"
+  END DSRECORD
+  BEGIN DSRECORD
+    Identifier "STG_SRC"
+    OLEType "CCustomStage"
+    Name "src_orders"
+    BEGIN DSSUBRECORD
+      Name "ConnectorName"
+      Value "Oracle"
+    END DSSUBRECORD
+    BEGIN DSSUBRECORD
+      Name "SQLStatement"
+      Value "SELECT o.ORDER_ID, o.CUST_ID, o.AMOUNT FROM SALES.ORDERS o WHERE o.STATUS = 'OPEN'"
+    END DSSUBRECORD
+  END DSRECORD
+  BEGIN DSRECORD
+    Identifier "XFM"
+    OLEType "CTransformerStage"
+    Name "xfm_orders"
+    BEGIN DSSUBRECORD
+      Name "Derivation"
+      Value "Trim(lnk_src.CUST_ID)"
+    END DSSUBRECORD
+    BEGIN DSSUBRECORD
+      Name "Derivation"
+      Value "lnk_src.AMOUNT * 1.0"
+    END DSSUBRECORD
+  END DSRECORD
+  BEGIN DSRECORD
+    Identifier "STG_TGT"
+    OLEType "CCustomStage"
+    Name "tgt_orders"
+    BEGIN DSSUBRECORD
+      Name "ConnectorName"
+      Value "Db2"
+    END DSSUBRECORD
+    BEGIN DSSUBRECORD
+      Name "TableName"
+      Value "STG.ORDERS_TMP"
+    END DSSUBRECORD
+    BEGIN DSSUBRECORD
+      Name "BeforeSQL"
+      Value "DELETE FROM STG.ORDERS_TMP"
+    END DSSUBRECORD
+    BEGIN DSSUBRECORD
+      Name "AfterSQL"
+      Value "CALL STG.REFRESH_ORDERS()"
+    END DSSUBRECORD
+    BEGIN DSSUBRECORD
+      Name "Password"
+      Value "<secret>"
+    END DSSUBRECORD
+  END DSRECORD
+END DSJOB
+BEGIN DSJOB
+  Identifier "NightlySeq"
+  BEGIN DSRECORD
+    Identifier "SEQ_ROOT"
+    OLEType "CJobDefn"
+    Name "NightlySeq"
+    BEGIN DSSUBRECORD
+      Name "Command"
+      Value "/opt/etl/bin/notify.sh"
+    END DSSUBRECORD
+  END DSRECORD
+END DSJOB

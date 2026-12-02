@@ -1,0 +1,5 @@
+checks:
+  - {at: "4:1", text: "cross", class: keyword}
+  - {at: "4:7", text: "apply", class: keyword}
+  - {at: "14:1", text: "outer", class: keyword}
+  - {at: "14:7", text: "apply", class: keyword}

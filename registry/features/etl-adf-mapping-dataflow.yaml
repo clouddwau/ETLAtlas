@@ -1,0 +1,13 @@
+features:
+  - {id: adf-dataflow-script-lines, title: "Data flow script stored as scriptLines array", kind: etl, lineage_impact: column-mapping, tools: [adf-mapping-dataflow], docs: ["https://learn.microsoft.com/en-us/azure/data-factory/data-flow-script"]}
+  - {id: adf-dataflow-legacy-script-property, title: "Data flow script stored as single script string", kind: etl, lineage_impact: column-mapping, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-source-dataset, title: Source transformation bound to a dataset, kind: etl, lineage_impact: source, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-sink-dataset, title: Sink transformation bound to a dataset, kind: etl, lineage_impact: target, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-source-query, title: Source query or SQL-backed dataset, kind: etl, lineage_impact: source, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-derive-expression, title: Derived column expressions, kind: etl, lineage_impact: column-mapping, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-join-lookup, title: Join and lookup transformations between streams, kind: etl, lineage_impact: source, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-alter-row, title: Alter Row policies on sink writes, kind: etl, lineage_impact: target, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-schema-drift, title: Schema drift and column patterns, kind: etl, lineage_impact: column-mapping, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-stream-rerouting, title: Named streams and rerouted inputs, kind: etl, lineage_impact: control-flow, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-parameters, title: Data flow parameters in expressions, kind: etl, lineage_impact: dynamic, tools: [adf-mapping-dataflow]}
+  - {id: adf-dataflow-inline-dataset, title: Inline dataset defined inside source or sink, kind: etl, lineage_impact: source-and-target, tools: [adf-mapping-dataflow], docs: ["https://learn.microsoft.com/en-us/azure/data-factory/format-json"]}

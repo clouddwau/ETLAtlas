@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1", type: declare}
+  - {lines: "2", type: set_variable}
+  - {lines: "3-6", type: execute_dynamic}

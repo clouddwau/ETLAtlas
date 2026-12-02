@@ -1,0 +1,19 @@
+datasets:
+  r: raw.orders
+  s: stg.orders
+  f: dw.fact_sales
+  out: {namespace: "file://etl-host", name: /data/out/daily_sales.txt, kind: file}
+processes:
+  - {id: s2, kind: statement, statement: 2, writes: [s]}
+  - id: s4
+    kind: statement
+    statement: 4
+    reads: [r]
+    writes: [s]
+    columns:
+      - {to: s.order_id, from: [r.order_id], transform: direct/identity}
+      - {to: s.customer_id, from: [r.customer_id], transform: direct/identity}
+      - {to: s.order_date, from: [r.order_date], transform: direct/identity}
+      - {to: s.amount, from: [r.amount], transform: direct/identity}
+      - {to: s.status, from: [r.status], transform: direct/identity}
+  - {id: s7, kind: statement, statement: 7, reads: [f], writes: [out]}

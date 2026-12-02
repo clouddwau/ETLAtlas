@@ -1,0 +1,4 @@
+checks:
+  - {at: "1:8", text: "[o].[customer_id]", class: identifier}
+  - {at: "2:6", text: "#cust_totals", class: identifier}
+  - {at: "8:6", text: "#cust_totals", class: identifier}

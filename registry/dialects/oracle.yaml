@@ -1,0 +1,38 @@
+id: oracle
+name: Oracle SQL and PL/SQL
+aka: [Oracle Database, PL/SQL, Oracle SQL]
+vendor: Oracle
+status: current
+phase: 3
+description: Oracle Database SQL plus PL/SQL, its procedural extension. Covers packages, anonymous blocks, and SQL*Plus conventions such as the slash terminator.
+docs:
+  - https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/lexical-units.html
+  - https://docs.oracle.com/en/database/oracle/oracle-database/23/lnpls/plsql-language-fundamentals.html
+default_namespace: oracle://{host}:1521/{service}
+parser_dialects: {sqlfluff: oracle, sqllineage: oracle, flowscope: oracle, sqlglot: oracle, sqlparse: null}
+lexical:
+  identifier_quotes: ['""']
+  string_quotes: ["''", "q'[]'"]
+  string_escapes: ["''"]
+  string_prefixes: [N]
+  comments: ['--', '/* */']
+  variables: ['&', '&&']
+  parameters: [':name', ':1']
+  terminator: {char: ';', required: true}
+  batch_separator: '/'
+  block_delimiters: [DECLARE/BEGIN/END, BEGIN/END, CREATE PACKAGE/END, CREATE PACKAGE BODY/END, IF/END IF, LOOP/END LOOP, CASE/END CASE]
+  batch_statements: [DECLARE, BEGIN, 'CREATE [OR REPLACE] [EDITIONABLE|NONEDITIONABLE] PROCEDURE|FUNCTION|PACKAGE|TRIGGER|TYPE']
+  identifier_case: upper
+  extra_keywords: [MERGE, CONNECT, PRIOR, START, ROWNUM, ROWID, DUAL, PIPELINED, FORALL, BULK, COLLECT, IMMEDIATE, SYNONYM, PACKAGE, DBLINK, INSERT ALL, NVL, DECODE]
+notes:
+  - An unquoted identifier is folded to upper case. Quoted identifiers keep their case.
+  - Identifiers may contain $ and # after the first letter. Both are legal in ordinary names, so do not treat them as variables or temp-table markers.
+  - Inside a PL/SQL block, ';' terminates statements. A lone '/' on its own line tells SQL*Plus to run the buffer. A '/' inside an expression is the division operator, so a splitter must check the line position.
+  - SQL*Plus reads an anonymous block or a CREATE of a stored PL/SQL unit (procedure, function, package, trigger, type) up to the next lone '/', not to the first ';'.
+  - q'[...]' is alternative quoting. The delimiter after q' can be [], (), {}, <>, or another character, and the literal ends at the matching delimiter followed by a single quote.
+  - Anonymous blocks (DECLARE/BEGIN/END) are not stored objects. Their lineage is the statements inside them.
+  - Packages have a specification and an optional body. Procedures and functions inside a package can reference tables and other packages.
+  - &name and && are SQL*Plus substitution variables. They are not bind parameters.
+  - Database links use table@dblink. The link name is part of the object reference and points to a different database.
+  - Synonyms are aliases. Lineage needs the synonym resolved to its target.
+  - "Unverified: the exact keyword list of PL/SQL and the full set of SQL*Plus commands."

@@ -1,0 +1,12 @@
+datasets: {e: {name: spectrum.events, kind: external_table}, t: stg.event_items}
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [e]
+    writes: [t]
+    columns:
+      - {to: t.event_id, from: [e.event_id], transform: direct/identity}
+      - {to: t.sku, from: [e.items], transform: direct/transformation}
+      - {to: t.qty, from: [e.items], transform: direct/transformation}

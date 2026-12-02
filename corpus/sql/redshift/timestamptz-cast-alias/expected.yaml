@@ -1,0 +1,12 @@
+datasets: {r: raw.events, s: stg.events}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [r]
+    writes: [s]
+    columns:
+      - {to: s.event_id, from: [r.event_id], transform: direct/identity}
+      - {to: s.user_id, from: [r.user_id], transform: direct/identity}
+      - {to: s.event_ts_utc, from: [r.event_ts], transform: direct/transformation}
+      - {to: s.event_date, from: [r.event_ts], transform: direct/transformation}

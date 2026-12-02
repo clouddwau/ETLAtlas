@@ -1,0 +1,7 @@
+id: sql/redshift/unload-query-to-s3
+title: "UNLOAD a query held in a string literal to S3"
+dialect: redshift
+features: [redshift-unload, aggregate]
+tier: hard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}

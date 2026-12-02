@@ -1,0 +1,1353 @@
+{
+ "runner": "sqllineage",
+ "version": "1.5.9",
+ "layers": [
+  "L3",
+  "L4"
+ ],
+ "totals": {
+  "units": 81,
+  "parse_ok": 75,
+  "tables": {
+   "tp": 124,
+   "fp": 1,
+   "fn": 30,
+   "precision": 0.992,
+   "recall": 0.805,
+   "f1": 0.889
+  },
+  "columns": {
+   "tp": 153,
+   "fp": 33,
+   "fn": 62,
+   "precision": 0.823,
+   "recall": 0.712,
+   "f1": 0.763
+  },
+  "skipped": 1
+ },
+ "skipped": [
+  "sql/teradata-bteq/dot-commands-export"
+ ],
+ "by_dialect": {
+  "azure-sql": {
+   "units": 8,
+   "parse_ok": 8,
+   "tables": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.714,
+    "recall": 0.714,
+    "f1": 0.714
+   }
+  },
+  "bigquery": {
+   "units": 6,
+   "parse_ok": 6,
+   "tables": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.833,
+    "f1": 0.909
+   },
+   "columns": {
+    "tp": 16,
+    "fp": 6,
+    "fn": 4,
+    "precision": 0.727,
+    "recall": 0.8,
+    "f1": 0.762
+   }
+  },
+  "databricks": {
+   "units": 4,
+   "parse_ok": 4,
+   "tables": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857
+   },
+   "columns": {
+    "tp": 15,
+    "fp": 2,
+    "fn": 8,
+    "precision": 0.882,
+    "recall": 0.652,
+    "f1": 0.75
+   }
+  },
+  "fabric-warehouse": {
+   "units": 2,
+   "parse_ok": 2,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "oracle": {
+   "units": 9,
+   "parse_ok": 7,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 2,
+    "fn": 10,
+    "precision": 0.5,
+    "recall": 0.167,
+    "f1": 0.25
+   }
+  },
+  "redshift": {
+   "units": 7,
+   "parse_ok": 6,
+   "tables": {
+    "tp": 14,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.933,
+    "recall": 0.824,
+    "f1": 0.875
+   },
+   "columns": {
+    "tp": 11,
+    "fp": 5,
+    "fn": 7,
+    "precision": 0.688,
+    "recall": 0.611,
+    "f1": 0.647
+   }
+  },
+  "snowflake": {
+   "units": 14,
+   "parse_ok": 14,
+   "tables": {
+    "tp": 29,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.906,
+    "f1": 0.951
+   },
+   "columns": {
+    "tp": 46,
+    "fp": 3,
+    "fn": 12,
+    "precision": 0.939,
+    "recall": 0.793,
+    "f1": 0.86
+   }
+  },
+  "synapse-dedicated": {
+   "units": 3,
+   "parse_ok": 2,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "synapse-serverless": {
+   "units": 3,
+   "parse_ok": 3,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.333
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 3,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "teradata": {
+   "units": 2,
+   "parse_ok": 0
+  },
+  "tsql": {
+   "units": 23,
+   "parse_ok": 23,
+   "tables": {
+    "tp": 41,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.854,
+    "f1": 0.921
+   },
+   "columns": {
+    "tp": 55,
+    "fp": 8,
+    "fn": 10,
+    "precision": 0.873,
+    "recall": 0.846,
+    "f1": 0.859
+   }
+  }
+ },
+ "units": {
+  "etl/adf/concat-query-sproc-child#source-query": {
+   "ok": true
+  },
+  "etl/adf/copy-incremental-pre-script#source-query": {
+   "ok": true
+  },
+  "etl/adf/copy-incremental-pre-script#pre-copy": {
+   "ok": true
+  },
+  "etl/adf/lookup-foreach-script#lookup": {
+   "ok": true
+  },
+  "etl/adf/lookup-foreach-script#script": {
+   "ok": true
+  },
+  "etl/adf-mapping-dataflow/derive-aggregate-sink#query": {
+   "ok": true
+  },
+  "etl/datastage/dsx-connector-sql#source": {
+   "ok": true
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#source": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nSELECT order_id, customer_id, amount FROM raw.orders WHERE load_date = '2026-01-01'\nLine 1, Position 38: Found unparsable"
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#lookup": {
+   "ok": true
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#pre-sql": {
+   "ok": true
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#post-sql": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/sq-override-lookup-pre-sql#sq-query": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/sq-override-lookup-pre-sql#lookup": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/sq-override-lookup-pre-sql#pre-sql": {
+   "ok": true
+  },
+  "etl/matillion/orchestration-and-transformation#truncate": {
+   "ok": true
+  },
+  "etl/matillion/orchestration-and-transformation#check": {
+   "ok": true
+  },
+  "etl/matillion/orchestration-and-transformation#input": {
+   "ok": true
+  },
+  "etl/ssis/dataflow-source-lookup-destination#truncate": {
+   "ok": true
+  },
+  "etl/ssis/dataflow-source-lookup-destination#source": {
+   "ok": true
+  },
+  "etl/ssis/dataflow-source-lookup-destination#lookup": {
+   "ok": true
+  },
+  "etl/ssis/execute-sql-go-parameters#refresh": {
+   "ok": true
+  },
+  "etl/synapse-pipelines/sqlscript-and-pool-sproc#script": {
+   "ok": true
+  },
+  "sql/azure-sql/cross-apply-openjson": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/azure-sql/update-from-join": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/view-cte-window": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/bigquery/array-agg-struct": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/bigquery/backslash-escapes": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/bigquery/ctas-backtick-project": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/bigquery/declare-execute-immediate": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/bigquery/if-end-if-spacing": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/bigquery/unnest-wildcard-tables": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/databricks/ctas-delta-replace": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/databricks/delta-table-maintenance": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.571
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.333,
+    "f1": 0.5
+   }
+  },
+  "sql/databricks/insert-overwrite-time-travel": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/databricks/view-qualify-backticks": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/fabric-warehouse/copy-into-onelake": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/fabric-warehouse/cross-database-ctas": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/oracle/concat-comment-no-space": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.5,
+    "recall": 0.4,
+    "f1": 0.444
+   }
+  },
+  "sql/oracle/create-procedure-declarations": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/oracle/insert-all-q-quote": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT ALL\n  WHEN status = 'closed' THEN\n    INTO dw.fact_sales (order_id, customer_key, order_date, amount)\n    VALUES ("
+  },
+  "sql/oracle/plsql-block-slash": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/redshift/begin-transaction-modes": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/redshift/copy-from-s3": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/redshift/posix-pattern-operators": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.75,
+    "recall": 0.6,
+    "f1": 0.667
+   }
+  },
+  "sql/redshift/refresh-materialized-view": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.571
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.571,
+    "f1": 0.727
+   }
+  },
+  "sql/redshift/spectrum-super-navigation": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/redshift/timestamptz-cast-alias": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT INTO stg.events (event_id, user_id, event_ts_utc, event_date)\nSELECT event_id,\n       user_id,\n       event_ts::ti"
+  },
+  "sql/redshift/unload-query-to-s3": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/arithmetic-without-spaces": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/comments-inside-expressions": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/copy-into-from-stage": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/join-then-comma-from": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8
+   }
+  },
+  "sql/snowflake/lateral-flatten-variant": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/snowflake/listagg-within-group": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/merge-qualify-dedupe": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/parenthesized-set-operations": {
+   "ok": true,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/select-list-scalar-aliases": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/truncate-load-grant": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/zero-copy-clone": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 9,
+    "precision": 1.0,
+    "recall": 0.308,
+    "f1": 0.471
+   }
+  },
+  "sql/synapse-dedicated/copy-into-from-lake": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCOPY INTO stg.orders (order_id, customer_id, order_date, amount, status)\nFROM 'https://contoso.blob.core.windows.net/lake"
+  },
+  "sql/synapse-dedicated/ctas-hash-distribution": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/synapse-serverless/cetas-external-objects": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/synapse-serverless/openrowset-csv-with-schema": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/synapse-serverless/openrowset-view-filepath": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/teradata/multiset-copy-definition": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE MULTISET TABLE stg.orders_hist, NO FALLBACK AS stg.orders WITH NO DATA\nPRIMARY INDEX (order_id);\nINSERT INTO stg.o"
+  },
+  "sql/teradata/volatile-table-short-keywords": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE VOLATILE TABLE vt_orders AS (\n  SEL order_id, customer_id, order_date, amount\n  FROM stg.orders\n  QUALIFY ROW_NUMB"
+  },
+  "sql/tsql/apply-derived-tables": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/at-time-zone": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/backslash-in-string": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/tsql/delete-output-into": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/dynamic-sql-sp-executesql": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/go-batches-temp-table": {
+   "ok": true,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8
+   }
+  },
+  "sql/tsql/insert-select-no-semicolons": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/keyword-before-parenthesis": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857
+   }
+  },
+  "sql/tsql/lowercase-go-batches": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/merge-scd1": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/select-list-expressions": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/string-line-continuation": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/tsql/top-row-limits": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/update-set-case": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/values-derived-table": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.889
+   }
+  }
+ }
+}

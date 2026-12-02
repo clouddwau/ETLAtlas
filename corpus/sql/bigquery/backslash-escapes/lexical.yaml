@@ -1,0 +1,5 @@
+checks:
+  - {at: "2:40", text: '''\\''', class: string}
+  - {at: "2:46", text: '''/''', class: string}
+  - {at: "4:24", text: '"void"', class: string}
+  - {at: "4:32", text: '''can\''t ship''', class: string}

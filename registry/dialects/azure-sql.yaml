@@ -1,0 +1,23 @@
+id: azure-sql
+name: Azure SQL Database
+aka: [Azure SQL DB, SQL Database]
+vendor: Microsoft
+extends: tsql
+status: current
+phase: 1
+description: Single-database and elastic-pool flavour of the SQL Server engine as a PaaS service. Same T-SQL surface as tsql with a single-database scope and several server-level features removed.
+docs:
+  - https://learn.microsoft.com/azure/azure-sql/database/features-comparison
+  - https://learn.microsoft.com/azure/azure-sql/database/transact-sql-tsql-differences-sql-server
+default_namespace: mssql://{server}.database.windows.net:1433
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null}
+lexical:
+  extra_keywords: [ELASTIC, SYNONYM, EXTERNAL, DATA_SOURCE]
+notes:
+  - A connection is scoped to one database. Three-part names (db.schema.table) only resolve to the current database; cross-database queries need elastic query, which is a separate feature.
+  - USE <database> is not supported; the connection string selects the database.
+  - No SQL Server Agent (use elastic jobs), no linked servers, no MS DTC distributed transactions (elastic transactions are the alternative), no Service Broker, no CLR with file-system access.
+  - No OPENQUERY and no OPENDATASOURCE to other servers. OPENROWSET and BULK INSERT only read from Azure Blob Storage.
+  - Global temporary tables (##) are database-scoped rather than instance-scoped.
+  - Filesystem access (xp_cmdshell style, BACKUP to disk) is not available; treat such statements as unsupported, not as lineage.
+  - "Unverified: exact list of unsupported system procedures; check the features-comparison page before relying on it."

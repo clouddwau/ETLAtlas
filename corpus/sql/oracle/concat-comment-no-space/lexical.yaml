@@ -1,0 +1,4 @@
+checks:
+  - {at: "3:15", text: "||", class: operator}
+  - {at: "4:8", text: "' ('", class: string}
+  - {at: "4:13", text: "||", class: operator}

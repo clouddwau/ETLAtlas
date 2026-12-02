@@ -1,0 +1,12 @@
+features:
+  - {id: informatica-source-sql-override, title: "Source transformation with SQL override", kind: etl, lineage_impact: source, tools: [informatica-idmc], docs: ["https://onlinehelp.informatica.com/IICS/prod/CDI/en/tt-cloud-rest-api/Exporting_objects.html"]}
+  - {id: informatica-lookup-sql-override, title: Lookup transformation with SQL override, kind: etl, lineage_impact: source, tools: [informatica-idmc]}
+  - {id: informatica-expression-fields, title: Expression transformation output fields, kind: etl, lineage_impact: column-mapping, tools: [informatica-idmc]}
+  - {id: informatica-aggregator-fields, title: Aggregator transformation with group-by and aggregate fields, kind: etl, lineage_impact: column-mapping, tools: [informatica-idmc]}
+  - {id: informatica-target-pre-post-sql, title: Target pre-SQL and post-SQL statements, kind: etl, lineage_impact: control-flow, tools: [informatica-idmc]}
+  - {id: informatica-stored-procedure-transformation, title: Stored Procedure transformation call, kind: etl, lineage_impact: control-flow, tools: [informatica-idmc]}
+  - {id: informatica-mapping-parameters, title: "Mapping parameters ($$NAME) in SQL and expressions", kind: etl, lineage_impact: dynamic, tools: [informatica-idmc]}
+  - {id: informatica-parameter-file-override, title: Parameter file or task-level override of mapping parameters, kind: etl, lineage_impact: dynamic, tools: [informatica-idmc]}
+  - {id: informatica-connection-reference, title: Named connection referenced by a transformation, kind: etl, lineage_impact: source-and-target, tools: [informatica-idmc]}
+  - {id: informatica-field-links, title: Port-to-port links between transformations, kind: etl, lineage_impact: column-mapping, tools: [informatica-idmc]}
+  - {id: informatica-export-package-dependencies, title: Export package with dependent objects included, kind: etl, lineage_impact: none, tools: [informatica-idmc], docs: ["https://onlinehelp.informatica.com/IICS/prod/dq/en/eq-cloud-asset-management/Asset_export.html"]}

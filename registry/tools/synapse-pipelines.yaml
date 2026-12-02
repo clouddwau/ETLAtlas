@@ -1,0 +1,55 @@
+id: synapse-pipelines
+name: Azure Synapse Analytics pipelines
+aka: [Synapse pipelines, Synapse Studio pipelines]
+vendor: Microsoft
+status: current
+phase: 1
+description: Pipeline orchestration inside an Azure Synapse workspace. Pipeline JSON is close to Azure Data Factory's, and the workspace also stores SQL scripts, notebooks and Spark job definitions as separate artifacts.
+docs:
+  - https://learn.microsoft.com/azure/synapse-analytics/get-started-pipelines
+  - https://learn.microsoft.com/azure/synapse-analytics/cicd
+  - https://learn.microsoft.com/azure/synapse-analytics/sql/develop-sql-scripts
+artifact:
+  syntax: json
+  extensions: [json, sql]
+  layout: "Workspace git folder with one folder per artifact type: pipeline/, dataset/, linkedService/, dataflow/, trigger/, sqlscript/, notebook/, sparkjobdefinition/, integrationRuntime/, bigDataPool/, sqlPool/. Each artifact is one JSON file with name and properties."
+  export: "Git integration on the Synapse workspace (publish branch holds the ARM output; the collaboration branch holds the authored JSON). Scripts can also be exported from Synapse Studio as JSON wrappers around SQL."
+embedded_sql: [tsql]
+concepts:
+  - name: Pipeline
+    role: process
+    description: "Same model as ADF pipelines: activities, dependsOn, parameters and annotations."
+  - name: Activity
+    role: process
+    description: Pipeline step. Includes Copy, Lookup, Script, SqlPoolStoredProcedure, ForEach, ExecutePipeline and Synapse notebook or Spark job activities.
+  - name: SqlScript
+    role: process
+    description: Workspace artifact holding a SQL query (wrapped as JSON with content.query) bound to a database on a dedicated or serverless SQL pool. Not a pipeline but callable from SQL script activities.
+  - name: Notebook
+    role: process
+    description: Spark or PySpark notebook artifact (cells in JSON). Out of scope for SQL lineage except where it issues SQL through Spark.
+  - name: Dataset
+    role: dataset
+    description: Named, typed view of data in a linked service. Same parameterization model as ADF.
+  - name: LinkedService
+    role: connection
+    description: Connection to a data store or SQL pool. Synapse also uses workspace-level managed identity by default.
+  - name: SqlPool
+    role: connection
+    description: Dedicated SQL pool (formerly SQL DW) or serverless SQL endpoint used as the execution target for SQL scripts and sink/source activities.
+  - name: Trigger
+    role: process
+    description: Schedule, tumbling-window, storage event or manual trigger that starts pipelines.
+  - name: DataFlow
+    role: mapping
+    description: Mapping data flow graph, executed on Spark integration runtime.
+  - name: Parameter
+    role: parameter
+    description: Typed input on pipeline, dataset, linked service or data flow.
+  - name: Expression
+    role: expression
+    description: Dynamic content in the same expression language as ADF.
+notes:
+  - "Activity and artifact JSON is close to ADF; see formats/adf/README.md for the shared pipeline model and formats/synapse-pipelines/README.md for the differences."
+  - "Unverified: the exact activity type name for stored procedures on a dedicated SQL pool (SqlPoolStoredProcedure) should be rechecked against current Synapse docs."
+  - "sqlscript artifacts are the place where Synapse keeps standalone SQL that pipelines or users run; they are lineage-relevant like stored procedures."

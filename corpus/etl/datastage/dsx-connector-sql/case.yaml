@@ -1,0 +1,11 @@
+id: etl/datastage/dsx-connector-sql
+title: "Classic DSX export: Oracle connector SELECT, transformer derivations, Db2 target with before/after SQL"
+tool: datastage
+features: [datastage-dsx-text-export, datastage-connector-sql, datastage-connector-before-after-sql, datastage-connector-table-target, datastage-transformer-derivation]
+tier: standard
+input: input/
+bindings: bindings.yaml
+expect: {level: table}
+catalog: ../../../_catalogs/sales.yaml
+default_namespace: "oracle://sales-db:1521"
+provenance: {origin: adapted-from-docs, reference: "formats/datastage/examples", author: Claude, reviewed: false}
