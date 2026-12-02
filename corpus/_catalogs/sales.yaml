@@ -16,6 +16,14 @@ tables:
   - {name: raw.events_json, columns: [v variant]}
   - {name: raw.events, columns: [event_id int, user_id int, event_ts timestamp, "items array<struct<sku string, qty int>>"]}
   - {name: stg.customers, columns: [customer_id int, name varchar(100), region varchar(20), updated_at timestamp]}
+  # the same events as a daily BigQuery shard (read through the raw.events_2024* wildcard) and as a Redshift Spectrum table
+  - {name: raw.events_20240101, columns: [event_id int, user_id int, event_ts timestamp, "items array<struct<sku string, qty int>>"]}
+  - {name: spectrum.events, kind: external_table, columns: [event_id int, user_id int, event_ts timestamp, "items array<struct<sku string, qty int>>"]}
+  # targets of the cloud warehouse insert-select cases
+  - {name: stg.events, columns: [event_id int, user_id int, event_ts_utc timestamptz, event_date date]}
+  - {name: dw.order_line_facts, columns: [order_id int, line_index int, quantity int, "price_milli decimal(18,2)", "margin decimal(18,2)", "discount_pct decimal(9,2)"]}
+  - {name: dw.order_summary, columns: [order_id int, products varchar(4000), total_quantity int]}
+  - {name: dw.order_snapshot, columns: [snapshot_date date, source_system varchar(20), order_id int, year int, month int, day int, "amount decimal(18,2)"]}
   # order lines, exchange rates, sales reps and a load log used by the expression and grouping cases
   - {name: stg.order_lines, columns: [order_id int, line_no int, product_name varchar(100), quantity int, "price decimal(18,2)", "cost decimal(18,2)", "discount decimal(18,2)"]}
   - {name: stg.fx_rates, columns: [currency varchar(3), rate_date date, "rate decimal(18,6)"]}
