@@ -928,7 +928,7 @@
   },
   "sql/bigquery/if-end-if-spacing": {
    "ok": false,
-   "error": "ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.functions.If'>. Line 1, Col: 10.",
+   "error": "ParseError: Required keyword: 'true' missing for <class 'sqlglot.expressions.functions.If'>. Line 1, Col: 10.",
    "split": {
     "tp": 2,
     "fp": 6,

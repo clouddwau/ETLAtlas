@@ -16,7 +16,7 @@
    "recall": 0.923,
    "f1": 0.942
   },
-  "type_accuracy": 0.855,
+  "type_accuracy": 0.931,
   "lexical_accuracy": 0.723,
   "skipped": 0
  },
@@ -46,7 +46,7 @@
     "recall": 0.7,
     "f1": 0.778
    },
-   "type_accuracy": 0.571,
+   "type_accuracy": 1.0,
    "lexical_accuracy": 0.667
   },
   "databricks": {
@@ -60,7 +60,7 @@
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.667,
+   "type_accuracy": 1.0,
    "lexical_accuracy": 0.625
   },
   "fabric-warehouse": {
@@ -87,7 +87,7 @@
     "recall": 0.917,
     "f1": 0.88
    },
-   "type_accuracy": 0.818,
+   "type_accuracy": 1.0,
    "lexical_accuracy": 0.8
   },
   "redshift": {
@@ -115,7 +115,7 @@
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.762,
+   "type_accuracy": 0.857,
    "lexical_accuracy": 0.615
   },
   "synapse-dedicated": {
@@ -573,7 +573,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ],
    "lexical": [
@@ -592,7 +592,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ],
    "lexical": [
@@ -611,7 +611,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ]
   },
@@ -675,7 +675,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ]
   },
@@ -690,7 +690,7 @@
     "f1": 1.0
    },
    "types": [
-    5,
+    6,
     6
    ],
    "lexical": [
@@ -724,7 +724,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ],
    "lexical": [
@@ -773,7 +773,7 @@
     "f1": 0.571
    },
    "types": [
-    1,
+    2,
     2
    ],
    "lexical": [
@@ -792,7 +792,7 @@
     "f1": 1.0
    },
    "types": [
-    1,
+    2,
     2
    ],
    "lexical": [
@@ -1004,7 +1004,7 @@
     "f1": 1.0
    },
    "types": [
-    1,
+    2,
     2
    ],
    "lexical": [
@@ -1144,7 +1144,7 @@
     "f1": 1.0
    },
    "types": [
-    2,
+    3,
     3
    ],
    "lexical": [
