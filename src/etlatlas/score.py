@@ -4,9 +4,15 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .core import norm_sql, statement_types
+from .core import norm_sql, type_labels
 
 _Q = re.compile(r'[\[\]"`]')
+
+
+def norm_label(s) -> str:
+    """Type labels compare case-insensitively with whitespace collapsed: sqlparse keeps the source's
+    spacing inside a multi-word keyword, e.g. "CREATE OR\\n  REPLACE"."""
+    return " ".join(str(s).split()).upper()
 
 
 @dataclass
@@ -73,11 +79,11 @@ def score_split(expected: list[dict], actual: list[dict], tool: str, batch_separ
             continue
         i = hit.pop(0)
         c.tp += 1
-        # "canonical": the adapter reports ETLAtlas statement type ids itself
-        want = s["type"] if tool == "canonical" else statement_types().get(s["type"], {}).get("maps", {}).get(tool)
-        if want is not None and act[i].get("type") is not None:
+        # "canonical": the adapter reports ETLAtlas statement type ids itself; otherwise any mapped label counts
+        want = [s["type"]] if tool == "canonical" else type_labels(s["type"], tool)
+        if want and act[i].get("type") is not None:
             total += 1
-            ok += str(act[i]["type"]).upper() == want.upper()
+            ok += norm_label(act[i]["type"]) in {norm_label(w) for w in want}
     c.fp = sum(len(v) for v in pool.values())
     return c, ok, total
 

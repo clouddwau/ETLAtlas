@@ -36,6 +36,27 @@ def test_score_split_ignores_batch_separator():
     assert (c.tp, c.fp, c.fn, ok, total) == (2, 0, 0, 2, 2)
 
 
+def test_score_split_accepts_any_mapped_label():
+    # sqlparse labels BEGIN UNKNOWN but COMMIT as COMMIT, and keeps the source's spacing in CREATE OR REPLACE
+    exp = [{"text": t, "type": ty} for t, ty in (("BEGIN", "transaction"), ("COMMIT", "transaction"),
+                                                 ("CREATE OR\n  REPLACE VIEW v AS SELECT 1", "create_view"),
+                                                 ("CREATE TABLE t (a int)", "create_table"), ("ROLLBACK", "transaction"))]
+    act = [{"text": "BEGIN;", "type": "UNKNOWN"}, {"text": "COMMIT;", "type": "COMMIT"},
+           {"text": "CREATE OR\n  REPLACE VIEW v AS SELECT 1;", "type": "CREATE OR\n  REPLACE"},
+           {"text": "CREATE TABLE t (a int);", "type": "CREATE"}, {"text": "ROLLBACK;", "type": "SELECT"}]
+    _, ok, total = score_split(exp, act, "sqlparse")
+    assert (ok, total) == (4, 5)
+
+
+def test_type_labels_and_sqlparse_export():
+    from etlatlas.core import type_labels
+    from etlatlas.export import _sqlparse_types
+    assert type_labels("insert", "sqlparse") == ["INSERT"]
+    assert type_labels("transaction", "sqlparse")[0] == "UNKNOWN" and "COMMIT" in type_labels("transaction", "sqlparse")
+    assert type_labels("insert", "no-such-tool") == [] and type_labels("no_such_type", "sqlparse") == []
+    assert _sqlparse_types("create_view") == {"type": "CREATE", "accepted_types": type_labels("create_view", "sqlparse")}
+
+
 def test_optional_edges_are_neither_missed_nor_false_positives():
     lin = {"datasets": {"s": "dbo.src", "t": "dbo.tgt"}, "processes": [{"id": "p", "columns": [
         {"to": "t.a", "from": ["s.a"], "transform": "direct/identity"},
