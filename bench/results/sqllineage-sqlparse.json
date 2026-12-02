@@ -1,0 +1,1435 @@
+{
+ "runner": "sqllineage-sqlparse",
+ "version": "1.5.9 on sqlparse 0.6.1",
+ "layers": [
+  "L3",
+  "L4"
+ ],
+ "totals": {
+  "units": 82,
+  "parse_ok": 79,
+  "tables": {
+   "tp": 115,
+   "fp": 7,
+   "fn": 47,
+   "precision": 0.943,
+   "recall": 0.71,
+   "f1": 0.81
+  },
+  "columns": {
+   "tp": 106,
+   "fp": 42,
+   "fn": 121,
+   "precision": 0.716,
+   "recall": 0.467,
+   "f1": 0.565
+  },
+  "skipped": 0
+ },
+ "skipped": [],
+ "by_dialect": {
+  "azure-sql": {
+   "units": 8,
+   "parse_ok": 8,
+   "tables": {
+    "tp": 5,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.714,
+    "recall": 0.833,
+    "f1": 0.769
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.667,
+    "recall": 0.571,
+    "f1": 0.615
+   }
+  },
+  "bigquery": {
+   "units": 6,
+   "parse_ok": 6,
+   "tables": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.556,
+    "f1": 0.714
+   },
+   "columns": {
+    "tp": 10,
+    "fp": 6,
+    "fn": 10,
+    "precision": 0.625,
+    "recall": 0.5,
+    "f1": 0.556
+   }
+  },
+  "databricks": {
+   "units": 4,
+   "parse_ok": 4,
+   "tables": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.917,
+    "recall": 0.917,
+    "f1": 0.917
+   },
+   "columns": {
+    "tp": 15,
+    "fp": 2,
+    "fn": 8,
+    "precision": 0.882,
+    "recall": 0.652,
+    "f1": 0.75
+   }
+  },
+  "fabric-warehouse": {
+   "units": 2,
+   "parse_ok": 2,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "oracle": {
+   "units": 9,
+   "parse_ok": 9,
+   "tables": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.545,
+    "f1": 0.706
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 6,
+    "fn": 19,
+    "precision": 0.143,
+    "recall": 0.05,
+    "f1": 0.074
+   }
+  },
+  "redshift": {
+   "units": 7,
+   "parse_ok": 7,
+   "tables": {
+    "tp": 14,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.933,
+    "recall": 0.737,
+    "f1": 0.824
+   },
+   "columns": {
+    "tp": 13,
+    "fp": 6,
+    "fn": 9,
+    "precision": 0.684,
+    "recall": 0.591,
+    "f1": 0.634
+   }
+  },
+  "snowflake": {
+   "units": 14,
+   "parse_ok": 13,
+   "tables": {
+    "tp": 27,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.947
+   },
+   "columns": {
+    "tp": 28,
+    "fp": 6,
+    "fn": 30,
+    "precision": 0.824,
+    "recall": 0.483,
+    "f1": 0.609
+   }
+  },
+  "synapse-dedicated": {
+   "units": 3,
+   "parse_ok": 3,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "synapse-serverless": {
+   "units": 3,
+   "parse_ok": 3,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.6,
+    "f1": 0.75
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4
+   }
+  },
+  "teradata": {
+   "units": 2,
+   "parse_ok": 2,
+   "tables": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.857,
+    "f1": 0.923
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.385,
+    "f1": 0.556
+   }
+  },
+  "teradata-bteq": {
+   "units": 1,
+   "parse_ok": 1,
+   "tables": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "tsql": {
+   "units": 23,
+   "parse_ok": 21,
+   "tables": {
+    "tp": 20,
+    "fp": 2,
+    "fn": 20,
+    "precision": 0.909,
+    "recall": 0.5,
+    "f1": 0.645
+   },
+   "columns": {
+    "tp": 21,
+    "fp": 9,
+    "fn": 26,
+    "precision": 0.7,
+    "recall": 0.447,
+    "f1": 0.545
+   }
+  }
+ },
+ "units": {
+  "etl/adf/concat-query-sproc-child#source-query": {
+   "ok": true
+  },
+  "etl/adf/copy-incremental-pre-script#source-query": {
+   "ok": true
+  },
+  "etl/adf/copy-incremental-pre-script#pre-copy": {
+   "ok": true
+  },
+  "etl/adf/lookup-foreach-script#lookup": {
+   "ok": true
+  },
+  "etl/adf/lookup-foreach-script#script": {
+   "ok": true
+  },
+  "etl/adf-mapping-dataflow/derive-aggregate-sink#query": {
+   "ok": true
+  },
+  "etl/datastage/dsx-connector-sql#source": {
+   "ok": true
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#source": {
+   "ok": true
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#lookup": {
+   "ok": true
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#pre-sql": {
+   "ok": true
+  },
+  "etl/informatica-idmc/mapping-overrides-pre-post-sql#post-sql": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/sq-override-lookup-pre-sql#sq-query": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/sq-override-lookup-pre-sql#lookup": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/sq-override-lookup-pre-sql#pre-sql": {
+   "ok": true
+  },
+  "etl/matillion/orchestration-and-transformation#truncate": {
+   "ok": true
+  },
+  "etl/matillion/orchestration-and-transformation#check": {
+   "ok": true
+  },
+  "etl/matillion/orchestration-and-transformation#input": {
+   "ok": true
+  },
+  "etl/ssis/dataflow-source-lookup-destination#truncate": {
+   "ok": true
+  },
+  "etl/ssis/dataflow-source-lookup-destination#source": {
+   "ok": true
+  },
+  "etl/ssis/dataflow-source-lookup-destination#lookup": {
+   "ok": true
+  },
+  "etl/ssis/execute-sql-go-parameters#refresh": {
+   "ok": true
+  },
+  "etl/synapse-pipelines/sqlscript-and-pool-sproc#script": {
+   "ok": true
+  },
+  "sql/azure-sql/cross-apply-openjson": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/azure-sql/update-from-join": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.333,
+    "recall": 0.5,
+    "f1": 0.4
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/azure-sql/view-cte-window": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/bigquery/array-agg-struct": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/bigquery/backslash-escapes": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.333,
+    "f1": 0.5
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/bigquery/ctas-backtick-project": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/bigquery/declare-execute-immediate": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/bigquery/if-end-if-spacing": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.333
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/bigquery/unnest-wildcard-tables": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/databricks/ctas-delta-replace": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/databricks/delta-table-maintenance": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.333,
+    "f1": 0.5
+   }
+  },
+  "sql/databricks/insert-overwrite-time-travel": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/databricks/view-qualify-backticks": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/fabric-warehouse/copy-into-onelake": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/fabric-warehouse/cross-database-ctas": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   }
+  },
+  "sql/oracle/concat-comment-no-space": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/oracle/create-procedure-declarations": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/oracle/insert-all-q-quote": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 4,
+    "fn": 7,
+    "precision": 0.2,
+    "recall": 0.125,
+    "f1": 0.154
+   }
+  },
+  "sql/oracle/plsql-block-slash": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/redshift/begin-transaction-modes": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/redshift/copy-from-s3": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/redshift/posix-pattern-operators": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.75,
+    "recall": 0.6,
+    "f1": 0.667
+   }
+  },
+  "sql/redshift/refresh-materialized-view": {
+   "ok": true,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 7,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.778,
+    "recall": 1.0,
+    "f1": 0.875
+   }
+  },
+  "sql/redshift/spectrum-super-navigation": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333
+   }
+  },
+  "sql/redshift/timestamptz-cast-alias": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.667,
+    "recall": 0.5,
+    "f1": 0.571
+   }
+  },
+  "sql/redshift/unload-query-to-s3": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/arithmetic-without-spaces": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 8,
+    "precision": 0.5,
+    "recall": 0.111,
+    "f1": 0.182
+   }
+  },
+  "sql/snowflake/comments-inside-expressions": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/copy-into-from-stage": {
+   "ok": false,
+   "error": "SQLLineageException: An Identifier is expected, got Comparison[value: @raw.orders_stage/2024/\nPATTERN = '.*[.]json'] instead."
+  },
+  "sql/snowflake/join-then-comma-from": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8
+   }
+  },
+  "sql/snowflake/lateral-flatten-variant": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/snowflake/listagg-within-group": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.5,
+    "recall": 0.333,
+    "f1": 0.4
+   }
+  },
+  "sql/snowflake/merge-qualify-dedupe": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/parenthesized-set-operations": {
+   "ok": true,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+   }
+  },
+  "sql/snowflake/select-list-scalar-aliases": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/snowflake/truncate-load-grant": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/zero-copy-clone": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 9,
+    "precision": 1.0,
+    "recall": 0.308,
+    "f1": 0.471
+   }
+  },
+  "sql/synapse-dedicated/copy-into-from-lake": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/synapse-dedicated/ctas-hash-distribution": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/synapse-serverless/cetas-external-objects": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/synapse-serverless/openrowset-csv-with-schema": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/synapse-serverless/openrowset-view-filepath": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/teradata/multiset-copy-definition": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/teradata/volatile-table-short-keywords": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/teradata-bteq/dot-commands-export": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/apply-derived-tables": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 3,
+    "fn": 4,
+    "precision": 0.25,
+    "recall": 0.2,
+    "f1": 0.222
+   }
+  },
+  "sql/tsql/at-time-zone": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/backslash-in-string": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/delete-output-into": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/dynamic-sql-sp-executesql": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/go-batches-temp-table": {
+   "ok": true,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8
+   }
+  },
+  "sql/tsql/insert-select-no-semicolons": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/keyword-before-parenthesis": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.667,
+    "f1": 0.571
+   }
+  },
+  "sql/tsql/lowercase-go-batches": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857
+   }
+  },
+  "sql/tsql/merge-scd1": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/select-list-expressions": {
+   "ok": false,
+   "error": "SQLLineageException: "
+  },
+  "sql/tsql/string-line-continuation": {
+   "ok": false,
+   "error": "SQLLineageException: "
+  },
+  "sql/tsql/top-row-limits": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/update-set-case": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.333,
+    "recall": 0.5,
+    "f1": 0.4
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/values-derived-table": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.889
+   }
+  }
+ }
+}

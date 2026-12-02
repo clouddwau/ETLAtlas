@@ -97,6 +97,46 @@ def test_sqlglot_adapter_lineage():
     assert g.run_sql("SELECT 1", {"parser_dialects": {}})["ok"] is False  # no sqlglot dialect: skipped by the bench
 
 
+def test_sqlparse_aliases_cover_every_submodule(tmp_path, monkeypatch):
+    import sys
+
+    from etlatlas.adapters.sqllineage_sqlparse import aliases
+    pkg = tmp_path / "fake_sqlparse_fork"
+    (pkg / "engine").mkdir(parents=True)
+    for f in ("__init__.py", "sql.py", "engine/__init__.py", "engine/grouping.py"):
+        (pkg / f).write_text("", encoding="utf-8")
+    (pkg / "__main__.py").write_text("raise SystemExit('__main__ must not be imported')", encoding="utf-8")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    before = sys.modules.get("sqlparse")
+    a = aliases("fake_sqlparse_fork")
+    assert sorted(a) == ["sqlparse", "sqlparse.engine", "sqlparse.engine.grouping", "sqlparse.sql"]
+    assert a["sqlparse.engine.grouping"].__name__ == "fake_sqlparse_fork.engine.grouping"
+    assert sys.modules.get("sqlparse") is before  # only the subprocess registers them
+
+
+def test_sqllineage_sqlparse_runners():
+    from etlatlas.adapters import sqllineage
+    assert sqllineage.run_sql("SELECT 1", {"parser_dialects": {}})["error"] == "no sqllineage dialect"
+    pytest.importorskip("sqllineage")
+    from etlatlas.adapters import sqllineage_sqlparse
+    cat = {"default_schema": "dbo", "tables": [{"name": "stg.o", "columns": ["id int", "amt int"]}]}
+    units = [{"key": "a", "sql": "INSERT INTO dw.f (id, total)\nSELECT id, amt * 2 AS total FROM stg.o;", "catalog": cat},
+             {"key": "b", "sql": "SELECT 1", "catalog": None}]
+    runners = [sqllineage_sqlparse]
+    try:
+        from etlatlas.adapters import sqllineage_sqlparser  # needs the fork installed
+        runners.append(sqllineage_sqlparser)
+    except ImportError:
+        pass
+    for mod in runners:  # same assertions for upstream and fork: they share all their code
+        r = mod.run_many(units)
+        assert r["a"]["ok"], r["a"]["error"]
+        assert ("read", "stg.o") in r["a"]["tables"] and ("write", "dw.f") in r["a"]["tables"]
+        assert ("stg.o", "amt", "dw.f", "total") in r["a"]["columns"]
+        assert r["b"]["ok"] and r["b"]["tables"] == []
+        assert mod.version().startswith(sqllineage.version() + " on ")
+
+
 def test_profiles_export(tmp_path):
     import json
 
