@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1", type: create_table_clone}
+  - {lines: "2-3", type: create_table_clone}
+  - {lines: "4-6", type: insert}

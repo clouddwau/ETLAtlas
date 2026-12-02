@@ -1,0 +1,4 @@
+checks:
+  - {at: "5:17", text: "/* gross, before refunds */", class: comment}
+  - {at: "8:22", text: "/* natural key */", class: comment}
+  - {at: "11:7", text: "'settled'", class: string}

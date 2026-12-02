@@ -1,7 +1,7 @@
 id: sql/redshift/spectrum-super-navigation
 title: "Spectrum external schema, then PartiQL navigation over a SUPER array"
 dialect: redshift
-features: [redshift-spectrum-external-schema, redshift-super-navigation, insert-select]
+features: [redshift-spectrum-external-schema, redshift-super-navigation, insert-select, double-colon-cast]
 tier: hard
 catalog: ../../../_catalogs/sales.yaml
 provenance: {origin: authored, author: Claude, reviewed: false}

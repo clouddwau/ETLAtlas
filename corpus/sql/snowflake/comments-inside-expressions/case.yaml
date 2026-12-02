@@ -1,0 +1,9 @@
+id: sql/snowflake/comments-inside-expressions
+title: "Block and line comments inside aliases, join conditions and comparisons"
+dialect: snowflake
+features: [comments, join, insert-select, column-alias]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false}
+notes: >-
+  Comments are whitespace to the engine: o.amount /* ... */ AS amount is one aliased column and each comparison has the same operands as without the comment.

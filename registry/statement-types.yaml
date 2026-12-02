@@ -1,5 +1,5 @@
 # Canonical statement types. maps.sqlparse = what sqlparse's Statement.get_type() should return
-# (the leading DML/DDL keyword, or UNKNOWN).
+# (the leading DML/DDL/DCL keyword, or UNKNOWN).
 statement_types:
   - {id: select, category: query, maps: {sqlparse: SELECT}}
   - {id: insert, category: dml, maps: {sqlparse: INSERT}}
@@ -25,6 +25,10 @@ statement_types:
   - {id: drop_table, category: ddl, maps: {sqlparse: DROP}}
   - {id: drop_view, category: ddl, maps: {sqlparse: DROP}}
   - {id: truncate_table, category: ddl, maps: {sqlparse: TRUNCATE}}
+  - {id: create_table_clone, category: ddl, title: "CREATE TABLE ... CLONE (zero-copy, DEEP or SHALLOW)", maps: {sqlparse: CREATE}}
+  - {id: refresh_materialized_view, category: ddl, maps: {sqlparse: REFRESH}}
+  - {id: grant, category: dcl, maps: {sqlparse: GRANT}}
+  - {id: revoke, category: dcl, maps: {sqlparse: REVOKE}}
   - {id: declare, category: control, maps: {sqlparse: UNKNOWN}}
   - {id: set_variable, category: control, maps: {sqlparse: UNKNOWN}}
   - {id: if, category: control, maps: {sqlparse: UNKNOWN}}
@@ -36,3 +40,5 @@ statement_types:
   - {id: anonymous_block, category: procedural, title: "BEGIN ... END block (PL/SQL, Snowflake Scripting, BigQuery scripting)", maps: {sqlparse: UNKNOWN}}
   - {id: script_command, category: utility, title: "Client/script command (BTEQ dot-command, sqlcmd directive)", maps: {sqlparse: UNKNOWN}}
   - {id: unload, category: dml, title: "UNLOAD / EXPORT DATA query results to files", maps: {sqlparse: UNKNOWN}}
+  - {id: optimize, category: utility, title: "OPTIMIZE table files (compaction, Z-ordering)", maps: {sqlparse: UNKNOWN}}
+  - {id: repair_table, category: utility, title: "MSCK REPAIR TABLE / REPAIR TABLE (sync partitions with storage)", maps: {sqlparse: UNKNOWN}}

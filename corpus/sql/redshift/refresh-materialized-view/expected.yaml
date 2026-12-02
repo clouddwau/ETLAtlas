@@ -1,0 +1,22 @@
+datasets: {o: stg.orders, c: stg.customers, mv: {name: dw.mv_daily_region, kind: view}, ds: dw.daily_sales}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o, c]
+    writes: [mv]
+    columns:
+      - {to: mv.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: mv.region, from: [c.region], transform: direct/identity}
+      - {to: mv.total_amount, from: [o.amount], transform: direct/aggregation}
+  - {id: s1, kind: statement, statement: 1, reads: [o, c], writes: [mv]}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [mv]
+    writes: [ds]
+    columns:
+      - {to: ds.order_date, from: [mv.order_date], transform: direct/identity}
+      - {to: ds.region, from: [mv.region], transform: direct/identity}
+      - {to: ds.total_amount, from: [mv.total_amount], transform: direct/identity}
+      - {to: ds.order_count, from: [mv.order_count], transform: direct/identity}

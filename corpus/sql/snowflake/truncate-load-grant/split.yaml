@@ -1,0 +1,5 @@
+statements:
+  - {lines: "1", type: truncate_table}
+  - {lines: "2-4", type: insert}
+  - {lines: "5", type: grant}
+  - {lines: "6", type: revoke}

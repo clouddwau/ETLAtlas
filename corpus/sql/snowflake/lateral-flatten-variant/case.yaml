@@ -1,7 +1,7 @@
 id: sql/snowflake/lateral-flatten-variant
 title: "Shred VARIANT JSON with LATERAL FLATTEN and path casts"
 dialect: snowflake
-features: [snowflake-lateral-flatten, snowflake-variant-path, insert-select]
+features: [snowflake-lateral-flatten, snowflake-variant-path, insert-select, double-colon-cast]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
 provenance: {origin: authored, author: Claude, reviewed: false}

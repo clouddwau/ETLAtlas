@@ -1,0 +1,8 @@
+checks:
+  - {at: "7:1", text: "PARTITIONED", class: keyword}
+  - {at: "10:48", text: "DEEP", class: keyword}
+  - {at: "10:53", text: "CLONE", class: keyword}
+  - {at: "11:46", text: "SHALLOW", class: keyword}
+  - {at: "12:1", text: "OPTIMIZE", class: keyword}
+  - {at: "12:63", text: "ZORDER", class: keyword}
+  - {at: "13:1", text: "MSCK", class: keyword}

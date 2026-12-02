@@ -1,0 +1,13 @@
+datasets: {o: stg.orders, t: dw.order_snapshot}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [t]
+    columns:
+      - {to: t.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: t.year, from: [o.order_date], transform: direct/transformation}
+      - {to: t.month, from: [o.order_date], transform: direct/transformation}
+      - {to: t.day, from: [o.order_date], transform: direct/transformation}
+      - {to: t.amount, from: [o.amount], transform: direct/identity}

@@ -1,0 +1,32 @@
+datasets: {fs: dw.fact_sales, fd: dw.fact_sales_delta, snap: dw.fact_sales_snapshot, dev: dw.fact_sales_dev}
+processes:
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [fs]
+    writes: [fd]
+    columns:
+      - {to: fd.order_id, from: [fs.order_id], transform: direct/identity}
+      - {to: fd.customer_key, from: [fs.customer_key], transform: direct/identity}
+      - {to: fd.order_date, from: [fs.order_date], transform: direct/identity}
+      - {to: fd.amount, from: [fs.amount], transform: direct/identity}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [fd]
+    writes: [snap]
+    columns:
+      - {to: snap.order_id, from: [fd.order_id], transform: direct/identity}
+      - {to: snap.customer_key, from: [fd.customer_key], transform: direct/identity}
+      - {to: snap.order_date, from: [fd.order_date], transform: direct/identity}
+      - {to: snap.amount, from: [fd.amount], transform: direct/identity}
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [fd]
+    writes: [dev]
+    columns:
+      - {to: dev.order_id, from: [fd.order_id], transform: direct/identity}
+      - {to: dev.customer_key, from: [fd.customer_key], transform: direct/identity}
+      - {to: dev.order_date, from: [fd.order_date], transform: direct/identity}
+      - {to: dev.amount, from: [fd.amount], transform: direct/identity}

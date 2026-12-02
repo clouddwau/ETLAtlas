@@ -1,0 +1,9 @@
+id: sql/tsql/lowercase-go-batches
+title: "Lowercase and mixed-case go batch separators with a #temp table"
+dialect: tsql
+features: [batch-separator, temp-table, insert-select, update-from-join, no-terminators, multi-statement-script]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/language-elements/sql-server-utilities-statements-go"}
+notes: >-
+  GO is a client command and is not case-sensitive; go and Go end batches the same way.

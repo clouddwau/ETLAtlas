@@ -170,3 +170,13 @@ features:
     dialects: [azure-sql]
     docs:
       - https://learn.microsoft.com/sql/t-sql/statements/bulk-insert-transact-sql
+
+  - id: string-line-continuation
+    title: Backslash-newline line continuation inside string literals
+    kind: sql
+    detect: '\\\r?$'
+    lineage_impact: none
+    description: A backslash at the end of a line inside a string constant joins the next line to it; the backslash and the line break are not part of the value. The string can hold semicolons and look like several statements.
+    dialects: [tsql]
+    docs:
+      - https://learn.microsoft.com/sql/t-sql/language-elements/sql-server-utilities-statements-backslash

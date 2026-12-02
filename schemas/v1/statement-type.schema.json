@@ -13,7 +13,7 @@
         "properties": {
           "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
           "title": {"type": "string"},
-          "category": {"enum": ["query", "dml", "ddl", "control", "procedural", "utility"]},
+          "category": {"enum": ["query", "dml", "ddl", "dcl", "control", "procedural", "utility"]},
           "maps": {"type": "object", "description": "Tool name -> that tool's label for this statement type", "additionalProperties": {"type": "string"}}
         }
       }

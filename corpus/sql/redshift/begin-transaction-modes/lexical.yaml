@@ -1,0 +1,8 @@
+checks:
+  - {at: "1:1", text: "BEGIN", class: keyword}
+  - {at: "1:7", text: "READ", class: keyword}
+  - {at: "1:12", text: "WRITE", class: keyword}
+  - {at: "9:1", text: "END", class: keyword}
+  - {at: "10:7", text: "ISOLATION", class: keyword}
+  - {at: "10:36", text: "READ", class: keyword}
+  - {at: "10:41", text: "ONLY", class: keyword}

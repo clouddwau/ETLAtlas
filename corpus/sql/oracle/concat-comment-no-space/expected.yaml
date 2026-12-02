@@ -1,0 +1,13 @@
+datasets: {c: stg.customers, d: dw.dim_customer, ctl: etl.control}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [c]
+    writes: [d]
+    columns:
+      - {to: d.customer_key, from: [c.customer_id], transform: direct/identity}
+      - {to: d.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: d.name, from: [c.name, c.region], transform: direct/transformation}
+      - {to: d.region, from: [c.region], transform: direct/identity}
+  - {id: s1, kind: statement, statement: 1, writes: [ctl]}

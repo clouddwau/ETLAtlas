@@ -1,0 +1,9 @@
+id: sql/oracle/create-procedure-declarations
+title: "CREATE PROCEDURE with declarations and a cursor loop, called from an anonymous block"
+dialect: oracle
+features: [stored-procedure, procedural-block, oracle-plsql-block, oracle-slash-terminator, insert-values, multi-statement-script]
+tier: hard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/CREATE-PROCEDURE-statement.html"}
+notes: >-
+  The declarations between AS and BEGIN end in semicolons that do not end the CREATE statement; the procedure ends at END load_dim_customer; and the slash line runs it. Rows move when the block on lines 14-16 calls the procedure, so the lineage is on that statement.

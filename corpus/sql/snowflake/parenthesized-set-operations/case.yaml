@@ -1,0 +1,9 @@
+id: sql/snowflake/parenthesized-set-operations
+title: "INTERSECT after a WHERE clause, and parenthesised SELECTs joined by UNION"
+dialect: snowflake
+features: [union, insert-select, multi-statement-script]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/operators-query"}
+notes: >-
+  The WHERE clause belongs to the first SELECT and ends at INTERSECT. The second statement is a query even though it starts with a parenthesis.

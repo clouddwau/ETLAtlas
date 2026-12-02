@@ -1,0 +1,9 @@
+id: sql/redshift/begin-transaction-modes
+title: "BEGIN READ WRITE and BEGIN ISOLATION LEVEL start transactions, not blocks"
+dialect: redshift
+features: [transaction-control, delete, insert-select, join, aggregate, column-alias, multi-statement-script]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.aws.amazon.com/redshift/latest/dg/r_BEGIN.html"}
+notes: >-
+  BEGIN with a transaction mode starts a transaction and ends at its own semicolon; END is a synonym for COMMIT. There is no BEGIN ... END block here.

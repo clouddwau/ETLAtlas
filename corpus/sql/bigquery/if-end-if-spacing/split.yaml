@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-16", type: create_procedure}
+  - {lines: "17", type: execute}
+  - {lines: "18", type: insert}

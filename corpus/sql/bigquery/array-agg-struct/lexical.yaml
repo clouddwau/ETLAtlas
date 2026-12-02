@@ -1,0 +1,4 @@
+checks:
+  - {at: "3:8", text: "ANY_VALUE(c.region)", class: function}
+  - {at: "5:8", text: "SAFE_CAST(COUNT(o.order_id) AS INT64)", class: function}
+  - {at: "4:100", text: "recent_orders", class: identifier}

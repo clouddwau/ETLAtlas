@@ -1,0 +1,12 @@
+datasets: {o: stg.orders, c: stg.customers, ds: dw.daily_sales}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o, c]
+    writes: [ds]
+    columns:
+      - {to: ds.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: ds.region, from: [c.region], transform: direct/identity}
+      - {to: ds.total_amount, from: [o.amount], transform: direct/aggregation}
+  - {id: s1, kind: statement, statement: 1, reads: [ds]}

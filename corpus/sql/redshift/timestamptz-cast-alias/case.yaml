@@ -1,0 +1,9 @@
+id: sql/redshift/timestamptz-cast-alias
+title: "::timestamp with time zone cast followed by an alias and another column"
+dialect: redshift
+features: [double-colon-cast, insert-select, column-alias]
+tier: smoke
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.aws.amazon.com/redshift/latest/dg/r_CAST_function.html"}
+notes: >-
+  timestamp with time zone is one type name (TIMESTAMPTZ) and the whole of it belongs to the cast.

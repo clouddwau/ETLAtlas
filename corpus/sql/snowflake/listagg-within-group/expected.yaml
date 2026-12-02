@@ -1,0 +1,11 @@
+datasets: {l: stg.order_lines, s: dw.order_summary}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [l]
+    writes: [s]
+    columns:
+      - {to: s.order_id, from: [l.order_id], transform: direct/identity}
+      - {to: s.products, from: [l.product_name], transform: direct/aggregation}
+      - {to: s.total_quantity, from: [l.quantity], transform: direct/aggregation}

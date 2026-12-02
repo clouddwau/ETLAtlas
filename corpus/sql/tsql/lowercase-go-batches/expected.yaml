@@ -1,0 +1,18 @@
+datasets: {o: stg.orders, tmp: {name: "#recent", kind: temp_table}, f: dw.fact_sales}
+processes:
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [o]
+    writes: [tmp]
+    columns:
+      - {to: tmp.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: tmp.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: tmp.amount, from: [o.amount], transform: direct/identity}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [tmp]
+    writes: [f]
+    columns:
+      - {to: f.amount, from: [tmp.amount], transform: direct/identity}

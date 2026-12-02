@@ -26,7 +26,18 @@ features:
   - {id: variables, title: Session/script variables, kind: sql, lineage_impact: none, detect: '(?<![\w@])@(?!@)[A-Za-z_]\w*|\bDECLARE\b|^\s*SET\s+\w+\s*=|(?<![:\w]):[A-Za-z_]\w*'}
   - {id: dynamic-sql, title: SQL built and executed from strings, kind: sql, lineage_impact: dynamic, detect: '\bSP_EXECUTESQL\b|\bEXECUTE\s+IMMEDIATE\b|\bEXEC(UTE)?\s*\(\s*@'}
   - {id: stored-procedure, title: Stored procedure definition or call, kind: sql, lineage_impact: control-flow, detect: '\b(CREATE|ALTER)\s+(OR\s+(REPLACE|ALTER)\s+)?PROC(EDURE)?\b|\bEXEC(UTE)?\s+(?!IMMEDIATE\b|SP_EXECUTESQL\b|\(|@)[\w.\[\]\"]+|\bCALL\s+[\w.`\"]+\s*\('}
-  - {id: procedural-block, title: "Procedural blocks (BEGIN ... END, IF, loops)", kind: sql, lineage_impact: control-flow, detect: '\bBEGIN\b(?!\s*;|\s+(TRAN|TRANSACTION|DISTRIBUTED|WORK)\b)|\bWHILE\b|\bEND\s+LOOP\b|^\s*IF\b'}
+  - {id: procedural-block, title: "Procedural blocks (BEGIN ... END, IF, loops)", kind: sql, lineage_impact: control-flow, detect: '\bBEGIN\b(?!\s*;|\s+(TRAN|TRANSACTION|DISTRIBUTED|WORK|READ|ISOLATION)\b)|\bWHILE\b|\bEND\s+LOOP\b|^\s*IF\b'}
+  - {id: transaction-control, title: "Transaction control (BEGIN/START TRANSACTION with modes, COMMIT, ROLLBACK)", kind: sql, lineage_impact: control-flow, detect: '^\s*(BEGIN|START)\s+(TRAN(SACTION)?|WORK|READ\s+(WRITE|ONLY)|ISOLATION\s+LEVEL)\b|^\s*BEGIN\s*;|^\s*(COMMIT|ROLLBACK)\b'}
+  - {id: truncate-table, title: TRUNCATE TABLE, kind: sql, lineage_impact: target, detect: '\bTRUNCATE\s+(TABLE\s+)?[\w.\[\]`\"#]+'}
+  - {id: grant-revoke, title: GRANT and REVOKE privileges, kind: sql, lineage_impact: none, detect: '^\s*(GRANT|REVOKE)\b'}
+  - {id: at-time-zone, title: AT TIME ZONE conversion with a zone name string, kind: sql, lineage_impact: column-mapping, detect: '\bAT\s+TIME\s+ZONE\b'}
+  - {id: operators-without-spaces, title: Arithmetic operators without spaces and signed exponents, kind: sql, lineage_impact: column-mapping, detect: '(?<![\w.''"/:])\b[A-Za-z_]\w*[-+*/]\d|\d[eE][-+]\d'}
+  - {id: keyword-before-parenthesis, title: "Keyword directly followed by a parenthesised subquery (JOIN(SELECT, SELECT(SELECT)", kind: sql, lineage_impact: source, detect: '\b(SELECT|JOIN|FROM|IN|EXISTS|WHERE|AND|OR|ON)\(\s*SELECT\b'}
+  - {id: keyword-identifiers, title: "Non-reserved keywords as column names and aliases (year, month, day, role)", kind: sql, lineage_impact: column-mapping, detect: '\bAS\s+(YEAR|MONTH|DAY|HOUR|ROLE|TYPE|VALUE|KEY|DATA)\b|[\w\]"]\.(YEAR|MONTH|DAY|ROLE|TYPE|VALUE|KEY|DATA)\b|,\s*(YEAR|MONTH|DAY|ROLE)\s*(,|\bFROM\b)'}
+  - {id: mixed-join-syntax, title: "Comma-separated FROM item after an explicit JOIN ... ON", kind: sql, lineage_impact: source, detect: '\bJOIN\b[^;]{0,500}?\bON\b[^;,()]{0,500},\s*[A-Za-z_\[\"`][\w.\[\]\"`]*\s+(AS\s+)?[A-Za-z_]\w*\s*(\bWHERE\b|$|;)'}
+  - {id: within-group-aggregate, title: "Ordered-set aggregates with WITHIN GROUP (ORDER BY ...)", kind: sql, lineage_impact: column-mapping, detect: '\bWITHIN\s+GROUP\s*\('}
+  - {id: table-value-constructor, title: VALUES list used as a derived table, kind: sql, lineage_impact: column-mapping, detect: '\(\s*VALUES\s*\('}
+  - {id: row-limits, title: "Row limits (TOP, OFFSET ... FETCH, LIMIT)", kind: sql, lineage_impact: none, detect: '\bTOP\s*\(?\s*\d+|\bOFFSET\s+\d+\s+ROWS?\b|\bFETCH\s+(FIRST|NEXT)\b|\bLIMIT\s+\d+'}
   - {id: comments, title: Comments in odd places, kind: sql, lineage_impact: none}
   - {id: no-terminators, title: Statements without semicolons, kind: sql, lineage_impact: none}
   - {id: batch-separator, title: "Client batch separators (GO, /)", kind: sql, lineage_impact: none, detect: '^\s*GO\s*(\d+\s*)?$|^\s*/\s*$'}

@@ -6,18 +6,18 @@
   "L2"
  ],
  "totals": {
-  "units": 56,
-  "parse_ok": 56,
+  "units": 82,
+  "parse_ok": 82,
   "split": {
-   "tp": 57,
-   "fp": 15,
-   "fn": 27,
-   "precision": 0.792,
-   "recall": 0.679,
-   "f1": 0.731
+   "tp": 88,
+   "fp": 30,
+   "fn": 54,
+   "precision": 0.746,
+   "recall": 0.62,
+   "f1": 0.677
   },
-  "type_accuracy": 0.895,
-  "lexical_accuracy": 0.412,
+  "type_accuracy": 0.841,
+  "lexical_accuracy": 0.634,
   "skipped": 0
  },
  "skipped": [],
@@ -36,10 +36,24 @@
    "type_accuracy": 1.0
   },
   "bigquery": {
+   "units": 6,
+   "parse_ok": 6,
+   "split": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.875,
+    "recall": 0.7,
+    "f1": 0.778
+   },
+   "type_accuracy": 0.571,
+   "lexical_accuracy": 0.333
+  },
+  "databricks": {
    "units": 4,
    "parse_ok": 4,
    "split": {
-    "tp": 6,
+    "tp": 9,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -47,21 +61,7 @@
     "f1": 1.0
    },
    "type_accuracy": 0.667,
-   "lexical_accuracy": 0.0
-  },
-  "databricks": {
-   "units": 3,
-   "parse_ok": 3,
-   "split": {
-    "tp": 3,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "type_accuracy": 0.333,
-   "lexical_accuracy": 1.0
+   "lexical_accuracy": 0.625
   },
   "fabric-warehouse": {
    "units": 2,
@@ -77,45 +77,46 @@
    "type_accuracy": 1.0
   },
   "oracle": {
+   "units": 9,
+   "parse_ok": 9,
+   "split": {
+    "tp": 8,
+    "fp": 8,
+    "fn": 4,
+    "precision": 0.5,
+    "recall": 0.667,
+    "f1": 0.571
+   },
+   "type_accuracy": 0.875,
+   "lexical_accuracy": 0.6
+  },
+  "redshift": {
    "units": 7,
    "parse_ok": 7,
    "split": {
-    "tp": 6,
+    "tp": 9,
     "fp": 2,
-    "fn": 1,
-    "precision": 0.75,
-    "recall": 0.857,
-    "f1": 0.8
+    "fn": 7,
+    "precision": 0.818,
+    "recall": 0.562,
+    "f1": 0.667
    },
-   "type_accuracy": 1.0,
-   "lexical_accuracy": 0.0
-  },
-  "redshift": {
-   "units": 3,
-   "parse_ok": 3,
-   "split": {
-    "tp": 4,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "type_accuracy": 1.0
+   "type_accuracy": 0.889,
+   "lexical_accuracy": 0.8
   },
   "snowflake": {
-   "units": 6,
-   "parse_ok": 6,
+   "units": 14,
+   "parse_ok": 14,
    "split": {
-    "tp": 7,
+    "tp": 21,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.857,
-   "lexical_accuracy": 0.0
+   "type_accuracy": 0.762,
+   "lexical_accuracy": 0.615
   },
   "synapse-dedicated": {
    "units": 3,
@@ -170,18 +171,18 @@
    }
   },
   "tsql": {
-   "units": 14,
-   "parse_ok": 14,
+   "units": 23,
+   "parse_ok": 23,
    "split": {
-    "tp": 11,
-    "fp": 6,
-    "fn": 10,
-    "precision": 0.647,
-    "recall": 0.524,
-    "f1": 0.579
+    "tp": 14,
+    "fp": 12,
+    "fn": 24,
+    "precision": 0.538,
+    "recall": 0.368,
+    "f1": 0.438
    },
    "type_accuracy": 1.0,
-   "lexical_accuracy": 0.5
+   "lexical_accuracy": 0.667
   }
  },
  "units": {
@@ -560,6 +561,25 @@
     1
    ]
   },
+  "sql/bigquery/array-agg-struct": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    1
+   ],
+   "lexical": [
+    3,
+    3
+   ]
+  },
   "sql/bigquery/backslash-escapes": {
    "ok": true,
    "split": {
@@ -609,6 +629,25 @@
     3
    ]
   },
+  "sql/bigquery/if-end-if-spacing": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    1,
+    5
+   ]
+  },
   "sql/bigquery/unnest-wildcard-tables": {
    "ok": true,
    "split": {
@@ -637,6 +676,25 @@
    "types": [
     0,
     1
+   ]
+  },
+  "sql/databricks/delta-table-maintenance": {
+   "ok": true,
+   "split": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    5,
+    6
+   ],
+   "lexical": [
+    4,
+    7
    ]
   },
   "sql/databricks/insert-overwrite-time-travel": {
@@ -703,6 +761,44 @@
     1
    ]
   },
+  "sql/oracle/concat-comment-no-space": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.667,
+    "f1": 0.571
+   },
+   "types": [
+    1,
+    2
+   ],
+   "lexical": [
+    2,
+    3
+   ]
+  },
+  "sql/oracle/create-procedure-declarations": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    1,
+    1
+   ]
+  },
   "sql/oracle/insert-all-q-quote": {
    "ok": true,
    "split": {
@@ -737,6 +833,25 @@
     0
    ]
   },
+  "sql/redshift/begin-transaction-modes": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 7,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    7,
+    7
+   ]
+  },
   "sql/redshift/copy-from-s3": {
    "ok": true,
    "split": {
@@ -748,6 +863,44 @@
     "f1": 1.0
    },
    "types": [
+    1,
+    1
+   ]
+  },
+  "sql/redshift/posix-pattern-operators": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    4
+   ]
+  },
+  "sql/redshift/refresh-materialized-view": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    3
+   ],
+   "lexical": [
     1,
     1
    ]
@@ -767,6 +920,25 @@
     2
    ]
   },
+  "sql/redshift/timestamptz-cast-alias": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    3
+   ]
+  },
   "sql/redshift/unload-query-to-s3": {
    "ok": true,
    "split": {
@@ -780,6 +952,44 @@
    "types": [
     1,
     1
+   ]
+  },
+  "sql/snowflake/arithmetic-without-spaces": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    1,
+    6
+   ]
+  },
+  "sql/snowflake/comments-inside-expressions": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    3,
+    3
    ]
   },
   "sql/snowflake/copy-into-from-stage": {
@@ -801,6 +1011,21 @@
     1
    ]
   },
+  "sql/snowflake/join-then-comma-from": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
   "sql/snowflake/lateral-flatten-variant": {
    "ok": true,
    "split": {
@@ -816,6 +1041,25 @@
     1
    ]
   },
+  "sql/snowflake/listagg-within-group": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    3
+   ]
+  },
   "sql/snowflake/merge-qualify-dedupe": {
    "ok": true,
    "split": {
@@ -829,6 +1073,82 @@
    "types": [
     1,
     1
+   ]
+  },
+  "sql/snowflake/parenthesized-set-operations": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
+   ],
+   "lexical": [
+    2,
+    2
+   ]
+  },
+  "sql/snowflake/select-list-scalar-aliases": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    3,
+    6
+   ]
+  },
+  "sql/snowflake/truncate-load-grant": {
+   "ok": true,
+   "split": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    4
+   ],
+   "lexical": [
+    3,
+    3
+   ]
+  },
+  "sql/snowflake/zero-copy-clone": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    3
+   ],
+   "lexical": [
+    2,
+    2
    ]
   },
   "sql/synapse-dedicated/copy-into-from-lake": {
@@ -955,6 +1275,44 @@
     0
    ]
   },
+  "sql/tsql/apply-derived-tables": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    4,
+    4
+   ]
+  },
+  "sql/tsql/at-time-zone": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    0,
+    2
+   ]
+  },
   "sql/tsql/backslash-in-string": {
    "ok": true,
    "split": {
@@ -1042,6 +1400,44 @@
     0
    ]
   },
+  "sql/tsql/keyword-before-parenthesis": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    2,
+    4
+   ]
+  },
+  "sql/tsql/lowercase-go-batches": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    2,
+    2
+   ]
+  },
   "sql/tsql/merge-scd1": {
    "ok": true,
    "split": {
@@ -1055,6 +1451,101 @@
    "types": [
     1,
     1
+   ]
+  },
+  "sql/tsql/select-list-expressions": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    0,
+    2
+   ]
+  },
+  "sql/tsql/string-line-continuation": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    2,
+    2
+   ]
+  },
+  "sql/tsql/top-row-limits": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    4,
+    5
+   ]
+  },
+  "sql/tsql/update-set-case": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    2
+   ]
+  },
+  "sql/tsql/values-derived-table": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    2
    ]
   }
  }

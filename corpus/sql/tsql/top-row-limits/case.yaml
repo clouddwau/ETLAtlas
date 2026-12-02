@@ -1,0 +1,9 @@
+id: sql/tsql/top-row-limits
+title: "DELETE TOP (n), SELECT TOP (n) WITH TIES and OFFSET ... FETCH without semicolons"
+dialect: tsql
+features: [row-limits, delete, insert-select, no-terminators, multi-statement-script]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/queries/top-transact-sql"}
+notes: >-
+  TOP, WITH TIES, OFFSET and FETCH limit rows and do not change which columns flow where.

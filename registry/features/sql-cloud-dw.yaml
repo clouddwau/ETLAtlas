@@ -135,3 +135,53 @@ features:
     description: Dot and bracket paths reach nested values in SUPER columns, with PartiQL-style unnesting in FROM.
     dialects: [redshift]
     docs: [https://docs.aws.amazon.com/redshift/latest/dg/query-super.html]
+  - id: posix-regex-operators
+    title: POSIX regular-expression match operators (~, ~*, !~, !~*)
+    kind: sql
+    detect: '\s!?~\*?\s*'''
+    lineage_impact: none
+    description: Case-sensitive and case-insensitive regex match and non-match operators. Each is one operator token.
+    dialects: [redshift]
+    docs: [https://docs.aws.amazon.com/redshift/latest/dg/pattern-matching-conditions-posix.html]
+  - id: refresh-materialized-view
+    title: REFRESH MATERIALIZED VIEW
+    kind: sql
+    detect: '\bREFRESH\s+MATERIALIZED\s+VIEW\b'
+    lineage_impact: source-and-target
+    description: Recomputes a materialized view from its base tables; the view is written and its base tables are read.
+    dialects: [redshift, databricks]
+    docs: [https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-refresh-sql-command.html]
+  - id: double-colon-cast
+    title: "PostgreSQL-style :: casts, including multi-word type names"
+    kind: sql
+    detect: '[\w)\]''"]::[A-Za-z]'
+    lineage_impact: column-mapping
+    description: "expr::type casts like CAST(expr AS type). The type can be several words (timestamp with time zone), all part of the cast."
+    dialects: [redshift, snowflake, databricks]
+    docs: [https://docs.aws.amazon.com/redshift/latest/dg/r_CAST_function.html]
+  - id: table-clone
+    title: CREATE TABLE ... CLONE (Snowflake zero-copy, Delta DEEP and SHALLOW)
+    kind: sql
+    detect: '\bCREATE\s+(OR\s+REPLACE\s+)?((TRANSIENT|TEMPORARY|TEMP)\s+)?(TABLE|SCHEMA|DATABASE)\s+(IF\s+NOT\s+EXISTS\s+)?[\w.`\"]+\s+((SHALLOW|DEEP)\s+)?CLONE\b'
+    lineage_impact: source-and-target
+    description: Creates a table as a copy of another, optionally at a point in time. Every column of the source maps to the same column of the clone.
+    dialects: [snowflake, databricks]
+    docs:
+      - https://docs.snowflake.com/en/sql-reference/sql/create-clone
+      - https://docs.databricks.com/aws/en/sql/language-manual/delta-clone
+  - id: delta-maintenance
+    title: Table maintenance commands (OPTIMIZE ... ZORDER BY, VACUUM, MSCK REPAIR)
+    kind: sql
+    detect: '^\s*(OPTIMIZE|VACUUM|MSCK\s+REPAIR|REPAIR\s+TABLE)\b|\bZORDER\s+BY\b'
+    lineage_impact: none
+    description: Compact or reorder a table's files, remove old files, or sync partitions with storage. No rows move between tables.
+    dialects: [databricks]
+    docs: [https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize]
+  - id: bigquery-array-struct
+    title: ARRAY and STRUCT constructors and aggregates
+    kind: sql
+    detect: '\bSTRUCT\s*\(|\bARRAY\s*(<|\(\s*SELECT\b)|\bARRAY_AGG\s*\('
+    lineage_impact: column-mapping
+    description: STRUCT and ARRAY build nested values from several source columns; ARRAY_AGG can order and limit them.
+    dialects: [bigquery]
+    docs: [https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions]

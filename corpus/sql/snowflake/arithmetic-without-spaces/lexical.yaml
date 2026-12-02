@@ -1,0 +1,7 @@
+checks:
+  - {at: "2:25", text: "-", class: operator}
+  - {at: "2:26", text: "1", class: number}
+  - {at: "2:44", text: "*", class: operator}
+  - {at: "2:45", text: "1E+3", class: number}
+  - {at: "4:15", text: "-", class: operator}
+  - {at: "4:16", text: "1", class: number}

@@ -1,0 +1,7 @@
+checks:
+  - {at: "2:24", text: "snapshot_date", class: identifier}
+  - {at: "3:8", text: "'web'", class: string}
+  - {at: "3:14", text: "source_system", class: identifier}
+  - {at: "5:39", text: "year", class: identifier}
+  - {at: "6:39", text: "month", class: identifier}
+  - {at: "7:27", text: "day", class: identifier}

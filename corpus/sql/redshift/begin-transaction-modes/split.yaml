@@ -1,0 +1,8 @@
+statements:
+  - {lines: "1", type: transaction}
+  - {lines: "2", type: delete}
+  - {lines: "3-8", type: insert}
+  - {lines: "9", type: transaction}
+  - {lines: "10", type: transaction}
+  - {lines: "11", type: select}
+  - {lines: "12", type: transaction}

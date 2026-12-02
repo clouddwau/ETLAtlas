@@ -1,0 +1,2 @@
+checks:
+  - {at: "12:5", text: "load_dim_customer", class: identifier}

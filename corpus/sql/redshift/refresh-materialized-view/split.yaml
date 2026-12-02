@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-5", type: create_materialized_view}
+  - {lines: "6", type: refresh_materialized_view}
+  - {lines: "7-10", type: insert}

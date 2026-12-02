@@ -8,34 +8,34 @@
   "L4"
  ],
  "totals": {
-  "units": 55,
-  "parse_ok": 48,
+  "units": 81,
+  "parse_ok": 66,
   "split": {
-   "tp": 56,
-   "fp": 13,
-   "fn": 17,
-   "precision": 0.812,
-   "recall": 0.767,
-   "f1": 0.789
+   "tp": 97,
+   "fp": 34,
+   "fn": 34,
+   "precision": 0.74,
+   "recall": 0.74,
+   "f1": 0.74
   },
   "tables": {
-   "tp": 56,
-   "fp": 0,
-   "fn": 25,
-   "precision": 1.0,
-   "recall": 0.691,
-   "f1": 0.818
+   "tp": 116,
+   "fp": 1,
+   "fn": 52,
+   "precision": 0.991,
+   "recall": 0.69,
+   "f1": 0.814
   },
   "columns": {
-   "tp": 69,
+   "tp": 155,
    "fp": 0,
-   "fn": 26,
+   "fn": 85,
    "precision": 1.0,
-   "recall": 0.726,
-   "f1": 0.841
+   "recall": 0.646,
+   "f1": 0.785
   },
-  "type_accuracy": 0.911,
-  "lexical_accuracy": 0.941,
+  "type_accuracy": 0.835,
+  "lexical_accuracy": 0.693,
   "skipped": 1
  },
  "skipped": [
@@ -72,64 +72,64 @@
    "type_accuracy": 1.0
   },
   "bigquery": {
+   "units": 6,
+   "parse_ok": 5,
+   "split": {
+    "tp": 9,
+    "fp": 6,
+    "fn": 1,
+    "precision": 0.6,
+    "recall": 0.9,
+    "f1": 0.72
+   },
+   "tables": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.833,
+    "f1": 0.909
+   },
+   "columns": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.947
+   },
+   "type_accuracy": 0.778,
+   "lexical_accuracy": 0.667
+  },
+  "databricks": {
    "units": 4,
    "parse_ok": 4,
    "split": {
-    "tp": 6,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "tables": {
-    "tp": 8,
-    "fp": 0,
-    "fn": 2,
-    "precision": 1.0,
-    "recall": 0.8,
-    "f1": 0.889
-   },
-   "columns": {
     "tp": 9,
     "fp": 0,
-    "fn": 2,
-    "precision": 1.0,
-    "recall": 0.818,
-    "f1": 0.9
-   },
-   "type_accuracy": 0.833,
-   "lexical_accuracy": 1.0
-  },
-  "databricks": {
-   "units": 3,
-   "parse_ok": 3,
-   "split": {
-    "tp": 3,
-    "fp": 0,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
    },
    "tables": {
-    "tp": 7,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "columns": {
     "tp": 11,
     "fp": 0,
-    "fn": 0,
+    "fn": 1,
     "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+    "recall": 0.917,
+    "f1": 0.957
    },
-   "type_accuracy": 1.0,
-   "lexical_accuracy": 1.0
+   "columns": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.652,
+    "f1": 0.789
+   },
+   "type_accuracy": 0.556,
+   "lexical_accuracy": 0.25
   },
   "fabric-warehouse": {
    "units": 2,
@@ -161,69 +161,40 @@
    "type_accuracy": 1.0
   },
   "oracle": {
-   "units": 7,
-   "parse_ok": 6,
+   "units": 9,
+   "parse_ok": 7,
    "split": {
-    "tp": 6,
-    "fp": 7,
-    "fn": 1,
-    "precision": 0.462,
-    "recall": 0.857,
-    "f1": 0.6
+    "tp": 9,
+    "fp": 16,
+    "fn": 3,
+    "precision": 0.36,
+    "recall": 0.75,
+    "f1": 0.486
    },
    "tables": {
-    "tp": 6,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "columns": {
-    "tp": 11,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "type_accuracy": 1.0,
-   "lexical_accuracy": 1.0
-  },
-  "redshift": {
-   "units": 3,
-   "parse_ok": 3,
-   "split": {
-    "tp": 4,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "tables": {
-    "tp": 4,
+    "tp": 9,
     "fp": 0,
     "fn": 2,
     "precision": 1.0,
-    "recall": 0.667,
-    "f1": 0.8
+    "recall": 0.818,
+    "f1": 0.9
    },
    "columns": {
-    "tp": 3,
+    "tp": 16,
     "fp": 0,
-    "fn": 0,
+    "fn": 4,
     "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+    "recall": 0.8,
+    "f1": 0.889
    },
-   "type_accuracy": 0.75
+   "type_accuracy": 1.0,
+   "lexical_accuracy": 0.6
   },
-  "snowflake": {
-   "units": 6,
+  "redshift": {
+   "units": 7,
    "parse_ok": 6,
    "split": {
-    "tp": 7,
+    "tp": 16,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -231,23 +202,53 @@
     "f1": 1.0
    },
    "tables": {
-    "tp": 6,
+    "tp": 17,
     "fp": 0,
-    "fn": 0,
+    "fn": 2,
     "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+    "recall": 0.895,
+    "f1": 0.944
    },
    "columns": {
-    "tp": 6,
+    "tp": 18,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.818,
+    "f1": 0.9
+   },
+   "type_accuracy": 0.812,
+   "lexical_accuracy": 0.4
+  },
+  "snowflake": {
+   "units": 14,
+   "parse_ok": 14,
+   "split": {
+    "tp": 21,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 1.0,
-   "lexical_accuracy": 0.0
+   "tables": {
+    "tp": 32,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.97,
+    "recall": 1.0,
+    "f1": 0.985
+   },
+   "columns": {
+    "tp": 49,
+    "fp": 0,
+    "fn": 9,
+    "precision": 1.0,
+    "recall": 0.845,
+    "f1": 0.916
+   },
+   "type_accuracy": 0.81,
+   "lexical_accuracy": 0.654
   },
   "synapse-dedicated": {
    "units": 3,
@@ -338,34 +339,34 @@
    "lexical_accuracy": 1.0
   },
   "tsql": {
-   "units": 14,
-   "parse_ok": 11,
+   "units": 23,
+   "parse_ok": 15,
    "split": {
-    "tp": 11,
-    "fp": 4,
-    "fn": 10,
-    "precision": 0.733,
-    "recall": 0.524,
-    "f1": 0.611
+    "tp": 14,
+    "fp": 10,
+    "fn": 24,
+    "precision": 0.583,
+    "recall": 0.368,
+    "f1": 0.452
    },
    "tables": {
-    "tp": 5,
+    "tp": 12,
     "fp": 0,
-    "fn": 13,
+    "fn": 36,
     "precision": 1.0,
-    "recall": 0.278,
-    "f1": 0.435
+    "recall": 0.25,
+    "f1": 0.4
    },
    "columns": {
-    "tp": 6,
+    "tp": 16,
     "fp": 0,
-    "fn": 15,
+    "fn": 49,
     "precision": 1.0,
-    "recall": 0.286,
-    "f1": 0.444
+    "recall": 0.246,
+    "f1": 0.395
    },
-   "type_accuracy": 0.909,
-   "lexical_accuracy": 1.0
+   "type_accuracy": 0.929,
+   "lexical_accuracy": 0.97
   }
  },
  "units": {
@@ -793,6 +794,41 @@
     "f1": 1.0
    }
   },
+  "sql/bigquery/array-agg-struct": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    1,
+    3
+   ],
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/bigquery/backslash-escapes": {
    "ok": true,
    "split": {
@@ -890,6 +926,42 @@
     "f1": 0.0
    }
   },
+  "sql/bigquery/if-end-if-spacing": {
+   "ok": false,
+   "error": "ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.functions.If'>. Line 1, Col: 10.",
+   "split": {
+    "tp": 2,
+    "fp": 6,
+    "fn": 1,
+    "precision": 0.25,
+    "recall": 0.667,
+    "f1": 0.364
+   },
+   "types": [
+    1,
+    2
+   ],
+   "lexical": [
+    3,
+    5
+   ],
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/bigquery/unnest-wildcard-tables": {
    "ok": true,
    "split": {
@@ -950,6 +1022,41 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
+   }
+  },
+  "sql/databricks/delta-table-maintenance": {
+   "ok": true,
+   "split": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    6
+   ],
+   "lexical": [
+    1,
+    7
+   ],
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.333,
+    "f1": 0.5
    }
   },
   "sql/databricks/insert-overwrite-time-travel": {
@@ -1080,6 +1187,77 @@
     "f1": 1.0
    }
   },
+  "sql/oracle/concat-comment-no-space": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    3
+   ],
+   "lexical": [
+    1,
+    3
+   ],
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/create-procedure-declarations": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 1, Col: 15.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 5.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 3, Col: 4.; ParseError: Required keyword: 'expression' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
+   "split": {
+    "tp": 0,
+    "fp": 9,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    1,
+    1
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
   "sql/oracle/insert-all-q-quote": {
    "ok": true,
    "split": {
@@ -1117,7 +1295,7 @@
   },
   "sql/oracle/plsql-block-slash": {
    "ok": false,
-   "error": "ParseError: Invalid expression / Unexpected token. Line 2, Col: 14.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 8.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
+   "error": "ParseError: Invalid expression / Unexpected token. Line 2, Col: 14.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 8.; ParseError: Required keyword: 'expression' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
    "split": {
     "tp": 0,
     "fp": 7,
@@ -1132,6 +1310,42 @@
    ],
    "tables": {
     "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/redshift/begin-transaction-modes": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 1, Col: 44.",
+   "split": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    6,
+    7
+   ],
+   "lexical": [
+    3,
+    7
+   ],
+   "tables": {
+    "tp": 4,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -1178,6 +1392,76 @@
     "f1": 1.0
    }
   },
+  "sql/redshift/posix-pattern-operators": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    0,
+    4
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/redshift/refresh-materialized-view": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    3
+   ],
+   "lexical": [
+    1,
+    1
+   ],
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.429,
+    "f1": 0.6
+   }
+  },
   "sql/redshift/spectrum-super-navigation": {
    "ok": true,
    "split": {
@@ -1209,6 +1493,41 @@
     "f1": 1.0
    }
   },
+  "sql/redshift/timestamptz-cast-alias": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    3
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/redshift/unload-query-to-s3": {
    "ok": true,
    "split": {
@@ -1233,6 +1552,76 @@
    },
    "columns": {
     "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/arithmetic-without-spaces": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    3,
+    6
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/comments-inside-expressions": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    1,
+    3
+   ],
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -1275,6 +1664,37 @@
     "f1": 1.0
    }
   },
+  "sql/snowflake/join-then-comma-from": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/snowflake/lateral-flatten-variant": {
    "ok": true,
    "split": {
@@ -1288,6 +1708,41 @@
    "types": [
     1,
     1
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/listagg-within-group": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    3
    ],
    "tables": {
     "tp": 2,
@@ -1335,6 +1790,146 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
+   }
+  },
+  "sql/snowflake/parenthesized-set-operations": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ],
+   "lexical": [
+    2,
+    2
+   ],
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/select-list-scalar-aliases": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    6,
+    6
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/truncate-load-grant": {
+   "ok": true,
+   "split": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    4
+   ],
+   "lexical": [
+    3,
+    3
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/zero-copy-clone": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    3
+   ],
+   "lexical": [
+    0,
+    2
+   ],
+   "tables": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 9,
+    "precision": 1.0,
+    "recall": 0.308,
+    "f1": 0.471
    }
   },
   "sql/synapse-dedicated/copy-into-from-lake": {
@@ -1561,6 +2156,77 @@
     "f1": 1.0
    }
   },
+  "sql/tsql/apply-derived-tables": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 11, Col: 6.",
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    4,
+    4
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/at-time-zone": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    2
+   ],
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/tsql/backslash-in-string": {
    "ok": true,
    "split": {
@@ -1730,6 +2396,77 @@
     "f1": 0.0
    }
   },
+  "sql/tsql/keyword-before-parenthesis": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 8, Col: 6.",
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    4,
+    4
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/lowercase-go-batches": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    2,
+    2
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
   "sql/tsql/merge-scd1": {
    "ok": true,
    "split": {
@@ -1754,6 +2491,184 @@
    },
    "columns": {
     "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/select-list-expressions": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 5, Col: 6.",
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    2,
+    2
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 15,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/string-line-continuation": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 4, Col: 6.",
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    2,
+    2
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/top-row-limits": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 3, Col: 6.",
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    4,
+    5
+   ],
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "sql/tsql/update-set-case": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    2
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/values-derived-table": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    2,
+    2
+   ],
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,

@@ -1,0 +1,9 @@
+id: sql/bigquery/if-end-if-spacing
+title: "Procedure body with IF blocks closed by END and IF separated by extra spaces or a newline"
+dialect: bigquery
+features: [stored-procedure, create-or-replace, procedural-block, delete, insert-select, join, aggregate, insert-values, multi-statement-script]
+tier: standard
+catalog: ../../../_catalogs/sales.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language"}
+notes: >-
+  END IF is two keywords and any whitespace may separate them, including several spaces or a line break. The procedure ends at the END on line 16, and the CALL and INSERT after it are separate statements. Rows move when the CALL runs the procedure, so the lineage is on that statement.

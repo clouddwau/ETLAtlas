@@ -1,0 +1,2 @@
+checks:
+  - {at: "6:1", text: "REFRESH", class: keyword}

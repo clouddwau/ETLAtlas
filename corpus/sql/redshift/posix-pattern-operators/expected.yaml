@@ -1,0 +1,13 @@
+datasets: {c: stg.customers, d: dw.dim_customer}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [c]
+    writes: [d]
+    columns:
+      - {to: d.customer_key, from: [c.customer_id], transform: direct/identity}
+      - {to: d.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: d.name, from: [c.name], transform: direct/identity}
+      - {to: d.region, from: [c.region], transform: direct/identity}
+      - {to: d.valid_from, from: [c.updated_at], transform: direct/transformation}
