@@ -9,15 +9,15 @@
   "units": 82,
   "parse_ok": 82,
   "split": {
-   "tp": 131,
-   "fp": 5,
-   "fn": 11,
-   "precision": 0.963,
-   "recall": 0.923,
-   "f1": 0.942
+   "tp": 142,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
   },
-  "type_accuracy": 0.855,
-  "lexical_accuracy": 0.723,
+  "type_accuracy": 0.937,
+  "lexical_accuracy": 0.733,
   "skipped": 0
  },
  "skipped": [],
@@ -39,14 +39,14 @@
    "units": 6,
    "parse_ok": 6,
    "split": {
-    "tp": 7,
-    "fp": 1,
-    "fn": 3,
-    "precision": 0.875,
-    "recall": 0.7,
-    "f1": 0.778
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    },
-   "type_accuracy": 0.571,
+   "type_accuracy": 1.0,
    "lexical_accuracy": 0.667
   },
   "databricks": {
@@ -60,7 +60,7 @@
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.667,
+   "type_accuracy": 1.0,
    "lexical_accuracy": 0.625
   },
   "fabric-warehouse": {
@@ -80,28 +80,28 @@
    "units": 9,
    "parse_ok": 9,
    "split": {
-    "tp": 11,
-    "fp": 2,
-    "fn": 1,
-    "precision": 0.846,
-    "recall": 0.917,
-    "f1": 0.88
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    },
-   "type_accuracy": 0.818,
-   "lexical_accuracy": 0.8
+   "type_accuracy": 1.0,
+   "lexical_accuracy": 1.0
   },
   "redshift": {
    "units": 7,
    "parse_ok": 7,
    "split": {
-    "tp": 9,
-    "fp": 2,
-    "fn": 7,
-    "precision": 0.818,
-    "recall": 0.562,
-    "f1": 0.667
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    },
-   "type_accuracy": 0.889,
+   "type_accuracy": 0.938,
    "lexical_accuracy": 0.8
   },
   "snowflake": {
@@ -115,7 +115,7 @@
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.762,
+   "type_accuracy": 0.857,
    "lexical_accuracy": 0.615
   },
   "synapse-dedicated": {
@@ -573,7 +573,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ],
    "lexical": [
@@ -592,7 +592,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ],
    "lexical": [
@@ -611,7 +611,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ]
   },
@@ -633,16 +633,16 @@
   "sql/bigquery/if-end-if-spacing": {
    "ok": true,
    "split": {
-    "tp": 0,
-    "fp": 1,
-    "fn": 3,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    },
    "types": [
-    0,
-    0
+    3,
+    3
    ],
    "lexical": [
     1,
@@ -675,7 +675,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ]
   },
@@ -690,7 +690,7 @@
     "f1": 1.0
    },
    "types": [
-    5,
+    6,
     6
    ],
    "lexical": [
@@ -724,7 +724,7 @@
     "f1": 1.0
    },
    "types": [
-    0,
+    1,
     1
    ],
    "lexical": [
@@ -765,19 +765,19 @@
   "sql/oracle/concat-comment-no-space": {
    "ok": true,
    "split": {
-    "tp": 2,
-    "fp": 2,
-    "fn": 1,
-    "precision": 0.5,
-    "recall": 0.667,
-    "f1": 0.571
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    },
    "types": [
-    1,
-    2
+    3,
+    3
    ],
    "lexical": [
-    2,
+    3,
     3
    ]
   },
@@ -792,7 +792,7 @@
     "f1": 1.0
    },
    "types": [
-    1,
+    2,
     2
    ],
    "lexical": [
@@ -837,16 +837,16 @@
   "sql/redshift/begin-transaction-modes": {
    "ok": true,
    "split": {
-    "tp": 0,
-    "fp": 2,
-    "fn": 7,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    },
    "types": [
-    0,
-    0
+    7,
+    7
    ],
    "lexical": [
     7,
@@ -1004,7 +1004,7 @@
     "f1": 1.0
    },
    "types": [
-    1,
+    2,
     2
    ],
    "lexical": [
@@ -1144,7 +1144,7 @@
     "f1": 1.0
    },
    "types": [
-    2,
+    3,
     3
    ],
    "lexical": [

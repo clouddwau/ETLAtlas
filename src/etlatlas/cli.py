@@ -87,6 +87,8 @@ def cmd_bench(a):
 def cmd_draft(a):
     """Draft split.yaml from sqlparse output for a human to correct."""
     import sqlparse
+
+    from .score import norm_label
     c = load_case(root() / "corpus" / a.case)
     target = c.dir / "split.yaml"
     if target.exists() and not a.force:
@@ -94,7 +96,8 @@ def cmd_draft(a):
         return 1
     text, pos, out = c.sql(), 0, ["# DRAFT from sqlparse: check every span and type, then delete this line", "statements:"]
     rev = {"SELECT": "select", "INSERT": "insert", "UPDATE": "update", "DELETE": "delete", "MERGE": "merge",
-           "CREATE": "create_table", "ALTER": "alter_table", "DROP": "drop_table", "TRUNCATE": "truncate_table"}
+           "CREATE": "create_table", "CREATE OR REPLACE": "create_table", "ALTER": "alter_table", "DROP": "drop_table",
+           "TRUNCATE": "truncate_table", "START": "transaction", "COMMIT": "transaction", "ROLLBACK": "transaction"}
     for s in sqlparse.split(text):
         st = s.strip()
         if not st:
@@ -102,7 +105,7 @@ def cmd_draft(a):
         i = text.index(st, pos)
         a1, a2 = text.count("\n", 0, i) + 1, text.count("\n", 0, i + len(st)) + 1
         pos = i + len(st)
-        out.append(f"  - {{lines: \"{a1}-{a2}\", type: {rev.get(sqlparse.parse(st)[0].get_type(), 'execute')}}}")
+        out.append(f"  - {{lines: \"{a1}-{a2}\", type: {rev.get(norm_label(sqlparse.parse(st)[0].get_type()), 'execute')}}}")
     target.write_text("\n".join(out) + "\n", encoding="utf-8")
     print("wrote", target)
     return 0
@@ -130,7 +133,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("coverage", help="write docs/coverage.md")
     p.set_defaults(fn=cmd_coverage)
     p = sub.add_parser("bench", help="score parsers against the corpus")
-    p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, flowscope, sqlglot")
+    p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, "
+                   "sqllineage-sqlparse, sqllineage-sqlparser, flowscope, sqlglot")
     p.add_argument("--out", default=str(root() / "bench" / "results"))
     _filters(p)
     p.set_defaults(fn=cmd_bench)

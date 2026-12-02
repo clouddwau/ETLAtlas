@@ -47,6 +47,11 @@ uv sync --extra bench && uv run etlatlas bench          # score the parsers (Flo
 Runners whose tool is not installed are skipped. The `sqlparser` runner (the clouddwau fork of sqlparse) runs
 once it is installed into the environment, e.g. `uv pip install "clouddw-sqlparser @ git+https://github.com/clouddwau/sqlparse@main"`.
 
+sqlparse itself reports no lineage, so the `sqllineage-sqlparse` and `sqllineage-sqlparser` runners score it and
+the fork at L3/L4 through sqllineage's sqlparse-based `non-validating` analyzer. Both run the same sqllineage
+code, each in its own subprocess, so any difference between them comes from the parser. The second needs the
+fork installed.
+
 From Python (e.g. in a pytest suite):
 
 ```python

@@ -36,6 +36,27 @@ def test_score_split_ignores_batch_separator():
     assert (c.tp, c.fp, c.fn, ok, total) == (2, 0, 0, 2, 2)
 
 
+def test_score_split_accepts_any_mapped_label():
+    # sqlparse labels BEGIN UNKNOWN but COMMIT as COMMIT, and keeps the source's spacing in CREATE OR REPLACE
+    exp = [{"text": t, "type": ty} for t, ty in (("BEGIN", "transaction"), ("COMMIT", "transaction"),
+                                                 ("CREATE OR\n  REPLACE VIEW v AS SELECT 1", "create_view"),
+                                                 ("CREATE TABLE t (a int)", "create_table"), ("ROLLBACK", "transaction"))]
+    act = [{"text": "BEGIN;", "type": "UNKNOWN"}, {"text": "COMMIT;", "type": "COMMIT"},
+           {"text": "CREATE OR\n  REPLACE VIEW v AS SELECT 1;", "type": "CREATE OR\n  REPLACE"},
+           {"text": "CREATE TABLE t (a int);", "type": "CREATE"}, {"text": "ROLLBACK;", "type": "SELECT"}]
+    _, ok, total = score_split(exp, act, "sqlparse")
+    assert (ok, total) == (4, 5)
+
+
+def test_type_labels_and_sqlparse_export():
+    from etlatlas.core import type_labels
+    from etlatlas.export import _sqlparse_types
+    assert type_labels("insert", "sqlparse") == ["INSERT"]
+    assert type_labels("transaction", "sqlparse")[0] == "UNKNOWN" and "COMMIT" in type_labels("transaction", "sqlparse")
+    assert type_labels("insert", "no-such-tool") == [] and type_labels("no_such_type", "sqlparse") == []
+    assert _sqlparse_types("create_view") == {"type": "CREATE", "accepted_types": type_labels("create_view", "sqlparse")}
+
+
 def test_optional_edges_are_neither_missed_nor_false_positives():
     lin = {"datasets": {"s": "dbo.src", "t": "dbo.tgt"}, "processes": [{"id": "p", "columns": [
         {"to": "t.a", "from": ["s.a"], "transform": "direct/identity"},
@@ -74,6 +95,46 @@ def test_sqlglot_adapter_lineage():
     assert ("read", "stg.o") in r["tables"] and ("write", "dw.f") in r["tables"]
     assert ("stg.o", "amt", "dw.f", "total") in r["columns"]
     assert g.run_sql("SELECT 1", {"parser_dialects": {}})["ok"] is False  # no sqlglot dialect: skipped by the bench
+
+
+def test_sqlparse_aliases_cover_every_submodule(tmp_path, monkeypatch):
+    import sys
+
+    from etlatlas.adapters.sqllineage_sqlparse import aliases
+    pkg = tmp_path / "fake_sqlparse_fork"
+    (pkg / "engine").mkdir(parents=True)
+    for f in ("__init__.py", "sql.py", "engine/__init__.py", "engine/grouping.py"):
+        (pkg / f).write_text("", encoding="utf-8")
+    (pkg / "__main__.py").write_text("raise SystemExit('__main__ must not be imported')", encoding="utf-8")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    before = sys.modules.get("sqlparse")
+    a = aliases("fake_sqlparse_fork")
+    assert sorted(a) == ["sqlparse", "sqlparse.engine", "sqlparse.engine.grouping", "sqlparse.sql"]
+    assert a["sqlparse.engine.grouping"].__name__ == "fake_sqlparse_fork.engine.grouping"
+    assert sys.modules.get("sqlparse") is before  # only the subprocess registers them
+
+
+def test_sqllineage_sqlparse_runners():
+    from etlatlas.adapters import sqllineage
+    assert sqllineage.run_sql("SELECT 1", {"parser_dialects": {}})["error"] == "no sqllineage dialect"
+    pytest.importorskip("sqllineage")
+    from etlatlas.adapters import sqllineage_sqlparse
+    cat = {"default_schema": "dbo", "tables": [{"name": "stg.o", "columns": ["id int", "amt int"]}]}
+    units = [{"key": "a", "sql": "INSERT INTO dw.f (id, total)\nSELECT id, amt * 2 AS total FROM stg.o;", "catalog": cat},
+             {"key": "b", "sql": "SELECT 1", "catalog": None}]
+    runners = [sqllineage_sqlparse]
+    try:
+        from etlatlas.adapters import sqllineage_sqlparser  # needs the fork installed
+        runners.append(sqllineage_sqlparser)
+    except ImportError:
+        pass
+    for mod in runners:  # same assertions for upstream and fork: they share all their code
+        r = mod.run_many(units)
+        assert r["a"]["ok"], r["a"]["error"]
+        assert ("read", "stg.o") in r["a"]["tables"] and ("write", "dw.f") in r["a"]["tables"]
+        assert ("stg.o", "amt", "dw.f", "total") in r["a"]["columns"]
+        assert r["b"]["ok"] and r["b"]["tables"] == []
+        assert mod.version().startswith(sqllineage.version() + " on ")
 
 
 def test_profiles_export(tmp_path):

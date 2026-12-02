@@ -16,8 +16,32 @@ tables:
   - {name: raw.events_json, columns: [v variant]}
   - {name: raw.events, columns: [event_id int, user_id int, event_ts timestamp, "items array<struct<sku string, qty int>>"]}
   - {name: stg.customers, columns: [customer_id int, name varchar(100), region varchar(20), updated_at timestamp]}
+  # the same events as a daily BigQuery shard (read through the raw.events_2024* wildcard) and as a Redshift Spectrum table
+  - {name: raw.events_20240101, columns: [event_id int, user_id int, event_ts timestamp, "items array<struct<sku string, qty int>>"]}
+  - {name: spectrum.events, kind: external_table, columns: [event_id int, user_id int, event_ts timestamp, "items array<struct<sku string, qty int>>"]}
+  # targets of the cloud warehouse insert-select cases
+  - {name: stg.events, columns: [event_id int, user_id int, event_ts_utc timestamptz, event_date date]}
+  - {name: dw.order_line_facts, columns: [order_id int, line_index int, quantity int, "price_milli decimal(18,2)", "margin decimal(18,2)", "discount_pct decimal(9,2)"]}
+  - {name: dw.order_summary, columns: [order_id int, products varchar(4000), total_quantity int]}
+  - {name: dw.order_snapshot, columns: [snapshot_date date, source_system varchar(20), order_id int, year int, month int, day int, "amount decimal(18,2)"]}
+  # tables the ETL cases read and write (the Talend job's unqualified regions and dim_customer fall to the default schema)
+  - {name: dbo.sales, columns: [sale_id int, store_id int, "amount decimal(10,2)", sale_year int]}
+  - {name: dbo.store_totals, columns: [store_id int, region varchar(20), "total_amount decimal(18,2)"]}
+  - {name: sales.orders, columns: [order_id int, cust_id varchar(20), "amount decimal(18,2)", status varchar(10)]}
+  - {name: stg.orders_tmp, columns: [order_id int, cust_id varchar(20), "amount decimal(18,2)"]}
+  - {name: ref.customers, columns: [customer_id int, region varchar(20)]}
+  - {name: mart.order_totals, columns: [customer_id int, "total_amount decimal(18,2)", load_date date]}
+  - {name: mart.load_control, columns: [table_name varchar(100), done bit]}
+  - {name: stg.orders_daily, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)]}
+  - {name: sales.customers, columns: [id int, name varchar(100), region varchar(20), active boolean]}
+  - {name: dbo.regions, columns: [region varchar(20), region_label varchar(100)]}
+  - {name: dbo.dim_customer, columns: [customer_key int, full_name varchar(100), region_label varchar(100)]}
+  - {name: staging.customers_tmp, columns: [id int, name varchar(100), region varchar(20)]}
   # order lines, exchange rates, sales reps and a load log used by the expression and grouping cases
   - {name: stg.order_lines, columns: [order_id int, line_no int, product_name varchar(100), quantity int, "price decimal(18,2)", "cost decimal(18,2)", "discount decimal(18,2)"]}
   - {name: stg.fx_rates, columns: [currency varchar(3), rate_date date, "rate decimal(18,6)"]}
   - {name: stg.sales_reps, columns: [rep_id int, name varchar(100), role varchar(20), region varchar(20)]}
   - {name: etl.load_log, columns: [table_name varchar(100), message varchar(400), logged_at datetime2]}
+  # targets of the select-list expression cases
+  - {name: dw.rep_region, columns: [rep_id int, rep_name varchar(100), role varchar(20), region varchar(20)]}
+  - {name: dw.order_line_margin, columns: [order_id int, line_no int, "line_total decimal(18,2)", "margin decimal(18,2)", "abs_margin decimal(18,2)"]}

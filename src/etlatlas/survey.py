@@ -17,7 +17,7 @@ from .detect import blank_comments, detect, line_of
 
 DEFAULT_RUNNERS = ("sqlparse", "sqlglot", "sqllineage", "flowscope")
 SPLITTERS = {"sqlparse", "sqlparse-profile", "sqlglot", "flowscope"}  # report statements
-LINEAGE = {"sqllineage", "flowscope", "sqlglot"}  # report tables
+LINEAGE = {"sqllineage", "sqllineage-sqlparse", "sqllineage-sqlparser", "flowscope", "sqlglot"}  # report tables
 WHERE_MAX = 5
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 from . import __version__
 from .adapters import catalog_tables
 from .adapters.sqllineage import metadata as sqllineage_metadata
-from .core import dialects, features, statement_types, tools
+from .core import dialects, features, statement_types, tools, type_labels
 from .score import expected_edges, expected_tables
 
 
@@ -30,12 +30,17 @@ def _edges(c):
     return [{"from": f"{a}.{b}", "to": f"{x}.{y}", "required": req} for a, b, x, y, req in expected_edges(lin)] if lin else []
 
 
+def _sqlparse_types(type_id: str) -> dict:
+    """`type` is the primary get_type() label, as before; `accepted_types` lists every label that is correct."""
+    labels = type_labels(type_id, "sqlparse")
+    return {"type": labels[0] if labels else None, "accepted_types": labels}
+
+
 def to_sqlparse(c, d: Path):
     shutil.copy(c.input_path, d / "input.sql")
-    st = statement_types()
     lex = dialects()[c.dialect].get("lexical", {})
     _w(d / "expected.json", {
-        "statements": [{"text": s["text"], "type": st[s["type"]]["maps"].get("sqlparse")} for s in c.statements()],
+        "statements": [{"text": s["text"], **_sqlparse_types(s["type"])} for s in c.statements()],
         "batch_separator": lex.get("batch_separator"), "extra_keywords": lex.get("extra_keywords", []),
         "lexical": (c.load("lexical") or {}).get("checks", [])})
 

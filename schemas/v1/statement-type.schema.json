@@ -14,7 +14,11 @@
           "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
           "title": {"type": "string"},
           "category": {"enum": ["query", "dml", "ddl", "dcl", "control", "procedural", "utility"]},
-          "maps": {"type": "object", "description": "Tool name -> that tool's label for this statement type", "additionalProperties": {"type": "string"}}
+          "maps": {"type": "object",
+                   "description": "Tool name -> that tool's label for this statement type, or a list of labels when the tool names different forms of the type differently (any one is correct; the first is the primary label)",
+                   "additionalProperties": {"anyOf": [
+                     {"type": "string"},
+                     {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true}]}}
         }
       }
     }

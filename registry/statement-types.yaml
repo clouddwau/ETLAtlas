@@ -1,5 +1,9 @@
 # Canonical statement types. maps.sqlparse = what sqlparse's Statement.get_type() should return
-# (the leading DML/DDL/DCL keyword, or UNKNOWN).
+# (the leading DML/DDL/DCL keyword, or UNKNOWN). A map is one label, or a list when the tool labels different
+# forms of the type differently; any label in the list is correct and the first is the primary one.
+# sqlparse lexes CREATE OR REPLACE as one keyword and reports it whole, and reports a bare REPLACE (Teradata
+# REPLACE VIEW/PROCEDURE/FUNCTION, Databricks REPLACE TABLE) as REPLACE. It returns UNKNOWN for BEGIN, END and
+# SAVEPOINT but START, COMMIT and ROLLBACK for those statements.
 statement_types:
   - {id: select, category: query, maps: {sqlparse: SELECT}}
   - {id: insert, category: dml, maps: {sqlparse: INSERT}}
@@ -8,24 +12,24 @@ statement_types:
   - {id: merge, category: dml, maps: {sqlparse: MERGE}}
   - {id: select_into, category: dml, title: SELECT ... INTO new table, maps: {sqlparse: SELECT}}
   - {id: copy_into, category: dml, title: COPY INTO (bulk load/unload), maps: {sqlparse: UNKNOWN}}
-  - {id: create_table, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_table_as_select, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_external_table, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_external_table_as_select, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_view, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_materialized_view, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_procedure, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_function, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_schema, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_stage, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_external_data_source, category: ddl, maps: {sqlparse: CREATE}}
-  - {id: create_file_format, category: ddl, maps: {sqlparse: CREATE}}
+  - {id: create_table, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE, REPLACE]}}
+  - {id: create_table_as_select, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE, REPLACE]}}
+  - {id: create_external_table, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE]}}
+  - {id: create_external_table_as_select, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE]}}
+  - {id: create_view, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE, REPLACE]}}
+  - {id: create_materialized_view, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE]}}
+  - {id: create_procedure, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE, REPLACE]}}
+  - {id: create_function, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE, REPLACE]}}
+  - {id: create_schema, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE]}}
+  - {id: create_stage, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE]}}
+  - {id: create_external_data_source, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE]}}
+  - {id: create_file_format, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE]}}
   - {id: alter_table, category: ddl, maps: {sqlparse: ALTER}}
   - {id: rename_table, category: ddl, maps: {sqlparse: ALTER}}
   - {id: drop_table, category: ddl, maps: {sqlparse: DROP}}
   - {id: drop_view, category: ddl, maps: {sqlparse: DROP}}
   - {id: truncate_table, category: ddl, maps: {sqlparse: TRUNCATE}}
-  - {id: create_table_clone, category: ddl, title: "CREATE TABLE ... CLONE (zero-copy, DEEP or SHALLOW)", maps: {sqlparse: CREATE}}
+  - {id: create_table_clone, category: ddl, title: "CREATE TABLE ... CLONE (zero-copy, DEEP or SHALLOW)", maps: {sqlparse: [CREATE, CREATE OR REPLACE, REPLACE]}}
   - {id: refresh_materialized_view, category: ddl, maps: {sqlparse: REFRESH}}
   - {id: grant, category: dcl, maps: {sqlparse: GRANT}}
   - {id: revoke, category: dcl, maps: {sqlparse: REVOKE}}
@@ -36,7 +40,7 @@ statement_types:
   - {id: execute_dynamic, category: control, title: Execute a string as SQL, maps: {sqlparse: UNKNOWN}}
   - {id: use, category: utility, maps: {sqlparse: UNKNOWN}}
   - {id: set_option, category: utility, maps: {sqlparse: UNKNOWN}}
-  - {id: transaction, category: utility, title: BEGIN/COMMIT/ROLLBACK, maps: {sqlparse: UNKNOWN}}
+  - {id: transaction, category: utility, title: BEGIN/COMMIT/ROLLBACK, maps: {sqlparse: [UNKNOWN, START, COMMIT, ROLLBACK]}}
   - {id: anonymous_block, category: procedural, title: "BEGIN ... END block (PL/SQL, Snowflake Scripting, BigQuery scripting)", maps: {sqlparse: UNKNOWN}}
   - {id: script_command, category: utility, title: "Client/script command (BTEQ dot-command, sqlcmd directive)", maps: {sqlparse: UNKNOWN}}
   - {id: unload, category: dml, title: "UNLOAD / EXPORT DATA query results to files", maps: {sqlparse: UNKNOWN}}

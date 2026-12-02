@@ -81,6 +81,13 @@ def statement_types() -> dict[str, dict]:
     return {t["id"]: t for t in read_yaml(p)["statement_types"]}
 
 
+def type_labels(type_id: str, tool: str) -> list[str]:
+    """Labels `tool` may correctly give a statement of this type: maps.<tool> holds one label or a list
+    (first = primary). Empty when the registry has no mapping for the tool."""
+    v = statement_types().get(type_id, {}).get("maps", {}).get(tool)
+    return [] if v is None else [v] if isinstance(v, str) else list(v)
+
+
 @cache
 def locators(tool: str) -> dict | None:
     p = root() / "formats" / tool / "locators.yaml"

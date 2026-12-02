@@ -17,10 +17,9 @@ def metadata(cat: dict | None) -> dict[str, list[str]]:
     return {f"{t['schema'] or 'dbo'}.{t['name']}": [c for c, _ in t["columns"]] for t in catalog_tables(cat)}
 
 
-def run_sql(sql: str, dialect: dict | None = None, catalog: dict | None = None, **_) -> dict:
-    name = (dialect or {}).get("parser_dialects", {}).get("sqllineage")
-    if not name:
-        return result(ok=False, error="no sqllineage dialect")
+def lineage(sql: str, name: str, catalog: dict | None = None) -> dict:
+    """Run sqllineage with dialect `name` and normalise its tables and column edges. Shared with the
+    sqllineage_sqlparse runners, which pass sqllineage's sqlparse-based dialect, `non-validating`."""
     try:
         from sqllineage.config import SQLLineageConfig
         from sqllineage.core.metadata.dummy import DummyMetaDataProvider
@@ -43,3 +42,10 @@ def run_sql(sql: str, dialect: dict | None = None, catalog: dict | None = None, 
     except Exception as e:
         return result(ok=False, error=f"{type(e).__name__}: {str(e)[:200]}")
     return result(tables=tables, columns=sorted(cols))
+
+
+def run_sql(sql: str, dialect: dict | None = None, catalog: dict | None = None, **_) -> dict:
+    name = (dialect or {}).get("parser_dialects", {}).get("sqllineage")
+    if not name:
+        return result(ok=False, error="no sqllineage dialect")
+    return lineage(sql, name, catalog)

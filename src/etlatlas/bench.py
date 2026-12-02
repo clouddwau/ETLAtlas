@@ -14,6 +14,8 @@ RUNNERS = {  # name -> (adapter module, kwargs, layers)
     "sqlparse-profile": ("sqlparse", {"profile": True}, {"L1", "L2"}),
     "sqlparser": ("sqlparser", {}, {"L1", "L2"}),
     "sqllineage": ("sqllineage", {}, {"L3", "L4"}),
+    "sqllineage-sqlparse": ("sqllineage_sqlparse", {}, {"L3", "L4"}),
+    "sqllineage-sqlparser": ("sqllineage_sqlparser", {}, {"L3", "L4"}),
     "flowscope": ("flowscope", {}, {"L1", "L3", "L4"}),
     "sqlglot": ("sqlglot", {}, {"L1", "L2", "L3", "L4"}),
 }
