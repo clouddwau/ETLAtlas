@@ -16,6 +16,7 @@ jobs:
           node-version: 22
       - run: npm ci --prefix bench/runners/flowscope
       - run: uv sync --extra bench
+      - run: uv pip install "clouddw-sqlparser @ git+https://github.com/clouddwau/sqlparse@main"  # sqlparser runners
       - run: uv run etlatlas bench
       - uses: actions/upload-artifact@v4
         with:

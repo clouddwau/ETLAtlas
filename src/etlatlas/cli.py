@@ -130,7 +130,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("coverage", help="write docs/coverage.md")
     p.set_defaults(fn=cmd_coverage)
     p = sub.add_parser("bench", help="score parsers against the corpus")
-    p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, flowscope, sqlglot")
+    p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, "
+                   "sqllineage-sqlparse, sqllineage-sqlparser, flowscope, sqlglot")
     p.add_argument("--out", default=str(root() / "bench" / "results"))
     _filters(p)
     p.set_defaults(fn=cmd_bench)
