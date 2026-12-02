@@ -1224,7 +1224,7 @@
   },
   "sql/oracle/create-procedure-declarations": {
    "ok": false,
-   "error": "ParseError: Invalid expression / Unexpected token. Line 1, Col: 15.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 5.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 3, Col: 4.; ParseError: Required keyword: 'expression' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
+   "error": "ParseError: Invalid expression / Unexpected token. Line 1, Col: 15.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 5.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 3, Col: 4.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
    "split": {
     "tp": 0,
     "fp": 9,
@@ -1295,7 +1295,7 @@
   },
   "sql/oracle/plsql-block-slash": {
    "ok": false,
-   "error": "ParseError: Invalid expression / Unexpected token. Line 2, Col: 14.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 8.; ParseError: Required keyword: 'expression' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
+   "error": "ParseError: Invalid expression / Unexpected token. Line 2, Col: 14.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 8.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
    "split": {
     "tp": 0,
     "fp": 7,
