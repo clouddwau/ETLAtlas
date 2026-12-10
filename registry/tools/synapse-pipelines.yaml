@@ -51,5 +51,5 @@ concepts:
     description: Dynamic content in the same expression language as ADF.
 notes:
   - "Activity and artifact JSON is close to ADF; see formats/adf/README.md for the shared pipeline model and formats/synapse-pipelines/README.md for the differences."
-  - "Unverified: the exact activity type name for stored procedures on a dedicated SQL pool (SqlPoolStoredProcedure) should be rechecked against current Synapse docs."
+  - "The stored procedure activity for a dedicated SQL pool has type SqlPoolStoredProcedure. The pool is a top-level sqlPool reference (type SqlPoolReference), and typeProperties hold storedProcedureName and storedProcedureParameters. Source: https://learn.microsoft.com/azure/synapse-analytics/data-integration/sql-pool-stored-procedure-activity"
   - "sqlscript artifacts are the place where Synapse keeps standalone SQL that pipelines or users run; they are lineage-relevant like stored procedures."

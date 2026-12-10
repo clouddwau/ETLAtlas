@@ -16,10 +16,10 @@ locators:
     select: "$..activities[?(@.type == 'Copy')].typeProperties.translator.mappings[*]"
     role: column_mapping
   - id: copy-translator-column-mappings-legacy
-    description: Legacy column mapping string form on the translator
+    description: Legacy column mapping on the translator (object or string form)
     select: "$..activities[?(@.type == 'Copy')].typeProperties.translator.columnMappings"
     role: column_mapping
-    notes: "Legacy string form 'src: dst, ...'. Some exports still use it."
+    notes: "Legacy model, still supported: an object of src-to-dst pairs or the string 'src: dst, ...'. See https://learn.microsoft.com/azure/data-factory/copy-activity-schema-and-type-mapping"
   - id: copy-input-dataset-ref
     description: Dataset name(s) read by a Copy activity
     select: "$..activities[?(@.type == 'Copy')].inputs[*].referenceName"

@@ -20,6 +20,7 @@ notes:
   - OFFSET/FETCH, FOR XML and FOR JSON, MATCH and some query hints are not supported. Some aggregates and operators (CHECKSUM_AGG, GROUPING_ID, !> and !<) are not supported.
   - No triggers and no table variables (use temp tables). Scalar and inline UDFs are supported as CREATE FUNCTION.
   - Row-level security and dynamic data masking are supported; Azure SQL features such as TDE and ATP are also available in the service, but are not lineage-relevant.
-  - MERGE is in preview here.
+  - MERGE is in preview here (https://learn.microsoft.com/azure/synapse-analytics/sql/overview-features).
   - Labels (OPTION (LABEL = ...)) are supported and carry no lineage.
-  - "Unverified: whether SELECT INTO and OUTPUT are supported; not confirmed against the pool-specific pages."
+  - "Unverified: SELECT ... INTO. Microsoft docs disagree. The CTAS reference (example H) says the syntax is not supported in Azure Synapse Analytics and shows CTAS instead; the develop-ctas article describes SELECT ... INTO creating a ROUND_ROBIN clustered columnstore table, and the SELECT INTO reference lists Azure Synapse Analytics under Applies to. Sources: https://learn.microsoft.com/sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse ; https://learn.microsoft.com/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-develop-ctas ; https://learn.microsoft.com/sql/t-sql/queries/select-into-clause-transact-sql"
+  - "OUTPUT clause: the OUTPUT reference does not list Azure Synapse Analytics under Applies to, so treat it as unsupported; no Synapse page states this outright. Source: https://learn.microsoft.com/sql/t-sql/queries/output-clause-transact-sql"

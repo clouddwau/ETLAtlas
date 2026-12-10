@@ -43,5 +43,5 @@ concepts:
     role: container
     description: ZIP unit of asset transfer between organizations or environments.
 notes:
-  - "Package internals (file names, JSON shape of a mapping, .DTEMPLATE suffix) come from search summaries and the REST reference, not from an exported file. The examples here are our own shape guesses and are marked unverified in the README."
+  - "Unverified: package internals (file names, JSON shape of a mapping, .DTEMPLATE suffix) come from search summaries and the REST reference, not from an exported file. The examples here are our own shape guesses and are marked unverified in the README. Rechecked 2026-12-10: docs.informatica.com refused automated fetches and searches found no public description of the package layout, so only a real export can settle it."
   - "Export limits differ between sources (UI guide 800 objects per file, REST reference 1000)."

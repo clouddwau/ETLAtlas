@@ -35,4 +35,4 @@ notes:
   - &name and && are SQL*Plus substitution variables. They are not bind parameters.
   - Database links use table@dblink. The link name is part of the object reference and points to a different database.
   - Synonyms are aliases. Lineage needs the synonym resolved to its target.
-  - "Unverified: the exact keyword list of PL/SQL and the full set of SQL*Plus commands."
+  - "The full PL/SQL reserved word and keyword lists are Appendix D of the PL/SQL Language Reference (https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/plsql-reserved-words-keywords.html); extra_keywords is a lexer subset, not that list. The SQL*Plus command summary (https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/SQL-Plus-command-summary.html) lists every SQL*Plus command and says a command needs no terminating semicolon. Both checked against the 19c edition only."

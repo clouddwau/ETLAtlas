@@ -46,7 +46,7 @@ concepts:
     description: Dynamic content written in the ADF expression language, either as a full expression value or inline in a string with the at-brace interpolation form.
   - name: ColumnMapping
     role: mapping
-    description: Source-to-sink column pairs on a Copy activity translator (mappings array, or a legacy columnMappings string).
+    description: Source-to-sink column pairs on a Copy activity translator (mappings array, or a legacy columnMappings object or string).
   - name: Folder
     role: container
     description: Organizational grouping of pipelines and data flows in the authoring UI. Stored in the JSON as a folder property.
@@ -55,4 +55,4 @@ notes:
   - "Copy sqlReaderQuery and Lookup queries are SQL strings (tsql for Azure SQL and dedicated SQL pool sources); embedded at-brace expressions must be resolved or treated as opaque."
   - "Mapping data flows generate Spark code at runtime; their graph is in the dataflow/ JSON, not SQL."
   - "Dataset and linked service property names vary by connector type; the examples follow AzureSqlTable, AzureSqlDWTable, AzureSqlDatabase, AzureSqlDW and AzureBlobFS only."
-  - "Unverified: exact activity type names for newer connectors and the legacy columnMappings string form should be rechecked before depending on them."
+  - "Checked 2026-12-10: the Script activity type is Script, with scripts[].type set to Query or NonQuery and the SQL in scripts[].text (https://learn.microsoft.com/azure/data-factory/transform-data-using-script). The legacy translator.columnMappings is still supported in either object form or the string form 'a: b, c: d', and needs dataset structure sections; the authoring UI now writes TabularTranslator mappings (https://learn.microsoft.com/azure/data-factory/copy-activity-schema-and-type-mapping). Activity type names were checked only for Copy, Lookup, Script and SqlServerStoredProcedure, not for every connector."

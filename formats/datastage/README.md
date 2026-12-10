@@ -74,4 +74,6 @@ from exported samples rather than from an IBM specification.
 
 The `.dsx` property layout (`Name`/`Value` sub-records, record identifiers), escape rules for
 quotes inside values, and the internal layout of NextGen ZIP archives. The XML `.isx` form is
-documented only by name here.
+documented only by name here. Rechecked 2026-12-10: IBM documents the `dsexport` command
+(https://www.ibm.com/docs/en/iis/11.7.0?topic=objects-dsexport-command) but no public IBM page found
+specifies the `.dsx` record layout, so only a real export can settle it.

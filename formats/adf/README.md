@@ -38,7 +38,7 @@ Each file has `name` and `properties`. Folder placement in the authoring UI is s
 | Copy source query | `typeProperties.source.sqlReaderQuery` | Read source (SQL text) |
 | Copy sink pre-script | `typeProperties.sink.preCopyScript` | Target-side SQL before load |
 | Copy column mapping | `typeProperties.translator.mappings[]` (`source.name` to `sink.name`) | Column lineage |
-| Legacy column mapping | `typeProperties.translator.columnMappings` (string `a: b, c: d`) | Column lineage, older exports |
+| Legacy column mapping | `typeProperties.translator.columnMappings` (object `{"a": "b"}` or string `a: b, c: d`) | Column lineage, older exports |
 | Copy datasets | `inputs[]` / `outputs[]` `referenceName` | Table/file endpoints |
 | Lookup query | `typeProperties.source.sqlReaderQuery` | Read, usually a watermark or control query |
 | Lookup dataset | `typeProperties.dataset.referenceName` | Read of one table |
@@ -93,4 +93,7 @@ Schemas for the lineage-relevant subset: `schema/pipeline.schema.json`, `schema/
 - Parameterized linked services and datasets: https://learn.microsoft.com/azure/data-factory/parameterize-linked-services
 - Git integration: https://learn.microsoft.com/azure/data-factory/source-control
 
-Unverified: the exact `mappings` vs `columnMappings` behavior across ADF versions, and the Script activity `type` values. Check the current connector pages before relying on them.
+Checked 2026-12-10 against Microsoft Learn:
+
+- `translator.mappings` (TabularTranslator) is the current model and what the authoring UI writes. The legacy `columnMappings` is still supported, as an object or as the `a: b, c: d` string, and relies on `structure` sections in the datasets: https://learn.microsoft.com/azure/data-factory/copy-activity-schema-and-type-mapping
+- The Script activity `type` is `Script`; each `scripts[]` entry has `type` `Query` (the default) or `NonQuery` and the SQL in `text`: https://learn.microsoft.com/azure/data-factory/transform-data-using-script

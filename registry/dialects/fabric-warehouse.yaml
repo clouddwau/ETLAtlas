@@ -22,4 +22,6 @@ notes:
   - "SQL analytics endpoint: no CREATE/ALTER/DROP TABLE, no INSERT/UPDATE/DELETE. Views, functions and procedures can still be created over Delta tables."
   - Schema and table names cannot contain / or \.
   - Regex scalar functions are preview; regex table-valued functions are not available. Vector type is not supported.
-  - "Unverified: whether OPENROWSET(BULK) and CTAS options are supported here; not confirmed against the surface-area page."
+  - "OPENROWSET(BULK) is supported for CSV, Parquet and JSONL files (not Delta), with Fabric-only options such as PARSER_VERSION. Source: https://learn.microsoft.com/sql/t-sql/functions/openrowset-bulk-transact-sql"
+  - "CREATE TABLE AS SELECT is supported; the CTAS reference has a separate Fabric Warehouse section without the dedicated-pool DISTRIBUTION options. Source: https://learn.microsoft.com/sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse"
+  - "SELECT ... INTO lists Warehouse in Microsoft Fabric under Applies to (without filegroups). The OUTPUT clause does not list Fabric Warehouse, only SQL database in Fabric. Sources: https://learn.microsoft.com/sql/t-sql/queries/select-into-clause-transact-sql ; https://learn.microsoft.com/sql/t-sql/queries/output-clause-transact-sql"

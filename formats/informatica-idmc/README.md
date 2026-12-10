@@ -2,7 +2,9 @@
 
 Status: the on-disk layout and the mapping JSON shape are NOT verified against an exported file. Sources:
 the export REST reference and UI asset-export guide (see links below) and search summaries. Everything marked
-"unverified" must be checked against a real package before the locators are trusted.
+"unverified" must be checked against a real package before the locators are trusted. Rechecked 2026-12-10:
+docs.informatica.com refused automated fetches and searches found no public page describing the package
+layout, so nothing here moved from unverified to verified.
 
 ## Object model
 - **Project folder / organization**: assets live in folders inside one org.

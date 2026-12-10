@@ -53,4 +53,6 @@ Scope: XML export of repository objects (folders, sources, targets, mappings, se
 - Source Qualifier SQL query: https://docs.informatica.com/data-integration/powercenter/10-5/transformation-guide/source-qualifier-transformation/adding-an-sql-query.html
 - pmrep objectexport: https://docs.informatica.com/data-integration/powercenter/10-4-1/command-reference/pmrep-command-reference/objectexport.html
 
-Notes: element and attribute names are taken from observed exports and the public docs topics above; the Lookup and session attribute names (`Lookup Sql Override`, `Pre SQL`, `Post SQL`) and `EXPRESSION` on TRANSFORMFIELD are unverified against the DTD in each release.
+Notes: element and attribute names are taken from observed exports and the public docs topics above; the Lookup and session attribute names (`Lookup Sql Override`, `Pre SQL`, `Post SQL`) and `EXPRESSION` on TRANSFORMFIELD are unverified against the DTD in each release. Rechecked 2026-12-10: the Repository Guide confirms that
+`powrmart.dtd` governs the export file (https://docs.informatica.com/data-integration/powercenter/10-5/repository-guide/exporting-and-importing-objects/the-xml-and-dtd-files.html), but no public docs page lists its attribute names, and
+docs.informatica.com refused automated fetches. Check `powrmart.dtd` from a PowerCenter client install.

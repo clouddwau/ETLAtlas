@@ -18,6 +18,6 @@ notes:
   - USE <database> is not supported; the connection string selects the database.
   - No SQL Server Agent (use elastic jobs), no linked servers, no MS DTC distributed transactions (elastic transactions are the alternative), no Service Broker, no CLR with file-system access.
   - No OPENQUERY and no OPENDATASOURCE to other servers. OPENROWSET and BULK INSERT only read from Azure Blob Storage.
-  - Global temporary tables (##) are database-scoped rather than instance-scoped.
+  - "Global temporary tables (##) are database-scoped rather than instance-scoped (features-comparison, Temporary tables row: https://learn.microsoft.com/azure/azure-sql/database/features-comparison)."
   - Filesystem access (xp_cmdshell style, BACKUP to disk) is not available; treat such statements as unsupported, not as lineage.
-  - "Unverified: exact list of unsupported system procedures; check the features-comparison page before relying on it."
+  - "Checked 2026-12-10: the T-SQL differences page names unsupported procedures and functions (sp_addmessage, sp_helpuser, sp_migrate_user_to_contained, sp_configure and RECONFIGURE, fn_get_sql, fn_virtualfilestats, fn_virtualservernodes) plus KILL STATS JOB, SHUTDOWN and server-scoped triggers, but presents it as a list of statement groups, not a full catalogue. The features-comparison page says only some system stored procedures and most system functions are supported, and extended stored procedures are not. Check the per-procedure reference page before relying on any other procedure. Sources: https://learn.microsoft.com/azure/azure-sql/database/transact-sql-tsql-differences-sql-server ; https://learn.microsoft.com/azure/azure-sql/database/features-comparison"
