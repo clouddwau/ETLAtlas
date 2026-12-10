@@ -1,31 +1,55 @@
 tool: matillion
 syntax: yaml
+# Data pipeline language (DPL): https://docs.maia.ai/docs/guides/data-pipeline-language
+# `components` is a map keyed by component name; each has `type`, optional `sources` / `transitions`, and
+# `parameters`. Type ids and parameter keys are those of Matillion's own sample pipelines
+# (https://github.com/MatillionPartnerEngineering/DPCBestPracticePipelines); the docs do not list YAML keys.
 locators:
   - id: orch-sql-script
-    description: SQL run by an orchestration SQL script component
-    select: "$.components[?(@.type == 'sql_script')].properties.sql"
+    description: SQL Script component (DDL/DML run directly), orchestration pipeline
+    select: "$.pipeline.components[?(@.type == 'sql-script')].parameters.sqlScript"
     role: script
-    dialect_from: connection of the enclosing project or component
-  - id: orch-stored-procedure
-    select: "$.components[?(@.type == 'stored_procedure')].properties.procedureName"
-    role: stored_procedure_call
+    dialect_from: warehouse of the environment the pipeline runs in
+  - id: orch-query-to-scalar
+    description: Query Result To Scalar component, orchestration pipeline
+    select: "$.pipeline.components[?(@.type == 'query-to-scalar')].parameters.query"
+    role: lookup_query
+  - id: orch-query-to-grid
+    description: Query Result To Grid component, orchestration pipeline
+    select: "$.pipeline.components[?(@.type == 'query-to-grid')].parameters.query"
+    role: lookup_query
   - id: orch-run-transformation
-    description: Reference to another transformation pipeline by name
-    select: "$.components[?(@.type == 'transformation')].properties.transformation"
+    description: Run Transformation component; names the transformation pipeline to run
+    select: "$.pipeline.components[?(@.type == 'run-transformation')].parameters.transformationJob"
     role: other
-    notes: Resolve to the matching .tran.yaml file in the same project
+    notes: Resolve to the matching .tran.yaml file in the project
+  - id: orch-run-orchestration
+    description: Run Orchestration component; names the orchestration pipeline to run
+    select: "$.pipeline.components[?(@.type == 'run-orchestration')].parameters.orchestrationJob"
+    role: other
+    notes: Resolve to the matching .orch.yaml file in the project
   - id: tran-table-input
-    select: "$.components[?(@.type == 'table_input')].properties.tableName"
+    description: Table Input component; the table is database/schema/targetTable
+    select: "$.pipeline.components[?(@.type == 'table-input')].parameters.targetTable"
     role: table_ref
+    notes: database and schema are siblings under parameters; "[Environment Default]" means the environment's own
   - id: tran-table-input-sql
-    select: "$.components[?(@.type == 'table_input')].properties.sqlOverride"
+    description: >-
+      SQL component query (the id predates the DPL rewrite and is kept because cases cite it). Table Input has
+      no query option; a SELECT lives in a SQL component, which reads upstream components as $T{Component Name}.
+    select: "$.pipeline.components[?(@.type == 'sql')].parameters.query"
     role: source_query
+    dialect_from: warehouse of the environment the pipeline runs in
+    notes: "Extraction resolves $T{X} for Table Input / Rewrite Table / Table Update components; others stay placeholders for bindings"
   - id: tran-table-output
-    select: "$.components[?(@.type == 'table_output')].properties.tableName"
+    description: Rewrite Table or Table Update component; the table is database/schema/targetTable
+    select: "$.pipeline.components[?(@.type == 'rewrite-table' || @.type == 'table-update')].parameters.targetTable"
     role: table_ref
-  - id: tran-output-column-mapping
-    select: "$.components[?(@.type == 'table_output')].properties.columnMappings[*]"
-    role: column_mapping
   - id: tran-aggregate-expressions
-    select: "$.components[?(@.type == 'aggregate')].properties.expressions"
+    description: Aggregate component; each aggregation is a [column, function] pair
+    select: "$.pipeline.components[?(@.type == 'aggregate')].parameters.aggregations"
+    role: expression
+  - id: tran-calculator-expressions
+    description: Calculator component; each calculation is an [expression, output column] pair
+    select: "$.pipeline.components[?(@.type == 'calculator')].parameters.calculations"
     role: expression
