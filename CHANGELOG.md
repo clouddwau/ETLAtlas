@@ -6,6 +6,11 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- `etlatlas review`: an interactive terminal tool for the maintainer to review cases by hand. It shows a case's
+  input, expected split, token checks, table lineage and column edges, and approves (writes `reviewed`,
+  `reviewed_by`, `reviewed_on` into `case.yaml`), flags (note in `out/review-flags.md` plus a ready `gh issue create`
+  command) or skips. `--list` prints the queue; `--case`, `--dialect`, `--tool`, `--all` and `--reviewer` select cases
+  and the name. See [docs/reviewing.md](docs/reviewing.md).
 - Case schema (v1, additive): `provenance.verified` (engine runs: `engine`, `version`, `date`, `harness`, `checks`,
   optional `notes`), `provenance.reviewed_by` and `provenance.reviewed_on`, the last two required when `reviewed: true`.
 - `etlatlas validate --require-trust` errors on every case that is neither engine-verified nor reviewed. The rule is
