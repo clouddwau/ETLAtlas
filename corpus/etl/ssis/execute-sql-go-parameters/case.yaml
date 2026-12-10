@@ -7,4 +7,4 @@ input: input/
 bindings: bindings.yaml
 catalog: ../../../_catalogs/sales.yaml
 default_namespace: "mssql://sqlsrv01:1433"
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/sql/integration-services/control-flow/execute-sql-task"], notes: "GO batches supported, equal parameter count per batch, OLE DB 0-based ordinals, one mapping per ?, NVARCHAR binding (fixed); split and lineage correct"}}

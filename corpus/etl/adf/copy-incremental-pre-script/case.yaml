@@ -7,4 +7,4 @@ input: input/
 bindings: bindings.yaml
 catalog: ../../../_catalogs/sales.yaml
 default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-sql-database", "https://learn.microsoft.com/en-us/azure/data-factory/control-flow-expression-language-functions", "https://learn.microsoft.com/en-us/azure/data-factory/copy-activity-schema-and-type-mapping"], notes: "sqlReaderQuery, preCopyScript, @{} interpolation, TabularTranslator mappings match docs; resolved SQL and lineage correct"}}

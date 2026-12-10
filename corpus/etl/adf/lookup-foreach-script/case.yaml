@@ -7,4 +7,4 @@ input: input/
 bindings: bindings.yaml
 catalog: ../../../_catalogs/sales.yaml
 default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/azure/data-factory/control-flow-lookup-activity", "https://learn.microsoft.com/en-us/azure/data-factory/control-flow-for-each-activity", "https://learn.microsoft.com/en-us/azure/data-factory/transform-data-using-script", "https://learn.microsoft.com/en-us/azure/data-factory/control-flow-expression-language-functions"], notes: "Lookup source query, ForEach items/item(), Script scripts[].text shapes match docs; unrolled script and lineage correct"}}

@@ -7,4 +7,4 @@ input: input/
 bindings: bindings.yaml
 catalog: ../../../_catalogs/sales.yaml
 default_namespace: "mssql://sqlsrv01:1433"
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/sql/integration-services/data-flow/ole-db-custom-properties", "https://learn.microsoft.com/en-us/sql/integration-services/data-flow/ole-db-source", "https://learn.microsoft.com/en-us/sql/integration-services/data-flow/ole-db-destination", "https://learn.microsoft.com/en-us/sql/integration-services/data-flow/transformations/lookup-transformation", "https://learn.microsoft.com/en-us/sql/integration-services/control-flow/execute-sql-task"], notes: "SqlCommand/OpenRowset/AccessMode 2 and 3, lookup via SQL query and join, pass-through lineage match docs; .dtsx XML attribute spelling not documented"}}
