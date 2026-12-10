@@ -4,6 +4,6 @@ dialect: tsql
 features: [cross-apply-outer-apply, row-limits, insert-select, update-from-join, no-terminators, multi-statement-script]
 tier: hard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/queries/from-transact-sql", verified: [{engine: SQL Server, version: "2022 CU28 (16.0.4325.4, Developer edition, Docker)", date: "2026-12-02", harness: "manual (commit 65e7bb4)", checks: [parse, compile, execute, execute-seeded], notes: "Run with sqlcmd batch by batch: PARSEONLY, NOEXEC, empty tables, one seeded row per table."}]}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/queries/from-transact-sql", verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-10', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 2 direct column edges traced (2 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 2 untraceable, 1 not direct/identity or direct/transformation skipped'}]}
 notes: >-
   Keywords are case-insensitive. Each APPLY runs its derived table once per left row, so its columns come from stg.orders.

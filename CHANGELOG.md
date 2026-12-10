@@ -12,6 +12,12 @@ Added:
   one function, `etlatlas.core.trust_status`, shared with the site.
 - The 18 T-SQL and Azure SQL cases carry a `verified` entry from the SQL Server 2022 CU28 run recorded in commit
   `65e7bb4` (parse, compile, execute, execute-seeded). No expectation changed.
+- `etlatlas verify --engine sqlserver|oracle|spark [--case ID] [--checks ...] [--write]`: runs cases on real engines
+  in local Docker (SQL Server 2022, Oracle Database Free, Apache Spark with Delta Lake) and records the passing
+  `parse`, `compile`, `execute`, `execute-seeded` and `lineage-trace` checks in `provenance.verified` with the engine's
+  version and the harness version. See [docs/verifying.md](docs/verifying.md). Optional extra: `verify` (ruamel.yaml,
+  used only to write `case.yaml`).
+- `.github/workflows/verify.yml`: weekly, read-only; fails when a case recorded as verified stops passing.
 
 ## 0.2.0 (2026-12-10): public beta
 

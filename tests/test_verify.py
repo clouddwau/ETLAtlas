@@ -1,0 +1,186 @@
+"""Tests for etlatlas verify that need no Docker: batching, marker seeding, the trace check and the YAML write."""
+from pathlib import Path
+
+import pytest
+
+from etlatlas import verify as v
+from etlatlas.core import load_case, trust_status
+
+CATALOG = """default_schema: dbo
+tables:
+  - {name: dbo.src, columns: [a int, b varchar(20), d date, flag bit, payload nvarchar(max), customer_id int, region varchar(20)]}
+  - {name: dbo.other, columns: [customer_id int, c decimal(18,2)]}
+  - {name: dbo.tgt, columns: [x int, y varchar(20), z date, customer_id int, region varchar(20)]}
+"""
+EXPECTED = """datasets: {s: dbo.src, t: dbo.tgt}
+processes:
+  - id: s0
+    kind: statement
+    statement: 1
+    reads: [s]
+    writes: [t]
+    columns:
+      - {to: t.x, from: [s.a], transform: direct/identity}
+      - {to: t.y, from: [s.b], transform: direct/transformation}
+      - {to: t.z, from: [s.d], transform: direct/identity}
+      - {to: t.region, from: [s.region], transform: direct/aggregation}
+      - {to: t.x, from: [s.b], transform: indirect/conditional}
+"""
+SPLIT = """statements:
+  - {lines: "1-2", type: declare, batch: 1}
+  - {lines: "3", type: insert, batch: 1}
+  - {lines: "5", type: insert, batch: 2}
+"""
+SPLIT_NO_BATCH = """statements:
+  - {lines: "1", type: declare}
+  - {lines: "2", type: insert}
+"""
+CASE = """id: sql/tsql/fixture
+title: fixture
+dialect: tsql
+tier: standard
+catalog: catalog.yaml
+provenance: {origin: authored, author: test, reviewed: false}
+"""
+SQL = "DECLARE @a int = 1\nSET @a = 2\nINSERT INTO dbo.tgt (x) SELECT a FROM dbo.src\nGO\nINSERT INTO dbo.tgt (x) SELECT a FROM dbo.src\n"
+
+
+def make_case(tmp_path: Path, split: str = SPLIT, expected: str = EXPECTED):
+    for name, text in (("case.yaml", CASE), ("catalog.yaml", CATALOG), ("split.yaml", split), ("expected.yaml", expected),
+                       ("input.sql", SQL)):
+        (tmp_path / name).write_text(text, encoding="utf-8", newline="\n")
+    return load_case(tmp_path)
+
+
+def test_units_group_statements_by_batch_number(tmp_path):
+    us = v.units_of(make_case(tmp_path))
+    assert [u.statements for u in us] == [[0, 1], [2]]
+    assert us[0].text == "DECLARE @a int = 1\nSET @a = 2\n" + "INSERT INTO dbo.tgt (x) SELECT a FROM dbo.src"
+    assert v.unit_of_statement(us, 2) == 1
+
+
+def test_statements_without_batch_numbers_are_one_batch_only_for_tsql(tmp_path):
+    c = make_case(tmp_path, SPLIT_NO_BATCH)
+    assert [u.statements for u in v.units_of(c, one_batch_without_numbers=True)] == [[0, 1]]
+    assert [u.statements for u in v.units_of(c)] == [[0], [1]]
+
+
+def test_markers_are_distinct_and_fit_their_columns(tmp_path):
+    cat = make_case(tmp_path).load("catalog")
+    ms = v.marker_table(cat)
+    assert ms[("dbo.src", "a")].token == "11" and ms[("dbo.src", "b")].token == "m12"
+    assert ms[("dbo.src", "d")].kind == "date" and ms[("dbo.src", "d")].token.startswith("2001-")
+    assert ("dbo.src", "flag") not in ms and ("dbo.src", "payload") not in ms  # bit cannot be distinct; payload is JSON
+    tokens = [m.token for m in ms.values()]
+    assert len(tokens) == len(set(tokens))
+    assert v.marker_for("varchar(2)", 123) is None and v.marker_for("tinyint", 99).token == "99"
+
+
+def test_aligned_keys_share_a_marker_across_tables(tmp_path):
+    cat = make_case(tmp_path).load("catalog")
+    ms = v.marker_table(cat, align_keys=True)
+    assert ms[("dbo.src", "customer_id")] == ms[("dbo.other", "customer_id")] == ms[("dbo.tgt", "customer_id")]
+    assert v.marker_table(cat)[("dbo.src", "customer_id")] != v.marker_table(cat)[("dbo.other", "customer_id")]
+    assert ("dbo.src", "region") not in v.marker_table(cat, plain=v.FILTER_COLUMNS)
+
+
+def test_seed_rows_use_marker_tokens_or_plausible_values(tmp_path):
+    cat = make_case(tmp_path).load("catalog")
+    ms = v.marker_table(cat)
+    seed = v.seed_rows(cat, ms, skip_tables=frozenset({"dbo.tgt"}))
+    assert "dbo.tgt" not in seed and seed["dbo.src"]["a"] == ("int", "11")
+    assert seed["dbo.src"]["flag"] == ("int", "1") and seed["dbo.src"]["payload"][1].startswith('{"items"')
+    plain = v.seed_rows(cat)
+    assert plain["dbo.src"]["b"] == ("str", "x") and plain["dbo.src"]["region"] == ("str", "NA")
+
+
+def test_insert_statements_are_built_from_the_seed(tmp_path):
+    cat = make_case(tmp_path).load("catalog")
+    sql = v.SqlServer().insert_statements(cat, v.seed_rows(cat, v.marker_table(cat), frozenset({"dbo.src", "dbo.tgt"})))
+    assert sql == ["INSERT INTO dbo.other (customer_id, c) VALUES (" + str(v.marker_table(cat)[("dbo.other", "customer_id")].n)
+                   + ", " + str(v.marker_table(cat)[("dbo.other", "c")].n) + ")"]
+
+
+def test_trace_edges_checks_direct_edges_and_counts_the_rest(tmp_path):
+    c = make_case(tmp_path)
+    edges, skipped = v.trace_edges(c, "dbo")
+    assert [(e.src, e.tgt, e.transform) for e in edges] == [
+        ([("dbo.src", "a")], ("dbo.tgt", "x"), "direct/identity"),
+        ([("dbo.src", "b")], ("dbo.tgt", "y"), "direct/transformation"),
+        ([("dbo.src", "d")], ("dbo.tgt", "z"), "direct/identity")]
+    assert skipped == {"non-direct": 1, "aggregation": 1}
+
+
+def test_trace_passes_when_the_engine_delivers_the_markers(tmp_path):
+    cat = make_case(tmp_path).load("catalog")
+    ms = v.marker_table(cat)
+    edges, _ = v.trace_edges(make_case(tmp_path), "dbo")
+    got = {0: ["11.00"], 1: ["<M12>"], 2: [ms[("dbo.src", "d")].token + "T00:00:00"]}
+    assert [v.judge_edge(e, ms, got[i])[0] for i, e in enumerate(edges)] == ["ok", "ok", "ok"]
+
+
+def test_a_deliberately_broken_expected_column_makes_the_trace_fail(tmp_path):
+    """The engine delivered src.a (marker 11) to tgt.x, but expected.yaml claims tgt.x comes from src.b: must fail."""
+    broken = EXPECTED.replace("{to: t.x, from: [s.a]", "{to: t.x, from: [s.b]")
+    c = make_case(tmp_path, expected=broken)
+    cat = c.load("catalog")
+    edges, _ = v.trace_edges(c, "dbo")
+    verdict, why = v.judge_edge(edges[0], v.marker_table(cat), ["11"])  # what the engine really put in tgt.x
+    assert verdict == "fail" and "m12" in why
+
+
+def test_empty_or_unreadable_targets_are_untraceable_not_failures(tmp_path):
+    c = make_case(tmp_path)
+    ms = v.marker_table(c.load("catalog"))
+    e = v.trace_edges(c, "dbo")[0][0]
+    assert v.judge_edge(e, ms, [])[0] == v.judge_edge(e, ms, None)[0] == "untraceable"
+    own = str(ms[("dbo.tgt", "x")].n)  # the target's own seeded row is not a result of the statement
+    assert v.judge_edge(e, ms, [own])[0] == "untraceable"
+
+
+def test_parse_marked_attributes_errors_and_reads_probe_values():
+    out = "\n".join(["-- @@unit 0", "Msg 208, Level 16, State 1, Server s, Line 3", "Invalid object name 'x'.",
+                     "-- @@unit 1", "-- @@probe-start 0", "@@probe 0|11", "@@probe 0|12",
+                     "-- @@probe-start 1", "Msg 208, Level 16, State 1, Server s, Line 1", "Invalid object name 'gone'."])
+    errors, values = v.parse_marked(out, v.SqlServer.ERR, True, "-- @@unit ", "-- @@probe-start ")
+    assert errors == ["unit 0: Msg 208, Level 16, State 1, Server s, Line 3 Invalid object name 'x'."]
+    assert values == {0: ["11", "12"], 1: None}
+
+
+def test_write_verified_edits_only_provenance_and_replaces_by_engine(tmp_path):
+    p = tmp_path / "case.yaml"
+    p.write_text(CASE + "datasets: {a: x}\n", encoding="utf-8", newline="\n")
+    e1 = v.verified_entry("SQL Server", "16.0", ["parse", "execute"], "n", "2026-12-10")
+    assert v.write_verified(p, e1)
+    text = p.read_text(encoding="utf-8")
+    assert text.startswith(CASE.split("provenance:")[0]) and text.endswith("datasets: {a: x}\n")
+    assert "harness: etlatlas verify " in text
+    assert load_case(tmp_path).manifest["provenance"]["verified"][0]["checks"] == ["parse", "execute"]
+    assert trust_status(load_case(tmp_path)) == "engine-verified"
+    # same engine replaces, another engine appends, an identical write changes nothing
+    v.write_verified(p, v.verified_entry("SQL Server", "16.1", ["parse"], today="2026-12-10"))
+    assert not v.write_verified(p, v.verified_entry("SQL Server", "16.1", ["parse"], today="2026-12-10"))
+    v.write_verified(p, v.verified_entry("Oracle", "23", ["execute"], today="2026-12-10"))
+    vs = load_case(tmp_path).manifest["provenance"]["verified"]
+    assert [(x["engine"], x["version"]) for x in vs] == [("SQL Server", "16.1"), ("Oracle", "23")]
+
+
+def test_write_verified_leaves_the_rest_of_a_real_case_file_alone():
+    c = next(x for x in __import__("etlatlas.core", fromlist=["cases"]).cases(ids=["sql/tsql/merge-scd1"]))
+    before = (c.dir / "case.yaml").read_text(encoding="utf-8")
+    import shutil
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "case.yaml"
+        shutil.copy(c.dir / "case.yaml", p)
+        entry = dict(c.manifest["provenance"]["verified"][0])
+        v.write_verified(p, {**entry, "date": "2026-12-11"})
+        after = p.read_text(encoding="utf-8")
+    assert after.split("verified:")[0] == before.split("verified:")[0]  # every key and line before the entry is untouched
+    assert after.count(chr(10)) == before.count(chr(10)) and "2026-12-11" in after
+
+
+@pytest.mark.parametrize("t,k", [("int", "int"), ("decimal(18,2)", "num"), ("bit", "bool"), ("datetime2", "ts"),
+                                 ("nvarchar(max)", "str"), ("array<struct<a string>>", "other"), ("variant", "other")])
+def test_type_kind(t, k):
+    assert v.type_kind(t) == k

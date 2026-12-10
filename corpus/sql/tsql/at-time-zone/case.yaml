@@ -4,6 +4,6 @@ dialect: tsql
 features: [at-time-zone, insert-select, join]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/queries/at-time-zone-transact-sql", verified: [{engine: SQL Server, version: "2022 CU28 (16.0.4325.4, Developer edition, Docker)", date: "2026-12-02", harness: "manual (commit 65e7bb4)", checks: [parse, compile, execute, execute-seeded], notes: "Run with sqlcmd batch by batch: PARSEONLY, NOEXEC, empty tables, one seeded row per table."}]}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/queries/at-time-zone-transact-sql", verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-10', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 2 direct column edges traced (2 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 2 untraceable, 0 not direct/identity or direct/transformation skipped'}]}
 notes: >-
   The zone names are string data and must keep their case and spaces; only AT TIME ZONE is syntax.

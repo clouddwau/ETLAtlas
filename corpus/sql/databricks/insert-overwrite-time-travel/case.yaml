@@ -4,5 +4,5 @@ dialect: databricks
 features: [databricks-insert-overwrite, delta-time-travel, select-star]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: Apache Spark with Delta Lake, version: 4.0.0 with delta-spark 4.0.0, date: '2026-12-10', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded]}]}
 notes: "Column lineage needs the catalog to expand SELECT *."

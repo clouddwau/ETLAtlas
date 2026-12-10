@@ -1,0 +1,23 @@
+name: verify
+# Weekly: run the cases against real engines in Docker and fail when a case recorded as verified stops passing.
+# Read-only on the repository: nothing is written back (no --write), results only go to the job log.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [sqlserver, oracle, spark]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --extra verify
+      - name: etlatlas verify (report only; exits 1 on a regression)
+        run: uv run etlatlas verify --engine ${{ matrix.engine }}

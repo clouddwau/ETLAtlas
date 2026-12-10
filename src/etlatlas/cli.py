@@ -91,6 +91,15 @@ def cmd_bench(a):
     return run(a.runner or None, _cases(a), Path(a.out), write_docs=not a.ids and not a.dialect)
 
 
+def cmd_verify(a):
+    from .verify import MODES, run
+    bad = [m for m in a.checks or [] if m not in MODES]
+    if bad:
+        print(f"unknown check(s) {bad}; one of: {', '.join(MODES)}", file=sys.stderr)
+        return 2
+    return run(a.engine, a.case, a.checks, a.write, keep=a.keep, strict=a.strict)
+
+
 def cmd_draft(a):
     """Draft split.yaml from sqlparse output for a human to correct."""
     import sqlparse
@@ -165,6 +174,14 @@ def main(argv=None) -> int:
     p.add_argument("--show-sql", action="store_true", help="include SQL snippets, table names and parser messages")
     p.add_argument("--strict", action="store_true", help="exit 1 if anything is not understood")
     p.set_defaults(fn=cmd_survey)
+    p = sub.add_parser("verify", help="check cases against a real engine in local Docker and record the evidence")
+    p.add_argument("--engine", required=True, choices=["sqlserver", "oracle", "spark"])
+    p.add_argument("--case", action="append", help="case id or id prefix (repeatable); default: every case the engine can run")
+    p.add_argument("--checks", action="append", help="parse, compile, execute, execute-seeded, lineage-trace (repeatable; default all)")
+    p.add_argument("--write", action="store_true", help="record the passing checks in provenance.verified of each case.yaml")
+    p.add_argument("--keep", action="store_true", help="leave the container running afterwards")
+    p.add_argument("--strict", action="store_true", help="exit 1 on any failed check, not only on a regression")
+    p.set_defaults(fn=cmd_verify)
     p = sub.add_parser("draft", help="draft split.yaml from sqlparse output")
     p.add_argument("--case", required=True)
     p.add_argument("--force", action="store_true")

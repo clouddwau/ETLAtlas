@@ -4,6 +4,6 @@ dialect: oracle
 features: [comments, insert-select, update, multi-statement-script]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Concatenation-Operator.html"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Concatenation-Operator.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-10', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 4 direct column edges traced, 0 untraceable, 0 not direct/identity or direct/transformation skipped'}]}
 notes: >-
   || is the concatenation operator and -- starts a comment that runs to the end of the line, so the semicolon inside the comment does not end the INSERT.
