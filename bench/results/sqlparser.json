@@ -1,6 +1,8 @@
 {
  "runner": "sqlparser",
- "version": "0.7.0.dev0 (profiles 0.1.0)",
+ "version": "0.7.0 (profiles 0.1.0)",
+ "etlatlas": "0.2.0",
+ "corpus_sha256": "49eada1e7478b3a3e11d27ac689017067654dafeeb729de33a6d143bf11c48ed",
  "layers": [
   "L1",
   "L2"

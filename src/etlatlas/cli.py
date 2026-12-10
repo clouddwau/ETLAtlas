@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from .core import cases, load_case, root
+from .core import cases, in_checkout, load_case, root
 
 
 def _filters(p):
@@ -59,7 +59,14 @@ def cmd_extract(a):
 
 def cmd_coverage(a):
     from .coverage import write
-    print("wrote", write())
+    print("wrote", write(Path(a.out) if a.out else None))
+    return 0
+
+
+def cmd_site(a):
+    from .site import build
+    n = build(Path(a.out), Path(a.results) if a.results else None)
+    print(f"wrote {n} page(s) to {a.out}")
     return 0
 
 
@@ -112,7 +119,10 @@ def cmd_draft(a):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="etlatlas")
+    from . import __version__
+    from .core import corpus_hash
+    ap = argparse.ArgumentParser(prog="etlatlas", description="Test corpus and benchmark for SQL and ETL lineage parsers.")
+    ap.add_argument("--version", action="version", version=f"etlatlas {__version__} (corpus sha256 {corpus_hash()[:12]})")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("validate", help="validate registry, formats and corpus")
     p.add_argument("--warnings", action="store_true")
@@ -130,12 +140,17 @@ def main(argv=None) -> int:
     p.add_argument("--tool")
     p.add_argument("path", nargs="?")
     p.set_defaults(fn=cmd_extract)
-    p = sub.add_parser("coverage", help="write docs/coverage.md")
+    p = sub.add_parser("coverage", help="write docs/coverage.md (coverage.md when installed from a wheel)")
+    p.add_argument("--out", help="write here instead")
     p.set_defaults(fn=cmd_coverage)
+    p = sub.add_parser("site", help="build the static website: scoreboard, coverage, case browser, review queue")
+    p.add_argument("--out", default="_site")
+    p.add_argument("--results", help="folder of bench results (default: bench/results in a checkout)")
+    p.set_defaults(fn=cmd_site)
     p = sub.add_parser("bench", help="score parsers against the corpus")
     p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, "
                    "sqllineage-sqlparse, sqllineage-sqlparser, flowscope, sqlglot")
-    p.add_argument("--out", default=str(root() / "bench" / "results"))
+    p.add_argument("--out", default=str(root() / "bench" / "results") if in_checkout() else "bench-results")
     _filters(p)
     p.set_defaults(fn=cmd_bench)
     p = sub.add_parser("survey", help="report what ETLAtlas and the parsers understand in a folder of SQL files")

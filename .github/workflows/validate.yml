@@ -20,3 +20,8 @@ jobs:
         run: uv run etlatlas coverage && git diff --exit-code docs/coverage.md
       - name: secret scan
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --no-banner --redact
+      - name: tool neutrality (expectations and scoring code change in separate PRs)
+        if: github.event_name == 'pull_request'
+        run: uv run python -m etlatlas.neutrality "origin/${{ github.base_ref }}"
+      - name: site builds and its links resolve
+        run: uv run etlatlas site --out _site

@@ -1,6 +1,8 @@
 {
  "runner": "sqlparse",
  "version": "0.6.1",
+ "etlatlas": "0.2.0",
+ "corpus_sha256": "49eada1e7478b3a3e11d27ac689017067654dafeeb729de33a6d143bf11c48ed",
  "layers": [
   "L1",
   "L2"
@@ -494,7 +496,13 @@
     "fn": 1,
     "precision": 0.5,
     "recall": 0.5,
-    "f1": 0.5
+    "f1": 0.5,
+    "missed": [
+     "DELETE FROM stg.orders WHERE order_date >= '2024-01-01'"
+    ],
+    "extra": [
+     "DELETE FROM stg.orders WHERE order_date >= '2024-01-01' GO"
+    ]
    },
    "types": [
     1,
@@ -637,7 +645,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "CREATE OR REPLACE PROCEDURE dw.load_daily_sales(run_date DATE) BEGIN IF (SELECT COUNT(*) FROM stg.orders WHERE order_...",
+     "CALL dw.load_daily_sales(CURRENT_DATE());",
+     "INSERT INTO etl.control (table_name, enabled) VALUES ('daily_sales', TRUE);"
+    ],
+    "extra": [
+     "CREATE OR REPLACE PROCEDURE dw.load_daily_sales(run_date DATE) BEGIN IF (SELECT COUNT(*) FROM stg.orders WHERE order_..."
+    ]
    },
    "types": [
     0,
@@ -769,7 +785,14 @@
     "fn": 1,
     "precision": 0.5,
     "recall": 0.667,
-    "f1": 0.571
+    "f1": 0.571,
+    "missed": [
+     "INSERT INTO dw.dim_customer (customer_key, customer_id, name, region, valid_from, is_current) SELECT c.customer_id, c..."
+    ],
+    "extra": [
+     "INSERT INTO dw.dim_customer (customer_key, customer_id, name, region, valid_from, is_current) SELECT c.customer_id, c...",
+     "reports show this label ' (' || c.region || ')', c.region, TRUNC(SYSDATE), 1 FROM stg.customers c;"
+    ]
    },
    "types": [
     2,
@@ -788,7 +811,17 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "CREATE OR REPLACE PROCEDURE dw.load_dim_customer AS v_rows NUMBER := 0; CURSOR c_new IS SELECT customer_id, name, reg...",
+     "BEGIN dw.load_dim_customer; END;"
+    ],
+    "extra": [
+     "CREATE OR REPLACE PROCEDURE dw.load_dim_customer AS v_rows NUMBER := 0;",
+     "CURSOR c_new IS SELECT customer_id, name, region FROM stg.customers;",
+     "BEGIN FOR r IN c_new LOOP INSERT INTO dw.dim_customer (customer_key, customer_id, name, region, valid_from, is_curren...",
+     "/ BEGIN dw.load_dim_customer; END;"
+    ]
    },
    "types": [
     0,
@@ -826,7 +859,14 @@
     "fn": 1,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DECLARE v_cnt NUMBER; BEGIN SELECT COUNT(*) INTO v_cnt FROM stg.orders; IF v_cnt > 0 THEN EXECUTE IMMEDIATE 'TRUNCATE..."
+    ],
+    "extra": [
+     "DECLARE v_cnt NUMBER;",
+     "BEGIN SELECT COUNT(*) INTO v_cnt FROM stg.orders; IF v_cnt > 0 THEN EXECUTE IMMEDIATE 'TRUNCATE TABLE dw.daily_sales'..."
+    ]
    },
    "types": [
     0,
@@ -841,7 +881,20 @@
     "fn": 7,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "BEGIN READ WRITE;",
+     "DELETE FROM dw.daily_sales WHERE order_date = CURRENT_DATE - 1;",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun...",
+     "END;",
+     "BEGIN ISOLATION LEVEL SERIALIZABLE READ ONLY;",
+     "SELECT region, SUM(total_amount) AS total_amount FROM dw.daily_sales GROUP BY region;",
+     "COMMIT;"
+    ],
+    "extra": [
+     "BEGIN READ WRITE; DELETE FROM dw.daily_sales WHERE order_date = CURRENT_DATE - 1; INSERT INTO dw.daily_sales (order_d...",
+     "BEGIN ISOLATION LEVEL SERIALIZABLE READ ONLY; SELECT region, SUM(total_amount) AS total_amount FROM dw.daily_sales GR..."
+    ]
    },
    "types": [
     0,
@@ -1174,7 +1227,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "CREATE TABLE dw.fact_sales_new WITH (DISTRIBUTION = HASH(customer_key), CLUSTERED COLUMNSTORE INDEX) AS SELECT o.orde...",
+     "RENAME OBJECT dw.fact_sales TO fact_sales_old",
+     "RENAME OBJECT dw.fact_sales_new TO fact_sales"
+    ],
+    "extra": [
+     "CREATE TABLE dw.fact_sales_new WITH (DISTRIBUTION = HASH(customer_key), CLUSTERED COLUMNSTORE INDEX) AS SELECT o.orde..."
+    ]
    },
    "types": [
     0,
@@ -1189,7 +1250,15 @@
     "fn": 2,
     "precision": 0.333,
     "recall": 0.333,
-    "f1": 0.333
+    "f1": 0.333,
+    "missed": [
+     "CREATE EXTERNAL DATA SOURCE curated WITH (LOCATION = 'https://contoso.dfs.core.windows.net/lake/curated')",
+     "CREATE EXTERNAL FILE FORMAT parquet_ff WITH (FORMAT_TYPE = PARQUET)"
+    ],
+    "extra": [
+     "CREATE EXTERNAL DATA SOURCE curated WITH (LOCATION = 'https://contoso.dfs.core.windows.net/lake/curated') GO",
+     "CREATE EXTERNAL FILE FORMAT parquet_ff WITH (FORMAT_TYPE = PARQUET) GO"
+    ]
    },
    "types": [
     1,
@@ -1268,7 +1337,26 @@
     "fn": 11,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     ".RUN FILE = /etc/etl/logon.bteq",
+     ".SET ERROROUT STDOUT",
+     "DELETE FROM stg.orders ALL;",
+     ".IF ERRORCODE <> 0 THEN .QUIT 8",
+     "INSERT INTO stg.orders SEL order_id, customer_id, order_date, amount, status FROM raw.orders WHERE order_date >= DATE...",
+     ".IF ERRORCODE <> 0 THEN .QUIT 8",
+     ".EXPORT REPORT FILE = /data/out/daily_sales.txt",
+     "SEL order_date, SUM(amount) FROM dw.fact_sales GROUP BY 1;",
+     ".EXPORT RESET",
+     ".LOGOFF",
+     ".QUIT 0"
+    ],
+    "extra": [
+     ".RUN FILE = /etc/etl/logon.bteq .SET ERROROUT STDOUT DELETE FROM stg.orders ALL;",
+     ".IF ERRORCODE <> 0 THEN .QUIT 8 INSERT INTO stg.orders SEL order_id, customer_id, order_date, amount, status FROM raw...",
+     ".IF ERRORCODE <> 0 THEN .QUIT 8 .EXPORT REPORT FILE = /data/out/daily_sales.txt SEL order_date, SUM(amount) FROM dw.f...",
+     ".EXPORT RESET .LOGOFF .QUIT 0"
+    ]
    },
    "types": [
     0,
@@ -1283,7 +1371,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.fact_sales (order_id, customer_key, order_date, amount) SELECT lo.order_id, d.customer_key, lo.order_d...",
+     "UPDATE d SET d.valid_from = fo.first_order_date FROM dw.dim_customer AS d outer apply (SELECT MIN(o.order_date) AS fi..."
+    ],
+    "extra": [
+     "INSERT INTO dw.fact_sales (order_id, customer_key, order_date, amount) SELECT lo.order_id, d.customer_key, lo.order_d..."
+    ]
    },
    "types": [
     0,
@@ -1321,7 +1416,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount) SELECT o.order_date, REPLACE(c.region, '\\', '/'), SUM(o...",
+     "DELETE FROM dw.daily_sales WHERE region LIKE '%\\';"
+    ],
+    "extra": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount) SELECT o.order_date, REPLACE(c.region, '\\', '/'), SUM(o..."
+    ]
    },
    "types": [
     0,
@@ -1355,7 +1457,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DECLARE @schema sysname = N'stg'",
+     "DECLARE @sql nvarchar(max) = N'INSERT INTO ' + QUOTENAME(@schema) + N'.orders (order_id, amount) ' + N'SELECT order_i...",
+     "EXEC sp_executesql @sql, N'@since date', @since = '2024-01-01'"
+    ],
+    "extra": [
+     "DECLARE @schema sysname = N'stg' DECLARE @sql nvarchar(max) = N'INSERT INTO ' + QUOTENAME(@schema) + N'.orders (order..."
+    ]
    },
    "types": [
     0,
@@ -1374,7 +1484,15 @@
     "fn": 2,
     "precision": 0.333,
     "recall": 0.333,
-    "f1": 0.333
+    "f1": 0.333,
+    "missed": [
+     "SELECT [o].[customer_id], SUM([o].[amount]) AS [total] INTO #cust_totals FROM [dbo].[orders] AS [o] GROUP BY [o].[cus...",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT CAST(GETDATE() AS date), c.region, ..."
+    ],
+    "extra": [
+     "SELECT [o].[customer_id], SUM([o].[amount]) AS [total] INTO #cust_totals FROM [dbo].[orders] AS [o] GROUP BY [o].[cus...",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT CAST(GETDATE() AS date), c.region, ..."
+    ]
    },
    "types": [
     1,
@@ -1393,7 +1511,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "TRUNCATE TABLE stg.orders",
+     "INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status) SELECT order_id, customer_id, order_date, ..."
+    ],
+    "extra": [
+     "TRUNCATE TABLE stg.orders INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status) SELECT order_id,..."
+    ]
    },
    "types": [
     0,
@@ -1408,7 +1533,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun...",
+     "SELECT(SELECT COUNT(*) FROM dw.daily_sales) AS row_count"
+    ],
+    "extra": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun..."
+    ]
    },
    "types": [
     0,
@@ -1427,7 +1559,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "create table #recent (order_id int, customer_id int, amount decimal(18,2))",
+     "insert into #recent (order_id, customer_id, amount) select order_id, customer_id, amount from stg.orders where order_...",
+     "update f set f.amount = r.amount from dw.fact_sales as f join #recent as r on r.order_id = f.order_id"
+    ],
+    "extra": [
+     "create table #recent (order_id int, customer_id int, amount decimal(18,2)) go insert into #recent (order_id, customer..."
+    ]
    },
    "types": [
     0,
@@ -1461,7 +1601,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.rep_region (rep_id, rep_name, role, region) SELECT rep_id, name, role, region FROM stg.sales_reps WHER...",
+     "INSERT INTO dw.order_line_margin (order_id, line_no, line_total, margin, abs_margin) SELECT ol.order_id, ol.line_no, ..."
+    ],
+    "extra": [
+     "INSERT INTO dw.rep_region (rep_id, rep_name, role, region) SELECT rep_id, name, role, region FROM stg.sales_reps WHER..."
+    ]
    },
    "types": [
     0,
@@ -1480,7 +1627,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO etl.load_log (table_name, message, logged_at) VALUES ('dw.daily_sales', 'Rebuilt from stg.orders; joined ...",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun..."
+    ],
+    "extra": [
+     "INSERT INTO etl.load_log (table_name, message, logged_at) VALUES ('dw.daily_sales', 'Rebuilt from stg.orders; joined ..."
+    ]
    },
    "types": [
     0,
@@ -1499,7 +1653,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DELETE TOP (5000) FROM stg.orders WHERE status = 'void'",
+     "INSERT INTO dw.fact_sales (order_id, customer_key, order_date, amount) SELECT TOP (10) WITH TIES o.order_id, o.custom...",
+     "SELECT o.order_id, o.amount FROM stg.orders AS o ORDER BY o.order_date DESC OFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY"
+    ],
+    "extra": [
+     "DELETE TOP (5000) FROM stg.orders WHERE status = 'void' INSERT INTO dw.fact_sales (order_id, customer_key, order_date..."
+    ]
    },
    "types": [
     0,

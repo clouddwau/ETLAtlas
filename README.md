@@ -1,92 +1,129 @@
 # ETLAtlas
 
-The Atlas of ETL Languages and Syntax: a test corpus and set of schemas for **proprietary SQL dialects**
-(Synapse serverless, Fabric Warehouse, Snowflake, Teradata BTEQ, ...) and **ETL definition formats**
-(Azure Data Factory JSON, SSIS `.dtsx`, Informatica PowerCenter XML, ...). It is built to test and benchmark
-lineage parsers such as [sqllineage](https://github.com/reata/sqllineage),
-[FlowScope](https://github.com/pondpilot/flowscope), [sqlparse](https://github.com/andialbrecht/sqlparse) and
-[sqlglot](https://github.com/tobymao/sqlglot),
-without favouring any of them.
+[![PyPI](https://img.shields.io/pypi/v/etlatlas)](https://pypi.org/project/etlatlas/)
+[![validate](https://github.com/clouddwau/ETLAtlas/actions/workflows/validate.yml/badge.svg)](https://github.com/clouddwau/ETLAtlas/actions/workflows/validate.yml)
+[![scoreboard](https://img.shields.io/badge/scoreboard-online-0b5cad)](https://clouddwau.github.io/ETLAtlas/)
 
-Each **case** holds an input (a SQL script or an exported ETL artifact), the schema context it needs, and expected
-results in layers. Each tool is scored only on the layers it supports:
+**A test corpus and benchmark for SQL and ETL lineage parsers.**
+
+Lineage tools read SQL to work out which tables and columns feed which. They are usually tested on the
+ANSI-ish SQL their authors write, and then meet T-SQL without semicolons, Snowflake `$$` bodies, BTEQ
+dot-commands, or SQL buried in an Azure Data Factory pipeline. ETLAtlas collects those cases with the answer
+the database or ETL tool really gives. You can see where a parser stands, and catch regressions when it changes.
+
+- **72 cases** in **12 proprietary SQL dialects** (T-SQL, Azure SQL, Synapse dedicated and serverless, Fabric
+  Warehouse, Snowflake, Databricks, BigQuery, Redshift, Teradata and BTEQ, Oracle) and **9 ETL formats** (Azure
+  Data Factory and Mapping Data Flow, Synapse pipelines, SSIS, Informatica PowerCenter and IDMC, Talend,
+  DataStage, Matillion).
+- **Expected results in layers**, so each tool is scored only on what it claims to do.
+- **8 parser runners benchmarked weekly**: sqlparse, sqlparser, sqllineage, FlowScope and sqlglot. The
+  [scoreboard and case browser](https://clouddwau.github.io/ETLAtlas/) show the results.
+- **Tool-neutral.** Expected results come from vendor documentation or real engine runs, never from a parser.
+  See [the rules](https://github.com/clouddwau/ETLAtlas/blob/main/CONTRIBUTING.md#tool-neutrality).
+
+> **Beta.** The case format is stable (`schemas/v1`). Before 1.0, every case will be either verified on the
+> real engine or reviewed by a maintainer: the
+> [review queue](https://clouddwau.github.io/ETLAtlas/review.html) shows what is left.
 
 | Layer | What is checked | sqlparse | sqllineage | FlowScope | sqlglot |
 |---|---|---|---|---|---|
 | L0 | parses without error | ✓ | ✓ | ✓ | ✓ |
-| L1 | statement split + statement type (`split.yaml`) | ✓ | – | ✓ | ✓ |
-| L2 | token spot-checks (`lexical.yaml`) | ✓ | – | – | ✓ |
-| L3 | table lineage (`expected.yaml`) | – | ✓ | ✓ | ✓ |
-| L4 | column lineage (`expected.yaml`) | – | ✓ | ✓ | ✓ |
+| L1 | statement split and statement type | ✓ | – | ✓ | ✓ |
+| L2 | token spot-checks | ✓ | – | – | ✓ |
+| L3 | table lineage | – | ✓ | ✓ | ✓ |
+| L4 | column lineage | – | ✓ | ✓ | ✓ |
 
-## Layout
-
-```
-schemas/v1/        JSON Schemas: the versioned contract for every file below
-registry/          dialects/ (lexical profile + parser dialect names), tools/, features/, statement-types.yaml
-formats/<tool>/    how each ETL format is structured: README.md, locators.yaml, examples/, schema/
-corpus/sql/<dialect>/<case>/   case.yaml  input.sql  split.yaml  expected.yaml  [lexical.yaml]
-corpus/etl/<tool>/<case>/      case.yaml  input/  embedded.yaml  bindings.yaml  expected.yaml
-src/etlatlas/      Python tooling (validate, export, extract, bench)
-bench/             runners and results; docs/scoreboard.md is generated from them
-docs/              case-format.md, authoring-guide.md, coverage.md (generated)
-```
-
-## Use it
+## Quickstart
 
 ```sh
-uv sync
-uv run etlatlas validate                       # schemas, cross-references, spans, secrets
-uv run etlatlas list --dialect synapse-serverless
-uv run etlatlas export --target sqllineage --out out/   # also: flowscope, sqlparse, openlineage, bundle, profiles
-uv run etlatlas extract --tool adf path/to/adf-repo     # find embedded SQL in any ADF git export
-uv run --extra bench etlatlas survey path/to/sql --dialect tsql --out survey.md   # check your own SQL
-uv sync --extra bench && uv run etlatlas bench          # score the parsers (FlowScope needs Node 22)
+pip install etlatlas
+etlatlas list --dialect snowflake               # cases, with tier and features
+etlatlas export --target bundle --out out/      # every case as one JSON file, for any language
+etlatlas --version                              # version and corpus hash, to cite with your results
 ```
 
-Runners whose tool is not installed are skipped. The `sqlparser` runner (the clouddwau fork of sqlparse) runs
-once it is installed into the environment, e.g. `uv pip install "clouddw-sqlparser @ git+https://github.com/clouddwau/sqlparse@main"`.
-
-sqlparse itself reports no lineage, so the `sqllineage-sqlparse` and `sqllineage-sqlparser` runners score it and
-the fork at L3/L4 through sqllineage's sqlparse-based `non-validating` analyzer. Both run the same sqllineage
-code, each in its own subprocess, so any difference between them comes from the parser. The second needs the
-fork installed.
-
-From Python (e.g. in a pytest suite):
+Test your parser from pytest:
 
 ```python
 import etlatlas, pytest
 
 @pytest.mark.parametrize("case", etlatlas.cases(dialect="tsql"), ids=lambda c: c.id)
 def test_split(case):
-    for stmt in case.statements():   # [{"text", "type", ...}]
-        ...
+    expected = case.statements()        # [{"text", "type", ...}] in source order
+    assert [norm(s) for s in my_split(case.sql())] == [norm(s["text"]) for s in expected]
 ```
 
-Other languages can use the JSON bundle attached to each release (`etlatlas export --target bundle`).
+Other ways in:
+- **Not Python?** Download the JSON bundle from a
+  [release](https://github.com/clouddwau/ETLAtlas/releases). See
+  [using the bundle](https://github.com/clouddwau/ETLAtlas/blob/main/docs/using-the-bundle.md).
+- **Your parser on the scoreboard:** see
+  [adding a runner](https://github.com/clouddwau/ETLAtlas/blob/main/docs/adding-a-runner.md).
+- **Your own SQL:** `etlatlas survey path/to/sql --dialect tsql` reports which features it uses, which ones no
+  case covers, and where the parsers fail or disagree. Install with `pip install "etlatlas[bench]"`.
 
-### Checking your own SQL
+## What a case looks like
 
-`etlatlas survey` reads a folder of SQL files that have no expected results and reports:
-- which registry features the SQL uses, and which of them no ETLAtlas case covers
-- statements that get no ETLAtlas statement type, or that sqlglot cannot parse
-- files that no parser can parse, and files where the parsers disagree
+```
+corpus/sql/<dialect>/<case>/   case.yaml  input.sql  split.yaml  expected.yaml  [lexical.yaml]
+corpus/etl/<tool>/<case>/      case.yaml  input/  embedded.yaml  bindings.yaml  expected.yaml
+```
 
-Features are found with the `detect` rule on each entry in `registry/features/`. The report gives file paths,
-line numbers, keywords and counts only: add `--show-sql` to include SQL snippets, table names and parser messages.
-`--strict` exits 1 if anything is not understood, for use in CI, and `--format json` gives the full result.
+- `input.sql` (or `input/`, the ETL artifact exactly as exported) is what a parser reads.
+- `split.yaml` lists the statements by line span, with their types.
+- `expected.yaml` lists the datasets each statement reads and writes, and the column edges with OpenLineage
+  transform types.
+- ETL cases also say where each SQL fragment sits in the artifact (`embedded.yaml`), and the parameter values
+  that resolve it (`bindings.yaml`).
 
-## Status
+[Case format](https://github.com/clouddwau/ETLAtlas/blob/main/docs/case-format.md) defines every field. Browse
+real ones in the [case browser](https://clouddwau.github.io/ETLAtlas/cases/index.html).
 
-- [x] Phase 0: schemas v1, tooling, CI
-- [x] Phase 1: Microsoft stack (T-SQL, Azure SQL, Synapse dedicated/serverless, Fabric Warehouse; ADF, Synapse pipelines)
-- [x] Phase 2: Snowflake, Databricks, BigQuery, Redshift; SSIS, Informatica PowerCenter
-- [x] Phase 3: Teradata (+BTEQ), Oracle; Informatica IDMC, Talend, DataStage, Matillion, ADF Mapping Data Flow; OpenLineage export
+## Working on ETLAtlas
 
-See [docs/coverage.md](docs/coverage.md) for what is covered and [docs/scoreboard.md](docs/scoreboard.md) for how
-each parser does. Registry and format entries marked "unverified" in their `notes` still need checking against
-vendor documentation.
+```sh
+git clone https://github.com/clouddwau/ETLAtlas && cd ETLAtlas
+uv sync
+uv run etlatlas validate                       # schemas, cross-references, spans, secrets
+uv run pytest
+uv run etlatlas export --target sqllineage --out out/   # also: flowscope, sqlparse, openlineage, bundle, profiles
+uv run etlatlas extract --tool adf path/to/adf-repo     # find embedded SQL in any ADF git export
+uv sync --extra bench && uv run etlatlas bench          # score the parsers (FlowScope needs Node 22)
+uv run etlatlas site --out _site                        # build the website locally
+```
+
+Runner notes:
+- `etlatlas bench` skips runners whose tool isn't installed.
+- The `sqlparser` runners score [sqlparser](https://github.com/clouddwau/sqlparse), the clouddwau fork of
+  sqlparse. Install it with `pip install clouddw-sqlparser`.
+- sqlparse itself reports no lineage. The `sqllineage-sqlparse` and `sqllineage-sqlparser` runners score it and
+  the fork at L3/L4 through sqllineage's sqlparse-based `non-validating` analyzer. Both run the same code, so
+  any difference comes from the parser.
+
+Repository layout:
+
+```
+schemas/v1/        JSON Schemas: the versioned contract for every file below
+registry/          dialects/ (lexical profile + parser dialect names), tools/, features/, statement-types.yaml
+formats/<tool>/    how each ETL format is structured: README.md, locators.yaml, examples/, schema/
+corpus/            the cases
+src/etlatlas/      Python tooling: validate, export, extract, survey, bench, site
+bench/             runners and results (generated by `etlatlas bench`)
+docs/              case format, authoring guide, coverage and scoreboard (generated)
+```
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under Apache-2.0.
+New cases, corrections and runners are welcome:
+- Start with [CONTRIBUTING.md](https://github.com/clouddwau/ETLAtlas/blob/main/CONTRIBUTING.md) and the
+  [authoring guide](https://github.com/clouddwau/ETLAtlas/blob/main/docs/authoring-guide.md).
+- Found a wrong expected result? Open a
+  [wrong expectation](https://github.com/clouddwau/ETLAtlas/issues/new?template=wrong-expectation.yml) issue with
+  documentation or an engine run.
+
+Versions follow [docs/versioning.md](https://github.com/clouddwau/ETLAtlas/blob/main/docs/versioning.md), and
+changes are in the [CHANGELOG](https://github.com/clouddwau/ETLAtlas/blob/main/CHANGELOG.md). If you publish
+results, please cite the version
+([CITATION.cff](https://github.com/clouddwau/ETLAtlas/blob/main/CITATION.cff)).
+
+Licensed under Apache-2.0.

@@ -3,20 +3,59 @@ on:
   push:
     tags: ["v*"]
 permissions:
-  contents: write
-  id-token: write   # PyPI trusted publishing (configure the publisher on pypi.org first)
+  contents: read
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync && uv run etlatlas validate
-      - run: uv build && uv run etlatlas export --target bundle --out bundle
-      - run: gh release create "$GITHUB_REF_NAME" dist/* bundle/* --generate-notes
+      - run: uv sync
+      - name: tag matches the package version
+        run: test "v$(uv run python -c 'import etlatlas; print(etlatlas.__version__)')" = "$GITHUB_REF_NAME"
+      - run: uv run etlatlas validate
+      - run: uv run pytest -q
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - name: wheel works outside the checkout
+        run: |
+          uv venv /tmp/wheel-test
+          VIRTUAL_ENV=/tmp/wheel-test uv pip install dist/*.whl
+          cd /tmp && /tmp/wheel-test/bin/etlatlas --version && /tmp/wheel-test/bin/etlatlas validate
+      - run: uv run etlatlas export --target bundle --out bundle && uv run etlatlas export --target profiles --out bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle
+          path: bundle/
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+      - run: gh release create "$GITHUB_REF_NAME" dist/* bundle/* --generate-notes --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  publish:
+    # Waits for a maintainer to approve the `pypi` environment; the publisher on pypi.org names this job's
+    # workflow (release.yml) and environment (pypi).
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/etlatlas
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          packages-dir: dist
-          skip-existing: true
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

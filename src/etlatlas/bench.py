@@ -6,7 +6,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from .core import dialects, root, span_text
+from .core import corpus_hash, dialects, in_checkout, root, span_text
 from .score import Counts, score_columns, score_split, score_tables
 
 RUNNERS = {  # name -> (adapter module, kwargs, layers)
@@ -71,6 +71,26 @@ class Agg:
         return d
 
 
+MAX_DETAIL = 20  # misses and extras kept per layer and unit, for the site's case pages
+
+
+def _detail(c, fmt) -> dict:
+    d = c.as_dict()
+    for k in ("missed", "extra"):
+        if items := getattr(c, k):
+            d[k] = [fmt(x) for x in items[:MAX_DETAIL]]
+    return d
+
+
+def _stmt(text: str) -> str:
+    t = " ".join(text.split())
+    return t if len(t) <= 120 else t[:117] + "..."
+
+
+def _edge(e) -> str:
+    return f"{e[0]}.{e[1]} -> {e[2]}.{e[3]}"
+
+
 def score_unit(u: dict, r: dict, tool: str, layers: set[str]) -> dict:
     s: dict = {"ok": bool(r["ok"])}
     if r.get("error"):
@@ -78,14 +98,14 @@ def score_unit(u: dict, r: dict, tool: str, layers: set[str]) -> dict:
     if "L1" in layers and u["statements"] and r["statements"] is not None:
         sep = (u["dialect"] or {}).get("lexical", {}).get("batch_separator")
         c, ok, total = score_split(u["statements"], r["statements"], tool, sep)
-        s["split"], s["types"] = c.as_dict(), [ok, total]
+        s["split"], s["types"] = _detail(c, _stmt), [ok, total]
     if "L2" in layers and u["lexical"] and r["tokens"]:
         hits = sum(chk["class"] in r["tokens"](_offset(u["sql"], chk["at"]), chk["text"]) for chk in u["lexical"])
         s["lexical"] = [hits, len(u["lexical"])]
     if "L3" in layers and u["lineage"] and r["tables"] is not None:
-        s["tables"] = score_tables(u["lineage"], r["tables"]).as_dict()
+        s["tables"] = _detail(score_tables(u["lineage"], r["tables"]), lambda t: f"{t[0]} {t[1]}")
     if "L4" in layers and u["lineage"] and u["level"] == "column" and r["columns"] is not None:
-        s["columns"] = score_columns(u["lineage"], r["columns"]).as_dict()
+        s["columns"] = _detail(score_columns(u["lineage"], r["columns"]), _edge)
     return s
 
 
@@ -116,7 +136,9 @@ def run_runner(name: str, cases) -> dict:
         per[u["key"]] = s
         total.add(s)
         by_dialect[u["dialect_id"]].add(s)
-    return {"runner": name, "version": mod.version(), "layers": sorted(layers), "totals": {**total.as_dict(), "skipped": len(skipped)}, "skipped": skipped,
+    from . import __version__
+    return {"runner": name, "version": mod.version(), "etlatlas": __version__, "corpus_sha256": corpus_hash(),
+            "layers": sorted(layers), "totals": {**total.as_dict(), "skipped": len(skipped)}, "skipped": skipped,
             "by_dialect": {k: v.as_dict() for k, v in sorted(by_dialect.items())}, "units": per}
 
 
@@ -166,6 +188,7 @@ def run(names, cases, out: Path, write_docs: bool = True) -> int:
         (out / f"{name}.json").write_text(json.dumps(r, indent=1) + "\n", encoding="utf-8")
         results.append(r)
         print(name, r["version"], json.dumps(r["totals"]))
-    if write_docs and results:
-        (root() / "docs" / "scoreboard.md").write_text(scoreboard(results), encoding="utf-8")
+    if write_docs and results:  # docs/ in a checkout; next to the results when installed from a wheel
+        dest = root() / "docs" / "scoreboard.md" if in_checkout() else out / "scoreboard.md"
+        dest.write_text(scoreboard(results), encoding="utf-8")
     return 0

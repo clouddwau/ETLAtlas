@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from .core import norm_sql, type_labels
 
@@ -20,6 +20,8 @@ class Counts:
     tp: int = 0
     fp: int = 0
     fn: int = 0
+    missed: list = field(default_factory=list, repr=False)  # expected items not found (required ones only)
+    extra: list = field(default_factory=list, repr=False)   # reported items that match nothing expected
 
     def add(self, o: "Counts"):
         self.tp, self.fp, self.fn = self.tp + o.tp, self.fp + o.fp, self.fn + o.fn
@@ -57,10 +59,12 @@ def _greedy(exp: list, act: list, eq, weight=lambda e: 1) -> Counts:
         j = next((i for i, a in enumerate(act) if eq(a, e)), None)
         if j is None:
             c.fn += weight(e)
+            if weight(e):
+                c.missed.append(e)
         else:
             act.pop(j)
             c.tp += weight(e)
-    c.fp = len(act)
+    c.fp, c.extra = len(act), act
     return c
 
 
@@ -76,6 +80,7 @@ def score_split(expected: list[dict], actual: list[dict], tool: str, batch_separ
         hit = pool.get(norm_sql(s["text"]))
         if not hit:
             c.fn += 1
+            c.missed.append(s["text"])
             continue
         i = hit.pop(0)
         c.tp += 1
@@ -84,7 +89,8 @@ def score_split(expected: list[dict], actual: list[dict], tool: str, batch_separ
         if want and act[i].get("type") is not None:
             total += 1
             ok += norm_label(act[i]["type"]) in {norm_label(w) for w in want}
-    c.fp = sum(len(v) for v in pool.values())
+    c.extra = [act[i]["text"] for v in pool.values() for i in v]
+    c.fp = len(c.extra)
     return c, ok, total
 
 

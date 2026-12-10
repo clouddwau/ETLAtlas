@@ -1,6 +1,8 @@
 {
  "runner": "sqlglot",
  "version": "30.35.0",
+ "etlatlas": "0.2.0",
+ "corpus_sha256": "49eada1e7478b3a3e11d27ac689017067654dafeeb729de33a6d143bf11c48ed",
  "layers": [
   "L1",
   "L2",
@@ -679,7 +681,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DELETE FROM stg.orders WHERE order_date >= '2024-01-01'",
+     "INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status) SELECT order_id, customer_id, order_date, ..."
+    ],
+    "extra": [
+     "DELETE FROM stg.orders WHERE order_date >= '2024-01-01' GO INSERT INTO stg.orders (order_id, customer_id, order_date,..."
+    ]
    },
    "types": [
     0,
@@ -915,7 +924,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read raw.orders",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -923,7 +936,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "raw.orders.amount -> stg.orders.amount",
+     "raw.orders.order_id -> stg.orders.order_id"
+    ]
    }
   },
   "sql/bigquery/if-end-if-spacing": {
@@ -935,7 +952,18 @@
     "fn": 1,
     "precision": 0.25,
     "recall": 0.667,
-    "f1": 0.364
+    "f1": 0.364,
+    "missed": [
+     "CREATE OR REPLACE PROCEDURE dw.load_daily_sales(run_date DATE) BEGIN IF (SELECT COUNT(*) FROM stg.orders WHERE order_..."
+    ],
+    "extra": [
+     "CREATE OR REPLACE PROCEDURE dw.load_daily_sales(run_date DATE) BEGIN IF (SELECT COUNT(*) FROM stg.orders WHERE order_...",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun...",
+     "END IF",
+     "END IF",
+     "IF (SELECT COUNT(*) FROM dw.daily_sales WHERE order_date = run_date) = 0 THEN RAISE USING MESSAGE = 'no rows loaded'",
+     "END"
+    ]
    },
    "types": [
     1,
@@ -951,7 +979,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.8,
-    "f1": 0.889
+    "f1": 0.889,
+    "missed": [
+     "read dw.daily_sales"
+    ]
    },
    "columns": {
     "tp": 3,
@@ -1048,7 +1079,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.8,
-    "f1": 0.889
+    "f1": 0.889,
+    "missed": [
+     "write dw.fact_sales_snapshot"
+    ]
    },
    "columns": {
     "tp": 4,
@@ -1056,7 +1090,17 @@
     "fn": 8,
     "precision": 1.0,
     "recall": 0.333,
-    "f1": 0.5
+    "f1": 0.5,
+    "missed": [
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key",
+     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id",
+     "dw.fact_sales_delta.order_id -> dw.fact_sales_snapshot.order_id",
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_snapshot.order_date",
+     "dw.fact_sales_delta.amount -> dw.fact_sales_dev.amount",
+     "dw.fact_sales_delta.amount -> dw.fact_sales_snapshot.amount",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date"
+    ]
    }
   },
   "sql/databricks/insert-overwrite-time-travel": {
@@ -1224,14 +1268,29 @@
   },
   "sql/oracle/create-procedure-declarations": {
    "ok": false,
-   "error": "ParseError: Invalid expression / Unexpected token. Line 1, Col: 15.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 5.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 3, Col: 4.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
+   "error": "ParseError: Invalid expression / Unexpected token. Line 1, Col: 15.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 5.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 3, Col: 4.; ParseError: Required keyword: 'expression' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
    "split": {
     "tp": 0,
     "fp": 9,
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "CREATE OR REPLACE PROCEDURE dw.load_dim_customer AS v_rows NUMBER := 0; CURSOR c_new IS SELECT customer_id, name, reg...",
+     "BEGIN dw.load_dim_customer; END;"
+    ],
+    "extra": [
+     "CREATE OR REPLACE PROCEDURE dw.load_dim_customer AS v_rows NUMBER := 0",
+     "CURSOR c_new IS SELECT customer_id, name, region FROM stg.customers",
+     "BEGIN FOR r IN c_new LOOP INSERT INTO dw.dim_customer (customer_key, customer_id, name, region, valid_from, is_curren...",
+     "v_rows := v_rows + 1",
+     "END LOOP",
+     "COMMIT",
+     "END load_dim_customer",
+     "/ BEGIN dw.load_dim_customer",
+     "END"
+    ]
    },
    "types": [
     0,
@@ -1247,7 +1306,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.customers",
+     "write dw.dim_customer"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1255,7 +1318,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers.region -> dw.dim_customer.region",
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.name -> dw.dim_customer.name"
+    ]
    }
   },
   "sql/oracle/insert-all-q-quote": {
@@ -1295,14 +1364,26 @@
   },
   "sql/oracle/plsql-block-slash": {
    "ok": false,
-   "error": "ParseError: Invalid expression / Unexpected token. Line 2, Col: 14.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 8.; ParseError: Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
+   "error": "ParseError: Invalid expression / Unexpected token. Line 2, Col: 14.; ParseError: Invalid expression / Unexpected token. Line 2, Col: 8.; ParseError: Required keyword: 'expression' missing for <class 'sqlglot.expressions.core.Div'>. Line 1, Col: 1.",
    "split": {
     "tp": 0,
     "fp": 7,
     "fn": 1,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DECLARE v_cnt NUMBER; BEGIN SELECT COUNT(*) INTO v_cnt FROM stg.orders; IF v_cnt > 0 THEN EXECUTE IMMEDIATE 'TRUNCATE..."
+    ],
+    "extra": [
+     "DECLARE v_cnt NUMBER",
+     "BEGIN SELECT COUNT(*) INTO v_cnt FROM stg.orders",
+     "IF v_cnt > 0 THEN EXECUTE IMMEDIATE 'TRUNCATE TABLE dw.daily_sales'",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun...",
+     "END IF",
+     "COMMIT",
+     "END"
+    ]
    },
    "types": [
     0,
@@ -1459,7 +1540,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.429,
-    "f1": 0.6
+    "f1": 0.6,
+    "missed": [
+     "dw.mv_daily_region.order_count -> dw.daily_sales.order_count",
+     "dw.mv_daily_region.order_date -> dw.daily_sales.order_date",
+     "dw.mv_daily_region.region -> dw.daily_sales.region",
+     "dw.mv_daily_region.total_amount -> dw.daily_sales.total_amount"
+    ]
    }
   },
   "sql/redshift/spectrum-super-navigation": {
@@ -1548,7 +1635,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dw.fact_sales",
+     "write /exports/daily_sales_"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1886,7 +1977,10 @@
     "fn": 0,
     "precision": 0.667,
     "recall": 1.0,
-    "f1": 0.8
+    "f1": 0.8,
+    "extra": [
+     "read stg.orders"
+    ]
    },
    "columns": {
     "tp": 5,
@@ -1929,7 +2023,18 @@
     "fn": 9,
     "precision": 1.0,
     "recall": 0.308,
-    "f1": 0.471
+    "f1": 0.471,
+    "missed": [
+     "dw.fact_sales.customer_key -> dw.fact_sales_backup.customer_key",
+     "stg.orders.order_id -> stg.orders_before_load.order_id",
+     "dw.fact_sales.order_id -> dw.fact_sales_backup.order_id",
+     "stg.orders.customer_id -> stg.orders_before_load.customer_id",
+     "stg.orders.order_date -> stg.orders_before_load.order_date",
+     "stg.orders.status -> stg.orders_before_load.status",
+     "stg.orders.amount -> stg.orders_before_load.amount",
+     "dw.fact_sales.amount -> dw.fact_sales_backup.amount",
+     "dw.fact_sales.order_date -> dw.fact_sales_backup.order_date"
+    ]
    }
   },
   "sql/synapse-dedicated/copy-into-from-lake": {
@@ -1972,7 +2077,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "CREATE TABLE dw.fact_sales_new WITH (DISTRIBUTION = HASH(customer_key), CLUSTERED COLUMNSTORE INDEX) AS SELECT o.orde...",
+     "RENAME OBJECT dw.fact_sales TO fact_sales_old",
+     "RENAME OBJECT dw.fact_sales_new TO fact_sales"
+    ],
+    "extra": [
+     "CREATE TABLE dw.fact_sales_new WITH (DISTRIBUTION = HASH(customer_key), CLUSTERED COLUMNSTORE INDEX) AS SELECT o.orde..."
+    ]
    },
    "types": [
     0,
@@ -1984,7 +2097,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dw.dim_customer",
+     "read stg.orders",
+     "write dw.fact_sales_new"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1992,7 +2110,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.fact_sales_new.amount",
+     "stg.orders.order_id -> dw.fact_sales_new.order_id",
+     "dw.dim_customer.customer_key -> dw.fact_sales_new.customer_key",
+     "stg.orders.order_date -> dw.fact_sales_new.order_date"
+    ]
    }
   },
   "sql/synapse-serverless/cetas-external-objects": {
@@ -2003,7 +2127,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "CREATE EXTERNAL DATA SOURCE curated WITH (LOCATION = 'https://contoso.dfs.core.windows.net/lake/curated')",
+     "CREATE EXTERNAL FILE FORMAT parquet_ff WITH (FORMAT_TYPE = PARQUET)",
+     "CREATE EXTERNAL TABLE dbo.daily_sales_ext WITH (LOCATION = 'daily_sales/', DATA_SOURCE = curated, FILE_FORMAT = parqu..."
+    ],
+    "extra": [
+     "CREATE EXTERNAL DATA SOURCE curated WITH (LOCATION = 'https://contoso.dfs.core.windows.net/lake/curated') GO CREATE E..."
+    ]
    },
    "types": [
     0,
@@ -2015,7 +2147,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dbo.v_orders_raw",
+     "write dbo.daily_sales_ext"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2023,7 +2159,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dbo.v_orders_raw.order_year -> dbo.daily_sales_ext.order_year",
+     "dbo.v_orders_raw.amount -> dbo.daily_sales_ext.total_amount"
+    ]
    }
   },
   "sql/synapse-serverless/openrowset-csv-with-schema": {
@@ -2047,7 +2187,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read /lake/raw/customers.csv"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2079,7 +2222,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read /lake/raw/orders/year=*/*.parquet",
+     "write dbo.v_orders_raw"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2087,7 +2234,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.v_orders_raw.amount",
+     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.v_orders_raw.order_id",
+     "/lake/raw/orders/year=*/*.parquet.customer_id -> dbo.v_orders_raw.customer_id"
+    ]
    }
   },
   "sql/teradata/multiset-copy-definition": {
@@ -2165,7 +2317,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.fact_sales (order_id, customer_key, order_date, amount) SELECT lo.order_id, d.customer_key, lo.order_d...",
+     "UPDATE d SET d.valid_from = fo.first_order_date FROM dw.dim_customer AS d outer apply (SELECT MIN(o.order_date) AS fi..."
+    ],
+    "extra": [
+     "INSERT INTO dw.fact_sales (order_id, customer_key, order_date, amount) SELECT lo.order_id, d.customer_key, lo.order_d..."
+    ]
    },
    "types": [
     0,
@@ -2181,7 +2340,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dw.dim_customer",
+     "read stg.orders",
+     "write dw.dim_customer",
+     "write dw.fact_sales"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2189,7 +2354,14 @@
     "fn": 5,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key",
+     "stg.orders.order_date -> dw.dim_customer.valid_from",
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.fact_sales.order_date",
+     "stg.orders.order_id -> dw.fact_sales.order_id"
+    ]
    }
   },
   "sql/tsql/at-time-zone": {
@@ -2251,7 +2423,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.75,
-    "f1": 0.857
+    "f1": 0.857,
+    "missed": [
+     "read dw.daily_sales"
+    ]
    },
    "columns": {
     "tp": 3,
@@ -2283,7 +2458,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.orders",
+     "write dw.fact_sales",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2291,7 +2471,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.fact_sales.order_date",
+     "stg.orders.order_id -> dw.fact_sales.order_id",
+     "stg.orders.customer_id -> dw.fact_sales.customer_key"
+    ]
    }
   },
   "sql/tsql/dynamic-sql-sp-executesql": {
@@ -2302,7 +2488,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DECLARE @schema sysname = N'stg'",
+     "DECLARE @sql nvarchar(max) = N'INSERT INTO ' + QUOTENAME(@schema) + N'.orders (order_id, amount) ' + N'SELECT order_i...",
+     "EXEC sp_executesql @sql, N'@since date', @since = '2024-01-01'"
+    ],
+    "extra": [
+     "DECLARE @schema sysname = N'stg' DECLARE @sql nvarchar(max) = N'INSERT INTO ' + QUOTENAME(@schema) + N'.orders (order..."
+    ]
    },
    "types": [
     0,
@@ -2318,7 +2512,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dbo.orders",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2326,7 +2524,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dbo.orders.order_id -> stg.orders.order_id",
+     "dbo.orders.amount -> stg.orders.amount"
+    ]
    }
   },
   "sql/tsql/go-batches-temp-table": {
@@ -2338,7 +2540,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "SELECT [o].[customer_id], SUM([o].[amount]) AS [total] INTO #cust_totals FROM [dbo].[orders] AS [o] GROUP BY [o].[cus...",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT CAST(GETDATE() AS date), c.region, ...",
+     "DROP TABLE #cust_totals"
+    ],
+    "extra": [
+     "SELECT [o].[customer_id], SUM([o].[amount]) AS [total] INTO #cust_totals FROM [dbo].[orders] AS [o] GROUP BY [o].[cus..."
+    ]
    },
    "types": [
     0,
@@ -2354,7 +2564,14 @@
     "fn": 5,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read #cust_totals",
+     "read dbo.customers",
+     "read dbo.orders",
+     "write #cust_totals",
+     "write dw.daily_sales"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2362,7 +2579,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dbo.customers.region -> dw.daily_sales.region",
+     "dbo.orders.amount -> #cust_totals.total",
+     "dbo.orders.customer_id -> #cust_totals.customer_id",
+     "#cust_totals.total -> dw.daily_sales.total_amount"
+    ]
    }
   },
   "sql/tsql/insert-select-no-semicolons": {
@@ -2373,7 +2596,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "TRUNCATE TABLE stg.orders",
+     "INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status) SELECT order_id, customer_id, order_date, ..."
+    ],
+    "extra": [
+     "TRUNCATE TABLE stg.orders INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status) SELECT order_id,..."
+    ]
    },
    "types": [
     0,
@@ -2385,7 +2615,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dbo.orders",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2393,7 +2627,14 @@
     "fn": 5,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dbo.orders.order_id -> stg.orders.order_id",
+     "dbo.orders.customer_id -> stg.orders.customer_id",
+     "dbo.orders.amount -> stg.orders.amount",
+     "dbo.orders.order_date -> stg.orders.order_date",
+     "dbo.orders.status -> stg.orders.status"
+    ]
    }
   },
   "sql/tsql/keyword-before-parenthesis": {
@@ -2405,7 +2646,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun...",
+     "SELECT(SELECT COUNT(*) FROM dw.daily_sales) AS row_count"
+    ],
+    "extra": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun..."
+    ]
    },
    "types": [
     0,
@@ -2421,7 +2669,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dw.daily_sales",
+     "read stg.customers",
+     "read stg.orders",
+     "write dw.daily_sales"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2429,7 +2683,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "stg.orders.order_date -> dw.daily_sales.order_date",
+     "stg.customers.region -> dw.daily_sales.region"
+    ]
    }
   },
   "sql/tsql/lowercase-go-batches": {
@@ -2440,7 +2699,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "create table #recent (order_id int, customer_id int, amount decimal(18,2))",
+     "insert into #recent (order_id, customer_id, amount) select order_id, customer_id, amount from stg.orders where order_...",
+     "update f set f.amount = r.amount from dw.fact_sales as f join #recent as r on r.order_id = f.order_id"
+    ],
+    "extra": [
+     "create table #recent (order_id int, customer_id int, amount decimal(18,2)) go insert into #recent (order_id, customer..."
+    ]
    },
    "types": [
     0,
@@ -2456,7 +2723,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read #recent",
+     "read stg.orders",
+     "write #recent",
+     "write dw.fact_sales"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2464,7 +2737,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.customer_id -> #recent.customer_id",
+     "stg.orders.amount -> #recent.amount",
+     "stg.orders.order_id -> #recent.order_id",
+     "#recent.amount -> dw.fact_sales.amount"
+    ]
    }
   },
   "sql/tsql/merge-scd1": {
@@ -2507,7 +2786,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.rep_region (rep_id, rep_name, role, region) SELECT rep_id, name, role, region FROM stg.sales_reps WHER...",
+     "INSERT INTO dw.order_line_margin (order_id, line_no, line_total, margin, abs_margin) SELECT ol.order_id, ol.line_no, ..."
+    ],
+    "extra": [
+     "INSERT INTO dw.rep_region (rep_id, rep_name, role, region) SELECT rep_id, name, role, region FROM stg.sales_reps WHER..."
+    ]
    },
    "types": [
     0,
@@ -2523,7 +2809,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.order_lines",
+     "read stg.sales_reps",
+     "write dw.order_line_margin",
+     "write dw.rep_region"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2531,7 +2823,24 @@
     "fn": 15,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.sales_reps.region -> dw.rep_region.region",
+     "stg.order_lines.line_no -> dw.order_line_margin.line_no",
+     "stg.order_lines.quantity -> dw.order_line_margin.abs_margin",
+     "stg.order_lines.order_id -> dw.order_line_margin.order_id",
+     "stg.sales_reps.name -> dw.rep_region.rep_name",
+     "stg.order_lines.cost -> dw.order_line_margin.margin",
+     "stg.order_lines.quantity -> dw.order_line_margin.margin",
+     "stg.order_lines.price -> dw.order_line_margin.abs_margin",
+     "stg.order_lines.price -> dw.order_line_margin.line_total",
+     "stg.sales_reps.role -> dw.rep_region.role",
+     "stg.order_lines.quantity -> dw.order_line_margin.line_total",
+     "stg.sales_reps.rep_id -> dw.rep_region.rep_id",
+     "stg.order_lines.cost -> dw.order_line_margin.abs_margin",
+     "stg.order_lines.discount -> dw.order_line_margin.abs_margin",
+     "stg.order_lines.price -> dw.order_line_margin.margin"
+    ]
    }
   },
   "sql/tsql/string-line-continuation": {
@@ -2543,7 +2852,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO etl.load_log (table_name, message, logged_at) VALUES ('dw.daily_sales', 'Rebuilt from stg.orders; joined ...",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun..."
+    ],
+    "extra": [
+     "INSERT INTO etl.load_log (table_name, message, logged_at) VALUES ('dw.daily_sales', 'Rebuilt from stg.orders; joined ..."
+    ]
    },
    "types": [
     0,
@@ -2559,7 +2875,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.customers",
+     "read stg.orders",
+     "write dw.daily_sales",
+     "write etl.load_log"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2567,7 +2889,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "stg.orders.order_date -> dw.daily_sales.order_date",
+     "stg.customers.region -> dw.daily_sales.region"
+    ]
    }
   },
   "sql/tsql/top-row-limits": {
@@ -2579,7 +2906,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DELETE TOP (5000) FROM stg.orders WHERE status = 'void'",
+     "INSERT INTO dw.fact_sales (order_id, customer_key, order_date, amount) SELECT TOP (10) WITH TIES o.order_id, o.custom...",
+     "SELECT o.order_id, o.amount FROM stg.orders AS o ORDER BY o.order_date DESC OFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY"
+    ],
+    "extra": [
+     "DELETE TOP (5000) FROM stg.orders WHERE status = 'void' INSERT INTO dw.fact_sales (order_id, customer_key, order_date..."
+    ]
    },
    "types": [
     0,
@@ -2595,7 +2930,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.orders",
+     "write dw.fact_sales",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2603,7 +2943,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.fact_sales.order_date",
+     "stg.orders.order_id -> dw.fact_sales.order_id",
+     "stg.orders.customer_id -> dw.fact_sales.customer_key"
+    ]
    }
   },
   "sql/tsql/update-set-case": {
