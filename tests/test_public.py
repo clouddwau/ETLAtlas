@@ -46,3 +46,56 @@ def test_site_builds_with_working_links(tmp_path):
     assert n == len(cases()) + 4 and broken_links(tmp_path / "site") == []
     page = (tmp_path / "site" / "cases" / case_file(c)).read_text(encoding="utf-8")
     assert "read dbo.&lt;x&gt;" in page and "fake" in page and __version__ in page
+
+
+def _case(prov):
+    from etlatlas.core import Case
+    from pathlib import Path
+    return Case(Path("."), {"id": "sql/tsql/x", "provenance": {"origin": "authored", **prov}})
+
+
+def test_trust_rule():
+    from etlatlas.core import trust_status
+    run = lambda checks: {"verified": [{"engine": "e", "version": "1", "date": "2026-01-01", "harness": "h", "checks": checks}]}
+    assert trust_status(_case({"reviewed": False})) == "unreviewed"
+    assert trust_status(_case(run(["parse", "compile"]))) == "unreviewed"
+    for k in ("execute", "execute-seeded", "lineage-trace"):
+        assert trust_status(_case(run(["parse", k]))) == "engine-verified"
+    assert trust_status(_case({"reviewed": True})) == "unreviewed"  # no reviewer named
+    assert trust_status(_case({"reviewed": True, "reviewed_by": "me", "reviewed_on": "2026-01-01"})) == "reviewed"
+
+
+def test_site_trust_uses_core_rule():
+    from etlatlas.site import trust
+    from etlatlas.core import trust_status
+    assert all(trust(c) == trust_status(c) for c in cases())
+
+
+def _errors(prov):
+    import jsonschema
+    from etlatlas.core import schema
+    m = {"id": "sql/tsql/x", "title": "t", "dialect": "tsql", "features": ["f"], "tier": "smoke",
+         "provenance": {"origin": "authored", **prov}}
+    return list(jsonschema.Draft202012Validator(schema("case")).iter_errors(m))
+
+
+def test_schema_provenance_fields():
+    ok = {"engine": "SQL Server", "version": "2022", "date": "2026-12-02", "harness": "h", "checks": ["parse", "execute"]}
+    assert not _errors({"verified": [ok]})
+    assert not _errors({"reviewed": True, "reviewed_by": "me", "reviewed_on": "2026-12-02"})
+    assert not _errors({"reviewed": False})
+    assert _errors({"reviewed": True})
+    assert _errors({"reviewed": True, "reviewed_by": "me"})
+    assert _errors({"verified": [{**ok, "checks": []}]})
+    assert _errors({"verified": [{**ok, "checks": ["parse", "parse"]}]})
+    assert _errors({"verified": [{**ok, "checks": ["bogus"]}]})
+    assert _errors({"verified": [{**ok, "date": "12/02/2026"}]})
+    assert _errors({"verified": [{k: v for k, v in ok.items() if k != "harness"}]})
+
+
+def test_require_trust_flags_unverified_cases():
+    from etlatlas.core import trust_status
+    from etlatlas.validate import validate_all
+    default, strict = validate_all(), validate_all(require_trust=True)
+    assert not default.errors
+    assert len(strict.errors) == sum(trust_status(c) == "unreviewed" for c in cases())

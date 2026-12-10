@@ -183,6 +183,18 @@ class Case:
         return out
 
 
+TRUST_CHECKS = frozenset({"execute", "execute-seeded", "lineage-trace"})  # a parse- or compile-only run is not enough
+
+
+def trust_status(c: Case) -> str:
+    """The one trust rule: "engine-verified" when a `provenance.verified` entry has a check in TRUST_CHECKS,
+    else "reviewed" when `reviewed` is true and `reviewed_by` is set, else "unreviewed"."""
+    p = c.manifest.get("provenance", {})
+    if any(TRUST_CHECKS & set(v.get("checks", [])) for v in p.get("verified") or []):
+        return "engine-verified"
+    return "reviewed" if p.get("reviewed") is True and p.get("reviewed_by") else "unreviewed"
+
+
 def span_text(text: str, st: dict) -> str:
     lines = text.splitlines()
     if "lines" in st:

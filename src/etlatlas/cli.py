@@ -21,7 +21,7 @@ def _cases(a):
 
 def cmd_validate(a):
     from .validate import validate_all
-    rep = validate_all()
+    rep = validate_all(require_trust=a.require_trust)
     for w in rep.warnings if a.warnings else []:
         print("warning:", w)
     for e in rep.errors:
@@ -126,6 +126,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("validate", help="validate registry, formats and corpus")
     p.add_argument("--warnings", action="store_true")
+    p.add_argument("--require-trust", action="store_true",
+                   help="also fail every case that is neither engine-verified nor reviewed")
     p.set_defaults(fn=cmd_validate)
     p = sub.add_parser("list", help="list cases")
     _filters(p)

@@ -4,4 +4,4 @@ dialect: azure-sql
 features: [create-view, cte, window-function]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: "2022 CU28 (16.0.4325.4, Developer edition, Docker)", date: "2026-12-02", harness: "manual (commit 65e7bb4)", checks: [parse, compile, execute, execute-seeded], notes: "Run with sqlcmd batch by batch: PARSEONLY, NOEXEC, empty tables, one seeded row per table."}]}
