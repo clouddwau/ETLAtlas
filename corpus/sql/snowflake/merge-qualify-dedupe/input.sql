@@ -1,4 +1,4 @@
-MERGE INTO dw.dim_customer AS t
+MERGE INTO dw.dim_customer t
 USING (
     SELECT customer_id, name, region
     FROM stg.customers
