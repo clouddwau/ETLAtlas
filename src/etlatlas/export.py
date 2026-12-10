@@ -8,7 +8,7 @@ from pathlib import Path
 from . import __version__
 from .adapters import catalog_tables
 from .adapters.sqllineage import metadata as sqllineage_metadata
-from .core import dialects, features, statement_types, tools, type_labels
+from .core import corpus_hash, dialects, features, statement_types, tools, type_labels
 from .score import expected_edges, expected_tables
 
 
@@ -108,7 +108,7 @@ def case_record(c) -> dict:
 def bundle(cases, out: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     p = out / f"etlatlas-corpus-{__version__}.json"
-    _w(p, {"version": __version__, "schema_version": "v1",
+    _w(p, {"version": __version__, "schema_version": "v1", "corpus_sha256": corpus_hash(),
            "registry": {"dialects": dialects(), "tools": tools(),
                         "features": {k: {x: y for x, y in v.items() if x != "_file"} for k, v in features().items()},
                         "statement_types": statement_types()},
@@ -122,7 +122,7 @@ def profiles(out: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     p = out / f"etlatlas-profiles-{__version__}.json"
     keep = ("name", "extends", "status", "parser_dialects", "lexical")
-    _w(p, {"version": __version__, "schema_version": "v1",
+    _w(p, {"version": __version__, "schema_version": "v1", "corpus_sha256": corpus_hash(),
            "dialects": {i: {k: d[k] for k in keep if k in d} for i, d in sorted(dialects().items())},
            "statement_types": {i: {k: t[k] for k in ("category", "maps") if k in t}
                                for i, t in statement_types().items()}})

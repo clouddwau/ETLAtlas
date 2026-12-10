@@ -1,10 +1,15 @@
 name: bench
+# Weekly: score every runner on main, then publish the scoreboard and case browser to GitHub Pages.
+# Read-only on the repository: results go to the Pages site and a build artifact, never back into git.
 on:
   workflow_dispatch:
   schedule:
     - cron: "0 3 * * 1"
 permissions:
   contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   bench:
     runs-on: ubuntu-latest
@@ -18,9 +23,26 @@ jobs:
       - run: uv sync --extra bench
       - run: uv pip install "clouddw-sqlparser @ git+https://github.com/clouddwau/sqlparse@main"  # sqlparser runners
       - run: uv run etlatlas bench
+      - run: uv run etlatlas site --out _site --results bench/results
       - uses: actions/upload-artifact@v4
         with:
           name: bench-results
           path: |
             bench/results/
             docs/scoreboard.md
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: bench
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

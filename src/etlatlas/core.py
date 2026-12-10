@@ -1,6 +1,7 @@
 """Load the registry and corpus."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -18,6 +19,29 @@ def root() -> Path:
         if (p / "schemas" / "v1").is_dir():
             return p
     raise RuntimeError("ETLAtlas data not found; set ETLATLAS_ROOT")
+
+
+def in_checkout() -> bool:
+    """True in a clone of the repository, False when the data comes from an installed wheel."""
+    return (root() / "pyproject.toml").is_file()
+
+
+DATA_DIRS = ("schemas", "registry", "formats", "corpus")
+
+
+@cache
+def corpus_hash() -> str:
+    """SHA-256 over every data file (path and content), so results can name the exact corpus they used.
+    The same corpus gives the same hash in a checkout, on any OS, and in the installed wheel: CRLF line
+    endings count as LF."""
+    h, r = hashlib.sha256(), root()
+    for sub in DATA_DIRS:
+        for p in sorted((r / sub).rglob("*"), key=lambda x: x.relative_to(r).as_posix()):
+            if p.is_file() and "__pycache__" not in p.parts:
+                h.update(p.relative_to(r).as_posix().encode() + b"\0")
+                h.update(p.read_bytes().replace(b"\r\n", b"\n"))
+                h.update(b"\0")
+    return h.hexdigest()
 
 
 def read_yaml(p: Path):

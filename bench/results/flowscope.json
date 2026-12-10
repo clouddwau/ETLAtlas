@@ -1,6 +1,8 @@
 {
  "runner": "flowscope",
  "version": "0.9.2",
+ "etlatlas": "0.2.0",
+ "corpus_sha256": "49eada1e7478b3a3e11d27ac689017067654dafeeb729de33a6d143bf11c48ed",
  "layers": [
   "L1",
   "L3",
@@ -681,7 +683,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.333,
-    "f1": 0.5
+    "f1": 0.5,
+    "missed": [
+     "dbo.events.payload -> stg.event_items.qty",
+     "dbo.events.payload -> stg.event_items.sku"
+    ]
    }
   },
   "sql/azure-sql/update-from-join": {
@@ -704,7 +710,14 @@
     "fn": 1,
     "precision": 0.333,
     "recall": 0.5,
-    "f1": 0.4
+    "f1": 0.4,
+    "missed": [
+     "write dw.dim_customer"
+    ],
+    "extra": [
+     "read dw.dim_customer",
+     "write dbo.d"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -712,7 +725,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dbo.customers.region -> dw.dim_customer.region"
+    ]
    }
   },
   "sql/azure-sql/view-cte-window": {
@@ -774,7 +790,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.5,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "stg.orders.order_date -> dw.customer_recent_orders.recent_orders",
+     "stg.orders.amount -> dw.customer_recent_orders.recent_orders",
+     "stg.orders.order_id -> dw.customer_recent_orders.recent_orders"
+    ]
    }
   },
   "sql/bigquery/backslash-escapes": {
@@ -859,7 +880,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read raw.orders",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -867,7 +892,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "raw.orders.amount -> stg.orders.amount",
+     "raw.orders.order_id -> stg.orders.order_id"
+    ]
    }
   },
   "sql/bigquery/if-end-if-spacing": {
@@ -879,7 +908,14 @@
     "fn": 1,
     "precision": 0.5,
     "recall": 0.667,
-    "f1": 0.571
+    "f1": 0.571,
+    "missed": [
+     "CREATE OR REPLACE PROCEDURE dw.load_daily_sales(run_date DATE) BEGIN IF (SELECT COUNT(*) FROM stg.orders WHERE order_..."
+    ],
+    "extra": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun...",
+     "END"
+    ]
    },
    "types": [
     0,
@@ -891,7 +927,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.6,
-    "f1": 0.75
+    "f1": 0.75,
+    "missed": [
+     "read dw.daily_sales",
+     "write etl.control"
+    ]
    },
    "columns": {
     "tp": 2,
@@ -899,7 +939,13 @@
     "fn": 1,
     "precision": 0.667,
     "recall": 0.667,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount"
+    ],
+    "extra": [
+     "stg.orders.amount -> dw.daily_sales.sum"
+    ]
    }
   },
   "sql/bigquery/unnest-wildcard-tables": {
@@ -930,7 +976,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.333,
-    "f1": 0.5
+    "f1": 0.5,
+    "missed": [
+     "contoso-dw.raw.events_2024*.items -> stg.event_items.qty",
+     "contoso-dw.raw.events_2024*.items -> stg.event_items.sku"
+    ]
    }
   },
   "sql/databricks/ctas-delta-replace": {
@@ -954,7 +1004,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.customers",
+     "read stg.orders",
+     "write dw.daily_sales"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -962,7 +1017,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "stg.orders.order_date -> dw.daily_sales.order_date",
+     "stg.customers.region -> dw.daily_sales.region"
+    ]
    }
   },
   "sql/databricks/delta-table-maintenance": {
@@ -974,7 +1034,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.333,
-    "f1": 0.5
+    "f1": 0.5,
+    "missed": [
+     "CREATE TABLE IF NOT EXISTS dw.fact_sales_delta ( order_id INT, customer_key INT, order_date DATE, amount DECIMAL(18,2...",
+     "CREATE OR REPLACE TABLE dw.fact_sales_snapshot DEEP CLONE dw.fact_sales_delta;",
+     "CREATE TABLE IF NOT EXISTS dw.fact_sales_dev SHALLOW CLONE dw.fact_sales_delta;",
+     "OPTIMIZE dw.fact_sales_delta WHERE order_date >= '2024-01-01' ZORDER BY (customer_key);"
+    ]
    },
    "types": [
     0,
@@ -986,7 +1052,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.4,
-    "f1": 0.571
+    "f1": 0.571,
+    "missed": [
+     "read dw.fact_sales_delta",
+     "write dw.fact_sales_dev",
+     "write dw.fact_sales_snapshot"
+    ]
    },
    "columns": {
     "tp": 4,
@@ -994,7 +1065,17 @@
     "fn": 8,
     "precision": 1.0,
     "recall": 0.333,
-    "f1": 0.5
+    "f1": 0.5,
+    "missed": [
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key",
+     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id",
+     "dw.fact_sales_delta.order_id -> dw.fact_sales_snapshot.order_id",
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_snapshot.order_date",
+     "dw.fact_sales_delta.amount -> dw.fact_sales_dev.amount",
+     "dw.fact_sales_delta.amount -> dw.fact_sales_snapshot.amount",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date"
+    ]
    }
   },
   "sql/databricks/insert-overwrite-time-travel": {
@@ -1080,7 +1161,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read /lake/raw/orders.csv",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1142,7 +1227,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.667,
-    "f1": 0.8
+    "f1": 0.8,
+    "missed": [
+     "write etl.control"
+    ]
    },
    "columns": {
     "tp": 2,
@@ -1150,7 +1238,16 @@
     "fn": 3,
     "precision": 0.5,
     "recall": 0.4,
-    "f1": 0.444
+    "f1": 0.444,
+    "missed": [
+     "stg.customers.region -> dw.dim_customer.name",
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.name -> dw.dim_customer.name"
+    ],
+    "extra": [
+     "STG.CUSTOMERS.name -> DW.DIM_CUSTOMER.COL_2",
+     "STG.CUSTOMERS.region -> DW.DIM_CUSTOMER.COL_2"
+    ]
    }
   },
   "sql/oracle/create-procedure-declarations": {
@@ -1162,7 +1259,15 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "CREATE OR REPLACE PROCEDURE dw.load_dim_customer AS v_rows NUMBER := 0; CURSOR c_new IS SELECT customer_id, name, reg...",
+     "BEGIN dw.load_dim_customer; END;"
+    ],
+    "extra": [
+     "COMMIT",
+     "END"
+    ]
    },
    "types": [
     0,
@@ -1174,7 +1279,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.customers",
+     "write dw.dim_customer"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1182,7 +1291,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers.region -> dw.dim_customer.region",
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.name -> dw.dim_customer.name"
+    ]
    }
   },
   "sql/oracle/insert-all-q-quote": {
@@ -1206,7 +1321,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read raw.orders",
+     "write dw.fact_sales",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1214,7 +1334,17 @@
     "fn": 8,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "raw.orders.order_id -> dw.fact_sales.order_id",
+     "raw.orders.customer_id -> dw.fact_sales.customer_key",
+     "raw.orders.amount -> stg.orders.amount",
+     "raw.orders.order_date -> dw.fact_sales.order_date",
+     "raw.orders.order_date -> stg.orders.order_date",
+     "raw.orders.amount -> dw.fact_sales.amount",
+     "raw.orders.customer_id -> stg.orders.customer_id",
+     "raw.orders.order_id -> stg.orders.order_id"
+    ]
    }
   },
   "sql/oracle/plsql-block-slash": {
@@ -1226,7 +1356,15 @@
     "fn": 1,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DECLARE v_cnt NUMBER; BEGIN SELECT COUNT(*) INTO v_cnt FROM stg.orders; IF v_cnt > 0 THEN EXECUTE IMMEDIATE 'TRUNCATE..."
+    ],
+    "extra": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun...",
+     "COMMIT",
+     "END"
+    ]
    },
    "types": [
     0,
@@ -1246,7 +1384,13 @@
     "fn": 1,
     "precision": 0.667,
     "recall": 0.667,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount"
+    ],
+    "extra": [
+     "STG.ORDERS.amount -> DW.DAILY_SALES.SUM"
+    ]
    }
   },
   "sql/redshift/begin-transaction-modes": {
@@ -1277,7 +1421,13 @@
     "fn": 1,
     "precision": 0.667,
     "recall": 0.667,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount"
+    ],
+    "extra": [
+     "stg.orders.amount -> dw.daily_sales.sum"
+    ]
    }
   },
   "sql/redshift/copy-from-s3": {
@@ -1300,7 +1450,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read /raw/orders/",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1339,7 +1493,14 @@
     "fn": 2,
     "precision": 0.75,
     "recall": 0.6,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "stg.customers.updated_at -> dw.dim_customer.valid_from",
+     "stg.customers.customer_id -> dw.dim_customer.customer_key"
+    ],
+    "extra": [
+     "stg.customers.updated_at -> dw.dim_customer.col_4"
+    ]
    }
   },
   "sql/redshift/refresh-materialized-view": {
@@ -1351,7 +1512,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.667,
-    "f1": 0.8
+    "f1": 0.8,
+    "missed": [
+     "REFRESH MATERIALIZED VIEW dw.mv_daily_region;"
+    ]
    },
    "types": [
     0,
@@ -1383,7 +1547,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.5,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "CREATE EXTERNAL SCHEMA IF NOT EXISTS spectrum FROM DATA CATALOG DATABASE 'lake' IAM_ROLE 'arn:aws:iam::123456789012:r..."
+    ]
    },
    "types": [
     0,
@@ -1395,7 +1562,10 @@
     "fn": 0,
     "precision": 0.667,
     "recall": 1.0,
-    "f1": 0.8
+    "f1": 0.8,
+    "extra": [
+     "read e.items"
+    ]
    },
    "columns": {
     "tp": 1,
@@ -1403,7 +1573,15 @@
     "fn": 2,
     "precision": 0.333,
     "recall": 0.333,
-    "f1": 0.333
+    "f1": 0.333,
+    "missed": [
+     "spectrum.events.items -> stg.event_items.sku",
+     "spectrum.events.items -> stg.event_items.qty"
+    ],
+    "extra": [
+     "e.items.qty -> stg.event_items.col_2",
+     "e.items.sku -> stg.event_items.col_1"
+    ]
    }
   },
   "sql/redshift/timestamptz-cast-alias": {
@@ -1457,7 +1635,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.5,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "write /exports/daily_sales_"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1496,7 +1677,25 @@
     "fn": 7,
     "precision": 0.222,
     "recall": 0.222,
-    "f1": 0.222
+    "f1": 0.222,
+    "missed": [
+     "stg.order_lines.discount -> dw.order_line_facts.margin",
+     "stg.order_lines.line_no -> dw.order_line_facts.line_index",
+     "stg.order_lines.cost -> dw.order_line_facts.margin",
+     "stg.order_lines.price -> dw.order_line_facts.margin",
+     "stg.order_lines.price -> dw.order_line_facts.discount_pct",
+     "stg.order_lines.discount -> dw.order_line_facts.discount_pct",
+     "stg.order_lines.price -> dw.order_line_facts.price_milli"
+    ],
+    "extra": [
+     "STG.ORDER_LINES.cost -> DW.ORDER_LINE_FACTS.COL_4",
+     "STG.ORDER_LINES.discount -> DW.ORDER_LINE_FACTS.COL_4",
+     "STG.ORDER_LINES.discount -> DW.ORDER_LINE_FACTS.COL_5",
+     "STG.ORDER_LINES.line_no -> DW.ORDER_LINE_FACTS.COL_1",
+     "STG.ORDER_LINES.price -> DW.ORDER_LINE_FACTS.COL_3",
+     "STG.ORDER_LINES.price -> DW.ORDER_LINE_FACTS.COL_4",
+     "STG.ORDER_LINES.price -> DW.ORDER_LINE_FACTS.COL_5"
+    ]
    }
   },
   "sql/snowflake/comments-inside-expressions": {
@@ -1550,7 +1749,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read @raw.orders_stage/2024/",
+     "write raw.events_json"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1589,7 +1792,15 @@
     "fn": 2,
     "precision": 0.6,
     "recall": 0.6,
-    "f1": 0.6
+    "f1": 0.6,
+    "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.fx_rates.rate -> dw.fact_sales.amount"
+    ],
+    "extra": [
+     "STG.FX_RATES.rate -> DW.FACT_SALES.COL_3",
+     "STG.ORDERS.amount -> DW.FACT_SALES.COL_3"
+    ]
    }
   },
   "sql/snowflake/lateral-flatten-variant": {
@@ -1620,7 +1831,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "raw.events_json.v -> stg.event_items.qty",
+     "raw.events_json.v -> stg.event_items.event_id",
+     "raw.events_json.v -> stg.event_items.sku"
+    ]
    }
   },
   "sql/snowflake/listagg-within-group": {
@@ -1674,7 +1890,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.5,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "write dw.dim_customer"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1682,7 +1901,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers.region -> dw.dim_customer.region",
+     "stg.customers.name -> dw.dim_customer.name"
+    ]
    }
   },
   "sql/snowflake/parenthesized-set-operations": {
@@ -1713,7 +1937,15 @@
     "fn": 2,
     "precision": 0.75,
     "recall": 0.75,
-    "f1": 0.75
+    "f1": 0.75,
+    "missed": [
+     "stg.orders.customer_id -> dw.fact_sales.customer_key",
+     "raw.orders.customer_id -> dw.fact_sales.customer_key"
+    ],
+    "extra": [
+     "RAW.ORDERS.customer_id -> DW.FACT_SALES.CUSTOMER_ID",
+     "STG.ORDERS.customer_id -> DW.FACT_SALES.CUSTOMER_ID"
+    ]
    }
   },
   "sql/snowflake/select-list-scalar-aliases": {
@@ -1798,7 +2030,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.333,
-    "f1": 0.5
+    "f1": 0.5,
+    "missed": [
+     "read dw.fact_sales",
+     "read stg.orders",
+     "write dw.fact_sales_backup",
+     "write stg.orders_before_load"
+    ]
    },
    "columns": {
     "tp": 3,
@@ -1806,7 +2044,22 @@
     "fn": 10,
     "precision": 0.75,
     "recall": 0.231,
-    "f1": 0.353
+    "f1": 0.353,
+    "missed": [
+     "stg.orders_before_load.customer_id -> dw.fact_sales.customer_key",
+     "dw.fact_sales.customer_key -> dw.fact_sales_backup.customer_key",
+     "stg.orders.order_id -> stg.orders_before_load.order_id",
+     "dw.fact_sales.order_id -> dw.fact_sales_backup.order_id",
+     "stg.orders.customer_id -> stg.orders_before_load.customer_id",
+     "stg.orders.order_date -> stg.orders_before_load.order_date",
+     "stg.orders.status -> stg.orders_before_load.status",
+     "stg.orders.amount -> stg.orders_before_load.amount",
+     "dw.fact_sales.amount -> dw.fact_sales_backup.amount",
+     "dw.fact_sales.order_date -> dw.fact_sales_backup.order_date"
+    ],
+    "extra": [
+     "STG.ORDERS_BEFORE_LOAD.customer_id -> DW.FACT_SALES.CUSTOMER_ID"
+    ]
    }
   },
   "sql/synapse-dedicated/copy-into-from-lake": {
@@ -1830,7 +2083,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read /lake/raw/orders/*.parquet",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1850,7 +2107,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "CREATE TABLE dw.fact_sales_new WITH (DISTRIBUTION = HASH(customer_key), CLUSTERED COLUMNSTORE INDEX) AS SELECT o.orde...",
+     "RENAME OBJECT dw.fact_sales TO fact_sales_old",
+     "RENAME OBJECT dw.fact_sales_new TO fact_sales"
+    ],
+    "extra": [
+     "CREATE TABLE dw.fact_sales_new WITH (DISTRIBUTION = HASH(customer_key), CLUSTERED COLUMNSTORE INDEX) AS SELECT o.orde..."
+    ]
    },
    "types": [
     0,
@@ -1862,7 +2127,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dw.dim_customer",
+     "read stg.orders",
+     "write dw.fact_sales_new"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1870,7 +2140,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.fact_sales_new.amount",
+     "stg.orders.order_id -> dw.fact_sales_new.order_id",
+     "dw.dim_customer.customer_key -> dw.fact_sales_new.customer_key",
+     "stg.orders.order_date -> dw.fact_sales_new.order_date"
+    ]
    }
   },
   "sql/synapse-serverless/cetas-external-objects": {
@@ -1894,7 +2170,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dbo.v_orders_raw",
+     "write dbo.daily_sales_ext"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1902,7 +2182,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dbo.v_orders_raw.order_year -> dbo.daily_sales_ext.order_year",
+     "dbo.v_orders_raw.amount -> dbo.daily_sales_ext.total_amount"
+    ]
    }
   },
   "sql/synapse-serverless/openrowset-csv-with-schema": {
@@ -1926,7 +2210,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read /lake/raw/customers.csv"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1958,7 +2245,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read /lake/raw/orders/year=*/*.parquet",
+     "write dbo.v_orders_raw"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1966,7 +2257,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.v_orders_raw.amount",
+     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.v_orders_raw.order_id",
+     "/lake/raw/orders/year=*/*.parquet.customer_id -> dbo.v_orders_raw.customer_id"
+    ]
    }
   },
   "sql/tsql/apply-derived-tables": {
@@ -1978,7 +2274,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.fact_sales (order_id, customer_key, order_date, amount) SELECT lo.order_id, d.customer_key, lo.order_d...",
+     "UPDATE d SET d.valid_from = fo.first_order_date FROM dw.dim_customer AS d outer apply (SELECT MIN(o.order_date) AS fi..."
+    ],
+    "extra": [
+     "INSERT INTO dw.fact_sales (order_id, customer_key, order_date, amount) SELECT lo.order_id, d.customer_key, lo.order_d..."
+    ]
    },
    "types": [
     0,
@@ -1990,7 +2293,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dw.dim_customer",
+     "read stg.orders",
+     "write dw.dim_customer",
+     "write dw.fact_sales"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -1998,7 +2307,14 @@
     "fn": 5,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key",
+     "stg.orders.order_date -> dw.dim_customer.valid_from",
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.fact_sales.order_date",
+     "stg.orders.order_id -> dw.fact_sales.order_id"
+    ]
    }
   },
   "sql/tsql/at-time-zone": {
@@ -2029,7 +2345,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.75,
-    "f1": 0.857
+    "f1": 0.857,
+    "missed": [
+     "stg.orders.order_date -> dw.fact_sales.order_date"
+    ]
    }
   },
   "sql/tsql/backslash-in-string": {
@@ -2060,7 +2379,15 @@
     "fn": 2,
     "precision": 0.333,
     "recall": 0.333,
-    "f1": 0.333
+    "f1": 0.333,
+    "missed": [
+     "dbo.orders.amount -> dw.daily_sales.total_amount",
+     "dbo.customers.region -> dw.daily_sales.region"
+    ],
+    "extra": [
+     "dbo.customers.region -> dw.daily_sales.replace",
+     "dbo.orders.amount -> dw.daily_sales.sum"
+    ]
    }
   },
   "sql/tsql/delete-output-into": {
@@ -2084,7 +2411,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.orders",
+     "write dw.fact_sales",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2092,7 +2424,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.fact_sales.order_date",
+     "stg.orders.order_id -> dw.fact_sales.order_id",
+     "stg.orders.customer_id -> dw.fact_sales.customer_key"
+    ]
    }
   },
   "sql/tsql/dynamic-sql-sp-executesql": {
@@ -2104,7 +2442,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DECLARE @schema sysname = N'stg'",
+     "DECLARE @sql nvarchar(max) = N'INSERT INTO ' + QUOTENAME(@schema) + N'.orders (order_id, amount) ' + N'SELECT order_i...",
+     "EXEC sp_executesql @sql, N'@since date', @since = '2024-01-01'"
+    ],
+    "extra": [
+     "DECLARE @schema sysname = N'stg' DECLARE @sql nvarchar(max) = N'INSERT INTO ' + QUOTENAME(@schema) + N'.orders (order..."
+    ]
    },
    "types": [
     0,
@@ -2116,7 +2462,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dbo.orders",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2124,7 +2474,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dbo.orders.order_id -> stg.orders.order_id",
+     "dbo.orders.amount -> stg.orders.amount"
+    ]
    }
   },
   "sql/tsql/go-batches-temp-table": {
@@ -2147,7 +2501,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.6,
-    "f1": 0.75
+    "f1": 0.75,
+    "missed": [
+     "read dbo.orders",
+     "write #cust_totals"
+    ]
    },
    "columns": {
     "tp": 1,
@@ -2155,7 +2513,15 @@
     "fn": 3,
     "precision": 0.5,
     "recall": 0.25,
-    "f1": 0.333
+    "f1": 0.333,
+    "missed": [
+     "dbo.orders.amount -> #cust_totals.total",
+     "dbo.orders.customer_id -> #cust_totals.customer_id",
+     "#cust_totals.total -> dw.daily_sales.total_amount"
+    ],
+    "extra": [
+     "dbo.#cust_totals.total -> dw.daily_sales.sum"
+    ]
    }
   },
   "sql/tsql/insert-select-no-semicolons": {
@@ -2167,7 +2533,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "TRUNCATE TABLE stg.orders",
+     "INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status) SELECT order_id, customer_id, order_date, ..."
+    ],
+    "extra": [
+     "TRUNCATE TABLE stg.orders INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status) SELECT order_id,..."
+    ]
    },
    "types": [
     0,
@@ -2179,7 +2552,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dbo.orders",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2187,7 +2564,14 @@
     "fn": 5,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dbo.orders.order_id -> stg.orders.order_id",
+     "dbo.orders.customer_id -> stg.orders.customer_id",
+     "dbo.orders.amount -> stg.orders.amount",
+     "dbo.orders.order_date -> stg.orders.order_date",
+     "dbo.orders.status -> stg.orders.status"
+    ]
    }
   },
   "sql/tsql/keyword-before-parenthesis": {
@@ -2199,7 +2583,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun...",
+     "SELECT(SELECT COUNT(*) FROM dw.daily_sales) AS row_count"
+    ],
+    "extra": [
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun..."
+    ]
    },
    "types": [
     0,
@@ -2211,7 +2602,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read dw.daily_sales",
+     "read stg.customers",
+     "read stg.orders",
+     "write dw.daily_sales"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2219,7 +2616,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "stg.orders.order_date -> dw.daily_sales.order_date",
+     "stg.customers.region -> dw.daily_sales.region"
+    ]
    }
   },
   "sql/tsql/lowercase-go-batches": {
@@ -2242,7 +2644,14 @@
     "fn": 1,
     "precision": 0.6,
     "recall": 0.75,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "write dw.fact_sales"
+    ],
+    "extra": [
+     "read dw.fact_sales",
+     "write dbo.f"
+    ]
    },
    "columns": {
     "tp": 3,
@@ -2250,7 +2659,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.75,
-    "f1": 0.857
+    "f1": 0.857,
+    "missed": [
+     "#recent.amount -> dw.fact_sales.amount"
+    ]
    }
   },
   "sql/tsql/merge-scd1": {
@@ -2273,7 +2685,10 @@
     "fn": 1,
     "precision": 1.0,
     "recall": 0.5,
-    "f1": 0.667
+    "f1": 0.667,
+    "missed": [
+     "write dw.dim_customer"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2281,7 +2696,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "dbo.customers.name -> dw.dim_customer.name",
+     "dbo.customers.region -> dw.dim_customer.region",
+     "dbo.customers.customer_id -> dw.dim_customer.customer_id"
+    ]
    }
   },
   "sql/tsql/select-list-expressions": {
@@ -2293,7 +2713,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO dw.rep_region (rep_id, rep_name, role, region) SELECT rep_id, name, role, region FROM stg.sales_reps WHER...",
+     "INSERT INTO dw.order_line_margin (order_id, line_no, line_total, margin, abs_margin) SELECT ol.order_id, ol.line_no, ..."
+    ],
+    "extra": [
+     "INSERT INTO dw.rep_region (rep_id, rep_name, role, region) SELECT rep_id, name, role, region FROM stg.sales_reps WHER..."
+    ]
    },
    "types": [
     0,
@@ -2305,7 +2732,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.order_lines",
+     "read stg.sales_reps",
+     "write dw.order_line_margin",
+     "write dw.rep_region"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2313,7 +2746,24 @@
     "fn": 15,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.sales_reps.region -> dw.rep_region.region",
+     "stg.order_lines.line_no -> dw.order_line_margin.line_no",
+     "stg.order_lines.quantity -> dw.order_line_margin.abs_margin",
+     "stg.order_lines.order_id -> dw.order_line_margin.order_id",
+     "stg.sales_reps.name -> dw.rep_region.rep_name",
+     "stg.order_lines.cost -> dw.order_line_margin.margin",
+     "stg.order_lines.quantity -> dw.order_line_margin.margin",
+     "stg.order_lines.price -> dw.order_line_margin.abs_margin",
+     "stg.order_lines.price -> dw.order_line_margin.line_total",
+     "stg.sales_reps.role -> dw.rep_region.role",
+     "stg.order_lines.quantity -> dw.order_line_margin.line_total",
+     "stg.sales_reps.rep_id -> dw.rep_region.rep_id",
+     "stg.order_lines.cost -> dw.order_line_margin.abs_margin",
+     "stg.order_lines.discount -> dw.order_line_margin.abs_margin",
+     "stg.order_lines.price -> dw.order_line_margin.margin"
+    ]
    }
   },
   "sql/tsql/string-line-continuation": {
@@ -2325,7 +2775,14 @@
     "fn": 2,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "INSERT INTO etl.load_log (table_name, message, logged_at) VALUES ('dw.daily_sales', 'Rebuilt from stg.orders; joined ...",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, c.region, SUM(o.amoun..."
+    ],
+    "extra": [
+     "INSERT INTO etl.load_log (table_name, message, logged_at) VALUES ('dw.daily_sales', 'Rebuilt from stg.orders; joined ..."
+    ]
    },
    "types": [
     0,
@@ -2337,7 +2794,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.customers",
+     "read stg.orders",
+     "write dw.daily_sales",
+     "write etl.load_log"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2345,7 +2808,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "stg.orders.order_date -> dw.daily_sales.order_date",
+     "stg.customers.region -> dw.daily_sales.region"
+    ]
    }
   },
   "sql/tsql/top-row-limits": {
@@ -2357,7 +2825,15 @@
     "fn": 3,
     "precision": 0.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "DELETE TOP (5000) FROM stg.orders WHERE status = 'void'",
+     "INSERT INTO dw.fact_sales (order_id, customer_key, order_date, amount) SELECT TOP (10) WITH TIES o.order_id, o.custom...",
+     "SELECT o.order_id, o.amount FROM stg.orders AS o ORDER BY o.order_date DESC OFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY"
+    ],
+    "extra": [
+     "DELETE TOP (5000) FROM stg.orders WHERE status = 'void' INSERT INTO dw.fact_sales (order_id, customer_key, order_date..."
+    ]
    },
    "types": [
     0,
@@ -2369,7 +2845,12 @@
     "fn": 3,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "read stg.orders",
+     "write dw.fact_sales",
+     "write stg.orders"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2377,7 +2858,13 @@
     "fn": 4,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.fact_sales.order_date",
+     "stg.orders.order_id -> dw.fact_sales.order_id",
+     "stg.orders.customer_id -> dw.fact_sales.customer_key"
+    ]
    }
   },
   "sql/tsql/update-set-case": {
@@ -2400,7 +2887,14 @@
     "fn": 1,
     "precision": 0.333,
     "recall": 0.5,
-    "f1": 0.4
+    "f1": 0.4,
+    "missed": [
+     "write dw.dim_customer"
+    ],
+    "extra": [
+     "read dw.dim_customer",
+     "write dbo.d"
+    ]
    },
    "columns": {
     "tp": 0,
@@ -2408,7 +2902,11 @@
     "fn": 2,
     "precision": 1.0,
     "recall": 0.0,
-    "f1": 0.0
+    "f1": 0.0,
+    "missed": [
+     "stg.customers.region -> dw.dim_customer.region",
+     "stg.customers.name -> dw.dim_customer.name"
+    ]
    }
   },
   "sql/tsql/values-derived-table": {
@@ -2439,7 +2937,15 @@
     "fn": 2,
     "precision": 0.5,
     "recall": 0.5,
-    "f1": 0.5
+    "f1": 0.5,
+    "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.customer_id -> dw.fact_sales.customer_key"
+    ],
+    "extra": [
+     "stg.orders.amount -> dw.fact_sales.col_3",
+     "stg.orders.customer_id -> dw.fact_sales.customer_id"
+    ]
    }
   }
  }

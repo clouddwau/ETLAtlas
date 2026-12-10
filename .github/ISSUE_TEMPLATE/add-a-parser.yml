@@ -1,0 +1,28 @@
+name: Add a parser to the benchmark
+description: Ask for a parser or lineage tool to be scored, or offer to add its runner.
+labels: [runner]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Parser or tool
+      placeholder: name and link
+    validations:
+      required: true
+  - type: textarea
+    id: layers
+    attributes:
+      label: What it reports
+      description: Statement split (L1), tokens (L2), table lineage (L3), column lineage (L4); and which dialects it supports.
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who will write the runner?
+      description: See docs/adding-a-runner.md.
+      options:
+        - I will open a PR
+        - I'd like a maintainer to
+    validations:
+      required: true

@@ -1,0 +1,41 @@
+# Changelog
+
+ETLAtlas follows the rules in [docs/versioning.md](docs/versioning.md). Each entry lists added cases and every
+corrected expectation, so a change in a parser's score can be traced to the parser or to the corpus.
+
+## 0.2.0 (2026-12-10): public beta
+
+First release on PyPI (`pip install etlatlas`). The corpus content is unchanged from 0.1.0. Every case is still
+`reviewed: false`: engine verification and maintainer review are the work toward 1.0 (see the
+[review queue](https://clouddwau.github.io/ETLAtlas/review.html)).
+
+Added:
+- `etlatlas site`: a static website with the scoreboard, coverage, a case browser (input, expected split and
+  lineage, and each runner's result with what it missed) and the review queue. It is published to
+  <https://clouddwau.github.io/ETLAtlas/>.
+- Bench results record, per case, the statements, tables and column edges each runner missed or added.
+- `corpus_sha256` in the JSON bundle, the profiles export and bench results, and `etlatlas --version`, so results
+  can cite the exact corpus they used.
+- A CI check that a pull request does not change corpus expectations and scoring code together.
+- Docs: [adding a runner](docs/adding-a-runner.md), [using the JSON bundle](docs/using-the-bundle.md),
+  [versioning](docs/versioning.md); issue templates for new cases, wrong expectations and new parsers.
+
+Changed:
+- `etlatlas bench` and `etlatlas coverage` work from an installed wheel. They write to the current directory
+  instead of the package's data folder.
+- Releases build and test the wheel, then wait for a maintainer to approve the PyPI upload.
+- The `sqlparser` runners now score the clouddwau fork's 0.7.0 release.
+
+## 0.1.0 (2026-11-30)
+
+Not released to PyPI.
+- Schemas v1, the registry, and the validate, export, extract, coverage and bench tooling.
+- 72 cases:
+  - 12 SQL dialects: T-SQL, Azure SQL, Synapse dedicated and serverless, Fabric Warehouse, Snowflake,
+    Databricks, BigQuery, Redshift, Teradata and BTEQ, and Oracle.
+  - 9 ETL formats: Azure Data Factory, ADF Mapping Data Flow, Synapse pipelines, SSIS, Informatica PowerCenter
+    and IDMC, Talend, DataStage and Matillion.
+- Runners: sqlparse, sqlparse with dialect profiles, sqlparser, sqllineage, sqllineage on sqlparse and on
+  sqlparser, FlowScope and sqlglot.
+- `etlatlas survey` for unlabelled SQL, and exports for sqllineage, FlowScope, sqlparse and OpenLineage, plus the
+  JSON bundle and dialect profiles.

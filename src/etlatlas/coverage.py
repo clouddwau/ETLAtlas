@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import Path
 
-from .core import cases, dialects, features, root, tools
+from .core import cases, dialects, features, in_checkout, root, tools
 
 
 def render() -> str:
@@ -27,8 +28,9 @@ def render() -> str:
     return "\n".join(lines) + "\n"
 
 
-def write() -> str:
-    p = root() / "docs" / "coverage.md"
-    p.parent.mkdir(exist_ok=True)
+def write(out: Path | None = None) -> str:
+    """Write coverage.md to docs/ in a checkout, else to `out` (default: the current directory)."""
+    p = out or (root() / "docs" / "coverage.md" if in_checkout() else Path("coverage.md"))
+    p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(render(), encoding="utf-8")
     return str(p)

@@ -1,0 +1,31 @@
+name: New case or dialect feature
+description: Propose SQL syntax or an ETL pattern that ETLAtlas should cover.
+labels: [new-case]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Dialect or ETL tool
+      placeholder: snowflake, tsql, adf, ssis, ...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: The syntax or pattern
+      description: |
+        What it is, and why lineage parsers get it wrong or might. A short example in your own words is ideal.
+        Do not paste customer or employer code, or examples copied from vendor documentation; link them instead.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected statements and lineage
+      description: What the engine does with it, with a link to the documentation or an engine run.
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to write this case myself (see docs/case-format.md and docs/authoring-guide.md).

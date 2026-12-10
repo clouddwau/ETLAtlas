@@ -75,6 +75,8 @@ def normalise(sql: str, out: dict) -> dict:
 
 
 def run_many(units: list[dict], **_) -> dict[str, dict]:
+    if not (root() / RUNNER / "node_modules").is_dir():  # e.g. installed from a wheel: `etlatlas bench` skips it
+        raise FileNotFoundError(f"FlowScope runner not installed: run npm ci --prefix {RUNNER}")
     from ..export import flowscope_schema
     lines = []
     for u in units:

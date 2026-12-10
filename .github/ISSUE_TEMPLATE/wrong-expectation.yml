@@ -1,0 +1,35 @@
+name: Wrong expectation
+description: A case's expected split, statement type or lineage does not match what the database or ETL tool does.
+labels: [expectation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Expected results describe what the engine or ETL tool really does. A parser's output is not evidence on
+        its own (see Tool neutrality in CONTRIBUTING.md), so please include documentation or an engine run.
+  - type: input
+    id: case
+    attributes:
+      label: Case id
+      placeholder: sql/snowflake/merge-with-delete
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: The file (split.yaml, expected.yaml, lexical.yaml or embedded.yaml), the entry, and what it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A link to the vendor's documentation, or the output of running the case on the real engine (with its version).
+    validations:
+      required: true
+  - type: input
+    id: parser
+    attributes:
+      label: Parser that showed it (optional)
+      description: If a parser's result made you look, name it and its version.

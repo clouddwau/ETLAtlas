@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you publish results measured with ETLAtlas, please cite it, with the version or corpus_sha256 you used."
+title: "ETLAtlas: a test corpus and benchmark for SQL and ETL lineage parsers"
+type: dataset
+authors:
+  - name: "ETLAtlas contributors"
+repository-code: "https://github.com/clouddwau/ETLAtlas"
+url: "https://clouddwau.github.io/ETLAtlas/"
+license: Apache-2.0
+version: 0.2.0
+date-released: "2026-12-10"
+keywords:
+  - sql
+  - data lineage
+  - etl
+  - parser benchmark
+  - test corpus
+  - openlineage
