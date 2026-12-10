@@ -13,6 +13,8 @@ tables:
   - {name: etl.control, columns: [table_name varchar(100), enabled bit]}
   # raw landing tables used by the cloud warehouse cases
   - {name: raw.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)]}
+  # incremental landing copy of raw.orders that carries the batch load_date (read by the Informatica override-SQL case)
+  - {name: raw.orders_landing, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10), load_date date]}
   - {name: raw.events_json, columns: [v variant]}
   - {name: raw.events, columns: [event_id int, user_id int, event_ts timestamp, "items array<struct<sku string, qty int>>"]}
   - {name: stg.customers, columns: [customer_id int, name varchar(100), region varchar(20), updated_at timestamp]}
