@@ -4,4 +4,4 @@ dialect: teradata
 features: [teradata-set-multiset-table, select-star, insert-select]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.teradata.com/r/Lake-Database-Reference/Database-Administration/Working-with-Tables-and-Views-Application-DBAs/Copying-a-Table"], notes: "CREATE TABLE AS tablename WITH NO DATA copies definition only (no reads of data, PI may be given); split, INSERT SELECT * column edges checked. Exact comma/NO FALLBACK option syntax not re-verified in the DDL reference (unreachable)."}}

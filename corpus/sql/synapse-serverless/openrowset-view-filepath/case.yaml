@@ -4,4 +4,4 @@ dialect: synapse-serverless
 features: [openrowset-bulk, filepath-filename, create-view]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-openrowset", "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/query-specific-files"], notes: "filepath(1) returns the first wildcard match; Parquet needs no WITH clause; filepath() column has no source column so no edge"}}

@@ -4,4 +4,4 @@ dialect: synapse-serverless
 features: [external-data-source, cetas, aggregate, batch-separator]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-tables-cetas", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-data-source-transact-sql", "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go"], notes: "GO is a client batch separator not a statement; CREDENTIAL optional on external data source; CETAS folder LOCATION and aggregate allowed; SUM is direct/aggregation"}}

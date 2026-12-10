@@ -4,4 +4,4 @@ dialect: fabric-warehouse
 features: [copy-into]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/sql/t-sql/statements/copy-into-transact-sql?view=fabric"], notes: "ADLS Gen2 dfs URL accepted, CREDENTIAL optional (Entra default), CSV FIRSTROW/FIELDTERMINATOR valid"}}
