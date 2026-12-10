@@ -1,4 +1,4 @@
-datasets: {o: raw.orders, c: ref.customers, t: mart.order_totals, ctl: mart.load_control}
+datasets: {o: raw.orders_landing, c: ref.customers, t: mart.order_totals, ctl: mart.load_control}
 processes:
   - {id: pre-sql, kind: statement, name: TGT_ORDER_TOTALS.preSQL, parent: mapping, writes: [t]}
   - id: mapping
@@ -9,4 +9,5 @@ processes:
     columns:
       - {to: t.total_amount, from: [o.amount], transform: direct/aggregation}
       - {to: t.total_amount, from: [o.customer_id], transform: indirect/group_by}
+      - {to: t.total_amount, from: [o.load_date], transform: indirect/filter}
   - {id: post-sql, kind: statement, name: TGT_ORDER_TOTALS.postSQL, parent: mapping, writes: [ctl]}
