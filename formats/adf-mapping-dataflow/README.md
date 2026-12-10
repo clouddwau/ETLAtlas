@@ -33,11 +33,25 @@ The DSL itself is still parsed by our lineage tool (it is not SQL); the locators
 | Data flow script legacy single string | dataflow-script-legacy |
 | Source dataset name | dataflow-source-dataset |
 | Sink dataset name | dataflow-sink-dataset |
+| Source `query:` option inside the script (`format: 'query'`) | dataflow-source-query |
+| Sink `preSQLs:` / `postSQLs:` arrays inside the script | dataflow-sink-pre-sql, dataflow-sink-post-sql |
 | Dataset query (SQL-backed dataset) | dataset-query |
 | Dataset table name | dataset-table |
 
 Note: an inline source's query and column expressions are inside the DSL, so `dataflow-script-lines` is where most
 column lineage lives. Expressions (`derive(...)`, `aggregate(...)`, `join(...)`) are ADF expression language, not SQL.
+
+## Script option locators
+A locator with `script_option: {transformation: source|sink|any, option: <name>}` reads one option of the script's
+transformations. `select` finds the `typeProperties` object; the script is its `scriptLines` joined with newlines, or
+the legacy `script` string. In an `embedded.yaml` the same value is addressed as
+`<JSON Pointer>#<stream>.<option>[<n>]`, e.g. `/properties/typeProperties/scriptLines#sales.query` (the stream is the
+name after `~>`; `[n]` picks one element of an array option, without it the elements are joined with `;` and a newline).
+`etlatlas extract --tool adf-mapping-dataflow` reports hits with that path. Quoting, per the expression language
+docs: strings are `'...'` with backslash escapes (a backslash before a quote, another backslash, or `n`), or `"..."` with `{expression}` interpolation (which can
+nest quotes). Interpolated parts are kept verbatim, so a case maps them with `bindings.yaml` `replace`
+(e.g. `{$tablename}`). The docs show `query:` in the source script (SQL Server connector page) and name
+`preSQLs`/`postSQLs` for sinks; the array form `preSQLs:['...']` is the shape the service writes, not spelled out in the docs.
 
 ## Parameter and expression syntax
 - `$param` references inside DSL expressions and dataset properties; values come from pipeline parameters.

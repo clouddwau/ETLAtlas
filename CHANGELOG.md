@@ -6,6 +6,17 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- Extraction: a data flow script option locator for ADF mapping data flows. `script_option: {transformation, option}`
+  in `formats/<tool>/locators.yaml` reads a string (or array of strings) option such as `query`, `preSQLs` or
+  `postSQLs` out of the script (`scriptLines` or `script`), honouring backslash escapes and `{expression}` parts of
+  double-quoted strings. Embedded fragments address it as `<JSON Pointer>#<stream>.<option>[<n>]`, for example
+  `/properties/typeProperties/scriptLines#sales.query`. New locators `dataflow-source-query`,
+  `dataflow-sink-pre-sql`, `dataflow-sink-post-sql`.
+- Extraction: Matillion `$T{Component}` references resolve to the table of a Table Input, Rewrite Table or Table
+  Update component in the same pipeline; others stay a placeholder that `bindings.yaml` `replace` maps (bindings win).
+- Matillion locators and README rewritten to the documented data pipeline language (`pipeline.components` map,
+  `sql-script`, `sql`, `run-transformation`, `run-orchestration`, `table-input`, `rewrite-table`, ...). No
+  expectation changed; `formats/matillion/examples` now matches the DPL shape.
 - `provenance.ai_reviewed` and an `ai-reviewed` trust level: an independent AI review against vendor documentation
   (`reviewer`, `date`, `sources`, optional `notes`). It counts for `validate --require-trust`, ranks below
   engine-verified and maintainer-reviewed, and is labelled separately on the site. Recorded with

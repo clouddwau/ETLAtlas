@@ -13,7 +13,7 @@
         "properties": {
           "id": {"type": "string"},
           "file": {"type": "string", "description": "Path relative to the case directory"},
-          "locator": {"type": "string", "description": "JSON Pointer (JSON files) or XPath 1.0 (XML files) to the exact value"},
+          "locator": {"type": "string", "description": "JSON Pointer (JSON/YAML files) or XPath 1.0 (XML files) to the exact value; a data flow script option is <JSON Pointer>#<stream>.<option>[<n>]"},
           "locator_ref": {"type": "string", "description": "Id of the generic locator in formats/<tool>/locators.yaml"},
           "role": {"$ref": "#/$defs/role"},
           "dialect": {"type": "string"},

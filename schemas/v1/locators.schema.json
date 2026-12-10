@@ -67,6 +67,28 @@
           },
           "notes": {
             "type": "string"
+          },
+          "script_option": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "option"
+            ],
+            "description": "Data flow script form: `select` finds the object holding scriptLines/script; the hit is the string option of each matching transformation, with path <select path>#<stream>.<option>",
+            "properties": {
+              "transformation": {
+                "enum": [
+                  "source",
+                  "sink",
+                  "any"
+                ],
+                "description": "Kind of transformation to read; default any"
+              },
+              "option": {
+                "type": "string",
+                "description": "Option name, e.g. query, preSQLs, postSQLs; string or array-of-string values"
+              }
+            }
           }
         }
       }

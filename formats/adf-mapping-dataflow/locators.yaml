@@ -26,3 +26,25 @@ locators:
     select: "$.properties.typeProperties.tableName"
     role: table_ref
     dialect_from: linked service type
+  # Options inside the data flow script. `select` finds the typeProperties object; the script is its
+  # `scriptLines` (joined with newlines) or legacy `script`. Hits get the path `<path>#<stream>.<option>`,
+  # which is also the form an embedded.yaml `locator` takes after the JSON Pointer (see README).
+  - id: dataflow-source-query
+    description: "`query:` option of a source transformation in the data flow script (format: 'query')"
+    select: "$.properties.typeProperties"
+    script_option: {transformation: source, option: query}
+    role: source_query
+    dialect_from: linked service type of the source dataset
+    notes: Strings are single-quoted with backslash escapes, or double-quoted and interpolated ({expression} kept verbatim for a binding)
+  - id: dataflow-sink-pre-sql
+    description: "`preSQLs:` array of a sink transformation in the data flow script"
+    select: "$.properties.typeProperties"
+    script_option: {transformation: sink, option: preSQLs}
+    role: pre_script
+    dialect_from: linked service type of the sink dataset
+  - id: dataflow-sink-post-sql
+    description: "`postSQLs:` array of a sink transformation in the data flow script"
+    select: "$.properties.typeProperties"
+    script_option: {transformation: sink, option: postSQLs}
+    role: post_script
+    dialect_from: linked service type of the sink dataset
