@@ -1,12 +1,20 @@
 fragments:
 - id: query
   file: input/Load_Customers_0.1.item
-  locator: //*[local-name()='node'][@componentName='tDBInput']/*[local-name()='elementParameter'][@name='QUERY']/@value
+  locator: //*[local-name()='node'][@componentName='tDBInput'][*[@name='UNIQUE_NAME'][@value='tDBInput_1']]/*[local-name()='elementParameter'][@name='QUERY']/@value
   locator_ref: talend-tdbinput-query
   role: source_query
   sql: fragments/query.sql
   process: job
   notes: PostgreSQL source (DRIVER=POSTGRE); no postgres dialect in the registry yet, so this is resolved and checked but not benchmarked.
+- id: lookup_query
+  file: input/Load_Customers_0.1.item
+  locator: //*[local-name()='node'][@componentName='tDBInput'][*[@name='UNIQUE_NAME'][@value='tDBInput_2']]/*[local-name()='elementParameter'][@name='QUERY']/@value
+  locator_ref: talend-tdbinput-query
+  role: source_query
+  sql: fragments/lookup.sql
+  process: job
+  notes: Lookup input of tMap_1 (connection row2, lineStyle 8). PostgreSQL source; no postgres dialect in the registry yet, so this is resolved and checked but not benchmarked.
 - id: truncate
   file: input/Load_Customers_0.1.item
   locator: //*[local-name()='node'][@componentName='tDBRow']/*[local-name()='elementParameter'][@name='QUERY']/@value
