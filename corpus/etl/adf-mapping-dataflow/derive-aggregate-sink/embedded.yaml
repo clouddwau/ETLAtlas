@@ -1,12 +1,7 @@
 fragments:
-  - id: query
-    file: input/dataset/ds_sales_query.json
-    locator: '/properties/typeProperties/query'
-    locator_ref: dataset-query
-    role: source_query
-    dialect: tsql
-    sql: fragments/query.sql
-    split: {statements: [{lines: "1", type: select}]}
-    process: flow
+  # The source query is the `query:` option inside the source transformation of the data flow script
+  # (format: 'query'), not a dataset property. A JSON pointer cannot reach inside a script line, so the
+  # script lines are the fragment and the lineage parser reads the query out of the DSL.
   - {id: script, file: input/dataflow/df_store_sales.json, locator: '/properties/typeProperties/scriptLines', locator_ref: dataflow-script-lines, role: script, process: flow}
+  - {id: source, file: input/dataflow/df_store_sales.json, locator: '/properties/typeProperties/sources/0/dataset/referenceName', locator_ref: dataflow-source-dataset, role: dataset_ref, process: flow}
   - {id: sink, file: input/dataflow/df_store_sales.json, locator: '/properties/typeProperties/sinks/0/dataset/referenceName', locator_ref: dataflow-sink-dataset, role: dataset_ref, process: flow}
