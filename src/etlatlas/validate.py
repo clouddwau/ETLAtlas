@@ -213,12 +213,15 @@ def scan_secrets(rep: Report):
                         rep.err(_rel(p), f"possible secret: {m.group()[:12]}...")
 
 
-def validate_all() -> Report:
+def validate_all(require_trust: bool = False) -> Report:
     for f in (core.dialects, core.tools, core.features, core.statement_types, core.locators):
         f.cache_clear()
     rep = Report()
     validate_registry(rep)
     for c in cases():
         validate_case(rep, c)
+        if require_trust and core.trust_status(c) == "unreviewed":
+            rep.err(f"corpus/{c.id}", "not trusted: needs a provenance.verified entry with execute, execute-seeded or "
+                                       "lineage-trace, or reviewed: true with reviewed_by")
     scan_secrets(rep)
     return rep

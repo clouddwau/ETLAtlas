@@ -3,6 +3,16 @@
 ETLAtlas follows the rules in [docs/versioning.md](docs/versioning.md). Each entry lists added cases and every
 corrected expectation, so a change in a parser's score can be traced to the parser or to the corpus.
 
+## Unreleased
+
+Added:
+- Case schema (v1, additive): `provenance.verified` (engine runs: `engine`, `version`, `date`, `harness`, `checks`,
+  optional `notes`), `provenance.reviewed_by` and `provenance.reviewed_on`, the last two required when `reviewed: true`.
+- `etlatlas validate --require-trust` errors on every case that is neither engine-verified nor reviewed. The rule is
+  one function, `etlatlas.core.trust_status`, shared with the site.
+- The 18 T-SQL and Azure SQL cases carry a `verified` entry from the SQL Server 2022 CU28 run recorded in commit
+  `65e7bb4` (parse, compile, execute, execute-seeded). No expectation changed.
+
 ## 0.2.0 (2026-12-10): public beta
 
 First release on PyPI (`pip install etlatlas`). The corpus content is unchanged from 0.1.0. Every case is still

@@ -16,6 +16,20 @@ expect: {level: column}          # none | table | column; file names default to 
 provenance: {origin: authored, reviewed: true, reference: https://learn.microsoft.com/...}
 ```
 
+### Trust fields (`provenance`)
+
+| Field | Meaning |
+|---|---|
+| `reviewed` | `true` once a person has checked the expectations. |
+| `reviewed_by`, `reviewed_on` | Who and when (`YYYY-MM-DD`). Required when `reviewed: true`. |
+| `verified` | Optional list of runs on a real engine. Each entry has `engine`, `version`, `date` (`YYYY-MM-DD`), `harness` (for example `etlatlas verify 0.3.0`), `checks` and an optional `notes`. |
+
+`checks` is a non-empty, duplicate-free list from `parse`, `compile`, `execute`, `execute-seeded`, `lineage-trace`.
+A case is **engine-verified** when one entry's checks include `execute`, `execute-seeded` or `lineage-trace`
+(parse and compile alone do not count), and **reviewed** when `reviewed: true` and `reviewed_by` is set. The rule is
+`etlatlas.core.trust_status`; the site uses it for its badges and review queue. `etlatlas validate --require-trust`
+reports an error for every case that is neither.
+
 Defaults: `input.sql` (sql) or `input/` (etl), `split.yaml`, `lexical.yaml`, `expected.yaml`, `embedded.yaml`, `bindings.yaml`.
 
 ## split.yaml (L1, required for sql cases)

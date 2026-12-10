@@ -13,10 +13,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 from . import __version__
-from .core import Case, cases, corpus_hash, dialects, features, in_checkout, root, tools
+from .core import Case, cases, corpus_hash, dialects, features, in_checkout, root, tools, trust_status
 
 REPO = "https://github.com/clouddwau/ETLAtlas"
-TRUST_CHECKS = {"execute", "execute-seeded", "lineage-trace"}  # a parse-only run is not enough to count as verified
 LAYERS = [("L1", "statement split and type"), ("L2", "token spot-checks"), ("L3", "table lineage"),
           ("L4", "column lineage")]
 
@@ -73,12 +72,8 @@ def case_file(c: Case) -> str:
 
 
 def trust(c: Case) -> str:
-    """engine-verified (ran on the real engine at least to execution), reviewed (checked by a maintainer)
-    or unreviewed. Verification entries are added by the engine harness under `provenance.verified`."""
-    p = c.manifest.get("provenance", {})
-    if any(TRUST_CHECKS & set(v.get("checks", [])) for v in p.get("verified", []) or []):
-        return "engine-verified"
-    return "reviewed" if p.get("reviewed") else "unreviewed"
+    """engine-verified, reviewed or unreviewed; the rule lives in core.trust_status."""
+    return trust_status(c)
 
 
 def load_results(d: Path | None) -> list[dict]:

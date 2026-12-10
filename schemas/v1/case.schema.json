@@ -34,8 +34,29 @@
         "origin": {"enum": ["authored", "adapted-from-docs", "anonymized", "generated"]},
         "reference": {"type": "string", "format": "uri"},
         "author": {"type": "string"},
-        "reviewed": {"type": "boolean"}
-      }
+        "reviewed": {"type": "boolean"},
+        "reviewed_by": {"type": "string", "minLength": 1, "description": "Who reviewed the case; required when reviewed is true"},
+        "reviewed_on": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "YYYY-MM-DD; required when reviewed is true"},
+        "verified": {
+          "type": "array",
+          "description": "Runs on a real engine. A case counts as engine-verified when one entry's checks include execute, execute-seeded or lineage-trace",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["engine", "version", "date", "harness", "checks"],
+            "properties": {
+              "engine": {"type": "string", "minLength": 1},
+              "version": {"type": "string", "minLength": 1},
+              "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "YYYY-MM-DD"},
+              "harness": {"type": "string", "minLength": 1, "description": "For example: etlatlas verify 0.3.0"},
+              "checks": {"type": "array", "minItems": 1, "uniqueItems": true,
+                         "items": {"enum": ["parse", "compile", "execute", "execute-seeded", "lineage-trace"]}},
+              "notes": {"type": "string"}
+            }
+          }
+        }
+      },
+      "if": {"properties": {"reviewed": {"const": true}}, "required": ["reviewed"]},
+      "then": {"required": ["reviewed_by", "reviewed_on"]}
     },
     "aliases": {"type": "array", "items": {"type": "string"}},
     "notes": {"type": "string"}

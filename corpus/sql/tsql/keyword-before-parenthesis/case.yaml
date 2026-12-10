@@ -4,6 +4,6 @@ dialect: tsql
 features: [keyword-before-parenthesis, subquery, insert-select, join, aggregate, column-alias, no-terminators, multi-statement-script]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/queries/from-transact-sql"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/queries/from-transact-sql", verified: [{engine: SQL Server, version: "2022 CU28 (16.0.4325.4, Developer edition, Docker)", date: "2026-12-02", harness: "manual (commit 65e7bb4)", checks: [parse, compile, execute, execute-seeded], notes: "Run with sqlcmd batch by batch: PARSEONLY, NOEXEC, empty tables, one seeded row per table."}]}
 notes: >-
   JOIN and SELECT stay keywords when a parenthesis follows with no space; neither is a function call.
