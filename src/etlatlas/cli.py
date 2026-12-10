@@ -136,7 +136,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("validate", help="validate registry, formats and corpus")
     p.add_argument("--warnings", action="store_true")
     p.add_argument("--require-trust", action="store_true",
-                   help="also fail every case that is neither engine-verified nor reviewed")
+                   help="also fail every case that is not engine-verified, reviewed or AI-reviewed")
     p.set_defaults(fn=cmd_validate)
     p = sub.add_parser("list", help="list cases")
     _filters(p)
@@ -193,6 +193,11 @@ def main(argv=None) -> int:
     p.add_argument("--all", action="store_true", help="include cases that are already engine-verified or reviewed")
     p.add_argument("--reviewer", help="name recorded on approval (default: git config user.name)")
     p.add_argument("--list", action="store_true", help="print the queue (id, dialect or tool, trust) and exit")
+    p.add_argument("--ai-approve", action="store_true",
+                   help="non-interactive: record an independent AI review (provenance.ai_reviewed) on each --case; "
+                        "needs --reviewer and at least one --source")
+    p.add_argument("--source", action="append", default=[], help="vendor doc URL the AI review checked against (repeatable)")
+    p.add_argument("--note", help="short note recorded with --ai-approve")
     p.set_defaults(fn=lambda a: __import__("etlatlas.review", fromlist=["main"]).main(a))
     a = ap.parse_args(argv)
     return a.fn(a)

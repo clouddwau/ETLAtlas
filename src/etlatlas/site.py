@@ -52,7 +52,7 @@ pre .ln { color: var(--muted); user-select: none; display: inline-block; width: 
 .stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; min-width: 130px; }
 .stat b { display: block; font-size: 22px; }
 .badge { display: inline-block; border-radius: 10px; padding: 0 8px; font-size: 12px; border: 1px solid currentColor; white-space: nowrap; }
-.engine-verified, .yes { color: var(--ok); } .reviewed { color: var(--link); } .unreviewed, .no { color: var(--warn); }
+.engine-verified, .yes { color: var(--ok); } .reviewed { color: var(--link); } .ai-reviewed { color: var(--muted, #888); } .unreviewed, .no { color: var(--warn); }
 .err { color: var(--bad); }
 dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0; }
 dl.meta dt { color: var(--muted); } dl.meta dd { margin: 0; }
@@ -72,7 +72,7 @@ def case_file(c: Case) -> str:
 
 
 def trust(c: Case) -> str:
-    """engine-verified, reviewed or unreviewed; the rule lives in core.trust_status."""
+    """engine-verified, reviewed, ai-reviewed or unreviewed; the rule lives in core.trust_status."""
     return trust_status(c)
 
 
@@ -156,6 +156,7 @@ etlatlas export --target bundle --out out/    # all cases as one JSON file, for 
 <div class="stat"><b>{len(results)}</b>parser runners</div>
 </div>
 <p>Trust: {by_trust['engine-verified']} engine-verified, {by_trust['reviewed']} reviewed by a maintainer,
+{by_trust['ai-reviewed']} AI-reviewed against vendor docs (an independent model, not a person),
 <a href="review.html">{by_trust['unreviewed']} awaiting verification or review</a>.</p>
 <h2 id="scoreboard">Scoreboard</h2>"""]
     if not results:

@@ -187,12 +187,15 @@ TRUST_CHECKS = frozenset({"execute", "execute-seeded", "lineage-trace"})  # a pa
 
 
 def trust_status(c: Case) -> str:
-    """The one trust rule: "engine-verified" when a `provenance.verified` entry has a check in TRUST_CHECKS,
-    else "reviewed" when `reviewed` is true and `reviewed_by` is set, else "unreviewed"."""
+    """The one trust rule, strongest first: "engine-verified" when a `provenance.verified` entry has a check in
+    TRUST_CHECKS; else "reviewed" when `reviewed` is true and `reviewed_by` is set (a maintainer); else
+    "ai-reviewed" when `ai_reviewed` is set (an independent AI review against vendor docs); else "unreviewed"."""
     p = c.manifest.get("provenance", {})
     if any(TRUST_CHECKS & set(v.get("checks", [])) for v in p.get("verified") or []):
         return "engine-verified"
-    return "reviewed" if p.get("reviewed") is True and p.get("reviewed_by") else "unreviewed"
+    if p.get("reviewed") is True and p.get("reviewed_by"):
+        return "reviewed"
+    return "ai-reviewed" if p.get("ai_reviewed") else "unreviewed"
 
 
 def span_text(text: str, st: dict) -> str:

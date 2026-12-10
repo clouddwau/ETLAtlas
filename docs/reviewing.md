@@ -1,6 +1,7 @@
 # Reviewing cases by hand
 
-Every case must be engine-verified or reviewed by a maintainer before 1.0. Cases that cannot run on an engine
+Every case must be engine-verified, reviewed by a maintainer, or AI-reviewed before 1.0 (see
+[AI review](#ai-review) for what that level means and how it is labelled). Cases that cannot run on an engine
 we have (Snowflake, Redshift, BigQuery, Teradata, ETL extraction and lineage, and so on) are reviewed by
 reading their expected answers with `etlatlas review`. The trust rule is `etlatlas.core.trust_status`; the site's
 [review queue](https://clouddwau.github.io/ETLAtlas/review.html) uses the same rule.
@@ -63,3 +64,20 @@ against what any parser outputs (see Tool neutrality in [CONTRIBUTING.md](../CON
   `gh issue create` command to open the issue, and add the documentation link or engine run as evidence.
   A corrected expectation goes in its own pull request and is listed in the CHANGELOG.
 - **Skip** when you are not sure and want to look something up. Skipped cases stay in the queue.
+
+## AI review
+
+Cases that no local engine can run may instead get an independent AI review. A model that did not write the case
+reads it with the same checklist as above, checks each expectation against the vendor's documentation, fixes
+anything wrong in a separate PR that cites the docs, and then records the review:
+
+```powershell
+uv run etlatlas review --ai-approve --case sql/snowflake/merge-with-delete --reviewer "Claude Sonnet 5.5" `
+  --source https://docs.snowflake.com/en/sql-reference/sql/merge --note "split, tables and column edges match the docs"
+```
+
+This writes `provenance.ai_reviewed` (`reviewer`, `date`, `sources`, `notes`) and never touches `reviewed`. It is
+its own trust level, ranked below an engine run and a maintainer's review, and the site labels it as AI-reviewed so
+users can tell it apart. A maintainer who later approves the case with `a` outranks it. AI-reviewed cases are not
+in the default queue; `--all` shows them.
+

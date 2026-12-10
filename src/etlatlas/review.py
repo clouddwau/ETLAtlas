@@ -57,6 +57,25 @@ def approve(c: Case, reviewer: str, on: str | None = None) -> None:
     path.write_bytes((raw[:m.start()] + f"{m.group(1)}{{{body}}}" + raw[m.end():]).encode("utf-8"))
 
 
+_AI = re.compile(r",?\s*ai_reviewed:\s*\{(?:\"(?:[^\"\\]|\\.)*\"|[^{}\"])*\}")
+
+
+def ai_approve(c: Case, reviewer: str, sources: list[str], notes: str | None = None, on: str | None = None) -> None:
+    """Record an independent AI review as provenance.ai_reviewed in case.yaml, replacing an earlier one and keeping
+    every other byte. It never sets `reviewed`, which stays a maintainer's."""
+    if not reviewer or not sources:
+        raise ValueError("an AI review needs a reviewer and at least one source")
+    path = c.dir / "case.yaml"
+    raw = path.read_bytes().decode("utf-8")
+    m = _PROV.search(raw)
+    if not m:
+        raise ValueError(f"{c.id}: provenance is not a one-line `provenance: {{...}}` mapping; edit case.yaml by hand")
+    body = _AI.sub("", m.group(2)).rstrip()
+    stamp = (f"ai_reviewed: {{reviewer: {_q(reviewer)}, date: {_q(on or datetime.date.today().isoformat())}, "
+             f"sources: [{', '.join(_q(s) for s in sources)}]" + (f", notes: {_q(notes)}" if notes else "") + "}")
+    path.write_bytes((raw[:m.start()] + f"{m.group(1)}{{{body}, {stamp}}}" + raw[m.end():]).encode("utf-8"))
+
+
 def flag_file() -> Path:
     return root() / "out" / "review-flags.md"
 
@@ -242,6 +261,14 @@ def main(a) -> int:
     if not in_checkout():
         print("review edits case.yaml, so it needs a clone of the repository", file=sys.stderr)
         return 2
+    if getattr(a, "ai_approve", False):
+        if not a.case or not a.reviewer or not a.source:
+            print("--ai-approve needs --case, --reviewer and at least one --source", file=sys.stderr)
+            return 2
+        for c in queue(a.case, include_all=True):
+            ai_approve(c, a.reviewer, a.source, a.note)
+            print(f"ai-reviewed {c.id}")
+        return 0
     cs = queue(a.case, a.dialect, a.tool, a.all)
     if a.list:
         list_queue(cs)
