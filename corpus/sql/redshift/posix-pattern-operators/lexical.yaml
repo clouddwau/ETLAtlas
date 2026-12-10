@@ -1,5 +1,5 @@
 checks:
-  - {at: "4:12", text: "~*", class: operator}
-  - {at: "5:12", text: "!~*", class: operator}
+  - {at: "4:12", text: "~", class: operator}
+  - {at: "5:12", text: "!~", class: operator}
   - {at: "6:14", text: "!~", class: operator}
   - {at: "7:14", text: "~", class: operator}

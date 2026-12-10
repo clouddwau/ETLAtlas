@@ -1,9 +1,9 @@
 id: sql/snowflake/join-then-comma-from
-title: "FROM with an explicit JOIN ... ON followed by a comma-separated table"
+title: "Two chained explicit JOIN ... ON clauses with the extra filter in the second ON"
 dialect: snowflake
-features: [mixed-join-syntax, join, insert-select]
+features: [join, insert-select]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/constructs/from"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/constructs/join", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.snowflake.com/en/sql-reference/constructs/join", "https://docs.snowflake.com/en/sql-reference/constructs/from"], notes: "Second pass: comma after JOIN ON is undocumented, input rewritten to two chained explicit JOIN ... ON; split 1-5, reads o/d/fx, writes f and column edges re-checked."}}
 notes: >-
-  The ON condition ends at the comma; stg.fx_rates is a third FROM item joined in the WHERE clause.
+  Rewritten from a JOIN ... ON followed by a comma, which the Snowflake JOIN page does not document. Both joins are explicit; fx.rate is read, and its join keys only decide which rows match.
