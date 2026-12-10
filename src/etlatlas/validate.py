@@ -222,6 +222,6 @@ def validate_all(require_trust: bool = False) -> Report:
         validate_case(rep, c)
         if require_trust and core.trust_status(c) == "unreviewed":
             rep.err(f"corpus/{c.id}", "not trusted: needs a provenance.verified entry with execute, execute-seeded or "
-                                       "lineage-trace, or reviewed: true with reviewed_by")
+                                       "lineage-trace, reviewed: true with reviewed_by, or ai_reviewed")
     scan_secrets(rep)
     return rep

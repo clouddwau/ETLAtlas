@@ -6,6 +6,10 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- `provenance.ai_reviewed` and an `ai-reviewed` trust level: an independent AI review against vendor documentation
+  (`reviewer`, `date`, `sources`, optional `notes`). It counts for `validate --require-trust`, ranks below
+  engine-verified and maintainer-reviewed, and is labelled separately on the site. Recorded with
+  `etlatlas review --ai-approve --case ... --reviewer ... --source URL [--note ...]`.
 - `etlatlas review`: an interactive terminal tool for the maintainer to review cases by hand. It shows a case's
   input, expected split, token checks, table lineage and column edges, and approves (writes `reviewed`,
   `reviewed_by`, `reviewed_on` into `case.yaml`), flags (note in `out/review-flags.md` plus a ready `gh issue create`

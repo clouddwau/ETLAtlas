@@ -22,13 +22,15 @@ provenance: {origin: authored, reviewed: true, reference: https://learn.microsof
 |---|---|
 | `reviewed` | `true` once a person has checked the expectations. |
 | `reviewed_by`, `reviewed_on` | Who and when (`YYYY-MM-DD`). Required when `reviewed: true`. |
+| `ai_reviewed` | An independent AI review: `reviewer` (the model), `date`, `sources` (vendor doc URLs it checked against, at least one) and optional `notes`. Never sets `reviewed`. |
 | `verified` | Optional list of runs on a real engine. Each entry has `engine`, `version`, `date` (`YYYY-MM-DD`), `harness` (for example `etlatlas verify 0.3.0`), `checks` and an optional `notes`. |
 
 `checks` is a non-empty, duplicate-free list from `parse`, `compile`, `execute`, `execute-seeded`, `lineage-trace`.
 A case is **engine-verified** when one entry's checks include `execute`, `execute-seeded` or `lineage-trace`
-(parse and compile alone do not count), and **reviewed** when `reviewed: true` and `reviewed_by` is set. The rule is
+(parse and compile alone do not count); else **reviewed** when `reviewed: true` and `reviewed_by` is set (a maintainer);
+else **ai-reviewed** when `ai_reviewed` is set (a model that did not write the case checked it against vendor docs). The rule is
 `etlatlas.core.trust_status`; the site uses it for its badges and review queue. `etlatlas validate --require-trust`
-reports an error for every case that is neither.
+reports an error for every case that has none of the three.
 
 Defaults: `input.sql` (sql) or `input/` (etl), `split.yaml`, `lexical.yaml`, `expected.yaml`, `embedded.yaml`, `bindings.yaml`.
 

@@ -81,3 +81,25 @@ def test_default_queue_is_unreviewed_and_list(capsys):
     review.list_queue(q[:2])
     out = capsys.readouterr().out.splitlines()
     assert out[0].count("\t") == 2 and out[0].endswith("unreviewed")
+
+
+def test_ai_approve_records_its_own_trust_level(case):
+    before = (case.dir / "case.yaml").read_text(encoding="utf-8")
+    src = ["https://docs.snowflake.com/en/sql-reference/sql/merge", "https://example.com/a?b={c}"]
+    review.ai_approve(case, "Claude Sonnet 5.5", src, 'checked "split" and {edges}', "2026-12-11")
+    c = load_case(case.dir)
+    p = c.manifest["provenance"]
+    assert p["ai_reviewed"] == {"reviewer": "Claude Sonnet 5.5", "date": "2026-12-11", "sources": src,
+                                "notes": 'checked "split" and {edges}'}
+    assert p["reviewed"] is False and trust_status(c) == "ai-reviewed"
+    after = (case.dir / "case.yaml").read_text(encoding="utf-8")
+    changed = [(x, y) for x, y in zip(before.splitlines(), after.splitlines()) if x != y]
+    assert len(changed) == 1 and changed[0][0].startswith("provenance:")
+    # a second AI review replaces the first; a maintainer's review then outranks it
+    review.ai_approve(c, "Claude Sonnet 5.5", src[:1], on="2026-12-12")
+    assert (case.dir / "case.yaml").read_text(encoding="utf-8").count("ai_reviewed") == 1
+    assert load_case(case.dir).manifest["provenance"]["ai_reviewed"]["date"] == "2026-12-12"
+    review.approve(load_case(case.dir), "Ada", "2026-12-13")
+    assert trust_status(load_case(case.dir)) == "reviewed"
+    with pytest.raises(ValueError):
+        review.ai_approve(c, "Claude", [])
