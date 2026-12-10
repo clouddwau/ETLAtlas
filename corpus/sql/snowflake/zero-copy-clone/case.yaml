@@ -4,6 +4,6 @@ dialect: snowflake
 features: [table-clone, create-or-replace, insert-select, multi-statement-script]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/sql/create-clone"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/sql/create-clone", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.snowflake.com/en/sql-reference/sql/create-clone"], notes: "CLONE and AT(OFFSET) valid; clone keeps source structure; edges and token columns checked"}}
 notes: >-
   A clone has the source's columns and rows (as of the AT point), so every column maps to itself. CLONE is a keyword here, not an alias.

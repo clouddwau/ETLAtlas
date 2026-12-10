@@ -4,6 +4,6 @@ dialect: snowflake
 features: [operators-without-spaces, insert-select]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/operators-arithmetic"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/operators-arithmetic", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.snowflake.com/en/sql-reference/operators-arithmetic", "https://docs.snowflake.com/en/sql-reference/data-types-numeric"], notes: "binary minus/multiply and signed exponent literal valid; split, token positions, tables and edges checked"}}
 notes: >-
   line_no-1 is a subtraction (identifier, operator, number), not an identifier followed by the number -1. 1E+3 is one numeric literal.

@@ -4,4 +4,4 @@ dialect: snowflake
 features: [merge, qualify, window-function, subquery]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.snowflake.com/en/sql-reference/sql/merge", "https://docs.snowflake.com/en/sql-reference/constructs/qualify"], notes: "after fix: MERGE with QUALIFY subquery valid; reads, writes and edges checked"}}

@@ -4,6 +4,6 @@ dialect: snowflake
 features: [within-group-aggregate, aggregate, insert-select, column-alias]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/functions/listagg"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/functions/listagg", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.snowflake.com/en/sql-reference/functions/listagg"], notes: "LISTAGG DISTINCT with same-column WITHIN GROUP valid; aggregation edges, token columns checked"}}
 notes: >-
   LISTAGG(...) WITHIN GROUP (...) AS products is one select item.
