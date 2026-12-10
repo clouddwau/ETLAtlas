@@ -1,1 +1,1 @@
-SELECT COUNT(*) FROM mart.order_totals;
+DELETE FROM mart.order_totals WHERE total_amount IS NULL;

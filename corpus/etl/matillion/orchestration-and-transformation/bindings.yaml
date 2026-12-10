@@ -1,1 +1,4 @@
-{}
+# $T{<component name>} is Matillion's reference to the table an upstream component produces; here "Read Orders"
+# is a Table Input on raw.orders (https://docs.maia.ai/docs/components/sql).
+replace:
+  "$T{Read Orders}": raw.orders

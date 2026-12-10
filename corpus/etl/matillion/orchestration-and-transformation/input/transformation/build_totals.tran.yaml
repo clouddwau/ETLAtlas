@@ -1,21 +1,32 @@
-name: build_totals
-type: transformation
-components:
-  - name: Read Orders
-    type: table_input
-    properties:
-      tableName: "raw.orders"
-      sqlOverride: "SELECT order_id, amount FROM raw.orders WHERE status = 'OPEN'"
-  - name: Sum Amount
-    type: aggregate
-    properties:
-      groupBy: [order_id]
-      expressions:
-        total_amount: "SUM(amount)"
-  - name: Write Totals
-    type: table_output
-    properties:
-      tableName: "mart.order_totals"
-      columnMappings:
-        - source: total_amount
-          target: total_amount
+type: "transformation"
+version: "1.0"
+pipeline:
+  components:
+    Read Orders:
+      type: "table-input"
+      parameters:
+        componentName: "Read Orders"
+        database: "[Environment Default]"
+        schema: "raw"
+        targetTable: "orders"
+        columnNames:
+        - "customer_id"
+        - "amount"
+        - "status"
+    Sum By Customer:
+      type: "sql"
+      sources:
+      - "Read Orders"
+      parameters:
+        componentName: "Sum By Customer"
+        query: "SELECT customer_id, SUM(amount) AS total_amount FROM $T{Read Orders} WHERE status = 'OPEN' GROUP BY customer_id"
+    Write Totals:
+      type: "rewrite-table"
+      sources:
+      - "Sum By Customer"
+      parameters:
+        componentName: "Write Totals"
+        warehouse: "[Environment Default]"
+        database: "[Environment Default]"
+        schema: "mart"
+        targetTable: "order_totals"

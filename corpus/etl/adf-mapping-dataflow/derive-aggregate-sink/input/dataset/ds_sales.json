@@ -1,0 +1,8 @@
+{
+  "name": "ds_sales",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": {"referenceName": "ls_sales_db", "type": "LinkedServiceReference"},
+    "typeProperties": {"schema": "dbo", "table": "sales"}
+  }
+}

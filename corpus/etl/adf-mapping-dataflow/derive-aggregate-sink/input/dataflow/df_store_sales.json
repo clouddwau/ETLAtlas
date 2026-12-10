@@ -5,7 +5,7 @@
     "typeProperties": {
       "sources": [
         {
-          "dataset": {"referenceName": "ds_sales_query", "type": "DatasetReference"},
+          "dataset": {"referenceName": "ds_sales", "type": "DatasetReference"},
           "name": "sales"
         }
       ],
@@ -26,7 +26,10 @@
         "          amount as decimal(10,2)",
         "     ),",
         "     allowSchemaDrift: true,",
-        "     validateSchema: false) ~> sales",
+        "     validateSchema: false,",
+        "     isolationLevel: 'READ_UNCOMMITTED',",
+        "     query: 'SELECT sale_id, store_id, amount FROM dbo.sales WHERE sale_year = 2026',",
+        "     format: 'query') ~> sales",
         "sales derive(region = iif(store_id < 100, 'north', 'south'),",
         "          net_amount = amount * 0.9) ~> addRegion",
         "addRegion aggregate(groupBy(store_id, region),",
