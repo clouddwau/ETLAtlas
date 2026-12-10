@@ -1,4 +1,4 @@
-datasets: {r: raw.orders, f: dw.fact_sales, s: stg.orders}
+datasets: {r: ods.orders, f: dw.fact_sales, s: stg.orders}
 processes:
   - id: s0
     kind: statement
