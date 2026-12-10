@@ -4,4 +4,4 @@ dialect: synapse-serverless
 features: [openrowset-bulk, select-basic]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-openrowset"], notes: "HEADER_ROW valid with PARSER_VERSION 2.0 and WITH schema; single select reading the CSV file"}}

@@ -4,5 +4,5 @@ dialect: fabric-warehouse
 features: [cross-database-query, three-part-names, create-table-as-select, aggregate]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse?view=fabric", "https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data"], notes: "CTAS syntax valid; CTAS may read other lakehouses in the workspace via three-part names; COUNT(*) has no source column so no edge"}}
 notes: "lakehouse_raw is another item in the same Fabric workspace."

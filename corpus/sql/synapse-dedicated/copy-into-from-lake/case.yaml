@@ -4,4 +4,4 @@ dialect: synapse-dedicated
 features: [copy-into]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/sql/t-sql/statements/copy-into-transact-sql"], notes: "dfs endpoint required for Parquet with Managed Identity (fixed); wildcard path, column list, one copy_into statement reading the file and writing stg.orders"}}

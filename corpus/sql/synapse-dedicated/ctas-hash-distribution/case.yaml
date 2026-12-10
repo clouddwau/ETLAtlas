@@ -4,4 +4,4 @@ dialect: synapse-dedicated
 features: [create-table-as-select, ctas-distribution-options, join, no-terminators, multi-statement-script]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse", "https://learn.microsoft.com/en-us/sql/t-sql/statements/rename-transact-sql"], notes: "CTAS requires distribution option, CCI valid; RENAME OBJECT is its own statement with optional semicolon; join/identity edges correct"}}
