@@ -1,7 +1,17 @@
 fragments:
   # The source query is the `query:` option inside the source transformation of the data flow script
-  # (format: 'query'), not a dataset property. A JSON pointer cannot reach inside a script line, so the
-  # script lines are the fragment and the lineage parser reads the query out of the DSL.
+  # (format: 'query'), not a dataset property. The `#sales.query` part of the locator reads that option
+  # out of the script (https://learn.microsoft.com/en-us/azure/data-factory/data-flow-script; the query option
+  # is shown in the SQL Server connector page's source script example). The script lines stay a fragment too.
+  - id: query
+    file: input/dataflow/df_store_sales.json
+    locator: '/properties/typeProperties/scriptLines#sales.query'
+    locator_ref: dataflow-source-query
+    role: source_query
+    dialect: azure-sql
+    sql: fragments/query.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: flow
   - {id: script, file: input/dataflow/df_store_sales.json, locator: '/properties/typeProperties/scriptLines', locator_ref: dataflow-script-lines, role: script, process: flow}
   - {id: source, file: input/dataflow/df_store_sales.json, locator: '/properties/typeProperties/sources/0/dataset/referenceName', locator_ref: dataflow-source-dataset, role: dataset_ref, process: flow}
   - {id: sink, file: input/dataflow/df_store_sales.json, locator: '/properties/typeProperties/sinks/0/dataset/referenceName', locator_ref: dataflow-sink-dataset, role: dataset_ref, process: flow}
