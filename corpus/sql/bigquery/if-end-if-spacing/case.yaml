@@ -4,6 +4,6 @@ dialect: bigquery
 features: [stored-procedure, create-or-replace, procedural-block, delete, insert-select, join, aggregate, insert-values, multi-statement-script]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language", "https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language", "https://cloud.google.com/bigquery/docs/reference/standard-sql/lexical"], notes: "CREATE PROCEDURE ... BEGIN..END, IF..END IF with arbitrary whitespace, RAISE USING MESSAGE, CALL; split and lineage on CALL verified"}}
 notes: >-
   END IF is two keywords and any whitespace may separate them, including several spaces or a line break. The procedure ends at the END on line 16, and the CALL and INSERT after it are separate statements. Rows move when the CALL runs the procedure, so the lineage is on that statement.

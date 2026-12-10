@@ -4,6 +4,6 @@ dialect: redshift
 features: [double-colon-cast, insert-select, column-alias]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.aws.amazon.com/redshift/latest/dg/r_CAST_function.html"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.aws.amazon.com/redshift/latest/dg/r_CAST_function.html", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.aws.amazon.com/redshift/latest/dg/r_CAST_function.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_Datetime_types.html"], notes: "expr::type cast; TIMESTAMPTZ is alias of TIMESTAMP WITH TIME ZONE; token positions and edges verified"}}
 notes: >-
   timestamp with time zone is one type name (TIMESTAMPTZ) and the whole of it belongs to the cast.

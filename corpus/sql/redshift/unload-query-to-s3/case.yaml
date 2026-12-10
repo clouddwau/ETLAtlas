@@ -4,4 +4,4 @@ dialect: redshift
 features: [redshift-unload, aggregate]
 tier: hard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html"], notes: "UNLOAD ('select') TO 's3://prefix' IAM_ROLE FORMAT AS PARQUET matches syntax; reads fact_sales, writes S3 prefix"}}
