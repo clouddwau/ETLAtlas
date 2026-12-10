@@ -4,4 +4,4 @@ dialect: snowflake
 features: [snowflake-copy-into-stage, snowflake-stage-reference, create-or-replace]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.snowflake.com/en/sql-reference/sql/copy-into-table", "https://docs.snowflake.com/en/sql-reference/sql/create-stage"], notes: "after fix: standard COPY INTO FROM @stage form; stage read, table write; split and token position checked"}}

@@ -4,6 +4,6 @@ dialect: snowflake
 features: [keyword-identifiers, column-alias, insert-select]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/reserved-keywords"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/reserved-keywords", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.snowflake.com/en/sql-reference/reserved-keywords", "https://docs.snowflake.com/en/sql-reference/sql/select", "https://docs.snowflake.com/en/sql-reference/functions/date_part", "https://docs.snowflake.com/en/sql-reference/functions/extract", "https://docs.snowflake.com/en/sql-reference/functions/year"], notes: "year/month/day not reserved, bare aliases and date-part functions valid; token columns and edges checked"}}
 notes: >-
   year, month and day are not reserved, so they can be aliases with or without AS. Every select item is its own column; the constants have no source column.

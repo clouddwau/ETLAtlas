@@ -4,4 +4,4 @@ dialect: snowflake
 features: [snowflake-lateral-flatten, snowflake-variant-path, insert-select, double-colon-cast]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.snowflake.com/en/sql-reference/constructs/join-lateral", "https://docs.snowflake.com/en/sql-reference/functions/flatten"], notes: "LATERAL FLATTEN, VALUE path casts valid; all edges trace to e.v"}}

@@ -4,4 +4,4 @@ dialect: databricks
 features: [create-or-replace, create-view, qualify, quoted-identifiers]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-qualify", "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-names", "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-view"], notes: "QUALIFY without GROUP BY and per-part backtick names valid; view reads/writes and edges checked"}}

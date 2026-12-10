@@ -4,6 +4,6 @@ dialect: snowflake
 features: [union, insert-select, multi-statement-script]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/operators-query"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.snowflake.com/en/sql-reference/operators-query", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.snowflake.com/en/sql-reference/operators-query"], notes: "parenthesised set operators and INTERSECT after WHERE valid; split and edges checked"}}
 notes: >-
   The WHERE clause belongs to the first SELECT and ends at INTERSECT. The second statement is a query even though it starts with a parenthesis.

@@ -4,6 +4,6 @@ dialect: databricks
 features: [table-clone, delta-maintenance, create-or-replace, insert-select, multi-statement-script]
 tier: hard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.databricks.com/aws/en/sql/language-manual/delta-clone", "https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize", "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-repair-table", "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using"], notes: "DEEP/SHALLOW CLONE, OPTIMIZE WHERE on partition column + ZORDER, MSCK REPAIR, USING DELTA valid; split and tokens checked"}}
 notes: >-
   DEEP CLONE copies data and SHALLOW CLONE references the source files; both have the source's columns. OPTIMIZE and MSCK REPAIR move no rows. raw.orders_ext is an external Parquet table partitioned by order_date.
