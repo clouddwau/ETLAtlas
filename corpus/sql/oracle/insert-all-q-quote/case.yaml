@@ -4,4 +4,4 @@ dialect: oracle
 features: [oracle-insert-all, oracle-q-quote-literal]
 tier: hard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-10', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 4 direct column edges traced, 4 untraceable, 1 not direct/identity or direct/transformation skipped'}]}

@@ -5,4 +5,4 @@ INSERT ALL
   ELSE
     INTO stg.orders (order_id, customer_id, order_date, amount, status)
     VALUES (order_id, customer_id, order_date, amount, q'[re-open'd]')
-SELECT order_id, customer_id, order_date, amount, status FROM raw.orders;
+SELECT order_id, customer_id, order_date, amount, status FROM ods.orders;
