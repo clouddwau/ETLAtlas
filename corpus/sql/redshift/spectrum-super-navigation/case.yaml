@@ -4,5 +4,5 @@ dialect: redshift
 features: [redshift-spectrum-external-schema, redshift-super-navigation, insert-select, double-colon-cast]
 tier: hard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.aws.amazon.com/redshift/latest/dg/r_CREATE_EXTERNAL_SCHEMA.html", "https://docs.aws.amazon.com/redshift/latest/dg/tutorial-query-nested-data.html", "https://docs.aws.amazon.com/redshift/latest/dg/query-super.html"], notes: "CREATE EXTERNAL SCHEMA FROM DATA CATALOG syntax and FROM spectrum.t c, c.arr o navigation match docs; edges from the array column"}}
 notes: "spectrum.events maps to the Glue table lake.events (same columns as raw.events)."

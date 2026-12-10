@@ -4,4 +4,4 @@ dialect: bigquery
 features: [bigquery-unnest, bigquery-wildcard-tables, insert-select]
 tier: hard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://cloud.google.com/bigquery/docs/wildcard-table-reference", "https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"], notes: "backticked wildcard table with _TABLE_SUFFIX filter and correlated UNNEST; reads wildcard table, writes stg.event_items"}}

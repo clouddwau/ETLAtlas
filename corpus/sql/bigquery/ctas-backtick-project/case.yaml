@@ -4,4 +4,4 @@ dialect: bigquery
 features: [bigquery-backtick-table-names, create-or-replace, create-table-as-select, three-part-names, aggregate]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://cloud.google.com/bigquery/docs/reference/standard-sql/lexical", "https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"], notes: "quoted dashed project id in path, mixed quoting and JOIN USING valid; edges verified"}}

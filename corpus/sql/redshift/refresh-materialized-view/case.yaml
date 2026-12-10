@@ -4,6 +4,6 @@ dialect: redshift
 features: [refresh-materialized-view, create-view, join, aggregate, column-alias, insert-select, multi-statement-script]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-refresh-sql-command.html"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-refresh-sql-command.html", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-refresh-sql-command.html", "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-create-sql-command.html"], notes: "CREATE MV with join+aggregate, REFRESH reads base tables and writes the view, insert-select edges correct"}}
 notes: >-
   REFRESH MATERIALIZED VIEW recomputes the view from its base tables, so it reads stg.orders and stg.customers and writes the view.

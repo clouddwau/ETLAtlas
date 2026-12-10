@@ -4,4 +4,4 @@ dialect: redshift
 features: [redshift-copy-s3]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html", "https://docs.aws.amazon.com/redshift/latest/dg/copy-usage_notes-copy-from-columnar.html"], notes: "COPY table (cols) FROM s3 prefix IAM_ROLE FORMAT AS PARQUET is valid; reads the S3 prefix, writes stg.orders"}}

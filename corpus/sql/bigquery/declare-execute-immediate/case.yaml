@@ -4,5 +4,5 @@ dialect: bigquery
 features: [bigquery-scripting-declare-set, bigquery-execute-immediate, dynamic-sql, variables]
 tier: hard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false}
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-10", sources: ["https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language", "https://cloud.google.com/bigquery/docs/reference/standard-sql/string_functions"], notes: "DECLARE/SET, EXECUTE IMMEDIATE with FORMAT and %t, triple-quoted string; lineage of evaluated string verified"}}
 notes: "Lineage is what the formatted string evaluates to."
