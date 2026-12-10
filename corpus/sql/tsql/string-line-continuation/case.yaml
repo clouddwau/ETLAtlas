@@ -4,6 +4,6 @@ dialect: tsql
 features: [string-line-continuation, insert-values, insert-select, join, aggregate, no-terminators, multi-statement-script]
 tier: standard
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/language-elements/sql-server-utilities-statements-backslash", verified: [{engine: SQL Server, version: "2022 CU28 (16.0.4325.4, Developer edition, Docker)", date: "2026-12-02", harness: "manual (commit 65e7bb4)", checks: [parse, compile, execute, execute-seeded], notes: "Run with sqlcmd batch by batch: PARSEONLY, NOEXEC, empty tables, one seeded row per table."}]}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/language-elements/sql-server-utilities-statements-backslash", verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-10', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 2 direct column edges traced (2 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 0 untraceable, 1 not direct/identity or direct/transformation skipped'}]}
 notes: >-
   A backslash at the end of a line inside a string joins the next line to the string; the backslash and the line break are not part of the value. The semicolons are string data, so lines 1-3 are one INSERT.

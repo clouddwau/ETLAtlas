@@ -4,6 +4,6 @@ dialect: tsql
 features: [batch-separator, temp-table, insert-select, update-from-join, no-terminators, multi-statement-script]
 tier: smoke
 catalog: ../../../_catalogs/sales.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/language-elements/sql-server-utilities-statements-go", verified: [{engine: SQL Server, version: "2022 CU28 (16.0.4325.4, Developer edition, Docker)", date: "2026-12-02", harness: "manual (commit 65e7bb4)", checks: [parse, compile, execute, execute-seeded], notes: "Run with sqlcmd batch by batch: PARSEONLY, NOEXEC, empty tables, one seeded row per table."}]}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/language-elements/sql-server-utilities-statements-go", verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-10', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded]}]}
 notes: >-
   GO is a client command and is not case-sensitive; go and Go end batches the same way.

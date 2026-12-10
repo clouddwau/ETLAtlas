@@ -29,13 +29,14 @@ Changelog = "https://github.com/clouddwau/ETLAtlas/blob/main/CHANGELOG.md"
 Documentation = "https://github.com/clouddwau/ETLAtlas/tree/main/docs"
 
 [project.optional-dependencies]
+verify = ["ruamel.yaml>=0.18"]
 bench = ["sqlparse==0.6.1", "sqllineage>=1.5", "sqlglot>=27"]
 
 [project.scripts]
 etlatlas = "etlatlas.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruamel.yaml>=0.18"]
 
 [build-system]
 requires = ["hatchling"]
