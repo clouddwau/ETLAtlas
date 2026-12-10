@@ -81,4 +81,6 @@ need to be declared.
 
 Element and attribute names for tMap internals, `componentVersion`, and `field` values were taken
 from exported examples and public component docs, not from a Talend schema file. Check them
-against a real export before relying on counts.
+against a real export before relying on counts. Rechecked 2026-12-10: the Studio user guide
+(https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2026-11/exporting-items) covers exporting
+items, but no public Talend or Qlik page documents the `.item` XML schema.

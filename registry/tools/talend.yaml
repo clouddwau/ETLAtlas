@@ -49,5 +49,5 @@ concepts:
     description: "Java code in tMap expressions and in string concatenation inside QUERY parameters."
 notes:
   - "Generated Java (.java) is derived from the .item file and is not a source of truth for lineage."
-  - "Element names and attributes below were taken from exported samples and public docs, not from the Talend XSD; treat locators as unverified until checked against a real export."
+  - "Unverified: element names and attributes below were taken from exported samples and public docs, not from a Talend schema; treat locators as unverified until checked against a real export. Rechecked 2026-12-10: the Studio user guide (https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2026-11/exporting-items) documents exporting items and says built archives carry the .item and .properties sources, but no public page documents their XML schema."
   - "Talend Cloud and Talend Management Console artifacts may omit the .item source; see the format README."

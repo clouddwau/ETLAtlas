@@ -26,4 +26,4 @@ notes:
   - QUALIFY filters on window function results. It is not standard ANSI; it is evaluated after window functions.
   - SET and MULTISET describe duplicate-row semantics of the table, not the query. The keyword appears in CREATE TABLE.
   - Teradata accepts ';' as a request terminator in multi-statement requests, but it is optional for a single statement sent from a client.
-  - "Unverified: exact list of keywords that a lexer needs for every Vantage release; check the Teradata SQL reference before relying on the list."
+  - "Teradata publishes the full per-release list as Restricted Words (reserved and nonreserved) in SQL Fundamentals, also queryable through the SYSLIB.SQLRestrictedWords view; new releases add words. extra_keywords is a lexer subset, not that list. Located via the Object Names topic (https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Reference/SQL-Fundamentals/Basic-SQL-Syntax/Object-Names); the list itself was not fetched because docs.teradata.com refuses direct fetches."

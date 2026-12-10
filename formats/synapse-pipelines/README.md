@@ -21,7 +21,7 @@ The lineage rules, pitfalls and locator approach are therefore the same. Use the
 | --- | --- | --- |
 | Storage | Git repo with `pipeline/`, `dataset/`, `linkedService/`, `dataflow/`, `trigger/` | Same folders plus `sqlscript/`, `notebook/`, `sparkjobdefinition/`, `bigDataPool/`, `sqlPool/` |
 | SQL scripts | Not an artifact type; SQL lives in activities or in the database | `sqlscript/<name>.json` with `properties.content.query` and `currentConnection` (database, pool) |
-| Stored procedure activity | `SqlServerStoredProcedure` against Azure SQL or SQL DW | `SqlPoolStoredProcedure` against a dedicated SQL pool (unverified name, see locators) |
+| Stored procedure activity | `SqlServerStoredProcedure` against Azure SQL or SQL DW | `SqlPoolStoredProcedure` against a dedicated SQL pool, referenced by a top-level `sqlPool` property |
 | Execution target | Linked service to a database or warehouse | SQL pool (dedicated or serverless) selected through a linked service and `currentConnection` |
 | Notebooks | Not present | `notebook/` JSON with cells; activities call notebooks. Only SQL issued through Spark is relevant to lineage |
 | Triggers | Same types | Same types, plus workspace-level event triggers |
@@ -87,4 +87,6 @@ The child pipeline `pl_sales_child_log` referenced by the ExecutePipeline activi
 - SQL scripts: https://learn.microsoft.com/azure/synapse-analytics/sql/develop-sql-scripts
 - Shared model (ADF): see `formats/adf/README.md` and its documentation links.
 
-Unverified: the `SqlPoolStoredProcedure` activity type name and whether Synapse exports always use the `sqlscript` wrapper shown in the example.
+The `SqlPoolStoredProcedure` type name was confirmed on 2026-12-10: https://learn.microsoft.com/azure/synapse-analytics/data-integration/sql-pool-stored-procedure-activity
+
+Unverified: whether Synapse exports always use the `sqlscript` wrapper shown in the example. No Microsoft Learn page found documents the sqlscript artifact JSON.

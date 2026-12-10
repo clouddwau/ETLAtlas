@@ -22,4 +22,4 @@ notes:
   - OPENXML, OPENDATASOURCE and OPENQUERY are not available. OPENROWSET reads files; cross-database references use three-part names within the same workspace only.
   - Row-level security and data masking are not built in; use views as a workaround.
   - Reads files as the caller's Entra identity, SAS, or database-scoped credential; this is a security concern, not lineage.
-  - "Unverified: exact set of unsupported procedures."
+  - "Unverified: exact set of unsupported system procedures. Checked 2026-12-10: the feature overview lists user-defined procedures (in any user database, not master) and built-in function support, but has no row for system stored procedures. Source: https://learn.microsoft.com/azure/synapse-analytics/sql/overview-features"

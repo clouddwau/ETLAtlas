@@ -20,7 +20,7 @@ locators:
     description: Output port expression of an Expression transformation.
     select: "//TRANSFORMATION[@TYPE='Expression']/TRANSFORMFIELD/@EXPRESSION"
     role: expression
-    notes: Port expressions are PowerCenter expression language, not SQL; the attribute name is EXPRESSION as seen in exports, unverified against all releases.
+    notes: Port expressions are PowerCenter expression language, not SQL; the attribute name is EXPRESSION as seen in exports, unverified against all releases (no public page lists the powrmart.dtd attributes; rechecked 2026-12-10).
   - id: connector-port-link
     description: Port-to-port connectors inside a mapping (column lineage).
     select: "//MAPPING/CONNECTOR"

@@ -6,7 +6,7 @@ locators:
     select: 'Name "SQLStatement"\s+Value "([^"]*)"'
     role: source_query
     dialect_from: "ConnectorName sub-record on the same stage (for example Oracle, Db2)"
-    notes: "Layout reconstructed from exports, unverified against the IBM spec. Embedded double quotes may be escaped differently."
+    notes: "Layout reconstructed from exports; unverified, because IBM publishes no .dsx layout specification (rechecked 2026-12-10). Embedded double quotes may be escaped differently."
   - id: datastage-connector-table
     description: "TableName property of a connector stage, used as a target or source table."
     select: 'Name "TableName"\s+Value "([^"]*)"'

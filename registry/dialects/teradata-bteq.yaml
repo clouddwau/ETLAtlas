@@ -21,4 +21,4 @@ notes:
   - .EXPORT and .IMPORT redirect result sets and input files. .EXPORT is a sink for query output, not a table write.
   - .IF ERRORCODE and .GOTO / .LABEL form control flow. Treat the branches as control-flow, not as separate lineage paths.
   - Embedded SQL with a semicolon inside a string literal must not split the request.
-  - "Unverified: the full dot-command list and exact .IF syntax; check the BTEQ reference on docs.teradata.com."
+  - "Partly checked 2026-12-10: the BTEQ 20.00 reference topic on testing and branching (https://docs.teradata.com/r/Enterprise_IntelliFlex_Lake_VMware/Basic-Teradata-Query-Reference-20.00/Using-BTEQ/Testing-and-Branching) describes a single-command IF ... THEN form and a block IF ... ELSEIF ... ELSE ... ENDIF form, both testing the most recent SQL request, and says GOTO only jumps forward to a later LABEL. This was read through search-index excerpts because docs.teradata.com renders client-side and refused direct fetches. Unverified: the full command list, the condition operands (ERRORCODE, ACTIVITYCOUNT and others) and leading-blank rules."

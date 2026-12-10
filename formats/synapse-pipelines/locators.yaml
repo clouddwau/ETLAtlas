@@ -52,7 +52,7 @@ locators:
     select: "$..activities[?(@.type == 'SqlPoolStoredProcedure')].typeProperties.storedProcedureName"
     role: stored_procedure_call
     dialect_from: "tsql"
-    notes: "Unverified activity type name; recheck against Synapse docs. ADF-style SqlServerStoredProcedure is covered in formats/adf/locators.yaml."
+    notes: "Type name confirmed at https://learn.microsoft.com/azure/synapse-analytics/data-integration/sql-pool-stored-procedure-activity. The pool is a top-level sqlPool reference, not a linked service. ADF-style SqlServerStoredProcedure is covered in formats/adf/locators.yaml."
   - id: foreach-items-expression
     description: Expression that supplies the ForEach items list
     select: "$..activities[?(@.type == 'ForEach')].typeProperties.items.value"
