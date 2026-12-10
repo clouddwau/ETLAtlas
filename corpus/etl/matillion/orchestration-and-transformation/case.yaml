@@ -1,7 +1,7 @@
 id: etl/matillion/orchestration-and-transformation
 title: "Orchestration SQL scripts and stored procedure around a transformation job with a SQL override"
 tool: matillion
-features: [matillion-orchestration-sql-script, matillion-orchestration-run-transformation, matillion-stored-procedure-call, matillion-table-input-sql-override, matillion-table-output-component, matillion-output-column-mapping, matillion-aggregate-expressions]
+features: [matillion-orchestration-sql-script, matillion-orchestration-run-transformation, matillion-table-input-component, matillion-table-output-component]
 tier: standard
 input: input/
 bindings: bindings.yaml

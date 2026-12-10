@@ -1,23 +1,34 @@
-name: load_orders
-type: orchestration
-variables:
-  target_schema: stg
-components:
-  - name: Start
-    type: start
-  - name: Reset Staging
-    type: sql_script
-    properties:
-      sql: "TRUNCATE TABLE stg.orders_daily;"
-  - name: Build Totals
-    type: transformation
-    properties:
-      transformation: build_totals
-  - name: Refresh Proc
-    type: stored_procedure
-    properties:
-      procedureName: refresh_daily_totals
-  - name: Row Check
-    type: sql_script
-    properties:
-      sql: "SELECT COUNT(*) FROM mart.order_totals;"
+type: "orchestration"
+version: "1.0"
+pipeline:
+  components:
+    Start:
+      type: "start"
+      transitions:
+        unconditional:
+        - "Reset Staging"
+      parameters:
+        componentName: "Start"
+    Reset Staging:
+      type: "sql-script"
+      transitions:
+        success:
+        - "Build Totals"
+      parameters:
+        componentName: "Reset Staging"
+        sqlScript: "TRUNCATE TABLE stg.orders_daily;"
+    Build Totals:
+      type: "run-transformation"
+      transitions:
+        success:
+        - "Clean Totals"
+      parameters:
+        componentName: "Build Totals"
+        transformationJob: "build_totals"
+        setScalarVariables:
+        setGridVariables:
+    Clean Totals:
+      type: "sql-script"
+      parameters:
+        componentName: "Clean Totals"
+        sqlScript: "DELETE FROM mart.order_totals WHERE total_amount IS NULL;"

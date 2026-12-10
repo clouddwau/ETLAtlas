@@ -1,7 +1,7 @@
 fragments:
   - id: truncate
     file: input/orchestration/load_orders.orch.yaml
-    locator: '/components/1/properties/sql'
+    locator: '/pipeline/components/Reset Staging/parameters/sqlScript'
     locator_ref: orch-sql-script
     role: script
     dialect: snowflake
@@ -10,20 +10,20 @@ fragments:
     process: truncate
   - id: check
     file: input/orchestration/load_orders.orch.yaml
-    locator: '/components/4/properties/sql'
+    locator: '/pipeline/components/Clean Totals/parameters/sqlScript'
     locator_ref: orch-sql-script
     role: script
     dialect: snowflake
     sql: fragments/check.sql
-    split: {statements: [{lines: "1", type: select}]}
+    split: {statements: [{lines: "1", type: delete}]}
     process: check
-  - id: input
+  - id: query
     file: input/transformation/build_totals.tran.yaml
-    locator: '/components/0/properties/sqlOverride'
+    locator: '/pipeline/components/Sum By Customer/parameters/query'
     locator_ref: tran-table-input-sql
-    role: sql_override
+    role: source_query
     dialect: snowflake
-    sql: fragments/input.sql
+    sql: fragments/query.sql
     split: {statements: [{lines: "1", type: select}]}
     process: build
-  - {id: run, file: input/orchestration/load_orders.orch.yaml, locator: '/components/2/properties/transformation', locator_ref: orch-run-transformation, role: other, process: build}
+  - {id: run, file: input/orchestration/load_orders.orch.yaml, locator: '/pipeline/components/Build Totals/parameters/transformationJob', locator_ref: orch-run-transformation, role: other, process: build}
