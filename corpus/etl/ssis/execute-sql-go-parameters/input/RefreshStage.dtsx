@@ -9,8 +9,8 @@
     <DTS:Executable DTS:refId="Package\Refresh orders" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:ObjectName="Refresh orders">
       <DTS:ObjectData>
         <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="Package.ConnectionManagers[SalesDW]" SQLTask:SqlStatementSource="DELETE FROM stg.orders WHERE order_date &gt;= ?&#xA;GO&#xA;INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status)&#xA;SELECT order_id, customer_id, order_date, amount, status FROM dbo.orders WHERE order_date &gt;= ?">
-          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::LoadDate" SQLTask:ParameterDirection="Input" SQLTask:DataType="133" />
-          <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::LoadDate" SQLTask:ParameterDirection="Input" SQLTask:DataType="133" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::LoadDate" SQLTask:ParameterDirection="Input" SQLTask:DataType="130" />
+          <SQLTask:ParameterBinding SQLTask:ParameterName="1" SQLTask:DtsVariableName="User::LoadDate" SQLTask:ParameterDirection="Input" SQLTask:DataType="130" />
         </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
