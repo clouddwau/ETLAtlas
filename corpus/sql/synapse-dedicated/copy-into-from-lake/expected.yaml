@@ -1,5 +1,5 @@
 datasets:
-  f: {namespace: "https://contoso.blob.core.windows.net", name: "/lake/raw/orders/*.parquet", kind: file}
+  f: {namespace: "https://contoso.dfs.core.windows.net", name: "/lake/raw/orders/*.parquet", kind: file}
   t: stg.orders
 processes:
   - {id: s0, kind: statement, statement: 0, reads: [f], writes: [t]}
