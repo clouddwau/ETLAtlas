@@ -1,82 +1,112 @@
 BEGIN HEADER
-  CharacterSet "CP1252"
-  ExportingTool "IBM InfoSphere DataStage Export"
-  ToolVersion "11.7"
-  ServerName "DSSERVER01"
-  ToolInstanceID "EXPORT01"
-  MDISVersion "11.7"
+   CharacterSet "CP1252"
+   ExportingTool "IBM InfoSphere DataStage Export"
+   ToolVersion "8"
+   ServerName "DSSERVER01"
+   ToolInstanceID "EXPORT01"
+   Date "2026-01-15"
+   ServerVersion "11.7"
 END HEADER
 BEGIN DSJOB
-  Identifier "LoadOrders"
-  DateModified "2026-01-15"
-  TimeModified "10:15:00"
-  BEGIN DSRECORD
-    Identifier "ROOT"
-    OLEType "CJobDefn"
-    Name "LoadOrders"
-    Description "Example: copy open orders into a staging table"
-  END DSRECORD
-  BEGIN DSRECORD
-    Identifier "STG_SRC"
-    OLEType "CCustomStage"
-    Name "src_orders"
-    BEGIN DSSUBRECORD
-      Name "ConnectorName"
-      Value "Oracle"
-    END DSSUBRECORD
-    BEGIN DSSUBRECORD
-      Name "SQLStatement"
-      Value "SELECT o.ORDER_ID, o.CUST_ID, o.AMOUNT FROM SALES.ORDERS o WHERE o.STATUS = 'OPEN'"
-    END DSSUBRECORD
-  END DSRECORD
-  BEGIN DSRECORD
-    Identifier "XFM"
-    OLEType "CTransformerStage"
-    Name "xfm_orders"
-    BEGIN DSSUBRECORD
-      Name "Derivation"
-      Value "Trim(lnk_src.CUST_ID)"
-    END DSSUBRECORD
-    BEGIN DSSUBRECORD
-      Name "Derivation"
-      Value "lnk_src.AMOUNT * 1.0"
-    END DSSUBRECORD
-  END DSRECORD
-  BEGIN DSRECORD
-    Identifier "STG_TGT"
-    OLEType "CCustomStage"
-    Name "tgt_orders"
-    BEGIN DSSUBRECORD
-      Name "ConnectorName"
-      Value "Db2"
-    END DSSUBRECORD
-    BEGIN DSSUBRECORD
-      Name "TableName"
-      Value "STG.ORDERS_TMP"
-    END DSSUBRECORD
-    BEGIN DSSUBRECORD
-      Name "BeforeSQL"
-      Value "DELETE FROM STG.ORDERS_TMP"
-    END DSSUBRECORD
-    BEGIN DSSUBRECORD
-      Name "AfterSQL"
-      Value "CALL STG.REFRESH_ORDERS()"
-    END DSSUBRECORD
-    BEGIN DSSUBRECORD
-      Name "Password"
-      Value "<secret>"
-    END DSSUBRECORD
-  END DSRECORD
+   Identifier "LoadOrders"
+   DateModified "2026-01-15"
+   TimeModified "10:15:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CJobDefn"
+      Name "LoadOrders"
+      Description "Example: copy open orders into a staging table"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S0"
+      OLEType "CCustomStage"
+      Readonly "0"
+      Name "src_orders"
+      NextID "2"
+      OutputPins "V0S0P1"
+      StageType "OracleConnectorPX"
+      Properties "CCustomProperty"
+      BEGIN DSSUBRECORD
+         Name "XMLProperties"
+         Value =+=+=+=
+<?xml version='1.0' encoding='UTF-16'?><Properties version='1.1'><Connection><Server modified='1' type='string'><![CDATA[sales-db]]></Server><Username modified='1' type='string'><![CDATA[etl_user]]></Username><Password modified='1' type='string'><![CDATA[<secret>]]></Password></Connection><Usage><SQL><SelectStatement modified='1' type='string'><![CDATA[SELECT o.ORDER_ID, o.CUST_ID, o.AMOUNT FROM SALES.ORDERS o WHERE o.STATUS = 'OPEN']]></SelectStatement></SQL></Usage></Properties >
+=+=+=+=
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S0P1"
+      OLEType "CCustomOutput"
+      Readonly "0"
+      Name "lnk_src"
+      Partner "V0S1|V0S1P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1"
+      OLEType "CTransformerStage"
+      Readonly "0"
+      Name "xfm_orders"
+      InputPins "V0S1P1"
+      OutputPins "V0S1P2"
+      StageType "CTransformerStage"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1P1"
+      OLEType "CTrxInput"
+      Readonly "0"
+      Name "lnk_src"
+      Partner "V0S0|V0S0P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1P2"
+      OLEType "CTrxOutput"
+      Readonly "0"
+      Name "lnk_tgt"
+      Partner "V0S2|V0S2P1"
+      Columns "COutputColumn"
+      BEGIN DSSUBRECORD
+         Name "CUST_ID"
+         SqlType "12"
+         Derivation "Trim(lnk_src.CUST_ID)"
+      END DSSUBRECORD
+      BEGIN DSSUBRECORD
+         Name "AMOUNT"
+         SqlType "3"
+         Derivation "lnk_src.AMOUNT * 1.0"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S2"
+      OLEType "CCustomStage"
+      Readonly "0"
+      Name "tgt_orders"
+      NextID "2"
+      InputPins "V0S2P1"
+      StageType "DB2ConnectorPX"
+      Properties "CCustomProperty"
+      BEGIN DSSUBRECORD
+         Name "XMLProperties"
+         Value =+=+=+=
+<?xml version='1.0' encoding='UTF-16'?><Properties version='1.1'><Connection><Database modified='1' type='string'><![CDATA[stg-db]]></Database><Username modified='1' type='string'><![CDATA[etl_user]]></Username><Password modified='1' type='string'><![CDATA[<secret>]]></Password></Connection><Usage><WriteMode modified='1' type='int'><![CDATA[0]]></WriteMode><GenerateSQL modified='1' type='bool'><![CDATA[1]]></GenerateSQL><TableName modified='1' type='string'><![CDATA[STG.ORDERS_TMP]]></TableName><BeforeAfter modified='1' type='bool'><![CDATA[1]]><before modified='1' type='string'><![CDATA[DELETE FROM STG.ORDERS_TMP]]></before></BeforeAfter></Usage></Properties >
+=+=+=+=
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S2P1"
+      OLEType "CCustomInput"
+      Readonly "0"
+      Name "lnk_tgt"
+      Partner "V0S1|V0S1P2"
+   END DSRECORD
 END DSJOB
 BEGIN DSJOB
-  Identifier "NightlySeq"
-  BEGIN DSRECORD
-    Identifier "SEQ_ROOT"
-    OLEType "CJobDefn"
-    Name "NightlySeq"
-    BEGIN DSSUBRECORD
-      Name "Command"
-      Value "/opt/etl/bin/notify.sh"
-    END DSSUBRECORD
-  END DSRECORD
+   Identifier "NightlySeq"
+   BEGIN DSRECORD
+      Identifier "SEQ_ROOT"
+      OLEType "CJobDefn"
+      Name "NightlySeq"
+      BEGIN DSSUBRECORD
+         Name "Command"
+         Value "/opt/etl/bin/notify.sh"
+      END DSSUBRECORD
+   END DSRECORD
 END DSJOB

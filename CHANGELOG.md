@@ -39,6 +39,12 @@ Added:
   used only to write `case.yaml`).
 - `.github/workflows/verify.yml`: weekly, read-only; fails when a case recorded as verified stops passing.
 
+Changed:
+- `etl/datastage/dsx-connector-sql`: input rewritten to the layout seen in public `.dsx` files (connector properties in an 
+  `XMLProperties` XML value with CDATA elements, `StageType` names the connector, Transformer `Derivation` lines in output 
+  column sub-records) and AI-reviewed. The AfterSQL fragment and its `after` process are removed, because no public export 
+  shows that element. Other expectations are unchanged.
+
 ## 0.2.0 (2026-12-10): public beta
 
 First release on PyPI (`pip install etlatlas`). The corpus content is unchanged from 0.1.0. Every case is still
