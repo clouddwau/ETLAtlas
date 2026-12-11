@@ -1,4 +1,5 @@
 """etlatlas review: scripted input against a temporary copy of a case."""
+import re
 import shutil
 
 import pytest
@@ -20,8 +21,13 @@ def _keys(*answers):
 
 @pytest.fixture
 def case(tmp_path):
-    c = next(c for c in cases() if c.kind == "sql" and trust_status(c) == "unreviewed")
-    return _copy(tmp_path, c.id)
+    # Every case may be trusted, so copy an AI-reviewed SQL case and reset its provenance to unreviewed.
+    c = next(c for c in cases() if c.kind == "sql" and trust_status(c) == "ai-reviewed")
+    c = _copy(tmp_path, c.id)
+    f = c.dir / "case.yaml"
+    f.write_bytes(re.sub(rb"(?m)^provenance:[^\r\n]*", b"provenance: {origin: authored, author: Claude, reviewed: false}",
+                         f.read_bytes(), count=1))
+    return load_case(c.dir)
 
 
 def test_approve_writes_fields_and_trust_becomes_reviewed(case, tmp_path):
