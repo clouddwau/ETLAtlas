@@ -35,11 +35,10 @@ Migration notes: https://www.ibm.com/docs/SSQNUZ_5.4.x/dstage/dsnav/topics/migra
 
 | Place | Property name | Notes |
 |---|---|---|
-| Connector stage read SQL | `SQLStatement` | Dialect from the `ConnectorName` on the same stage |
-| Connector stage table | `TableName` | Read or write depends on the link direction |
-| Pre-load SQL | `BeforeSQL` | Runs before the stage writes |
-| Post-load SQL | `AfterSQL` | Runs after the stage writes |
-| Transformer column logic | `Derivation` | BASIC-style expression over link columns |
+| Connector stage read SQL | `<SelectStatement>` inside the `XMLProperties` value | Dialect from the record's `StageType` (`ODBCConnectorPX`, `OracleConnectorPX`, ...) |
+| Connector stage table | `<TableName>` inside `XMLProperties` | Read or write depends on the link direction |
+| Pre-load SQL | `<before>` inside `<BeforeAfter>` in `XMLProperties` | Runs before the stage writes |
+| Transformer column logic | `Derivation "..."` line in an output column sub-record | BASIC-style expression over link columns |
 | Sequence command | `Command` | Shell or program call, opaque to SQL parsers |
 | Parameters | `#name#` inside any of the above | Resolve from the parameter set |
 
@@ -64,16 +63,22 @@ Migration notes: https://www.ibm.com/docs/SSQNUZ_5.4.x/dstage/dsnav/topics/migra
 - Command activities run external scripts. Record them without parsing the script as SQL.
 - Passwords appear as sub-record values. Redact them and never copy them into the corpus.
 
+Connector stages keep all their properties in one XML document, stored as the sub-record named
+`XMLProperties`. The value is either a quoted one-line string or a multi-line block between `=+=+=+=`
+markers. SQL and table names are CDATA sections inside it (`<![CDATA[...]]>`), so they need no entity
+unescaping. Seen in public exports, not in IBM documentation: see the notes in `locators.yaml`.
+The `AfterSQL` counterpart of `<before>` was not seen in any public export and has no locator.
+
 ## Locators
 
 See `locators.yaml`. Selects are regular expressions over the whole text, because `.dsx` is not XML.
-Expect to re-check them against a real export, since the sub-record layout here was reconstructed
-from exported samples rather than from an IBM specification.
+The connector layout comes from public `.dsx` exports and test fixtures on GitHub (2026-12-11), not from an
+IBM specification. Re-check against a real export from your version.
 
 ## Unverified
 
-The `.dsx` property layout (`Name`/`Value` sub-records, record identifiers), escape rules for
-quotes inside values, and the internal layout of NextGen ZIP archives. The XML `.isx` form is
+The full `.dsx` property layout (record identifiers, the `Command` sub-record of sequence activities,
+connector element names other than the ones listed above), escape rules for quotes inside values, and the internal layout of NextGen ZIP archives. The XML `.isx` form is
 documented only by name here. Rechecked 2026-12-10: IBM documents the `dsexport` command
 (https://www.ibm.com/docs/en/iis/11.7.0?topic=objects-dsexport-command) but no public IBM page found
 specifies the `.dsx` record layout, so only a real export can settle it.
