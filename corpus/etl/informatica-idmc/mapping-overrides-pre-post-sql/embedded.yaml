@@ -1,7 +1,7 @@
 fragments:
   - id: source
-    file: input/m_order_totals.DTEMPLATE.json
-    locator: '/transformations/0/properties/sqlQuery'
+    file: input/Explore/Sales/m_order_totals.DTEMPLATE/bin/@3.json
+    locator: '/content/transformations/0/dataAdapter/object/customQuery'
     locator_ref: source-sql-query
     role: source_query
     dialect: oracle
@@ -9,8 +9,8 @@ fragments:
     split: {statements: [{lines: "1", type: select}]}
     process: mapping
   - id: lookup
-    file: input/m_order_totals.DTEMPLATE.json
-    locator: '/transformations/1/properties/lookupSql'
+    file: input/Explore/Sales/m_order_totals.DTEMPLATE/bin/@3.json
+    locator: '/content/transformations/1/dataAdapter/object/customQuery'
     locator_ref: lookup-sql
     role: lookup_query
     dialect: oracle
@@ -18,8 +18,8 @@ fragments:
     split: {statements: [{lines: "1", type: select}]}
     process: mapping
   - id: pre-sql
-    file: input/m_order_totals.DTEMPLATE.json
-    locator: '/transformations/5/properties/preSQL'
+    file: input/Explore/Sales/m_order_totals.DTEMPLATE/bin/@3.json
+    locator: '/content/transformations/4/advancedProperties/1/value'
     locator_ref: target-pre-sql
     role: pre_script
     dialect: oracle
@@ -27,12 +27,12 @@ fragments:
     split: {statements: [{lines: "1", type: delete}]}
     process: pre-sql
   - id: post-sql
-    file: input/m_order_totals.DTEMPLATE.json
-    locator: '/transformations/5/properties/postSQL'
+    file: input/Explore/Sales/m_order_totals.DTEMPLATE/bin/@3.json
+    locator: '/content/transformations/4/advancedProperties/2/value'
     locator_ref: target-post-sql
     role: post_script
     dialect: oracle
     sql: fragments/post-sql.sql
     split: {statements: [{lines: "1", type: update}]}
     process: post-sql
-  - {id: aggregate, file: input/m_order_totals.DTEMPLATE.json, locator: '/transformations/3/properties/fields/0/expression', locator_ref: aggregator-fields, role: expression, process: mapping}
+  - {id: aggregate, file: input/Explore/Sales/m_order_totals.DTEMPLATE/bin/@3.json, locator: '/content/transformations/3/fields/0/expression', locator_ref: aggregator-fields, role: expression, process: mapping}

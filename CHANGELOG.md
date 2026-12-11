@@ -6,6 +6,13 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- AI review of `etl/informatica-powercenter/sq-override-lookup-pre-sql` against powrmart.dtd and real POWERMART
+  exports (input layout confirmed; SQL attribute values now use `&apos;` as real exports do, TASKINSTANCE gets the
+  DTD-required `REUSABLE`). Expectations unchanged.
+- `etl/informatica-idmc/mapping-overrides-pre-post-sql` input rewritten from a guessed flat JSON to the shape of a
+  real IICS export package (`Explore/<project>/<name>.DTEMPLATE`, `bin/@3.json` = `content.transformations` with
+  `advancedProperties` Pre SQL / Post SQL and `dataAdapter.object.customQuery`), then AI-reviewed with the gaps
+  stated in its note. Fragments, expected.yaml and bindings unchanged.
 - Informatica IDMC locators, README, schema and example rewritten to the layout of a real IICS export package
   (`bin/@3` JSON: `content.transformations[]`, `advancedProperties` Pre SQL / Post SQL,
   `dataAdapter.object.customQuery`, transformation-level `links`). Stored procedure and parameter default locators

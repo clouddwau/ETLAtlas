@@ -81,10 +81,10 @@ def test_render_etl_case_shows_fragments_and_edges():
     assert "Fragment" in text and "Expected table lineage" in text and "reads :" in text
 
 
-def test_default_queue_is_unreviewed_and_list(capsys):
-    q = review.queue()
-    assert q and all(trust_status(c) == "unreviewed" for c in q)
-    review.list_queue(q[:2])
+def test_default_queue_is_unreviewed_and_list(case, capsys):
+    q = review.queue()  # may be empty once every case is trusted
+    assert all(trust_status(c) == "unreviewed" for c in q)
+    review.list_queue([case])
     out = capsys.readouterr().out.splitlines()
     assert out[0].count("\t") == 2 and out[0].endswith("unreviewed")
 

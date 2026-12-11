@@ -1,0 +1,493 @@
+{
+ "content": {
+  "$$IID": "stringIdentity:@3",
+  "$$class": 1,
+  "name": "m_order_totals",
+  "links": [
+   {
+    "$$ID": 45,
+    "$$class": 4,
+    "name": "Source.Edge",
+    "fromGroup": {
+     "##ID": 1,
+     "$$class": 5
+    },
+    "fromTransformation": {
+     "##ID": 13,
+     "$$class": 6
+    },
+    "toGroup": {
+     "##ID": 14,
+     "$$class": 5
+    },
+    "toTransformation": {
+     "##ID": 23,
+     "$$class": 24
+    }
+   },
+   {
+    "$$ID": 46,
+    "$$class": 4,
+    "name": "Edge1",
+    "fromGroup": {
+     "##ID": 14,
+     "$$class": 5
+    },
+    "fromTransformation": {
+     "##ID": 23,
+     "$$class": 24
+    },
+    "toGroup": {
+     "##ID": 24,
+     "$$class": 5
+    },
+    "toTransformation": {
+     "##ID": 27,
+     "$$class": 25
+    }
+   },
+   {
+    "$$ID": 47,
+    "$$class": 4,
+    "name": "Edge2",
+    "fromGroup": {
+     "##ID": 24,
+     "$$class": 5
+    },
+    "fromTransformation": {
+     "##ID": 27,
+     "$$class": 25
+    },
+    "toGroup": {
+     "##ID": 28,
+     "$$class": 5
+    },
+    "toTransformation": {
+     "##ID": 34,
+     "$$class": 27
+    }
+   },
+   {
+    "$$ID": 48,
+    "$$class": 4,
+    "name": "Edge3",
+    "fromGroup": {
+     "##ID": 28,
+     "$$class": 5
+    },
+    "fromTransformation": {
+     "##ID": 34,
+     "$$class": 27
+    },
+    "toGroup": {
+     "##ID": 35,
+     "$$class": 5
+    },
+    "toTransformation": {
+     "##ID": 44,
+     "$$class": 7
+    }
+   }
+  ],
+  "transformations": [
+   {
+    "$$ID": 13,
+    "$$class": 6,
+    "name": "SRC_ORDERS",
+    "advancedProperties": [
+     {
+      "$$ID": 2,
+      "$$class": 8,
+      "name": "Tracing Level",
+      "value": "Normal"
+     },
+     {
+      "$$ID": 3,
+      "$$class": 8,
+      "name": "Pre SQL",
+      "value": ""
+     },
+     {
+      "$$ID": 4,
+      "$$class": 8,
+      "name": "Post SQL",
+      "value": ""
+     },
+     {
+      "$$ID": 5,
+      "$$class": 8,
+      "name": "Sql Override",
+      "value": ""
+     },
+     {
+      "$$ID": 6,
+      "$$class": 8,
+      "name": "Output is deterministic",
+      "value": "false"
+     },
+     {
+      "$$ID": 7,
+      "$$class": 8,
+      "name": "Output is repeatable",
+      "value": ""
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 1,
+      "$$class": 5,
+      "input": "false",
+      "name": "DefaultGroup",
+      "output": "true"
+     }
+    ],
+    "generateFilenamePort": "false",
+    "useLabels": "false",
+    "fields": [
+     {
+      "$$ID": 8,
+      "$$class": 10,
+      "name": "order_id",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 10,
+      "scale": 0
+     },
+     {
+      "$$ID": 9,
+      "$$class": 10,
+      "name": "customer_id",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 10,
+      "scale": 0
+     },
+     {
+      "$$ID": 10,
+      "$$class": 10,
+      "name": "amount",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 18,
+      "scale": 0
+     }
+    ],
+    "dataAdapter": {
+     "$$ID": 12,
+     "$$class": 9,
+     "name": "",
+     "connectionId": "saas:@SrcConn0000000000000001",
+     "fwConfigId": "",
+     "multipleObject": "false",
+     "objectType": "QUERY",
+     "typeSystem": "TOOLKIT",
+     "object": {
+      "$$ID": 11,
+      "$$class": 15,
+      "name": "",
+      "customQuery": "SELECT order_id, customer_id, amount FROM raw.orders_landing WHERE load_date = '$$LOAD_DATE'",
+      "dbSchema": "",
+      "label": "",
+      "objectName": "",
+      "parentPath": "",
+      "path": ""
+     }
+    }
+   },
+   {
+    "$$ID": 23,
+    "$$class": 24,
+    "name": "LKP_CUSTOMER",
+    "advancedProperties": [
+     {
+      "$$ID": 15,
+      "$$class": 8,
+      "name": "Tracing Level",
+      "value": "Normal"
+     },
+     {
+      "$$ID": 16,
+      "$$class": 8,
+      "name": "Lookup caching enabled",
+      "value": "true"
+     },
+     {
+      "$$ID": 17,
+      "$$class": 8,
+      "name": "Lookup source is static",
+      "value": "false"
+     },
+     {
+      "$$ID": 18,
+      "$$class": 8,
+      "name": "Optional",
+      "value": "true"
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 14,
+      "$$class": 5,
+      "input": "true",
+      "name": "DefaultGroup",
+      "output": "true"
+     }
+    ],
+    "unconnected": "false",
+    "useLabels": "false",
+    "fields": [
+     {
+      "$$ID": 19,
+      "$$class": 10,
+      "name": "customer_id",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 10,
+      "scale": 0
+     },
+     {
+      "$$ID": 20,
+      "$$class": 10,
+      "name": "region",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/string",
+       "$$class": 12
+      },
+      "precision": 255,
+      "scale": 0
+     }
+    ],
+    "dataAdapter": {
+     "$$ID": 22,
+     "$$class": 9,
+     "name": "",
+     "connectionId": "saas:@SrcConn0000000000000001",
+     "fwConfigId": "",
+     "multipleObject": "false",
+     "objectType": "QUERY",
+     "typeSystem": "TOOLKIT",
+     "object": {
+      "$$ID": 21,
+      "$$class": 15,
+      "name": "",
+      "customQuery": "SELECT customer_id, region FROM ref.customers",
+      "dbSchema": "",
+      "label": "",
+      "objectName": "",
+      "parentPath": "",
+      "path": ""
+     }
+    }
+   },
+   {
+    "$$ID": 27,
+    "$$class": 25,
+    "name": "EXP_CALC",
+    "advancedProperties": [
+     {
+      "$$ID": 25,
+      "$$class": 8,
+      "name": "Tracing Level",
+      "value": "Normal"
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 24,
+      "$$class": 5,
+      "input": "true",
+      "name": "DefaultGroup",
+      "output": "true"
+     }
+    ],
+    "fields": [
+     {
+      "$$ID": 26,
+      "$$class": 26,
+      "name": "net_amount",
+      "expFieldType": "OUTPUT",
+      "expression": "amount * 0.9",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 18,
+      "scale": 2
+     }
+    ]
+   },
+   {
+    "$$ID": 34,
+    "$$class": 27,
+    "name": "AGG_TOTALS",
+    "advancedProperties": [
+     {
+      "$$ID": 29,
+      "$$class": 8,
+      "name": "Tracing Level",
+      "value": "Normal"
+     },
+     {
+      "$$ID": 30,
+      "$$class": 8,
+      "name": "Sorted Input",
+      "value": "false"
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 28,
+      "$$class": 5,
+      "input": "true",
+      "name": "DefaultGroup",
+      "output": "true"
+     }
+    ],
+    "fields": [
+     {
+      "$$ID": 31,
+      "$$class": 28,
+      "name": "total_amount",
+      "expFieldType": "OUTPUT",
+      "expression": "SUM(net_amount)",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 18,
+      "scale": 2
+     }
+    ],
+    "groupByFieldsList": {
+     "$$ID": 33,
+     "$$class": 29,
+     "fields": [
+      {
+       "$$ID": 32,
+       "$$class": 30,
+       "fieldName": "customer_id"
+      }
+     ]
+    }
+   },
+   {
+    "$$ID": 44,
+    "$$class": 7,
+    "name": "TGT_ORDER_TOTALS",
+    "advancedProperties": [
+     {
+      "$$ID": 36,
+      "$$class": 8,
+      "name": "Forward Rejected Rows",
+      "value": "true"
+     },
+     {
+      "$$ID": 37,
+      "$$class": 8,
+      "name": "Pre SQL",
+      "value": "DELETE FROM mart.order_totals WHERE load_date = '$$LOAD_DATE'"
+     },
+     {
+      "$$ID": 38,
+      "$$class": 8,
+      "name": "Post SQL",
+      "value": "UPDATE mart.load_control SET done = 1"
+     },
+     {
+      "$$ID": 39,
+      "$$class": 8,
+      "name": "Update Override",
+      "value": ""
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 35,
+      "$$class": 5,
+      "input": "true",
+      "name": "DefaultGroup",
+      "output": "false"
+     }
+    ],
+    "createTarget": "false",
+    "fieldMappingMode": "BY_NAME",
+    "useLabels": "false",
+    "fields": [
+     {
+      "$$ID": 40,
+      "$$class": 10,
+      "name": "customer_id",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 10,
+      "scale": 0
+     },
+     {
+      "$$ID": 41,
+      "$$class": 10,
+      "name": "total_amount",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 18,
+      "scale": 0
+     }
+    ],
+    "dataAdapter": {
+     "$$ID": 43,
+     "$$class": 9,
+     "name": "",
+     "connectionId": "saas:@TgtConn0000000000000002",
+     "fwConfigId": "",
+     "multipleObject": "false",
+     "objectType": "SINGLE",
+     "typeSystem": "TOOLKIT",
+     "object": {
+      "$$ID": 42,
+      "$$class": 15,
+      "name": "mart/TABLE/order_totals",
+      "customQuery": "",
+      "dbSchema": "mart",
+      "label": "mart/TABLE/order_totals",
+      "objectName": "order_totals",
+      "parentPath": "",
+      "path": "mart/TABLE/order_totals"
+     }
+    }
+   }
+  ]
+ },
+ "metadata": {
+  "$$classInfo": {
+   "1": "com.informatica.metadata.template.common.Template",
+   "4": "com.informatica.metadata.template.common.TmplLink",
+   "5": "com.informatica.metadata.template.common.TmplGroup",
+   "6": "com.informatica.metadata.template.tx.tmplsource.TmplSource",
+   "7": "com.informatica.metadata.template.tx.tmpltarget.TmplTarget",
+   "8": "com.informatica.metadata.template.common.TxAdvancedProperty",
+   "9": "com.informatica.metadata.template.ext.da.cloud.common.BaseAdapter",
+   "10": "com.informatica.metadata.template.common.field.TxField",
+   "11": "com.informatica.metadata.template.ext.da.cloud.common.BaseAdapterField",
+   "15": "com.informatica.metadata.template.ext.da.cloud.common.DataObject",
+   "24": "com.informatica.metadata.template.tx.tmpllookup.TmplLookup",
+   "25": "com.informatica.metadata.template.tx.tmplexpression.TmplExpression",
+   "26": "com.informatica.metadata.template.tx.tmplexpression.TmplExpressionField",
+   "27": "com.informatica.metadata.template.tx.tmplaggregator.TmplAggregator",
+   "28": "com.informatica.metadata.template.tx.tmplaggregator.TmplAggregatorField",
+   "29": "com.informatica.metadata.template.tx.tmplaggregator.TmplAggregatorGroupByFields",
+   "30": "com.informatica.metadata.template.tx.tmplaggregator.TmplAggregatorGroupByField",
+   "12": "com.informatica.metadata.common.typesystem.DataType"
+  }
+ }
+}
