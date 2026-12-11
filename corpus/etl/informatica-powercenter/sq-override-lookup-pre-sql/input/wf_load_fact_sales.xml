@@ -21,7 +21,7 @@
       <TRANSFORMFIELD NAME="customer_id" DATATYPE="integer" PORTTYPE="INPUT/OUTPUT"/>
       <TRANSFORMFIELD NAME="order_date" DATATYPE="date/time" PORTTYPE="INPUT/OUTPUT"/>
       <TRANSFORMFIELD NAME="amount" DATATYPE="decimal" PORTTYPE="INPUT/OUTPUT"/>
-      <TABLEATTRIBUTE NAME="Sql Query" VALUE="SELECT orders.order_id, orders.customer_id, orders.order_date, orders.amount FROM dbo.orders WHERE orders.order_date &gt;= '$$LOAD_DATE'"/>
+      <TABLEATTRIBUTE NAME="Sql Query" VALUE="SELECT orders.order_id, orders.customer_id, orders.order_date, orders.amount FROM dbo.orders WHERE orders.order_date &gt;= &apos;$$LOAD_DATE&apos;"/>
     </TRANSFORMATION>
     <TRANSFORMATION NAME="LKP_dim_customer" TYPE="Lookup Procedure" REUSABLE="NO">
       <TRANSFORMFIELD NAME="customer_key" DATATYPE="integer" PORTTYPE="LOOKUP/OUTPUT"/>
@@ -54,10 +54,10 @@
   <WORKFLOW NAME="wf_load_fact_sales" ISVALID="YES" REUSABLE_SCHEDULER="NO">
     <SESSION NAME="s_m_load_fact_sales" MAPPINGNAME="m_load_fact_sales" ISVALID="YES" REUSABLE="NO">
       <SESSTRANSFORMATIONINST SINSTANCENAME="fact_sales" TRANSFORMATIONNAME="fact_sales" TRANSFORMATIONTYPE="Target Definition" PIPELINE="1" STAGE="1">
-        <ATTRIBUTE NAME="Pre SQL" VALUE="DELETE FROM dw.fact_sales WHERE order_date &gt;= '$$LOAD_DATE'"/>
+        <ATTRIBUTE NAME="Pre SQL" VALUE="DELETE FROM dw.fact_sales WHERE order_date &gt;= &apos;$$LOAD_DATE&apos;"/>
       </SESSTRANSFORMATIONINST>
     </SESSION>
-    <TASKINSTANCE NAME="s_m_load_fact_sales" TASKNAME="s_m_load_fact_sales" TASKTYPE="Session" ISENABLED="YES"/>
+    <TASKINSTANCE NAME="s_m_load_fact_sales" TASKNAME="s_m_load_fact_sales" TASKTYPE="Session" REUSABLE="NO" ISENABLED="YES"/>
   </WORKFLOW>
 </FOLDER>
 </REPOSITORY>
