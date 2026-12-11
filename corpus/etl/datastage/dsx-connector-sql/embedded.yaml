@@ -1,13 +1,12 @@
 fragments:
   - id: source
     file: input/LoadOrders.dsx
-    locator: 'Name "SQLStatement"\s+Value "([^"]*)"'
+    locator: '<SelectStatement[^>]*><!\[CDATA\[(.*?)\]\]>'
     locator_ref: datastage-connector-sql
     role: source_query
     dialect: oracle
     sql: fragments/source.sql
     split: {statements: [{lines: "1", type: select}]}
     process: job
-  - {id: before, file: input/LoadOrders.dsx, locator: 'Name "BeforeSQL"\s+Value "([^"]*)"', locator_ref: datastage-connector-before-sql, role: pre_script, process: before}
-  - {id: after, file: input/LoadOrders.dsx, locator: 'Name "AfterSQL"\s+Value "([^"]*)"', locator_ref: datastage-connector-after-sql, role: post_script, process: after}
-  - {id: target, file: input/LoadOrders.dsx, locator: 'Name "TableName"\s+Value "([^"]*)"', locator_ref: datastage-connector-table, role: table_ref, process: job}
+  - {id: before, file: input/LoadOrders.dsx, locator: '<before[^>]*><!\[CDATA\[(.*?)\]\]>', locator_ref: datastage-connector-before-sql, role: pre_script, process: before}
+  - {id: target, file: input/LoadOrders.dsx, locator: '<TableName[^>]*><!\[CDATA\[(.*?)\]\]>', locator_ref: datastage-connector-table, role: table_ref, process: job}

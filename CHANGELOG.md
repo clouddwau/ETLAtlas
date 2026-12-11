@@ -13,6 +13,10 @@ Added:
   real IICS export package (`Explore/<project>/<name>.DTEMPLATE`, `bin/@3.json` = `content.transformations` with
   `advancedProperties` Pre SQL / Post SQL and `dataAdapter.object.customQuery`), then AI-reviewed with the gaps
   stated in its note. Fragments, expected.yaml and bindings unchanged.
+- Informatica IDMC locators, README, schema and example rewritten to the layout of a real IICS export package
+  (`bin/@3` JSON: `content.transformations[]`, `advancedProperties` Pre SQL / Post SQL,
+  `dataAdapter.object.customQuery`, transformation-level `links`). Stored procedure and parameter default locators
+  dropped (no evidence). No expectation changed.
 - Extraction: a data flow script option locator for ADF mapping data flows. `script_option: {transformation, option}`
   in `formats/<tool>/locators.yaml` reads a string (or array of strings) option such as `query`, `preSQLs` or
   `postSQLs` out of the script (`scriptLines` or `script`), honouring backslash escapes and `{expression}` parts of
@@ -45,6 +49,12 @@ Added:
   version and the harness version. See [docs/verifying.md](docs/verifying.md). Optional extra: `verify` (ruamel.yaml,
   used only to write `case.yaml`).
 - `.github/workflows/verify.yml`: weekly, read-only; fails when a case recorded as verified stops passing.
+
+Changed:
+- `etl/datastage/dsx-connector-sql`: input rewritten to the layout seen in public `.dsx` files (connector properties in an 
+  `XMLProperties` XML value with CDATA elements, `StageType` names the connector, Transformer `Derivation` lines in output 
+  column sub-records) and AI-reviewed. The AfterSQL fragment and its `after` process are removed, because no public export 
+  shows that element. Other expectations are unchanged.
 
 ## 0.2.0 (2026-12-10): public beta
 
