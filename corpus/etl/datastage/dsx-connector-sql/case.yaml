@@ -1,5 +1,5 @@
 id: etl/datastage/dsx-connector-sql
-title: "Classic DSX export: Oracle connector SELECT, transformer derivations, Db2 target with before/after SQL"
+title: "Classic DSX export: Oracle connector SELECT, transformer derivations, Db2 target with before SQL"
 tool: datastage
 features: [datastage-dsx-text-export, datastage-connector-sql, datastage-connector-before-after-sql, datastage-connector-table-target, datastage-transformer-derivation]
 tier: standard
@@ -8,4 +8,4 @@ bindings: bindings.yaml
 expect: {level: table}
 catalog: ../../../_catalogs/sales.yaml
 default_namespace: "oracle://sales-db:1521"
-provenance: {origin: adapted-from-docs, reference: "formats/datastage/examples", author: Claude, reviewed: false}
+provenance: {origin: adapted-from-docs, reference: "formats/datastage/examples", author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-11", sources: ["https://github.com/VICTOR-JEON-1998/DBA-DATA-Engineering-notes/blob/3163f68df9401fa97d55a2a68a942856d3d04684/templates/cd_sales_payment_detail_template.dsx", "https://github.com/AlvaroDelgadilloM/migration-factory/blob/52821edd0706064b7c886b484a2369c41eacda27/backend/tests/fixtures/datastage/shop_flow.dsx", "https://github.com/reijnnn/IBM-DataStage-API/blob/HEAD/Examples/ds/tst_api_job.dsx", "https://www.ibm.com/docs/en/iis/11.7.0?topic=objects-dsexport-command"], notes: "Input rewritten to the layout seen in public .dsx files: connector properties are one XML document in the XMLProperties sub-record (Value =+=+=+= block), SQL and TableName are CDATA elements (SelectStatement under Usage/SQL, TableName and BeforeAfter/before under Usage), dialect comes from StageType (OracleConnectorPX, DB2ConnectorPX); Transformer derivations are plain Derivation lines in CTrxOutput column sub-records (seen in tst_api_job.dsx and shop_flow.dsx). Checked: source SQL fragment is one SELECT reading SALES.ORDERS; target TableName STG.ORDERS_TMP is a write; the before SQL (DELETE) writes the same table. Gaps: IBM publishes no .dsx layout; the public files are templates or test fixtures, not verified production exports; ODBC and Oracle connector elements were seen, the DB2 connector is assumed to share the Usage schema; the AfterSQL element name was not seen anywhere so the after-SQL fragment and process were dropped; namespace ports (1521, 50000) are conventions, not in the export."}}
