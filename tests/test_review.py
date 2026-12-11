@@ -25,9 +25,8 @@ def case(tmp_path):
     c = next(c for c in cases() if c.kind == "sql" and trust_status(c) == "ai-reviewed")
     c = _copy(tmp_path, c.id)
     f = c.dir / "case.yaml"
-    text = re.sub(r"(?m)^provenance:.*$", "provenance: {origin: authored, author: Claude, reviewed: false}",
-                  f.read_text(encoding="utf-8"), count=1)
-    f.write_text(text, encoding="utf-8")
+    f.write_bytes(re.sub(rb"(?m)^provenance:[^\r\n]*", b"provenance: {origin: authored, author: Claude, reviewed: false}",
+                         f.read_bytes(), count=1))
     return load_case(c.dir)
 
 
