@@ -1,48 +1,36 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "etlatlas:formats:informatica-idmc:mapping",
-  "title": "Informatica IDMC mapping (lineage-relevant subset, unverified shape)",
+  "title": "Informatica IDMC mapping template (bin/@3 JSON of a DTEMPLATE package; lineage-relevant subset)",
   "type": "object",
-  "required": ["name", "transformations"],
+  "required": ["content"],
   "properties": {
-    "name": {"type": "string"},
-    "type": {"type": "string"},
-    "parameters": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "name": {"type": "string"},
-          "type": {"type": "string"},
-          "defaultValue": {"type": "string"}
-        },
-        "additionalProperties": true
-      }
+    "content": {
+      "type": "object",
+      "required": ["name", "transformations"],
+      "properties": {
+        "name": {"type": "string"},
+        "links": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+        "transformations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": {"type": "string"},
+              "advancedProperties": {
+                "type": "array",
+                "items": {"type": "object", "properties": {"name": {"type": "string"}, "value": {"type": "string"}}}
+              },
+              "dataAdapter": {"type": "object", "additionalProperties": true},
+              "fields": {"type": "array", "items": {"type": "object", "additionalProperties": true}}
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
     },
-    "transformations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["name", "type"],
-        "properties": {
-          "name": {"type": "string"},
-          "type": {"type": "string"},
-          "properties": {"type": "object", "additionalProperties": true}
-        },
-        "additionalProperties": true
-      }
-    },
-    "links": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "from": {"type": "string"},
-          "to": {"type": "string"}
-        },
-        "additionalProperties": true
-      }
-    }
-  },
-  "additionalProperties": true
+    "metadata": {"type": "object", "additionalProperties": true}
+  }
 }
