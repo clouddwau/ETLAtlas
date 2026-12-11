@@ -1,44 +1,49 @@
 tool: informatica-idmc
 syntax: json
+# Selectors address the mapping JSON inside an exported package: Explore/<project>/<name>.DTEMPLATE.zip holds
+# bin/@3.bin (JSON, see README). The extractor reads only *.json files, so unzip the package and copy bin/@3.bin to
+# bin/@3.json first. Transformations carry no type string (only a $$class index into metadata.$$classInfo), so each
+# selector picks them by a key that only that kind has.
 locators:
   - id: source-sql-query
-    description: SQL override on a Source transformation
-    select: "$.transformations[?(@.type == 'Source')].properties.sqlQuery"
+    description: Custom query of a source (dataAdapter.object.customQuery; objectType QUERY).
+    select: "$.content.transformations[?(@.generateFilenamePort)].dataAdapter.object.customQuery"
     role: source_query
-    dialect_from: connection type of the referenced connection
+    dialect_from: connection type of the referenced connection (dataAdapter.connectionId)
+    notes: Source transformations (TmplSource) have generateFilenamePort. Only a vendor export with a non-empty value would prove the placement; the one real export found has it empty.
   - id: source-table
-    select: "$.transformations[?(@.type == 'Source')].properties.tableName"
+    select: "$.content.transformations[?(@.generateFilenamePort)].dataAdapter.object.path"
     role: table_ref
   - id: source-connection
-    select: "$.transformations[?(@.type == 'Source')].properties.connection"
+    select: "$.content.transformations[?(@.generateFilenamePort)].dataAdapter.connectionId"
     role: dataset_ref
-    notes: Connection name, resolve through the connection object
+    notes: "saas:@<connection id>; resolve through the Connection object in the package (SYS/*.Connection.zip)."
   - id: lookup-sql
-    select: "$.transformations[?(@.type == 'Lookup')].properties.lookupSql"
+    description: Custom query of a lookup (dataAdapter.object.customQuery).
+    select: "$.content.transformations[?(@.unconnected)].dataAdapter.object.customQuery"
     role: lookup_query
+    notes: Lookup transformations (TmplLookup) have unconnected. Placement taken from a third-party generator tested against a live org, not from a vendor export.
   - id: expression-fields
-    select: "$.transformations[?(@.type == 'Expression')].properties.fields[*].expression"
+    description: Output field expressions of Expression and Aggregator transformations.
+    select: "$.content.transformations[*].fields[*].expression"
     role: expression
+    notes: Informatica expression language, not SQL. Only expression-bearing fields have an expression key.
   - id: aggregator-fields
-    select: "$.transformations[?(@.type == 'Aggregator')].properties.fields[*].expression"
+    select: "$.content.transformations[?(@.groupByFieldsList)].fields[*].expression"
     role: expression
   - id: target-table
-    select: "$.transformations[?(@.type == 'Target')].properties.tableName"
+    select: "$.content.transformations[?(@.createTarget)].dataAdapter.object.path"
     role: table_ref
   - id: target-pre-sql
-    select: "$.transformations[?(@.type == 'Target')].properties.preSQL"
+    description: Pre SQL entry in the target's advancedProperties.
+    select: "$.content.transformations[?(@.createTarget)].advancedProperties[?(@.name == 'Pre SQL')].value"
     role: pre_script
+    notes: The property exists (empty) in a real export. Some relational writers ignore it and read writer attributes preSQL/postSQL instead (third-party probe notes), so check runtimeAttributes too.
   - id: target-post-sql
-    select: "$.transformations[?(@.type == 'Target')].properties.postSQL"
+    select: "$.content.transformations[?(@.createTarget)].advancedProperties[?(@.name == 'Post SQL')].value"
     role: post_script
-  - id: stored-procedure-call
-    select: "$.transformations[?(@.type == 'StoredProcedure')].properties.procedureName"
-    role: stored_procedure_call
   - id: field-links
-    description: Port-to-port links used for column lineage
-    select: "$.links[*]"
+    description: Transformation-to-transformation links (fromTransformation / toTransformation ##ID references).
+    select: "$.content.links[*]"
     role: column_mapping
-  - id: parameter-default
-    select: "$.parameters[*].defaultValue"
-    role: other
-    notes: Default value of a mapping parameter; may be a SQL fragment
+    notes: Links are transformation level; fields flow through name or all-fields rules, so column lineage needs those rules, not the links alone.

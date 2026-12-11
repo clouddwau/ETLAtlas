@@ -6,6 +6,10 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- Informatica IDMC locators, README, schema and example rewritten to the layout of a real IICS export package
+  (`bin/@3` JSON: `content.transformations[]`, `advancedProperties` Pre SQL / Post SQL,
+  `dataAdapter.object.customQuery`, transformation-level `links`). Stored procedure and parameter default locators
+  dropped (no evidence). No expectation changed.
 - Extraction: a data flow script option locator for ADF mapping data flows. `script_option: {transformation, option}`
   in `formats/<tool>/locators.yaml` reads a string (or array of strings) option such as `query`, `preSQLs` or
   `postSQLs` out of the script (`scriptLines` or `script`), honouring backslash escapes and `{expression}` parts of
