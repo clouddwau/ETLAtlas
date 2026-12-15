@@ -6,6 +6,12 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- Ten cloud-warehouse depth cases (Snowflake 3, Redshift 3, BigQuery 2, Databricks 2) on the new catalog
+  `corpus/_catalogs/depth-cloud.yaml`, all AI-reviewed against vendor docs: COPY INTO with `$n` transformation and
+  FLATTEN, `EXECUTE IMMEDIATE $$` blocks and `$$` procedures, recursive CTEs, Redshift temp-table COPY/MERGE/UPDATE,
+  Spectrum INSERT, UNLOAD, materialized views, SUPER paths, BigQuery scripting with EXECUTE IMMEDIATE, wildcard
+  UNNEST and ARRAY_AGG(STRUCT), Databricks time travel, INSERT OVERWRITE DIRECTORY, OPTIMIZE and
+  materialized-view REFRESH. Every `sql-cloud-dw` feature now has at least two cases.
 - AI review of `etl/informatica-powercenter/sq-override-lookup-pre-sql` against powrmart.dtd and real POWERMART
   exports (input layout confirmed; SQL attribute values now use `&apos;` as real exports do, TASKINSTANCE gets the
   DTD-required `REUSABLE`). Expectations unchanged.

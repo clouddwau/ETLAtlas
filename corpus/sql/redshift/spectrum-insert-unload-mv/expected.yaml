@@ -1,0 +1,32 @@
+datasets:
+  ext: {name: spectrum.orders_curated, kind: external_table}
+  o: stg.orders
+  c: stg.customers
+  ds: dw.daily_sales
+  out: {namespace: "s3://contoso-lake", name: "/export/daily_sales_", kind: file}
+  ev: raw.events
+  mv: {name: dw.mv_events_daily, kind: view}
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [o, c]
+    writes: [ext]
+    columns:
+      - {to: ext.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: ext.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: ext.amount, from: [o.amount], transform: direct/identity}
+      - {to: ext.region, from: [c.region], transform: direct/identity}
+  - {id: s2, kind: statement, statement: 2, reads: [ds], writes: [out]}
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [ev]
+    writes: [mv]
+    columns:
+      - {to: mv.event_id, from: [ev.event_id], transform: direct/identity}
+      - {to: mv.user_id, from: [ev.user_id], transform: direct/identity}
+      - {to: mv.event_date, from: [ev.event_ts], transform: direct/transformation}
+  - {id: s4, kind: statement, statement: 4, reads: [ev], writes: [mv]}
+  - {id: s5, kind: statement, statement: 5}

@@ -1,0 +1,7 @@
+statements:
+  - {lines: "1-8", type: create_external_table}
+  - {lines: "9-12", type: insert}
+  - {lines: "13-16", type: unload}
+  - {lines: "17-19", type: create_materialized_view}
+  - {lines: "20", type: refresh_materialized_view}
+  - {lines: "21", type: grant}

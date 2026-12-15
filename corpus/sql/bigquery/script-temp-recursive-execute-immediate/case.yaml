@@ -1,0 +1,8 @@
+id: sql/bigquery/script-temp-recursive-execute-immediate
+title: "Script variables, recursive CTE into a temp table, then EXECUTE IMMEDIATE with USING"
+dialect: bigquery
+features: [bigquery-scripting-declare-set, bigquery-execute-immediate, dynamic-sql, temp-table, create-table-as-select, recursive-cte, cte, union, multi-statement-script]
+tier: hard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language", "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax", "https://docs.cloud.google.com/bigquery/docs/multi-statement-queries"], notes: "DECLARE/SET, CREATE TEMP TABLE AS WITH RECURSIVE (UNION ALL only) and EXECUTE IMMEDIATE USING @param match docs; lineage is that of the fixed string"}}
+notes: "Lineage of the EXECUTE IMMEDIATE is that of the string it runs (a fixed string; @max_depth is bound from the script variable). In org_tree, depth is a recursion counter with no source column; path concatenates org_units.name."

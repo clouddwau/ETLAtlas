@@ -1,0 +1,5 @@
+statements:
+  - {lines: "1", type: declare}
+  - {lines: "2", type: set_variable}
+  - {lines: "3-10", type: create_table_as_select}
+  - {lines: "11-14", type: execute_dynamic}

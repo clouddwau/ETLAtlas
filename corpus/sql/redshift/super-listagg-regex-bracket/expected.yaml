@@ -1,0 +1,23 @@
+datasets:
+  e: raw.events_super
+  os: dw.order_summary
+  it: stg.event_items
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [e]
+    writes: [os]
+    columns:
+      - {to: os.order_id, from: [e.payload], transform: direct/transformation}
+      - {to: os.products, from: [e.payload], transform: direct/aggregation}
+      - {to: os.total_quantity, from: [e.payload], transform: direct/aggregation}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [e]
+    writes: [it]
+    columns:
+      - {to: it.event_id, from: [e.event_id], transform: direct/identity}
+      - {to: it.sku, from: [e.payload], transform: direct/transformation}
+      - {to: it.qty, from: [e.payload], transform: direct/transformation}
