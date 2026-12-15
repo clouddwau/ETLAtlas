@@ -25,7 +25,10 @@ uv run etlatlas verify --engine sqlserver --write            # also record the p
 | --- | --- | --- | --- |
 | `sqlserver` | `mcr.microsoft.com/mssql/server:2022-latest` | `tsql`, `azure-sql` | about 2 GB RAM |
 | `oracle` | `gvenzl/oracle-free:slim` | `oracle` | about 2 GB RAM |
-| `spark` | `apache/spark:4.0.0` with `io.delta:delta-spark_2.13:4.0.0` | `databricks` | downloads the Delta jars on first use |
+| `spark` | `apache/spark:4.0.0` with `io.delta:delta-spark_2.13:4.0.0` | `databricks`, `spark` | downloads the Delta jars on first use |
+| `postgres` | `postgres:17` | `postgres` | about 200 MB RAM |
+| `mysql` | `mysql:8.4` | `mysql` | about 500 MB RAM |
+| `trino` | `trinodb/trino:latest` (Iceberg connector, file metastore) | `trino` | about 2 GB RAM, 30 to 60 s start |
 
 Only the published images are used. The harness starts a container named `etlatlas-verify-<engine>` with a random
 throwaway password (it exists only in the container's environment and is never printed), and removes it when it
@@ -40,8 +43,8 @@ The exit status is 1 when a check that `case.yaml` already records as passing no
 
 | Check | What it proves |
 | --- | --- |
-| `parse` | The engine's parser accepts every batch (`SET PARSEONLY ON`). SQL Server only. |
-| `compile` | The engine plans every statement against the case's catalog tables without running it (`SET NOEXEC ON`; `EXPLAIN PLAN FOR` on Oracle DML; `EXPLAIN` on Spark). Oracle cannot plan DDL or PL/SQL, so a case with no DML skips this check instead of passing it. |
+| `parse` | The engine's parser accepts every batch (`SET PARSEONLY ON`). SQL Server only; `psql`, `mysql` and `trino` have no parse-only mode. |
+| `compile` | The engine plans every statement against the case's catalog tables without running it (`SET NOEXEC ON`; `EXPLAIN PLAN FOR` on Oracle DML; `EXPLAIN` on Spark, PostgreSQL, MySQL and Trino: DML runs under EXPLAIN and every other statement runs for real, so a later `INSERT` finds the table an earlier `CREATE` made). Oracle cannot plan DDL or PL/SQL, so a case with no DML skips this check instead of passing it. |
 | `execute` | The catalog tables are created empty with `export.ddl()` (types mapped to the engine's), then every statement from `split.yaml` runs in order. Statements that share a `batch` number run as one batch, and a case with no batch numbers is one batch, which is how T-SQL variables and temp tables behave. |
 | `execute-seeded` | The same after inserting one plausible row into each table, so runtime errors (bad time-zone names, JSON paths) show up. |
 | `lineage-trace` | Every source column gets a distinct marker value. After each statement the harness reads the target column of each `direct/identity` and `direct/transformation` edge in `expected.yaml` and checks that the source's marker arrived (the whole value for identity, contained in the value for a transformation). |
@@ -93,6 +96,8 @@ Read the engine's message first. Three kinds of cause:
 - Snowflake, Redshift, BigQuery, Teradata, Synapse and Fabric have no local Docker engine. Their cases are
   reviewed by hand (`provenance.reviewed`).
 - ETL tool cases (SSIS, Informatica, Talend ...) embed SQL that depends on the tool's runtime. They are reviewed by hand.
+- PostgreSQL, MySQL and Trino are checked on an empty database per run; a case that needs a unique key for `ON CONFLICT`
+  or `ON DUPLICATE KEY` creates its own table, because catalog files carry no constraints.
 - Spark runs Databricks SQL, not Databricks: Unity Catalog, `QUALIFY` and other Databricks-only syntax fail on
   Spark and are findings, not verified.
 

@@ -6,6 +6,9 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- `etlatlas verify --engine postgres|mysql|trino`: PostgreSQL 17, MySQL 8.4 and Trino (Iceberg connector on a file
+  metastore) in local Docker, with `compile` (EXPLAIN on DML), `execute`, `execute-seeded` and `lineage-trace`. The
+  Spark engine now also runs the `spark` dialect. The weekly verify workflow runs the new engines.
 - AI review of `etl/informatica-powercenter/sq-override-lookup-pre-sql` against powrmart.dtd and real POWERMART
   exports (input layout confirmed; SQL attribute values now use `&apos;` as real exports do, TASKINSTANCE gets the
   DTD-required `REUSABLE`). Expectations unchanged.

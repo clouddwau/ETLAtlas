@@ -175,7 +175,7 @@ def main(argv=None) -> int:
     p.add_argument("--strict", action="store_true", help="exit 1 if anything is not understood")
     p.set_defaults(fn=cmd_survey)
     p = sub.add_parser("verify", help="check cases against a real engine in local Docker and record the evidence")
-    p.add_argument("--engine", required=True, choices=["sqlserver", "oracle", "spark"])
+    p.add_argument("--engine", required=True, choices=["sqlserver", "oracle", "spark", "postgres", "mysql", "trino"])
     p.add_argument("--case", action="append", help="case id or id prefix (repeatable); default: every case the engine can run")
     p.add_argument("--checks", action="append", help="parse, compile, execute, execute-seeded, lineage-trace (repeatable; default all)")
     p.add_argument("--write", action="store_true", help="record the passing checks in provenance.verified of each case.yaml")
