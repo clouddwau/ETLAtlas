@@ -8,7 +8,7 @@ description: Teradata Vantage SQL dialect. Adds volatile tables, QUALIFY, MULTIS
 docs:
   - https://docs.teradata.com/
 default_namespace: teradata://{host}
-parser_dialects: {sqlfluff: teradata, sqllineage: teradata, flowscope: null, sqlglot: teradata, sqlparse: null}
+parser_dialects: {sqlfluff: teradata, sqllineage: teradata, flowscope: null, sqlglot: teradata, sqlparse: null, openlineage-sql: null, datahub: teradata}
 lexical:
   identifier_quotes: ['""']
   string_quotes: ["''"]

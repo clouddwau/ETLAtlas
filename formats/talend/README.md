@@ -77,7 +77,7 @@ Component reference: https://help.qlik.com/talend/en-US/components/8.0/jdbc/tjdb
 See `locators.yaml`. Selects use `local-name()` so that the namespace prefix on the root does not
 need to be declared.
 
-## Unverified
+## No public specification
 
 Element and attribute names for tMap internals, `componentVersion`, and `field` values were taken
 from exported examples and public component docs, not from a Talend schema file. Check them

@@ -1,0 +1,8 @@
+id: sql/snowflake/execute-immediate-block-recursive-view
+title: "EXECUTE IMMEDIATE $$ anonymous block that reloads a table, then a view over a recursive CTE"
+dialect: snowflake
+features: [snowflake-scripting-block, dynamic-sql, procedural-block, truncate-table, insert-select, aggregate, create-or-replace, create-view, recursive-cte, cte, union, multi-statement-script]
+tier: hard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.snowflake.com/en/developer-guide/snowflake-scripting/blocks", "https://docs.snowflake.com/en/developer-guide/snowflake-scripting/variables", "https://docs.snowflake.com/en/sql-reference/constructs/with", "https://docs.snowflake.com/en/sql-reference/sql/create-view", "https://docs.snowflake.com/en/sql-reference/sql/truncate-table"], notes: "EXECUTE IMMEDIATE $$ block shape, DECLARE DEFAULT, :var binding, WITH RECURSIVE view and TRUNCATE match docs; block process carries inner DML lineage"}}
+notes: "The EXECUTE IMMEDIATE $$ ... $$ block is one statement and its process carries the lineage of the DML inside; TRUNCATE moves no column. In the recursive view, depth is a counter with no source column; path concatenates org_units.name along the recursion."

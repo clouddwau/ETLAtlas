@@ -18,6 +18,9 @@ RUNNERS = {  # name -> (adapter module, kwargs, layers)
     "sqllineage-sqlparser": ("sqllineage_sqlparser", {}, {"L3", "L4"}),
     "flowscope": ("flowscope", {}, {"L1", "L3", "L4"}),
     "sqlglot": ("sqlglot", {}, {"L1", "L2", "L3", "L4"}),
+    "sqlfluff": ("sqlfluff", {}, {"L1", "L2"}),
+    "openlineage-sql": ("openlineage_sql", {}, {"L3", "L4"}),
+    "datahub": ("datahub", {}, {"L3", "L4"}),
 }
 
 
@@ -160,14 +163,14 @@ def scoreboard(results: list[dict]) -> str:
     if skip:
         out += ["", "Units skipped because the tool has no parser for the dialect: " + ", ".join(skip) + "."]
     ds = sorted({d for r in results for d in r["by_dialect"]})
-    out += ["", "## By dialect", "", "Main metric per runner: split F1 for sqlparse, column F1 (else table F1) for lineage tools.", "",
+    out += ["", "## By dialect", "", "Main metric per runner: column F1, else table F1, else split F1 (tools without lineage).", "",
             "| Dialect | " + " | ".join(r["runner"] for r in results) + " |", "|---|" + "---|" * len(results)]
     for d in ds:
         cells = []
         for r in results:
             x = r["by_dialect"].get(d)
-            key = "split" if r["runner"].startswith("sqlparse") else ("columns" if x and "columns" in x else "tables")
-            cells.append(f"{x[key]['f1']:.2f}" if x and key in x else "–")
+            key = next((k for k in ("columns", "tables", "split") if x and k in x), None)
+            cells.append(f"{x[key]['f1']:.2f}" if key else "–")
         out.append(f"| `{d}` | " + " | ".join(cells) + " |")
     fails = [(r["runner"], k, u["error"]) for r in results for k, u in r["units"].items() if u.get("error")]
     if fails:

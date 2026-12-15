@@ -1,0 +1,8 @@
+id: sql/databricks/materialized-view-refresh
+title: "CREATE OR REPLACE MATERIALIZED VIEW over a join, then REFRESH MATERIALIZED VIEW"
+dialect: databricks
+features: [refresh-materialized-view, create-or-replace, aggregate, join]
+tier: standard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-materialized-view", "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-refresh-full"], notes: "CREATE OR REPLACE MATERIALIZED VIEW and REFRESH MATERIALIZED VIEW name match docs; refresh recalculates results from upstream tables"}}
+notes: "A refresh recomputes the view from its defining query, so its process reads the base tables and writes the view."

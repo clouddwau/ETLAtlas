@@ -1,0 +1,8 @@
+id: sql/redshift/temp-stage-copy-merge-update
+title: "Transaction: COPY a manifest into a temp table, MERGE it into the target, then UPDATE from a second table"
+dialect: redshift
+features: [redshift-copy-s3, temp-table, merge, update, transaction-control, multi-statement-script]
+tier: hard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.aws.amazon.com/redshift/latest/dg/r_MERGE.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_CREATE_TABLE_NEW.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html", "https://docs.aws.amazon.com/redshift/latest/dg/copy-parameters-data-source-s3.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_UPDATE.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_BEGIN.html"], notes: "BEGIN/COMMIT, CREATE TEMP TABLE (LIKE) copies columns only, COPY MANIFEST into a temp table, MERGE with unqualified SET columns and UPDATE FROM match docs; target columns qualified by table name only as in the MERGE examples"}}
+notes: "CREATE TEMP TABLE ... (LIKE ...) copies column definitions only, so stg.orders is not read there. The COPY manifest names the data files; the manifest object is recorded as the file read. The UPDATE sets a constant, so its only column edges are the row-selecting predicates."

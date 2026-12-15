@@ -99,3 +99,17 @@ def test_require_trust_flags_unverified_cases():
     default, strict = validate_all(), validate_all(require_trust=True)
     assert not default.errors
     assert len(strict.errors) == sum(trust_status(c) == "unreviewed" for c in cases())
+
+
+def test_coverage_min_cases_groups_and_exit_code(capsys):
+    from etlatlas.cli import main
+    from etlatlas.coverage import thin
+    from etlatlas.core import features
+    t = thin(1)
+    assert all(c == 0 for v in t.values() for _, c in v)
+    assert thin(10**6)  # everything is below an enormous threshold
+    ids = {i for v in thin(10**6).values() for i, _ in v}
+    assert ids == set(features())
+    assert main(["coverage", "--min-cases", "1"]) in (0,)
+    assert main(["coverage", "--min-cases", str(10**6), "--fail"]) == 1
+    assert "feature(s) below" in capsys.readouterr().out

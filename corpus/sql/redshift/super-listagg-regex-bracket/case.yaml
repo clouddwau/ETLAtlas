@@ -1,0 +1,8 @@
+id: sql/redshift/super-listagg-regex-bracket
+title: "SUPER paths with LISTAGG WITHIN GROUP and a POSIX regex filter, then a bracket-indexed SUPER array element"
+dialect: redshift
+features: [redshift-super-navigation, posix-regex-operators, within-group-aggregate, aggregate, insert-select, double-colon-cast, multi-statement-script]
+tier: hard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.aws.amazon.com/redshift/latest/dg/query-super.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_LISTAGG.html", "https://docs.aws.amazon.com/redshift/latest/dg/pattern-matching-conditions-posix.html"], notes: "PartiQL unnest, dot/bracket navigation with casts, LISTAGG WITHIN GROUP and POSIX ~ match docs; all edges trace to the SUPER column payload"}}
+notes: "Navigation paths into the SUPER column payload (payload.items, payload.email) are recorded against the column payload. The regex filter on payload.email only selects rows."

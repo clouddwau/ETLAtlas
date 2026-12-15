@@ -1,0 +1,29 @@
+datasets:
+  f: {namespace: "s3://contoso-lake", name: "/raw/orders/manifest.json", kind: file}
+  tmp: {name: orders_load, kind: temp_table}
+  t: stg.orders
+  r: raw.orders
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1, writes: [tmp]}
+  - {id: s2, kind: statement, statement: 2, reads: [f], writes: [tmp]}
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [tmp]
+    writes: [t]
+    columns:
+      - {to: t.order_id, from: [tmp.order_id], transform: direct/identity}
+      - {to: t.customer_id, from: [tmp.customer_id], transform: direct/identity}
+      - {to: t.order_date, from: [tmp.order_date], transform: direct/identity}
+      - {to: t.amount, from: [tmp.amount], transform: direct/identity}
+      - {to: t.status, from: [tmp.status], transform: direct/identity}
+  - id: s4
+    kind: statement
+    statement: 4
+    reads: [r]
+    writes: [t]
+    columns:
+      - {to: t.status, from: [r.status], transform: indirect/filter}
+      - {to: t.status, from: [r.order_id], transform: indirect/join}
+  - {id: s5, kind: statement, statement: 5}

@@ -10,7 +10,7 @@ docs:
   - https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language
   - https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax
 default_namespace: bigquery://{project}
-parser_dialects: {sqlfluff: bigquery, sqllineage: bigquery, flowscope: bigquery, sqlglot: bigquery, sqlparse: null}
+parser_dialects: {sqlfluff: bigquery, sqllineage: bigquery, flowscope: bigquery, sqlglot: bigquery, sqlparse: null, openlineage-sql: bigquery, datahub: bigquery}
 lexical:
   identifier_quotes: ['``']
   string_quotes: ["''", '""', "'''", '"""']
