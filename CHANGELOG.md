@@ -6,6 +6,10 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- PostgreSQL and MySQL dialects with 18 cases (10 and 8), each verified on PostgreSQL 17 / MySQL 8.4 with `execute`,
+  `execute-seeded` and `lineage-trace` where traceable. New features (`sql-open-source.yaml`), statement type
+  `replace_into`, catalogs `corpus/_catalogs/{postgres,mysql}.yaml`; registry entries for Spark SQL and Trino
+  (cases follow). `databricks` no longer lists Spark SQL as an alias.
 - `etlatlas verify --engine postgres|mysql|trino`: PostgreSQL 17, MySQL 8.4 and Trino (Iceberg connector on a file
   metastore) in local Docker, with `compile` (EXPLAIN on DML), `execute`, `execute-seeded` and `lineage-trace`. The
   Spark engine now also runs the `spark` dialect. The weekly verify workflow runs the new engines.

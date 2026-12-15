@@ -11,8 +11,8 @@ ANSI-ish SQL their authors write, and then meet T-SQL without semicolons, Snowfl
 dot-commands, or SQL buried in an Azure Data Factory pipeline. ETLAtlas collects those cases with the answer
 the database or ETL tool really gives. You can see where a parser stands, and catch regressions when it changes.
 
-- **72 cases** in **12 proprietary SQL dialects** (T-SQL, Azure SQL, Synapse dedicated and serverless, Fabric
-  Warehouse, Snowflake, Databricks, BigQuery, Redshift, Teradata and BTEQ, Oracle) and **9 ETL formats** (Azure
+- **90 cases** in **14 SQL dialects** (T-SQL, Azure SQL, Synapse dedicated and serverless, Fabric
+  Warehouse, Snowflake, Databricks, BigQuery, Redshift, Teradata and BTEQ, Oracle, PostgreSQL, MySQL) and **9 ETL formats** (Azure
   Data Factory and Mapping Data Flow, Synapse pipelines, SSIS, Informatica PowerCenter and IDMC, Talend,
   DataStage, Matillion).
 - **Expected results in layers**, so each tool is scored only on what it claims to do.

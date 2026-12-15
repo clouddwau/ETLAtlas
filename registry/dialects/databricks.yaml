@@ -1,6 +1,6 @@
 id: databricks
 name: Databricks SQL (Spark SQL on Delta Lake)
-aka: [Databricks, Spark SQL, sparksql, Delta SQL]
+aka: [Databricks, Databricks SQL, Delta SQL]
 vendor: Databricks
 status: current
 phase: 2

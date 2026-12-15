@@ -1,0 +1,18 @@
+datasets: {o: public.orders, c: public.customers, d: mart.daily_sales, a: mart.audit_log}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o, c]
+    writes: [d]
+    columns:
+      - {to: d.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: d.region, from: [c.region], transform: direct/identity}
+      - {to: d.total_amount, from: [o.amount], transform: direct/aggregation}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [o]
+    writes: [a]
+    columns:
+      - {to: a.message, from: [o.order_id], transform: direct/aggregation}

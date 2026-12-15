@@ -1,0 +1,16 @@
+datasets: {o: sales.orders, cs: mart.customer_summary, st: staging.orders}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [cs]
+    columns:
+      - {to: cs.lifetime_amount, from: [o.amount], transform: direct/aggregation}
+      - {to: cs.last_order_date, from: [o.order_date], transform: direct/aggregation}
+      - {to: cs.customer_id, from: [o.customer_id], transform: indirect/join}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [o, st]
+    writes: [st]

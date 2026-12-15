@@ -1,0 +1,113 @@
+features:
+  - id: postgres-on-conflict
+    title: INSERT ... ON CONFLICT DO UPDATE / DO NOTHING
+    kind: sql
+    detect: '\bON\s+CONFLICT\b'
+    lineage_impact: source-and-target
+    description: PostgreSQL's upsert. The INSERT target is written whether the row is new or updated, and EXCLUDED.col refers to the row proposed for insertion, so the update path reads the same sources as the insert path.
+    dialects: [postgres]
+    docs: [https://www.postgresql.org/docs/17/sql-insert.html#SQL-ON-CONFLICT]
+  - id: postgres-dollar-quoting
+    title: Dollar-quoted string constants and function bodies
+    kind: sql
+    detect: '\$([A-Za-z_]\w*)?\$'
+    lineage_impact: control-flow
+    description: $tag$ ... $tag$ delimits a string without escaping, so semicolons and quotes inside it belong to the string. Function bodies and DO blocks use it, and the SQL inside them is lineage too.
+    dialects: [postgres]
+    docs: [https://www.postgresql.org/docs/17/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING]
+  - id: postgres-escape-string
+    title: "E'...' escape string constants"
+    kind: sql
+    detect: '(?<![\w$])E''(?:[^''\\]|\\.|'''')*'''
+    lineage_impact: none
+    description: An E prefix makes backslash an escape character inside the string, so \' does not end it (a plain '...' string ends at the second quote).
+    dialects: [postgres]
+    docs: [https://www.postgresql.org/docs/17/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE]
+  - id: postgres-returning
+    title: RETURNING clause and data-modifying CTEs
+    kind: sql
+    detect: '\bRETURNING\b'
+    lineage_impact: source-and-target
+    description: INSERT, UPDATE and DELETE can return the affected rows; inside a WITH they feed the next statement, so a DELETE can be the source of an INSERT.
+    dialects: [postgres]
+    docs: [https://www.postgresql.org/docs/17/dml-returning.html, https://www.postgresql.org/docs/17/queries-with.html#QUERIES-WITH-MODIFYING]
+  - id: lateral-join
+    title: LATERAL subqueries and table functions
+    kind: sql
+    detect: '\bLATERAL\s*(\(|\w)'
+    lineage_impact: column-mapping
+    description: A FROM item that may refer to columns of the items before it; the columns it returns derive from them.
+    dialects: [postgres, mysql, trino]
+    docs: [https://www.postgresql.org/docs/17/queries-table-expressions.html#QUERIES-LATERAL, https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html]
+  - id: unnest-explode
+    title: Array and JSON expansion (UNNEST, EXPLODE, jsonb_array_elements, JSON_TABLE)
+    kind: sql
+    detect: '\b(UNNEST|EXPLODE|POSEXPLODE|INLINE|JSONB?_ARRAY_ELEMENTS|JSON_TABLE)\s*\('
+    lineage_impact: column-mapping
+    description: Turns one array or JSON column into rows; the output columns derive from the source column, which has no marker per element.
+    dialects: [postgres, mysql, spark, trino]
+    docs: [https://www.postgresql.org/docs/17/functions-array.html, https://dev.mysql.com/doc/refman/8.4/en/json-table-functions.html, https://trino.io/docs/current/sql/select.html#unnest]
+  - id: mysql-on-duplicate-key
+    title: INSERT ... ON DUPLICATE KEY UPDATE
+    kind: sql
+    detect: '\bON\s+DUPLICATE\s+KEY\s+UPDATE\b'
+    lineage_impact: source-and-target
+    description: MySQL's upsert. VALUES(col) in the UPDATE list is the value the INSERT proposed for col; a bare column name is the existing row's value.
+    dialects: [mysql]
+    docs: [https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html]
+  - id: mysql-replace-insert-ignore
+    title: REPLACE INTO and INSERT IGNORE
+    kind: sql
+    detect: '\bREPLACE\s+INTO\b|\bINSERT\s+IGNORE\b'
+    lineage_impact: source-and-target
+    description: REPLACE deletes the row that conflicts on a unique key and inserts the new one; INSERT IGNORE skips conflicting rows. Both write the target from the same sources as a plain INSERT.
+    dialects: [mysql]
+    docs: [https://dev.mysql.com/doc/refman/8.4/en/replace.html, https://dev.mysql.com/doc/refman/8.4/en/insert.html]
+  - id: mysql-update-join
+    title: Multi-table UPDATE with JOIN ... SET
+    kind: sql
+    detect: '\bUPDATE\s+[\w.`]+(\s+(AS\s+)?\w+)?\s+(INNER\s+|LEFT\s+|RIGHT\s+)?JOIN\b'
+    lineage_impact: source-and-target
+    description: MySQL puts the joined tables between UPDATE and SET, and SET may assign columns of any of them; the joined tables are sources.
+    dialects: [mysql]
+    docs: [https://dev.mysql.com/doc/refman/8.4/en/update.html]
+  - id: mysql-delimiter
+    title: DELIMITER client command around stored routines
+    kind: sql
+    detect: '^\s*DELIMITER\b'
+    lineage_impact: control-flow
+    description: The mysql client changes its statement terminator with DELIMITER so a routine body can contain semicolons. DELIMITER is not SQL and the server never sees it.
+    dialects: [mysql]
+    docs: [https://dev.mysql.com/doc/refman/8.4/en/stored-programs-defining.html]
+  - id: spark-lateral-view
+    title: LATERAL VIEW [OUTER] generator
+    kind: sql
+    detect: '\bLATERAL\s+VIEW\b'
+    lineage_impact: column-mapping
+    description: Applies a generator (EXPLODE, POSEXPLODE, INLINE, STACK) to each row and exposes its output columns under the view alias; OUTER keeps rows whose array is empty or NULL.
+    dialects: [spark, databricks]
+    docs: [https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-lateral-view.html]
+  - id: spark-using-format
+    title: USING <data source> tables (parquet, delta, orc, csv ...)
+    kind: sql
+    detect: '\bUSING\s+(PARQUET|DELTA|ORC|CSV|JSON|AVRO|ICEBERG|HIVE|TEXT)\b'
+    lineage_impact: target
+    description: Names the data source of a table being created, with optional PARTITIONED BY or CLUSTERED BY; the target is the table, whatever the storage.
+    dialects: [spark, databricks]
+    docs: [https://spark.apache.org/docs/latest/sql-ref-syntax-ddl-create-table-datasource.html]
+  - id: spark-pivot
+    title: PIVOT in the FROM clause
+    kind: sql
+    detect: '\bPIVOT\s*\('
+    lineage_impact: column-mapping
+    description: Turns the values of one column into output columns, each an aggregate of another column; the new column names come from the IN list, not from the source.
+    dialects: [spark, databricks, snowflake]
+    docs: [https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-pivot.html]
+  - id: lambda-higher-order
+    title: Lambda arguments to array functions (transform, filter, aggregate, reduce)
+    kind: sql
+    detect: '\b(TRANSFORM|FILTER|AGGREGATE|REDUCE|EXISTS|FORALL|ZIP_WITH|ARRAY_SORT|MAP_FILTER)\s*\([^;]{0,300}?->'
+    lineage_impact: column-mapping
+    description: x -> expr or (acc, x) -> expr passes a function to an array function; the lambda parameters are not columns, and the result derives from the array argument.
+    dialects: [spark, databricks, trino]
+    docs: [https://spark.apache.org/docs/latest/api/sql/index.html#transform, https://trino.io/docs/current/functions/lambda.html]

@@ -1,0 +1,34 @@
+datasets: {o: public.orders, c: public.customers, v: {name: mart.v_live_orders, kind: view}, m: {name: mart.mv_region_sales, kind: view}, d: mart.daily_sales}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [v]
+    columns:
+      - {to: v.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: v.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: v.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: v.amount, from: [o.amount], transform: direct/identity}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [v, c]
+    writes: [m]
+    columns:
+      - {to: m.region, from: [c.region], transform: direct/identity}
+      - {to: m.total_amount, from: [v.amount], transform: direct/aggregation}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [v, c]
+    writes: [m]
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [m]
+    writes: [d]
+    columns:
+      - {to: d.region, from: [m.region], transform: direct/identity}
+      - {to: d.total_amount, from: [m.total_amount], transform: direct/identity}
+      - {to: d.order_count, from: [m.order_count], transform: direct/identity}

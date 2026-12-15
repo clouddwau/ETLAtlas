@@ -10,6 +10,7 @@ statement_types:
   - {id: update, category: dml, maps: {sqlparse: UPDATE}}
   - {id: delete, category: dml, maps: {sqlparse: DELETE}}
   - {id: merge, category: dml, maps: {sqlparse: MERGE}}
+  - {id: replace_into, category: dml, title: REPLACE INTO (MySQL delete-then-insert), maps: {sqlparse: REPLACE}}
   - {id: select_into, category: dml, title: SELECT ... INTO new table, maps: {sqlparse: SELECT}}
   - {id: copy_into, category: dml, title: COPY INTO (bulk load/unload), maps: {sqlparse: UNKNOWN}}
   - {id: create_table, category: ddl, maps: {sqlparse: [CREATE, CREATE OR REPLACE, REPLACE]}}

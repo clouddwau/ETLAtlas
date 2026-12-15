@@ -1,0 +1,22 @@
+datasets: {o: sales.orders, l: mart.latest_orders, s: mart.customer_summary}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [l]
+    columns:
+      - {to: l.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: l.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: l.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: l.amount, from: [o.amount], transform: direct/identity}
+      - {to: l.recency_rank, from: [o.customer_id, o.order_date, o.order_id], transform: indirect/window}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [l]
+    writes: [s]
+    columns:
+      - {to: s.customer_id, from: [l.customer_id], transform: direct/identity}
+      - {to: s.lifetime_amount, from: [l.amount], transform: direct/aggregation}
+      - {to: s.last_order_date, from: [l.order_date], transform: direct/aggregation}

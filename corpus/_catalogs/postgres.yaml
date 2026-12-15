@@ -1,0 +1,15 @@
+# Tables of the PostgreSQL cases. Types are PostgreSQL's own; the verify harness creates them as written.
+default_schema: public
+case_sensitivity: lower
+tables:
+  - {name: public.customers, columns: [customer_id integer, name varchar(100), email varchar(200), region varchar(20), created_at timestamp]}
+  - {name: public.orders, columns: [order_id integer, customer_id integer, order_date date, "amount numeric(18,2)", status varchar(10)]}
+  - {name: public.order_items, columns: [order_id integer, line_no integer, product_id integer, quantity integer, "unit_price numeric(18,2)"]}
+  - {name: public.products, columns: [product_id integer, sku varchar(20), name varchar(100), category varchar(50)]}
+  - {name: public.events, columns: [event_id integer, customer_id integer, payload jsonb, "tags text[]"]}
+  - {name: staging.orders, columns: [order_id integer, customer_id integer, order_date date, "amount numeric(18,2)", status varchar(10)]}
+  - {name: staging.customers, columns: [customer_id integer, name varchar(100), email varchar(200), region varchar(20), updated_at timestamp]}
+  - {name: mart.daily_sales, columns: [order_date date, region varchar(20), "total_amount numeric(18,2)", order_count integer]}
+  - {name: mart.customer_summary, columns: [customer_id integer, name varchar(100), region varchar(20), "lifetime_amount numeric(18,2)", order_count integer, last_order_date date]}
+  - {name: mart.event_tags, columns: [event_id integer, tag text]}
+  - {name: mart.audit_log, columns: [logged_at timestamp, message text]}

@@ -1,0 +1,7 @@
+id: sql/mysql/json-table-items
+title: "JSON_TABLE expands a JSON column into rows"
+dialect: mysql
+features: [insert-select, unnest-explode]
+tier: standard
+catalog: ../../../_catalogs/mysql.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://dev.mysql.com/doc/refman/8.4/en/json-table-functions.html, verified: [{engine: MySQL, version: 8.4.13 (MySQL Community Server - GPL), date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 1 direct column edges traced, 2 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

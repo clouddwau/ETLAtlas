@@ -1,0 +1,7 @@
+id: sql/mysql/cte-window-ctas
+title: "CREATE TABLE ... AS WITH ... ROW_NUMBER, then INSERT from it"
+dialect: mysql
+features: [create-table-as-select, cte, window-function, insert-select]
+tier: standard
+catalog: ../../../_catalogs/mysql.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://dev.mysql.com/doc/refman/8.4/en/with.html, verified: [{engine: MySQL, version: 8.4.13 (MySQL Community Server - GPL), date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 4 direct column edges traced, 1 untraceable, 3 not direct/identity or direct/transformation skipped'}]}

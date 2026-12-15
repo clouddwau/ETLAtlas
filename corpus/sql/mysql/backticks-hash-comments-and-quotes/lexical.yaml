@@ -1,0 +1,6 @@
+checks:
+  - {at: "2:35", text: "`order_date`", class: identifier}
+  - {at: "6:19", text: "'O''Brien'", class: string}
+  - {at: "6:47", text: "\"a\\\"b@example.com\"", class: string}
+  - {at: "6:83", text: "'x\\'y'", class: string}
+  - {at: "1:1", text: "# feed the daily mart; a hash comment runs to the end of the line", class: comment}

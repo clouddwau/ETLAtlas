@@ -1,0 +1,7 @@
+id: sql/mysql/stored-procedure-delimiter
+title: "CREATE PROCEDURE between DELIMITER lines, then CALL"
+dialect: mysql
+features: [stored-procedure, procedural-block, insert-select, aggregate, mysql-delimiter]
+tier: hard
+catalog: ../../../_catalogs/mysql.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://dev.mysql.com/doc/refman/8.4/en/create-procedure.html, verified: [{engine: MySQL, version: 8.4.13 (MySQL Community Server - GPL), date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [execute, execute-seeded]}]}

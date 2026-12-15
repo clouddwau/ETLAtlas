@@ -1,0 +1,37 @@
+id: spark
+name: Apache Spark SQL
+aka: [Spark SQL, sparksql, spark-sql]
+vendor: Apache Software Foundation
+status: current
+phase: 3
+description: "Open-source Apache Spark SQL (4.x) with ANSI mode by default, LATERAL VIEW generators, USING data source tables, PIVOT, and MERGE/UPDATE/DELETE through Delta Lake or Iceberg tables."
+docs:
+  - https://spark.apache.org/docs/latest/sql-ref.html
+  - https://spark.apache.org/docs/latest/sql-ref-identifier.html
+  - https://spark.apache.org/docs/latest/sql-ref-literals.html
+  - https://spark.apache.org/docs/latest/sql-ref-syntax.html
+  - https://docs.delta.io/latest/delta-update.html
+default_namespace: spark://{cluster}
+parser_dialects: {sqlfluff: sparksql, sqllineage: sparksql, flowscope: databricks, sqlglot: spark, sqlparse: null}
+lexical:
+  identifier_quotes: ['``']
+  string_quotes: ["''", '""']
+  string_escapes: ['\']
+  string_prefixes: [R]
+  comments: ['--', '/* */']
+  variables: ['${var:name}']
+  parameters: [':name', '?']
+  temp_table_prefixes: []
+  terminator: {char: ';', required: true}
+  batch_separator: null
+  block_delimiters: ['BEGIN/END', 'CASE/END']
+  identifier_case: insensitive
+  extra_keywords: [LATERAL, VIEW, EXPLODE, POSEXPLODE, INLINE, STACK, PIVOT, UNPIVOT, USING, PARTITIONED, CLUSTERED, DISTRIBUTE, SORT, TBLPROPERTIES, MERGE, OVERWRITE, TEMPORARY, QUALIFY]
+notes:
+  - Delimited identifiers use backticks; a backtick inside one is doubled.
+  - Strings take single or double quotes with backslash escapes (spark.sql.parser.escapedStringLiterals changes this); an r or R prefix makes a raw string where backslash is literal.
+  - Bracketed comments nest, so /* a /* b */ c */ is one comment.
+  - "QUALIFY is accepted by Databricks but not by Apache Spark 4.0, which is the reason this dialect is separate from databricks."
+  - "MERGE INTO, UPDATE and DELETE FROM need a table format that supports row-level changes (Delta Lake, Iceberg, Hudi); built-in Parquet tables reject them. WHEN NOT MATCHED BY SOURCE is a Delta clause."
+  - "Spark 4 runs with ANSI mode on by default: invalid casts and overflows fail instead of returning NULL."
+  - "LATERAL VIEW [OUTER] explode(arr) alias AS col is a join against a generator; the alias columns derive from the array column."
