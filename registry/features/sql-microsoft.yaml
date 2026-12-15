@@ -76,7 +76,7 @@ features:
     kind: sql
     detect: '\bSELECT\b(?:(?!\bFROM\b)[^;]){0,3000}?\bINTO\s+[#\w\[]'
     lineage_impact: source-and-target
-    description: Creates a table from a query result as a side effect of SELECT. The reference lists Warehouse in Microsoft Fabric under Applies to. Unverified for synapse-dedicated, where Microsoft docs disagree (the CTAS reference says it is not supported); see registry/dialects/synapse-dedicated.yaml.
+    description: Creates a table from a query result as a side effect of SELECT. The reference lists Warehouse in Microsoft Fabric under Applies to. Open for synapse-dedicated, where Microsoft docs disagree (the CTAS reference says it is not supported); see registry/dialects/synapse-dedicated.yaml.
     dialects: [azure-sql, fabric-warehouse]
     docs:
       - https://learn.microsoft.com/sql/t-sql/queries/select-into-clause-transact-sql
