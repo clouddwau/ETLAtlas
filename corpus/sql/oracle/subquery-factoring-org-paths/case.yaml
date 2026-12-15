@@ -4,6 +4,6 @@ dialect: oracle
 features: [cte, union, join, insert-select]
 tier: hard
 catalog: ../../../_catalogs/depth-oracle-td.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded]}]}
 notes: >-
   Oracle writes a recursive WITH without the RECURSIVE keyword and requires the column list after the name. The CTE is not a dataset; the recursive branch reads org.employees again, so the same edges apply.

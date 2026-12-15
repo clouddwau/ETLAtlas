@@ -4,6 +4,6 @@ dialect: oracle
 features: [oracle-package, procedural-block, oracle-execute-immediate, oracle-slash-terminator, oracle-plsql-block, transaction-control]
 tier: hard
 catalog: ../../../_catalogs/depth-oracle-td.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/CREATE-PACKAGE-BODY-statement.html"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/CREATE-PACKAGE-BODY-statement.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 2 direct column edges traced (2 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 0 untraceable, 1 not direct/identity or direct/transformation skipped'}]}
 notes: >-
   Creating the package only stores the code; rows move when the block on lines 18-20 calls refresh_daily_sales, so the lineage is on that statement (the same convention as sql/oracle/create-procedure-declarations). The TRUNCATE inside EXECUTE IMMEDIATE is a string, not a read.

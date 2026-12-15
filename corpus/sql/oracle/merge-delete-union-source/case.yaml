@@ -4,6 +4,6 @@ dialect: oracle
 features: [merge, oracle-merge-delete, union, subquery]
 tier: hard
 catalog: ../../../_catalogs/depth-oracle-td.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/MERGE.html"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/MERGE.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded]}]}
 notes: >-
   The USING subquery is not a dataset; each target column has one source column in each UNION ALL branch.

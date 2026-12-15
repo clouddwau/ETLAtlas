@@ -4,6 +4,6 @@ dialect: oracle
 features: [oracle-execute-immediate, dynamic-sql, variables, procedural-block, oracle-plsql-block, oracle-slash-terminator, transaction-control]
 tier: hard
 catalog: ../../../_catalogs/depth-oracle-td.yaml
-provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/EXECUTE-IMMEDIATE-statement.html"}
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/EXECUTE-IMMEDIATE-statement.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [execute, execute-seeded]}]}
 notes: >-
   The INSERT is a string joined from two literals, so lineage is resolved from the text in the script. :cutoff is a bind variable bound to v_cutoff by USING.

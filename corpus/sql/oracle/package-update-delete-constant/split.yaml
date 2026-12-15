@@ -1,4 +1,4 @@
 statements:
   - {lines: "1-4", type: create_package}
-  - {lines: "6-17", type: create_package}
-  - {lines: "19-21", type: anonymous_block}
+  - {lines: "6-16", type: create_package}
+  - {lines: "18-20", type: anonymous_block}
