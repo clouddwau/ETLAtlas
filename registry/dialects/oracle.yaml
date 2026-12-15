@@ -9,7 +9,7 @@ docs:
   - https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/lexical-units.html
   - https://docs.oracle.com/en/database/oracle/oracle-database/23/lnpls/plsql-language-fundamentals.html
 default_namespace: oracle://{host}:1521/{service}
-parser_dialects: {sqlfluff: oracle, sqllineage: oracle, flowscope: oracle, sqlglot: oracle, sqlparse: null}
+parser_dialects: {sqlfluff: oracle, sqllineage: oracle, flowscope: oracle, sqlglot: oracle, sqlparse: null, openlineage-sql: null, datahub: oracle}
 lexical:
   identifier_quotes: ['""']
   string_quotes: ["''", "q'[]'"]

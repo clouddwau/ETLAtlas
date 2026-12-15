@@ -8,7 +8,7 @@ extends: teradata
 description: BTEQ is Teradata's command-line client. Its script files mix SQL requests with dot-commands that BTEQ itself executes. Dot-commands are not SQL and no SQL parser reads them directly.
 docs:
   - https://docs.teradata.com/
-parser_dialects: {sqlfluff: null, sqllineage: null, flowscope: null, sqlglot: null, sqlparse: null}
+parser_dialects: {sqlfluff: null, sqllineage: null, flowscope: null, sqlglot: null, sqlparse: null, openlineage-sql: null, datahub: null}
 lexical:
   terminator: {char: ';', required: true}
   batch_separator: null

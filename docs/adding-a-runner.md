@@ -84,6 +84,11 @@ or patches a library on import, run it in a subprocess. [`adapters/flowscope.py`
 calls a Node.js script. [`adapters/sqllineage_sqlparse.py`](../src/etlatlas/adapters/sqllineage_sqlparse.py) runs
 `python -m` on itself with the units as JSON on stdin.
 
+[`adapters/sqlfluff.py`](../src/etlatlas/adapters/sqlfluff.py), `openlineage_sql.py` and `datahub.py` run a
+worker script from `bench/runners/<name>/` through [`adapters/_worker.py`](../src/etlatlas/adapters/_worker.py): the
+worker imports only the parser, so it can run in another environment (`ETLATLAS_<RUNNER>_PYTHON`, e.g.
+`ETLATLAS_DATAHUB_PYTHON`) when the parser's pins clash with the other runners'.
+
 **Not installed.** If the parser is missing, raise `ImportError` (for example with a top-level import) or
 `FileNotFoundError`. `etlatlas bench` then skips the runner instead of failing.
 
