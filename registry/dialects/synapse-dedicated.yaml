@@ -10,7 +10,7 @@ docs:
   - https://learn.microsoft.com/azure/synapse-analytics/sql/overview-features
   - https://learn.microsoft.com/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-overview-what-is
 default_namespace: mssql://{workspace}.sql.azuresynapse.net:1433
-parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null}
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null, openlineage-sql: mssql, datahub: mssql}
 lexical:
   extra_keywords: [DISTRIBUTION, HASH, ROUND_ROBIN, REPLICATE, CLUSTERED, COLUMNSTORE, HEAP, RESULT_SET_CACHING, LABEL, COPY, CREDENTIAL, EXTERNAL]
 notes:
@@ -22,5 +22,5 @@ notes:
   - Row-level security and dynamic data masking are supported; Azure SQL features such as TDE and ATP are also available in the service, but are not lineage-relevant.
   - MERGE is in preview here (https://learn.microsoft.com/azure/synapse-analytics/sql/overview-features).
   - Labels (OPTION (LABEL = ...)) are supported and carry no lineage.
-  - "Unverified: SELECT ... INTO. Microsoft docs disagree. The CTAS reference (example H) says the syntax is not supported in Azure Synapse Analytics and shows CTAS instead; the develop-ctas article describes SELECT ... INTO creating a ROUND_ROBIN clustered columnstore table, and the SELECT INTO reference lists Azure Synapse Analytics under Applies to. Sources: https://learn.microsoft.com/sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse ; https://learn.microsoft.com/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-develop-ctas ; https://learn.microsoft.com/sql/t-sql/queries/select-into-clause-transact-sql"
+  - "Open question, rechecked 2026-12-15: SELECT ... INTO. Microsoft docs still disagree and no engine is available to settle it. The CTAS reference (example H) says the syntax is not supported in Azure Synapse Analytics and shows CTAS instead; the develop-ctas article describes SELECT ... INTO creating a ROUND_ROBIN clustered columnstore table, and the SELECT INTO reference lists Azure Synapse Analytics under Applies to. Sources: https://learn.microsoft.com/sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse ; https://learn.microsoft.com/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-develop-ctas ; https://learn.microsoft.com/sql/t-sql/queries/select-into-clause-transact-sql"
   - "OUTPUT clause: the OUTPUT reference does not list Azure Synapse Analytics under Applies to, so treat it as unsupported; no Synapse page states this outright. Source: https://learn.microsoft.com/sql/t-sql/queries/output-clause-transact-sql"

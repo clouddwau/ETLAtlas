@@ -5,6 +5,14 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 
 ## Unreleased
 
+Changed:
+- Registry accuracy pass on the remaining "Unverified" notes (2026-12-15). Resolved against vendor docs: Databricks has no
+  double-quoted identifiers (Identifiers page: backticks only); BTEQ IF condition operands (Teradata Testing Status
+  Values topic); the stale IDMC note now reflects the real-export rework. Reworded as open or no-public-source, with the
+  sources checked: Synapse dedicated SELECT INTO (Microsoft docs still contradict each other), Synapse serverless
+  system procedures, Synapse sqlscript wrapper, DataStage `.dsx`, Talend `.item`, PowerCenter `powrmart.dtd`. No
+  expectation changed.
+
 Added:
 - Ten cloud-warehouse depth cases (Snowflake 3, Redshift 3, BigQuery 2, Databricks 2) on the new catalog
   `corpus/_catalogs/depth-cloud.yaml`, all AI-reviewed against vendor docs: COPY INTO with `$n` transformation and
@@ -12,6 +20,14 @@ Added:
   Spectrum INSERT, UNLOAD, materialized views, SUPER paths, BigQuery scripting with EXECUTE IMMEDIATE, wildcard
   UNNEST and ARRAY_AGG(STRUCT), Databricks time travel, INSERT OVERWRITE DIRECTORY, OPTIMIZE and
   materialized-view REFRESH. Every `sql-cloud-dw` feature now has at least two cases.
+- Three benchmark runners, each in its own subprocess so its dependencies stay apart: `sqlfluff` (L1 split and
+  statement types, L2 token classes; no lineage), `openlineage-sql` (L3 tables, L4 columns; no Oracle or Teradata
+  dialect) and `datahub` (DataHub's `create_lineage_sql_parsed_result` with an in-memory schema resolver, L3/L4;
+  install `acryl-datahub[sql-parser]` into its own environment and set `ETLATLAS_DATAHUB_PYTHON`). Optional
+  extras `sqlfluff`, `openlineage` and `datahub`; the weekly bench installs and runs all three. Registry
+  `parser_dialects` gain `openlineage-sql` and `datahub` names; dialects a parser lacks are skipped.
+- `etlatlas coverage --min-cases N` lists features with fewer than N cases, grouped by dialect or ETL tool (features
+  with neither go under `common`); `--fail` exits 1 when any are listed, for CI.
 - AI review of `etl/informatica-powercenter/sq-override-lookup-pre-sql` against powrmart.dtd and real POWERMART
   exports (input layout confirmed; SQL attribute values now use `&apos;` as real exports do, TASKINSTANCE gets the
   DTD-required `REUSABLE`). Expectations unchanged.

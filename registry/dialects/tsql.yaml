@@ -8,7 +8,7 @@ description: Base dialect for the Microsoft SQL family. Azure SQL, Synapse and F
 docs:
   - https://learn.microsoft.com/sql/t-sql/language-reference
 default_namespace: mssql://{server}:1433
-parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null}
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null, openlineage-sql: mssql, datahub: mssql}
 lexical:
   identifier_quotes: ['[]', '""']
   string_quotes: ["''"]

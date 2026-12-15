@@ -10,7 +10,7 @@ docs:
   - https://docs.snowflake.com/en/sql-reference/identifiers-syntax
   - https://docs.snowflake.com/en/developer-guide/snowflake-scripting/blocks
 default_namespace: snowflake://{account}
-parser_dialects: {sqlfluff: snowflake, sqllineage: snowflake, flowscope: snowflake, sqlglot: snowflake, sqlparse: null}
+parser_dialects: {sqlfluff: snowflake, sqllineage: snowflake, flowscope: snowflake, sqlglot: snowflake, sqlparse: null, openlineage-sql: snowflake, datahub: snowflake}
 lexical:
   identifier_quotes: ['""']
   string_quotes: ["''", '$$']
