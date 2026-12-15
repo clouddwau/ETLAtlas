@@ -29,13 +29,27 @@ jobs:
       - run: uv run etlatlas bench
         env:
           ETLATLAS_DATAHUB_PYTHON: ${{ github.workspace }}/.venv-datahub/bin/python
-      - run: uv run etlatlas site --out _site --results bench/results
+      # Issue drafts: look up each tool's latest release and search its repository for similar issues, so the Issues page
+      # can warn about stale results and show "possible duplicate" links. Read-only (the default token searches public
+      # repositories), at most 25 searches a minute, and best effort: without the token or the network the page is
+      # built without them. Nothing is ever filed from here.
+      #
+      # Versions: `uv sync` installs what uv.lock says, not the latest release (and sqlparse is pinned in pyproject.toml,
+      # FlowScope in bench/runners/flowscope/package.json), so this step's "latest release" can be newer than the one
+      # benchmarked; the page then tells the reader to re-check before filing.
+      - name: Issue drafts - latest releases and possible duplicates
+        continue-on-error: true
+        run: uv run etlatlas issues --check-upstream --checks _checks/upstream.json --out _checks/issue-drafts.md
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: uv run etlatlas site --out _site --results bench/results --checks _checks/upstream.json
       - uses: actions/upload-artifact@v4
         with:
           name: bench-results
           path: |
             bench/results/
             docs/scoreboard.md
+            _checks/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
