@@ -1,0 +1,9 @@
+id: sql/teradata/fastload-define-insert
+title: "FastLoad script: DEFINE fields from a file, INSERT with parameters between BEGIN and END LOADING"
+dialect: teradata
+features: [teradata-fastload-mload]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.teradata.com/r/Enterprise_IntelliFlex_Lake_VMware/Teradata-Tools-and-Utilities-Access-Module-Reference-20.00/Teradata-Access-Module-for-OLE-DB/Loading-and-Exporting-at-the-Command-Prompt/Starting-an-Access-Module-Load-Job-from-a-Teradata-Utility/Loading-to-a-Database-Using-FastLoad", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.teradata.com/r/Enterprise_IntelliFlex_Lake_VMware/Teradata-Tools-and-Utilities-Access-Module-Reference-20.00/Teradata-Access-Module-for-OLE-DB/Loading-and-Exporting-at-the-Command-Prompt/Starting-an-Access-Module-Load-Job-from-a-Teradata-Utility/Loading-to-a-Database-Using-FastLoad"], notes: "Read the page. Its FastLoad example has the same shape: LOGON, DATABASE, BEGIN LOADING table ERRORFILES e1, e2, DEFINE field (type) list with FILE=, INSERT INTO table (cols) VALUES (:fields), END LOADING, LOGOFF, each ending in a semicolon and without a leading period. The page example is from the Access Module guide, not the FastLoad reference itself; the reference page was not reachable. Split, types and file-to-table edges checked by hand."}}
+notes: >-
+  FastLoad is its own utility, not BTEQ: its commands have no leading period and end in a semicolon. DEFINE names the record fields and the FILE they come from, and the INSERT between BEGIN LOADING and END LOADING maps the :fields to table columns. FastLoad loads an empty table, so stg.orders_load is the whole result.

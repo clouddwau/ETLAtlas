@@ -1,0 +1,9 @@
+id: sql/teradata/mload-layout-apply
+title: "MultiLoad script: .LAYOUT and .FIELD, a .DML LABEL INSERT, and .IMPORT INFILE ... APPLY"
+dialect: teradata
+features: [teradata-fastload-mload]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.teradata.com/r/Enterprise_IntelliFlex_Lake_VMware/Teradata-Tools-and-Utilities-Access-Module-Reference-20.00/Teradata-Access-Module-for-OLE-DB/Loading-and-Exporting-at-the-Command-Prompt/Starting-an-Access-Module-Load-Job-from-a-Teradata-Utility/Loading-to-a-Database-Using-MultiLoad", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.teradata.com/r/Enterprise_IntelliFlex_Lake_VMware/Teradata-Tools-and-Utilities-Access-Module-Reference-20.00/Teradata-Access-Module-for-OLE-DB/Loading-and-Exporting-at-the-Command-Prompt/Starting-an-Access-Module-Load-Job-from-a-Teradata-Utility/Loading-to-a-Database-Using-MultiLoad"], notes: "Read the page. Its MultiLoad example has the same shape: .LOGTABLE, .LOGON, .BEGIN IMPORT MLOAD TABLES t CHECKPOINT 0, .LAYOUT, .FIELD name * type, .DML LABEL, INSERT ... VALUES (:fields), .IMPORT INFILE file LAYOUT name APPLY label, .END MLOAD, .logoff, each command ending in a semicolon. Source is the Access Module guide, not the MultiLoad reference (not reachable). The row movement is placed on the .IMPORT ... APPLY command because APPLY runs the labelled INSERT per record."}}
+notes: >-
+  The .IMPORT command applies the INSERT labelled ins_sales to every record of the file, so the rows move on that command (statement 9); the INSERT on lines 9-10 only defines the label. MultiLoad commands start with a period and end with a semicolon, and the .DML LABEL INSERT is an ordinary SQL statement.

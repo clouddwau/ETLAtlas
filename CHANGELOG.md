@@ -14,6 +14,7 @@ Changed:
   expectation changed.
 
 Added:
+- Oracle, Teradata and BTEQ depth: 23 new cases (16 Oracle, 6 Teradata, 1 BTEQ) lifting oracle-merge-delete, oracle-insert-all, oracle-execute-immediate, oracle-package, oracle-connect-by, oracle-synonym, oracle-database-link, oracle-q-quote-literal, teradata-volatile-table, teradata-set-multiset-table, bteq-dot-commands and teradata-fastload-mload to two or more cases, plus recursive-cte, cte, merge, update, truncate-table and mixed-join-syntax. New catalog `corpus/_catalogs/depth-oracle-td.yaml`; statement types `create_package` and `create_synonym` added. Teradata and database-link cases are AI-reviewed against the docs pages named in each case; the others are engine-verified on Oracle.
 - 22 T-SQL family depth cases (new catalog `corpus/_catalogs/depth-tsql.yaml`): 12 engine-verified on SQL Server
   (`tsql/select-into-cte-union`, `merge-output-audit`, `transaction-truncate-dynamic-reload`, `view-grant-revoke`,
   `string-agg-within-group`, `mixed-join-comma-after-join`, `openjson-default-schema`;

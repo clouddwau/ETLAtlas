@@ -1,0 +1,9 @@
+id: sql/oracle/mixed-join-case-control
+title: "JOIN ... ON followed by a comma-separated control table, with a CASE amount"
+dialect: oracle
+features: [mixed-join-syntax, join, case-expression, insert-select]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded]}]}
+notes: >-
+  A comma after an explicit JOIN ... ON adds a cross-joined table that the WHERE clause then filters.

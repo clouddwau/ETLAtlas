@@ -1,0 +1,27 @@
+datasets:
+  in: {namespace: "file://etl-host", name: /data/in/orders.dat, kind: file}
+  o: stg.orders
+  d: dw.dim_customer
+  f: dw.fact_sales
+processes:
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [in]
+    writes: [o]
+    columns:
+      - {to: o.order_id, from: [in.order_id], transform: direct/identity}
+      - {to: o.customer_id, from: [in.customer_id], transform: direct/identity}
+      - {to: o.order_date, from: [in.order_date], transform: direct/identity}
+      - {to: o.amount, from: [in.amount], transform: direct/identity}
+      - {to: o.status, from: [in.status], transform: direct/identity}
+  - id: s6
+    kind: statement
+    statement: 6
+    reads: [o, d]
+    writes: [f]
+    columns:
+      - {to: f.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: f.customer_key, from: [d.customer_key], transform: direct/identity}
+      - {to: f.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: f.amount, from: [o.amount], transform: direct/identity}

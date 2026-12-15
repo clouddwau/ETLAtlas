@@ -1,0 +1,20 @@
+# Schema context for the Oracle / Teradata depth cases. Every table is created empty by the Oracle verify harness,
+# so a table written by CREATE TABLE ... AS in a case is deliberately not listed here.
+default_schema: stg
+case_sensitivity: insensitive
+tables:
+  - {name: stg.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)]}
+  - {name: stg.customers, columns: [customer_id int, name varchar(100), region varchar(20), updated_at timestamp]}
+  - {name: ods.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)]}
+  - {name: raw.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)]}
+  - {name: stg.orders_open, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)"]}
+  - {name: stg.orders_closed, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)"]}
+  - {name: stg.orders_big, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)"]}
+  - {name: dw.dim_customer, columns: [customer_key int, customer_id int, name varchar(100), region varchar(20), valid_from date, valid_to date, is_current int]}
+  - {name: dw.fact_sales, columns: [order_id int, customer_key int, order_date date, "amount decimal(18,2)"]}
+  - {name: dw.daily_sales, columns: [order_date date, region varchar(20), "total_amount decimal(18,2)", order_count int]}
+  - {name: etl.control, columns: [table_name varchar(100), enabled int]}
+  - {name: org.employees, columns: [emp_id int, mgr_id int, emp_name varchar(100), dept_id int, "salary decimal(18,2)"]}
+  - {name: dw.org_paths, columns: [emp_id int, mgr_id int, lvl int, path varchar(400), root_id int]}
+  - {name: dw.dept_payroll, columns: [dept_id int, headcount int, "total_salary decimal(18,2)"]}
+  - {name: stg.orders_load, columns: [order_id int, customer_id int, status varchar(10)]}

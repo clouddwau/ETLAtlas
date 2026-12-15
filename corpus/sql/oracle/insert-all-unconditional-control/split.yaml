@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1", type: truncate_table}
+  - {lines: "2-9", type: insert}
+  - {lines: "10", type: transaction}
