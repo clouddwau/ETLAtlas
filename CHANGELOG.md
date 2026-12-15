@@ -5,6 +5,10 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 
 ## Unreleased
 
+Added:
+- `ETLATLAS_DOCKER` picks the Docker CLI `etlatlas verify` runs, e.g. `wsl -d Ubuntu -- docker` for the engine
+  inside a WSL distro instead of Docker Desktop (see docs/verifying.md).
+
 Changed:
 - Registry accuracy pass on the remaining "Unverified" notes (2026-12-15). Resolved against vendor docs: Databricks has no
   double-quoted identifiers (Identifiers page: backticks only); BTEQ IF condition operands (Teradata Testing Status
