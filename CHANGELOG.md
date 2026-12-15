@@ -6,6 +6,8 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- `etlatlas coverage --min-cases N` lists features with fewer than N cases, grouped by dialect or ETL tool (features
+  with neither go under `common`); `--fail` exits 1 when any are listed, for CI.
 - AI review of `etl/informatica-powercenter/sq-override-lookup-pre-sql` against powrmart.dtd and real POWERMART
   exports (input layout confirmed; SQL attribute values now use `&apos;` as real exports do, TASKINSTANCE gets the
   DTD-required `REUSABLE`). Expectations unchanged.
