@@ -160,7 +160,7 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_site)
     p = sub.add_parser("bench", help="score parsers against the corpus")
     p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, "
-                   "sqllineage-sqlparse, sqllineage-sqlparser, flowscope, sqlglot")
+                   "sqllineage-sqlparse, sqllineage-sqlparser, flowscope, sqlglot, sqlfluff, openlineage-sql, datahub")
     p.add_argument("--out", default=str(root() / "bench" / "results") if in_checkout() else "bench-results")
     _filters(p)
     p.set_defaults(fn=cmd_bench)

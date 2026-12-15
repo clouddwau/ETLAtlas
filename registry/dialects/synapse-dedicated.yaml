@@ -10,7 +10,7 @@ docs:
   - https://learn.microsoft.com/azure/synapse-analytics/sql/overview-features
   - https://learn.microsoft.com/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-overview-what-is
 default_namespace: mssql://{workspace}.sql.azuresynapse.net:1433
-parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null}
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null, openlineage-sql: mssql, datahub: mssql}
 lexical:
   extra_keywords: [DISTRIBUTION, HASH, ROUND_ROBIN, REPLICATE, CLUSTERED, COLUMNSTORE, HEAP, RESULT_SET_CACHING, LABEL, COPY, CREDENTIAL, EXTERNAL]
 notes:

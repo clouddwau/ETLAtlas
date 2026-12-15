@@ -6,6 +6,12 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- Three benchmark runners, each in its own subprocess so its dependencies stay apart: `sqlfluff` (L1 split and
+  statement types, L2 token classes; no lineage), `openlineage-sql` (L3 tables, L4 columns; no Oracle or Teradata
+  dialect) and `datahub` (DataHub's `create_lineage_sql_parsed_result` with an in-memory schema resolver, L3/L4;
+  install `acryl-datahub[sql-parser]` into its own environment and set `ETLATLAS_DATAHUB_PYTHON`). Optional
+  extras `sqlfluff`, `openlineage` and `datahub`; the weekly bench installs and runs all three. Registry
+  `parser_dialects` gain `openlineage-sql` and `datahub` names; dialects a parser lacks are skipped.
 - AI review of `etl/informatica-powercenter/sq-override-lookup-pre-sql` against powrmart.dtd and real POWERMART
   exports (input layout confirmed; SQL attribute values now use `&apos;` as real exports do, TASKINSTANCE gets the
   DTD-required `REUSABLE`). Expectations unchanged.
