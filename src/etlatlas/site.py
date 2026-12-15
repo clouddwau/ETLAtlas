@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 from . import __version__
 from .core import Case, cases, corpus_hash, dialects, features, in_checkout, root, tools, trust_status
+from .issues import load_checks
 
 REPO = "https://github.com/clouddwau/ETLAtlas"
 LAYERS = [("L1", "statement split and type"), ("L2", "token spot-checks"), ("L3", "table lineage"),
@@ -60,6 +61,13 @@ details { margin: 6px 0; } summary { cursor: pointer; }
 input#q { width: 100%; max-width: 420px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px;
           background: var(--bg); color: var(--fg); font-size: 14px; margin: 8px 0; }
 .warn { border-left: 4px solid var(--warn); background: var(--soft); padding: 8px 12px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 6px 16px 10px; margin: 12px 0; }
+.card h3 { margin: 10px 0 6px; } .card h4 { margin: 14px 0 4px; font-size: 14px; } .card p { margin: 6px 0; }
+.card .draft { border-top: 1px solid var(--line); margin-top: 8px; }
+.ready { color: var(--ok); } .needs-a-look { color: var(--warn); } .filed { color: var(--link); }
+.btn { display: inline-block; border: 1px solid var(--link); border-radius: 6px; padding: 3px 12px; font-size: 14px;
+       background: var(--bg); color: var(--link); text-decoration: none; cursor: pointer; font-family: inherit; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
 """
 
 
@@ -88,7 +96,7 @@ def load_results(d: Path | None) -> list[dict]:
 def _page(title: str, body: str, depth: int = 0, on: str = "") -> str:
     up = "../" * depth
     nav = [("index.html", "Scoreboard", "scoreboard"), ("cases/index.html", "Cases", "cases"),
-           ("coverage.html", "Coverage", "coverage"), ("review.html", "Review queue", "review")]
+           ("coverage.html", "Coverage", "coverage"), ("issues.html", "Issues", "issues"), ("review.html", "Review queue", "review")]
     links = "".join(f'<a href="{up}{h}"{" class=on" if k == on else ""}>{t}</a>' for h, t, k in nav)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -414,6 +422,97 @@ engine (recorded under <code>provenance.verified</code>) or have been reviewed b
     return _page("Review queue", "\n".join(body), on="review")
 
 
+COPY_JS = """document.addEventListener("click", e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  const t = document.getElementById(b.dataset.copy), done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy Markdown", 1500); };
+  const fallback = () => { t.hidden = false; t.select(); document.execCommand("copy"); t.hidden = true; done(); };
+  navigator.clipboard ? navigator.clipboard.writeText(t.value).then(done, fallback) : fallback();
+});"""
+MAX_CARDS = 10
+
+
+def _card(d, up: dict, checks: dict, up_dir: str = "") -> str:
+    from .issues import md_html, newer
+    p = up["projects"][d.project]
+    sid = re.sub(r"[^A-Za-z0-9_-]", "-", d.id)
+    tier = d.tier.replace(" ", "-")
+    meta = [f'<span class="badge {tier}">{_e(d.tier)}</span>', f'<span class="badge">{_e(d.kind)}</span>',
+            f'{len(d.cases)} case{"s" if len(d.cases) != 1 else ""}', f'<code>{_e(d.dialect)}</code>',
+            f'{_e(d.runner)} <code>{_e(d.version)}</code>']
+    notes = []
+    if newer(checks.get("latest", {}).get(d.project), d.version):
+        notes.append(f'<p class="warn">Benchmarked on {_e(d.version)}; the latest release is {_e(checks["latest"][d.project])}. '
+                     "Re-run the repro on it before filing.</p>")
+    dups = checks.get("duplicates", {}).get(d.id, [])
+    if dups:
+        notes.append("<p>Possible duplicate: " + ", ".join(
+            f'<a href="{_e(x["url"])}" title="{_e(x["title"])}" rel="noopener">{_e(x["repo"])}#{x["number"]}</a>' for x in dups) + "</p>")
+    if d.state == "filed":
+        act = f'<span class="badge filed">filed</span> <a href="{_e(d.filed_url)}" rel="noopener">{_e(d.filed_url)}</a>'
+    else:
+        act = ""
+        if d.url:
+            act = f'<a class="btn" href="{_e(d.url)}" target="_blank" rel="noopener">Open on GitHub</a>'
+        elif d.link:
+            act = f'<a class="btn" href="{_e(d.link)}" target="_blank" rel="noopener">Open on GitHub (title only)</a>'
+        act += f' <button class="btn copy" type="button" data-copy="md-{sid}">Copy Markdown</button>'
+        if d.note:
+            act += f' <span class="muted">{_e(d.note[0].upper() + d.note[1:])}.</span>'
+    affected = ", ".join(f'<a href="{up_dir}cases/{_e(c.replace("/", "."))}.html">{_e(c.split("/", 2)[-1])}</a>'
+                         for c in d.cases[:8]) + (f" and {len(d.cases) - 8} more" if len(d.cases) > 8 else "")
+    return (f'<article class="card" id="{sid}"><h3>{_e(d.title)}</h3><p>{" · ".join(meta)}</p>{"".join(notes)}'
+            f'<div class="actions">{act}</div><p class="muted">Cases: {affected}</p>'
+            f'<details><summary>Draft</summary><div class="draft">{md_html(d.body)}</div></details>'
+            f'<textarea id="md-{sid}" readonly hidden>{_e(d.body)}</textarea></article>')
+
+
+def _project_head(k: str, pr: dict, lst: list, level: str = "h2") -> str:
+    repo = (f'<a href="https://github.com/{_e(pr["repo"])}" rel="noopener">{_e(pr["repo"])}</a>' if pr.get("repo")
+            else "upstream repository not known: copy only")
+    return (f'<{level} id="p-{_e(k)}">{_e(pr["name"])}{" (" + _e(pr["label"]) + ")" if pr.get("label") else ""} '
+            f'<span class="muted">{repo} · {len(lst)} draft{"s" if len(lst) != 1 else ""}, '
+            f'{len({c for d in lst for c in d.cases})} cases</span></{level}>')
+
+
+def pages_issues(results: list[dict], checks: dict | None = None) -> dict[str, str]:
+    """issues.html, plus issues/<project>.html for the drafts of a project beyond the first MAX_CARDS."""
+    from .issues import by_project, load_upstreams, make_report
+    up, checks = load_upstreams(), checks or {}
+    rep = make_report(results, up=up) if up["runners"] and results else None
+    body = [f"""<h1>Issues</h1>
+<p class="lede">Where the benchmarked parsers fail the corpus, written up as issue drafts for their own repositories.
+Nothing is filed automatically: a person reads a draft, opens it on GitHub or copies the Markdown, and files it.</p>
+<p><b>ready</b>: every affected case has run on the real engine or was reviewed by a maintainer, so the expected result is firm.
+<b>needs a look</b>: at least one case was checked against vendor documentation by an AI review only; confirm it before filing.
+Failures caused by our adapters, and dialects a tool does not support, are left out
+(<a href="{REPO}/blob/main/docs/upstream-issues.md">how drafts are made</a>).</p>"""]
+    if rep is None:
+        body.append('<p class="muted">No drafts: no bench results, or no upstream map, were found when this site was built.</p>')
+        return {"issues.html": _page("Issues", "\n".join(body), on="issues")}
+    vis = by_project(rep.drafts)
+    pages = {}
+    if not checks.get("searched"):
+        body.append('<p class="muted">Possible duplicates were not searched for in this build.</p>')
+    body.append(f'<p>{sum(len(v) for v in vis.values())} drafts for {len(vis)} projects: '
+                + ", ".join(f'<a href="#p-{_e(k)}">{_e(up["projects"][k]["name"])}</a> ({len(v)})' for k, v in vis.items()) + ".</p>")
+    for k, lst in vis.items():
+        pr = up["projects"][k]
+        body.append(_project_head(k, pr, lst))
+        body += [_card(d, up, checks) for d in lst[:MAX_CARDS]]
+        if len(lst) > MAX_CARDS:
+            rest = lst[MAX_CARDS:]
+            body.append(f'<p><a href="issues/{_e(k)}.html">{len(rest)} more draft{"s" if len(rest) != 1 else ""} for {_e(pr["name"])}</a></p>')
+            pages[f"issues/{k}.html"] = _page(f"Issues: {pr['name']}", f'<p><a href="../issues.html#p-{_e(k)}">All projects</a></p>'
+                                              + _project_head(k, pr, rest, "h1") + "".join(_card(d, up, checks, "../") for d in rest)
+                                              + f"<script>{COPY_JS}</script>", depth=1, on="issues")
+    if rep.fixed:
+        body.append("<h2>Appear fixed</h2><ul>" + "".join(
+            f'<li><a href="{_e(f["url"])}" rel="noopener">{_e(f["url"])}</a>: {_e(f["id"])} appears fixed in {_e(f["runner"])} {_e(f["fixed_in"])}</li>'
+            for f in rep.fixed) + "</ul>")
+    body.append(f"<script>{COPY_JS}</script>")
+    return {"issues.html": _page("Issues", "\n".join(body), on="issues"), **pages}
+
+
 # ---------------------------------------------------------------- build
 
 _HREF = re.compile(r'(?:href|src)="([^"]+)"')
@@ -431,13 +530,15 @@ def broken_links(out: Path) -> list[str]:
     return bad
 
 
-def build(out: Path, results_dir: Path | None = None) -> int:
+def build(out: Path, results_dir: Path | None = None, checks_path: Path | None = None) -> int:
     if results_dir is None and in_checkout():
         results_dir = root() / "bench" / "results"
     cs, results = cases(), load_results(results_dir)
     (out / "cases").mkdir(parents=True, exist_ok=True)
+    (out / "issues").mkdir(exist_ok=True)
     pages = {"index.html": page_index(cs, results), "coverage.html": page_coverage(cs),
-             "review.html": page_review(cs), "cases/index.html": page_cases(cs)}
+             "review.html": page_review(cs), "cases/index.html": page_cases(cs),
+             **pages_issues(results, load_checks(checks_path))}
     pages.update({f"cases/{case_file(c)}": page_case(c, results) for c in cs})
     for rel, text in pages.items():
         (out / rel).write_text(text, encoding="utf-8")
