@@ -1,0 +1,8 @@
+name: shop
+version: "1.0.0"
+config-version: 2
+profile: shop
+on-run-start:
+  - "create schema if not exists analytics"
+on-run-end:
+  - "grant usage on schema analytics to reporting"

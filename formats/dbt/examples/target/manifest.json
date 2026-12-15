@@ -1,0 +1,341 @@
+{
+ "metadata": {
+  "dbt_schema_version": "https://schemas.getdbt.com/dbt/manifest/v12.json",
+  "dbt_version": "1.12.8",
+  "generated_at": "2026-12-15T03:48:17.556906Z",
+  "invocation_id": "9355b39f-e78b-45d0-b461-b393776e9601",
+  "invocation_started_at": "2026-12-15T03:48:17.296302Z",
+  "env": {},
+  "project_name": "shop",
+  "project_id": "fb54f3c5992b96d001bb16e8e92d968d",
+  "user_id": null,
+  "send_anonymous_usage_stats": false,
+  "adapter_type": "postgres",
+  "quoting": {
+   "database": true,
+   "schema": true,
+   "identifier": true,
+   "column": null
+  },
+  "run_started_at": "2026-12-15T03:48:17.299292+00:00"
+ },
+ "nodes": {
+  "model.shop.fct_orders": {
+   "database": "etlatlas_chk",
+   "schema": "analytics",
+   "name": "fct_orders",
+   "resource_type": "model",
+   "package_name": "shop",
+   "path": "marts/fct_orders.sql",
+   "original_file_path": "models/marts/fct_orders.sql",
+   "unique_id": "model.shop.fct_orders",
+   "fqn": [
+    "shop",
+    "marts",
+    "fct_orders"
+   ],
+   "alias": "fct_orders",
+   "checksum": {
+    "name": "sha256",
+    "checksum": "7f8f42d529e65c7484f76280ca3370899c4532c2a8590a02285c209e40d882e2"
+   },
+   "config": {
+    "enabled": true,
+    "alias": null,
+    "schema": null,
+    "database": null,
+    "tags": [],
+    "meta": {},
+    "group": null,
+    "static_analysis": null,
+    "materialized": "table",
+    "incremental_strategy": null,
+    "batch_size": null,
+    "lookback": 1,
+    "begin": null,
+    "persist_docs": {},
+    "post-hook": [],
+    "pre-hook": [],
+    "quoting": {},
+    "column_types": {},
+    "full_refresh": null,
+    "unique_key": null,
+    "on_schema_change": "ignore",
+    "on_configuration_change": "apply",
+    "grants": {},
+    "packages": [],
+    "docs": {
+     "show": true,
+     "node_color": null
+    },
+    "contract": {
+     "enforced": false,
+     "alias_types": true
+    },
+    "event_time": null,
+    "concurrent_batches": null,
+    "access": "protected",
+    "freshness": null,
+    "on_error": null,
+    "latest_version_pointer": {
+     "enabled": null,
+     "alias": null
+    }
+   },
+   "tags": [],
+   "description": "",
+   "columns": {},
+   "meta": {},
+   "group": null,
+   "docs": {
+    "show": true,
+    "node_color": null
+   },
+   "patch_path": null,
+   "build_path": "target/run/shop/models/marts/fct_orders.sql",
+   "unrendered_config": {
+    "materialized": "table"
+   },
+   "created_at": 1797306498.3305273,
+   "relation_name": "\"etlatlas_chk\".\"analytics\".\"fct_orders\"",
+   "raw_code": "select\n    o.order_id,\n    o.customer_id,\n    c.customer_name,\n    c.region,\n    o.order_date,\n    o.amount\nfrom {{ ref('stg_orders') }} as o\njoin {{ ref('stg_customers') }} as c\n    on c.customer_id = o.customer_id",
+   "doc_blocks": [],
+   "language": "sql",
+   "refs": [
+    {
+     "name": "stg_orders",
+     "package": null,
+     "version": null
+    },
+    {
+     "name": "stg_customers",
+     "package": null,
+     "version": null
+    }
+   ],
+   "sources": [],
+   "metrics": [],
+   "functions": [],
+   "depends_on": {
+    "macros": [],
+    "nodes": [
+     "model.shop.stg_orders",
+     "model.shop.stg_customers"
+    ]
+   },
+   "compiled_path": "target/compiled/shop/models/marts/fct_orders.sql",
+   "compiled": true,
+   "compiled_code": "select\n    o.order_id,\n    o.customer_id,\n    c.customer_name,\n    c.region,\n    o.order_date,\n    o.amount\nfrom \"etlatlas_chk\".\"analytics\".\"stg_orders\" as o\njoin \"etlatlas_chk\".\"analytics\".\"stg_customers\" as c\n    on c.customer_id = o.customer_id",
+   "extra_ctes_injected": true,
+   "extra_ctes": [],
+   "contract": {
+    "enforced": false,
+    "alias_types": true,
+    "checksum": null
+   },
+   "access": "protected",
+   "constraints": [],
+   "version": null,
+   "latest_version": null,
+   "deprecation_date": null,
+   "primary_key": [],
+   "time_spine": null
+  },
+  "model.shop.stg_orders": {
+   "database": "etlatlas_chk",
+   "schema": "analytics",
+   "name": "stg_orders",
+   "resource_type": "model",
+   "package_name": "shop",
+   "path": "staging/stg_orders.sql",
+   "original_file_path": "models/staging/stg_orders.sql",
+   "unique_id": "model.shop.stg_orders",
+   "fqn": [
+    "shop",
+    "staging",
+    "stg_orders"
+   ],
+   "alias": "stg_orders",
+   "checksum": {
+    "name": "sha256",
+    "checksum": "b976e6c2e1ee3068c7483952fe8ecba33a1424d22f6020282c88137d91f2cb6c"
+   },
+   "config": {
+    "enabled": true,
+    "alias": null,
+    "schema": null,
+    "database": null,
+    "tags": [],
+    "meta": {},
+    "group": null,
+    "static_analysis": null,
+    "materialized": "view",
+    "incremental_strategy": null,
+    "batch_size": null,
+    "lookback": 1,
+    "begin": null,
+    "persist_docs": {},
+    "post-hook": [],
+    "pre-hook": [],
+    "quoting": {},
+    "column_types": {},
+    "full_refresh": null,
+    "unique_key": null,
+    "on_schema_change": "ignore",
+    "on_configuration_change": "apply",
+    "grants": {},
+    "packages": [],
+    "docs": {
+     "show": true,
+     "node_color": null
+    },
+    "contract": {
+     "enforced": false,
+     "alias_types": true
+    },
+    "event_time": null,
+    "concurrent_batches": null,
+    "access": "protected",
+    "freshness": null,
+    "on_error": null,
+    "latest_version_pointer": {
+     "enabled": null,
+     "alias": null
+    }
+   },
+   "tags": [],
+   "description": "",
+   "columns": {},
+   "meta": {},
+   "group": null,
+   "docs": {
+    "show": true,
+    "node_color": null
+   },
+   "patch_path": null,
+   "build_path": "target/run/shop/models/staging/stg_orders.sql",
+   "unrendered_config": {
+    "materialized": "view"
+   },
+   "created_at": 1797306498.333722,
+   "relation_name": "\"etlatlas_chk\".\"analytics\".\"stg_orders\"",
+   "raw_code": "select\n    order_id,\n    customer_id,\n    order_date,\n    amount\nfrom {{ source('shop', 'orders') }}\nwhere status <> 'cancelled'",
+   "doc_blocks": [],
+   "language": "sql",
+   "refs": [],
+   "sources": [
+    [
+     "shop",
+     "orders"
+    ]
+   ],
+   "metrics": [],
+   "functions": [],
+   "depends_on": {
+    "macros": [],
+    "nodes": [
+     "source.shop.shop.orders"
+    ]
+   },
+   "compiled_path": "target/compiled/shop/models/staging/stg_orders.sql",
+   "compiled": true,
+   "compiled_code": "select\n    order_id,\n    customer_id,\n    order_date,\n    amount\nfrom \"etlatlas_chk\".\"raw\".\"orders\"\nwhere status <> 'cancelled'",
+   "extra_ctes_injected": true,
+   "extra_ctes": [],
+   "contract": {
+    "enforced": false,
+    "alias_types": true,
+    "checksum": null
+   },
+   "access": "protected",
+   "constraints": [],
+   "version": null,
+   "latest_version": null,
+   "deprecation_date": null,
+   "primary_key": [],
+   "time_spine": null
+  }
+ },
+ "sources": {
+  "source.shop.shop.orders": {
+   "database": "etlatlas_chk",
+   "schema": "raw",
+   "name": "orders",
+   "resource_type": "source",
+   "package_name": "shop",
+   "path": "models/staging/sources.yml",
+   "original_file_path": "models/staging/sources.yml",
+   "unique_id": "source.shop.shop.orders",
+   "fqn": [
+    "shop",
+    "staging",
+    "shop",
+    "orders"
+   ],
+   "source_name": "shop",
+   "source_description": "",
+   "loader": "",
+   "identifier": "orders",
+   "quoting": {
+    "database": null,
+    "schema": null,
+    "identifier": null,
+    "column": null
+   },
+   "loaded_at_field": null,
+   "loaded_at_query": null,
+   "freshness": {
+    "warn_after": {
+     "count": null,
+     "period": null
+    },
+    "error_after": {
+     "count": null,
+     "period": null
+    },
+    "filter": null
+   },
+   "external": null,
+   "description": "",
+   "columns": {},
+   "meta": {},
+   "source_meta": {},
+   "tags": [],
+   "config": {
+    "enabled": true,
+    "event_time": null,
+    "freshness": {
+     "warn_after": {
+      "count": null,
+      "period": null
+     },
+     "error_after": {
+      "count": null,
+      "period": null
+     },
+     "filter": null
+    },
+    "loaded_at_field": null,
+    "loaded_at_query": null,
+    "meta": {},
+    "tags": [],
+    "static_analysis": null
+   },
+   "patch_path": null,
+   "unrendered_config": {
+    "loaded_at_field": null,
+    "loaded_at_query": null,
+    "meta": {},
+    "tags": []
+   },
+   "relation_name": "\"etlatlas_chk\".\"raw\".\"orders\"",
+   "created_at": 1797306498.4109251,
+   "unrendered_database": null,
+   "unrendered_schema": "raw",
+   "doc_blocks": []
+  }
+ },
+ "macros": {},
+ "parent_map": {},
+ "child_map": {}
+}

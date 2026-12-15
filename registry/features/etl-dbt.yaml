@@ -1,0 +1,11 @@
+features:
+  - {id: dbt-manifest-compiled-code, title: "Compiled SQL read from target/manifest.json (nodes.*.compiled_code)", kind: etl, lineage_impact: source, tools: [dbt], docs: ["https://docs.getdbt.com/reference/artifacts/manifest-json", "https://schemas.getdbt.com/dbt/manifest/v12.json"]}
+  - {id: dbt-ref-function, title: "ref() between models, resolved to relations and depends_on edges", kind: etl, lineage_impact: source-and-target, tools: [dbt], docs: ["https://docs.getdbt.com/reference/dbt-jinja-functions/ref"]}
+  - {id: dbt-source-function, title: "source() reading a table declared in a sources YAML file", kind: etl, lineage_impact: source, tools: [dbt], docs: ["https://docs.getdbt.com/docs/build/sources"]}
+  - {id: dbt-source-identifier-override, title: "Source table whose database, schema or identifier differs from its dbt name", kind: etl, lineage_impact: dynamic, tools: [dbt], docs: ["https://docs.getdbt.com/docs/build/sources"]}
+  - {id: dbt-model-materialization, title: "Model materialized as a view or table at database.schema.alias", kind: etl, lineage_impact: target, tools: [dbt], docs: ["https://docs.getdbt.com/docs/build/materializations"]}
+  - {id: dbt-incremental-is-incremental, title: "Incremental model with an is_incremental() branch that reads {{ this }}", kind: etl, lineage_impact: dynamic, tools: [dbt], docs: ["https://docs.getdbt.com/docs/build/incremental-models"]}
+  - {id: dbt-snapshot, title: "Snapshot block building a type 2 history table", kind: etl, lineage_impact: target, tools: [dbt], docs: ["https://docs.getdbt.com/docs/build/snapshots"]}
+  - {id: dbt-macro-call, title: "Project macro expanded into the compiled SQL", kind: etl, lineage_impact: dynamic, tools: [dbt], docs: ["https://docs.getdbt.com/docs/build/jinja-macros"]}
+  - {id: dbt-jinja-loop, title: "Jinja for loop generating select-list expressions", kind: etl, lineage_impact: dynamic, tools: [dbt], docs: ["https://docs.getdbt.com/docs/build/jinja-macros"]}
+  - {id: dbt-ephemeral-model, title: "Ephemeral model inlined as a __dbt__cte__ CTE in the models that ref it", kind: etl, lineage_impact: source, tools: [dbt], docs: ["https://docs.getdbt.com/docs/build/materializations"]}
