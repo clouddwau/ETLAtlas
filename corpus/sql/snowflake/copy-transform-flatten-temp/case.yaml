@@ -1,0 +1,8 @@
+id: sql/snowflake/copy-transform-flatten-temp
+title: "COPY INTO with $n transformation and a VARIANT load, then FLATTEN into a temporary table"
+dialect: snowflake
+features: [snowflake-copy-into-stage, snowflake-stage-reference, snowflake-lateral-flatten, snowflake-variant-path, temp-table, create-table-as-select, insert-select, double-colon-cast]
+tier: hard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.snowflake.com/en/sql-reference/sql/copy-into-table", "https://docs.snowflake.com/en/user-guide/querying-stage", "https://docs.snowflake.com/en/sql-reference/functions/flatten", "https://docs.snowflake.com/en/sql-reference/data-types-semistructured", "https://docs.snowflake.com/en/sql-reference/sql/create-table"], notes: "Transformation COPY ($n from @stage), VARIANT load, temp CTAS and comma LATERAL FLATTEN match docs; edges checked by an independent doc-reading pass"}}
+notes: "Positional stage columns are written $1, $2, $4 on the stage dataset because the stage files have no column names. The temporary table lives only for the session."

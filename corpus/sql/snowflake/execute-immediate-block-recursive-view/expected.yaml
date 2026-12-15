@@ -1,0 +1,24 @@
+datasets:
+  o: stg.orders
+  c: stg.customers
+  ds: dw.daily_sales
+  u: ref.org_units
+  v: {name: dw.v_org_paths, kind: view}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o, c]
+    writes: [ds]
+    columns:
+      - {to: ds.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: ds.region, from: [c.region], transform: direct/identity}
+      - {to: ds.total_amount, from: [o.amount], transform: direct/aggregation}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [u]
+    writes: [v]
+    columns:
+      - {to: v.unit_id, from: [u.unit_id], transform: direct/identity}
+      - {to: v.path, from: [u.name], transform: direct/transformation}

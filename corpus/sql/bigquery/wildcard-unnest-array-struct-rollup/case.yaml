@@ -1,0 +1,8 @@
+id: sql/bigquery/wildcard-unnest-array-struct-rollup
+title: "Wildcard shards with UNNEST into a flat table, and ARRAY_AGG of STRUCT back into a nested column"
+dialect: bigquery
+features: [bigquery-wildcard-tables, bigquery-unnest, bigquery-array-struct, insert-select, aggregate]
+tier: hard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.cloud.google.com/bigquery/docs/querying-wildcard-tables", "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions", "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"], notes: "Backticked wildcard with _TABLE_SUFFIX, comma UNNEST and ARRAY_AGG(STRUCT) with ORDER BY/LIMIT match docs; SAFE_OFFSET subscript not confirmed on a read page"}}
+notes: "The wildcard sessions_* is one dataset; _TABLE_SUFFIX only selects shards. Elements of the pages array are recorded against the column pages."

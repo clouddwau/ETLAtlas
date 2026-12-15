@@ -1,0 +1,24 @@
+datasets:
+  u: ref.org_units
+  tmp: {name: org_tree, kind: temp_table}
+  op: dw.org_paths
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [u]
+    writes: [tmp]
+    columns:
+      - {to: tmp.unit_id, from: [u.unit_id], transform: direct/identity}
+      - {to: tmp.path, from: [u.name], transform: direct/transformation}
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [tmp]
+    writes: [op]
+    columns:
+      - {to: op.unit_id, from: [tmp.unit_id], transform: direct/identity}
+      - {to: op.path, from: [tmp.path], transform: direct/identity}
+      - {to: op.depth, from: [tmp.depth], transform: direct/identity}

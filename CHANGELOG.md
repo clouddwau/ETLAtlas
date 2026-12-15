@@ -14,6 +14,12 @@ Changed:
   expectation changed.
 
 Added:
+- Ten cloud-warehouse depth cases (Snowflake 3, Redshift 3, BigQuery 2, Databricks 2) on the new catalog
+  `corpus/_catalogs/depth-cloud.yaml`, all AI-reviewed against vendor docs: COPY INTO with `$n` transformation and
+  FLATTEN, `EXECUTE IMMEDIATE $$` blocks and `$$` procedures, recursive CTEs, Redshift temp-table COPY/MERGE/UPDATE,
+  Spectrum INSERT, UNLOAD, materialized views, SUPER paths, BigQuery scripting with EXECUTE IMMEDIATE, wildcard
+  UNNEST and ARRAY_AGG(STRUCT), Databricks time travel, INSERT OVERWRITE DIRECTORY, OPTIMIZE and
+  materialized-view REFRESH. Every `sql-cloud-dw` feature now has at least two cases.
 - Three benchmark runners, each in its own subprocess so its dependencies stay apart: `sqlfluff` (L1 split and
   statement types, L2 token classes; no lineage), `openlineage-sql` (L3 tables, L4 columns; no Oracle or Teradata
   dialect) and `datahub` (DataHub's `create_lineage_sql_parsed_result` with an in-memory schema resolver, L3/L4;
