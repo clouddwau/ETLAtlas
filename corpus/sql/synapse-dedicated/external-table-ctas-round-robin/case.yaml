@@ -1,0 +1,9 @@
+id: sql/synapse-dedicated/external-table-ctas-round-robin
+title: "External data source, file format and external table, then CTAS ROUND_ROBIN HEAP"
+dialect: synapse-dedicated
+features: [external-data-source, external-table-definition, create-table-as-select, ctas-distribution-options]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  The external table definition moves no data; it binds dbo.orders_ext to the folder, so the file is modelled as its source and the CTAS reads the external table.
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-tables-external-tables", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-table-transact-sql", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse"], notes: "Dedicated pool external data source uses TYPE = HADOOP with an abfss endpoint; external table needs a column list, LOCATION, DATA_SOURCE and FILE_FORMAT; CTAS requires a distribution option and may select from an external table; split, file source and column edges match the docs"}}

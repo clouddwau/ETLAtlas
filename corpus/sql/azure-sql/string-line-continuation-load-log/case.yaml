@@ -1,0 +1,9 @@
+id: sql/azure-sql/string-line-continuation-load-log
+title: "Backslash-newline inside a string literal in a log INSERT"
+dialect: azure-sql
+features: [string-line-continuation, insert-values, no-terminators]
+tier: smoke
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  A backslash at the end of a line inside a string joins the next line to the string. The semicolon is string data.
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://learn.microsoft.com/sql/t-sql/language-elements/sql-server-utilities-statements-backslash", verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded]}]}

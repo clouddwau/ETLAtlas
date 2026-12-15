@@ -1,0 +1,7 @@
+id: sql/azure-sql/grant-revoke-schema-load
+title: "Permission statements around a load into the warehouse schema"
+dialect: azure-sql
+features: [grant-revoke, insert-select, join]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 2 direct column edges traced (2 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 2 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

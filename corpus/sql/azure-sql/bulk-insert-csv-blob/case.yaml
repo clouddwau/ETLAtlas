@@ -1,0 +1,10 @@
+id: sql/azure-sql/bulk-insert-csv-blob
+title: "BULK INSERT a CSV from Azure Blob Storage through an external data source"
+dialect: azure-sql
+features: [bulk-insert-blob, external-data-source]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+expect: {level: table}
+notes: >-
+  BULK INSERT takes no column list: columns map by position, so no column edges are asserted. The FROM path is relative to the data source LOCATION. Statement type copy_into is the bulk-load type.
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-data-source-transact-sql"], notes: "BULK INSERT has no column list, path is relative to the DATA_SOURCE of TYPE BLOB_STORAGE, FORMAT CSV and FIRSTROW valid; file to table at table level"}}

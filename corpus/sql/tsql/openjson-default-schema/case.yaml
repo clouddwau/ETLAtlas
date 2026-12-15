@@ -1,0 +1,9 @@
+id: sql/tsql/openjson-default-schema
+title: "OPENJSON without WITH, values read with JSON_VALUE"
+dialect: tsql
+features: [openjson-rowset, cross-apply-outer-apply, insert-select]
+tier: hard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  OPENJSON without WITH returns key, value and type; i.value comes from e.payload, so the shredded columns trace to the payload column.
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 1 direct column edges traced, 2 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

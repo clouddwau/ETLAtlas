@@ -1,0 +1,3 @@
+datasets: {log: etl.load_log}
+processes:
+  - {id: s0, kind: statement, statement: 0, writes: [log]}

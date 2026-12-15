@@ -1,0 +1,11 @@
+datasets: {c: dbo.customers, r: dbo.regions, tmp: {name: "#customer_labels", kind: temp_table}}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [c, r]
+    writes: [tmp]
+    columns:
+      - {to: tmp.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: tmp.name, from: [c.name], transform: direct/identity}
+      - {to: tmp.region_label, from: [r.region_label], transform: direct/identity}

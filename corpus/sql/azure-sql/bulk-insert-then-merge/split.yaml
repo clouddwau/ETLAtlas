@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-2", type: create_external_data_source}
+  - {lines: "3-5", type: copy_into}
+  - {lines: "6-9", type: merge}

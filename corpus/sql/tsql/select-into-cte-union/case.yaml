@@ -1,0 +1,9 @@
+id: sql/tsql/select-into-cte-union
+title: "SELECT INTO a temp table from a CTE and a UNION ALL, then load it"
+dialect: tsql
+features: [select-into, cte, union, select-basic, temp-table, insert-select]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  The CTE is not a dataset; the temp table is fed by both UNION ALL branches, so each target column lists a column from dbo.orders and one from stg.orders.
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded]}]}

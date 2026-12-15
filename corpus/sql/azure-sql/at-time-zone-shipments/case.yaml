@@ -1,0 +1,7 @@
+id: sql/azure-sql/at-time-zone-shipments
+title: "Convert UTC timestamps to a local time zone while loading"
+dialect: azure-sql
+features: [at-time-zone, insert-select]
+tier: smoke
+catalog: ../../../_catalogs/depth-tsql.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 3 direct column edges traced, 0 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

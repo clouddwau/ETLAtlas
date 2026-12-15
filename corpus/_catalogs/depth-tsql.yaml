@@ -1,0 +1,22 @@
+# Tables for the T-SQL family depth cases (copies of the shared sales tables plus a few new ones).
+default_schema: dbo
+case_sensitivity: insensitive
+tables:
+  - {columns: [customer_id int, name varchar(100), region varchar(20), created_at datetime2], name: dbo.customers}
+  - {columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)], name: dbo.orders}
+  - {columns: [event_id int, payload nvarchar(max)], name: dbo.events}
+  - {columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)], name: stg.orders}
+  - {columns: [event_id int, sku varchar(20), qty int], name: stg.event_items}
+  - {columns: [customer_key int, customer_id int, name varchar(100), region varchar(20), valid_from date, valid_to date, is_current bit], name: dw.dim_customer}
+  - {columns: [order_id int, customer_key int, order_date date, "amount decimal(18,2)"], name: dw.fact_sales}
+  - {columns: [order_date date, region varchar(20), "total_amount decimal(18,2)", order_count int], name: dw.daily_sales}
+  - {columns: [customer_id int, name varchar(100), region varchar(20), updated_at timestamp], name: stg.customers}
+  - {columns: [order_id int, products varchar(4000), total_quantity int], name: dw.order_summary}
+  - {columns: [region varchar(20), region_label varchar(100)], name: dbo.regions}
+  - {columns: [order_id int, line_no int, product_name varchar(100), quantity int, "price decimal(18,2)", "cost decimal(18,2)", "discount decimal(18,2)"], name: stg.order_lines}
+  - {columns: [table_name varchar(100), message varchar(400), logged_at datetime2], name: etl.load_log}
+  - {name: dw.customer_audit, columns: [customer_id int, name varchar(100), change_action nvarchar(10)]}
+  - {name: dw.region_median, columns: [region varchar(20), "median_amount decimal(18,2)"]}
+  - {name: dw.region_orders, columns: [region varchar(20), region_label varchar(100), "amount_gross decimal(18,2)"]}
+  - {name: dbo.shipments, columns: [shipment_id int, shipped_at datetime2, region varchar(20)]}
+  - {name: dw.shipments_local, columns: [shipment_id int, shipped_at_local datetimeoffset, region varchar(20)]}
