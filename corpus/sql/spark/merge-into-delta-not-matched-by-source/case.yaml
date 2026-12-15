@@ -1,0 +1,8 @@
+id: sql/spark/merge-into-delta-not-matched-by-source
+title: "MERGE INTO with conditional DELETE, UPDATE, INSERT and NOT MATCHED BY SOURCE"
+dialect: spark
+features: [merge, subquery, aggregate, join]
+tier: hard
+catalog: ../../../_catalogs/spark.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://docs.delta.io/latest/delta-update.html#upsert-into-a-table-using-merge, verified: [{engine: Apache Spark with Delta Lake, version: 4.0.0 with delta-spark 4.0.0, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 3 direct column edges traced, 0 untraceable, 2 not direct/identity or direct/transformation skipped'}]}
+notes: "Spark SQL itself has no MERGE, UPDATE or DELETE on its built-in sources; they need a table format that supports them (Delta Lake, Iceberg). The verify harness runs them on Delta tables."

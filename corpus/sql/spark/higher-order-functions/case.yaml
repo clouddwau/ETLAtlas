@@ -1,0 +1,7 @@
+id: sql/spark/higher-order-functions
+title: "Lambda functions transform, aggregate and filter over array columns"
+dialect: spark
+features: [create-table-as-select, lambda-higher-order]
+tier: standard
+catalog: ../../../_catalogs/spark.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://spark.apache.org/docs/latest/api/sql/index.html#transform, verified: [{engine: Apache Spark with Delta Lake, version: 4.0.0 with delta-spark 4.0.0, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 1 direct column edges traced, 3 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

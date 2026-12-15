@@ -1,0 +1,13 @@
+# Tables of the Spark SQL cases (managed Delta tables when verified; a schema is a database).
+default_schema: sales
+case_sensitivity: insensitive
+tables:
+  - {name: sales.customers, columns: [customer_id int, name string, email string, region string, created_at timestamp]}
+  - {name: sales.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status string]}
+  - {name: sales.events, columns: [event_id int, customer_id int, "tags array<string>", "items array<struct<sku:string,qty:int>>", payload string]}
+  - {name: staging.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status string]}
+  - {name: staging.customers, columns: [customer_id int, name string, email string, region string, updated_at timestamp]}
+  - {name: mart.daily_sales, columns: [order_date date, region string, "total_amount decimal(18,2)", order_count int]}
+  - {name: mart.customer_summary, columns: [customer_id int, name string, region string, "lifetime_amount decimal(18,2)", order_count int, last_order_date date]}
+  - {name: mart.event_tags, columns: [event_id int, tag string]}
+  - {name: mart.event_items, columns: [event_id int, sku string, qty int]}

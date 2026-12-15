@@ -1,0 +1,7 @@
+id: sql/spark/backticks-raw-strings-nested-comments
+title: "Backtick identifiers, backslash escapes, r'' raw strings and nested bracketed comments"
+dialect: spark
+features: [insert-select, quoted-identifiers, comments]
+tier: hard
+catalog: ../../../_catalogs/spark.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://spark.apache.org/docs/latest/sql-ref-literals.html, verified: [{engine: Apache Spark with Delta Lake, version: 4.0.0 with delta-spark 4.0.0, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 3 direct column edges traced, 0 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

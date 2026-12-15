@@ -480,7 +480,8 @@ class Engine:
         verdicts: dict[int, tuple[str, str]] = {}
         relaxed = 0
         for align, plain in ((False, frozenset()), (True, frozenset()), (True, FILTER_COLUMNS)):
-            todo = [i for i in range(len(edges)) if verdicts.get(i, ("untraceable",))[0] == "untraceable"]
+            # a failure is retried with aligned keys too: a constant UNION branch fills the target even when the join matched nothing
+            todo = [i for i in range(len(edges)) if verdicts.get(i, ("untraceable",))[0] != "ok"]
             if not todo:
                 break
             markers = marker_table(cat, align, plain)
@@ -763,6 +764,7 @@ class Spark(Engine):
     delta = "io.delta:delta-spark_2.13:4.0.0"
     dialects = ("databricks", "spark")
     modes = ("compile", "execute", "execute-seeded", "lineage-trace")
+    DML = re.compile(r"^(SELECT|WITH|INSERT|UPDATE|DELETE|MERGE|VALUES|TABLE)\b", re.I)
     ERR = re.compile(r"(\[[A-Z_.]{4,}\]|Error in query|AnalysisException|ParseException|Exception in thread)")
 
     def docker_run_args(self):
@@ -816,10 +818,11 @@ class Spark(Engine):
         return {**cat, "tables": keep}
 
     def run_script(self, case, cat, units, mode, seed, probes):
+        full = cat
         cat = self.reduce(case, cat)
         mc = self.mapped_catalog(cat)
         s = []
-        schemas = sorted({t["name"].split(".")[-2] for t in (mc or {"tables": []})["tables"] if "." in t["name"]})
+        schemas = sorted({t["name"].split(".")[-2] for t in (self.mapped_catalog(full) or {"tables": []})["tables"] if "." in t["name"]})
         for sc in schemas:
             s += [f"DROP SCHEMA IF EXISTS {sc} CASCADE;", f"CREATE SCHEMA {sc};"]
         s += [st + ";" for st in self.create_statements(cat)]
@@ -835,7 +838,7 @@ class Spark(Engine):
             s.append(f"SELECT '@@unit {u.index}';")
             for i in u.statements:
                 st = stmts[i]["text"].rstrip().rstrip(";").rstrip()
-                s.append(("EXPLAIN " + st if mode == "compile" else st) + ";")
+                s.append(("EXPLAIN " + st if mode == "compile" and self.DML.match(st) else st) + ";")
             for p in by_unit.get(u.index, []):
                 s += [f"SELECT '@@probe-start {p.index}';",
                       f"SELECT concat('@@probe {p.index}|', coalesce(CAST(`{p.column}` AS STRING), '<NULL>')) FROM {p.table};"]

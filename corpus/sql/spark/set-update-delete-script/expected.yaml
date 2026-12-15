@@ -1,0 +1,15 @@
+datasets: {s: mart.customer_summary, g: staging.orders}
+processes:
+  - id: s0
+    kind: statement
+    statement: 1
+    reads: [s]
+    writes: [s]
+    columns:
+      - {to: s.lifetime_amount, from: [s.last_order_date], transform: indirect/filter}
+      - {to: s.order_count, from: [s.last_order_date], transform: indirect/filter}
+  - id: s1
+    kind: statement
+    statement: 2
+    reads: [g]
+    writes: [g]

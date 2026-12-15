@@ -1,0 +1,7 @@
+id: sql/spark/insert-overwrite-cte
+title: "INSERT OVERWRITE TABLE from a CTE with a join and aggregation"
+dialect: spark
+features: [databricks-insert-overwrite, cte, join, aggregate]
+tier: standard
+catalog: ../../../_catalogs/spark.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://spark.apache.org/docs/latest/sql-ref-syntax-dml-insert-overwrite-table.html, verified: [{engine: Apache Spark with Delta Lake, version: 4.0.0 with delta-spark 4.0.0, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 2 direct column edges traced (2 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 0 untraceable, 2 not direct/identity or direct/transformation skipped'}]}

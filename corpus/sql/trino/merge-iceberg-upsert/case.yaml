@@ -1,0 +1,8 @@
+id: sql/trino/merge-iceberg-upsert
+title: "MERGE with a conditional DELETE, UPDATE and INSERT"
+dialect: trino
+features: [merge, subquery, aggregate, join]
+tier: hard
+catalog: ../../../_catalogs/trino.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://trino.io/docs/current/sql/merge.html, verified: [{engine: Trino, version: 484 with the Iceberg connector, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 3 direct column edges traced, 0 untraceable, 2 not direct/identity or direct/transformation skipped'}]}
+notes: "The verify harness runs this on the Iceberg connector; the memory connector has no MERGE."

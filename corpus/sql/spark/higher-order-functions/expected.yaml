@@ -1,0 +1,12 @@
+datasets: {e: sales.events, t: mart.event_totals}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [e]
+    writes: [t]
+    columns:
+      - {to: t.event_id, from: [e.event_id], transform: direct/identity}
+      - {to: t.tags_upper, from: [e.tags], transform: direct/transformation}
+      - {to: t.total_qty, from: [e.items], transform: direct/transformation}
+      - {to: t.positive_lines, from: [e.items], transform: direct/transformation}

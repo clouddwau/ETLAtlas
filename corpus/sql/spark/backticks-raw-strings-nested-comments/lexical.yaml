@@ -1,0 +1,6 @@
+checks:
+  - {at: "3:40", text: "`customer_id`", class: identifier}
+  - {at: "5:31", text: "'O\\'Neil'", class: string}
+  - {at: "5:42", text: "r'\\d+'", class: string}
+  - {at: "8:54", text: "\"say \\\"hi\\\"\"", class: string}
+  - {at: "2:1", text: "-- line comment", class: comment}

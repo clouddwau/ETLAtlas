@@ -6,6 +6,10 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- Spark SQL and Trino dialects with 17 cases (8 and 9), verified on Spark 4.0 with Delta and on Trino with the Iceberg
+  connector (`execute`, `execute-seeded`, `lineage-trace` where traceable). Catalogs `corpus/_catalogs/{spark,trino}.yaml`;
+  three Databricks cases are now tagged `spark-using-format`. The Spark engine creates every catalog schema, runs
+  non-DML statements for real under `compile`, and `lineage-trace` retries a failed edge with aligned keys.
 - `ETLATLAS_DOCKER` picks the Docker CLI `etlatlas verify` runs, e.g. `wsl -d Ubuntu -- docker` for the engine
   inside a WSL distro instead of Docker Desktop (see docs/verifying.md).
 

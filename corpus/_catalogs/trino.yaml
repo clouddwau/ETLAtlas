@@ -1,0 +1,14 @@
+# Tables of the Trino cases (Iceberg connector when verified; catalog iceberg, a schema is a namespace).
+default_catalog: iceberg
+default_schema: sales
+case_sensitivity: lower
+tables:
+  - {name: sales.customers, columns: [customer_id integer, name varchar, email varchar, region varchar, created_at timestamp]}
+  - {name: sales.orders, columns: [order_id integer, customer_id integer, order_date date, "amount decimal(18,2)", status varchar]}
+  - {name: sales.events, columns: [event_id integer, customer_id integer, "tags array(varchar)", "items array(row(sku varchar, qty integer))", payload varchar]}
+  - {name: staging.orders, columns: [order_id integer, customer_id integer, order_date date, "amount decimal(18,2)", status varchar]}
+  - {name: staging.customers, columns: [customer_id integer, name varchar, email varchar, region varchar, updated_at timestamp]}
+  - {name: mart.daily_sales, columns: [order_date date, region varchar, "total_amount decimal(18,2)", order_count integer]}
+  - {name: mart.customer_summary, columns: [customer_id integer, name varchar, region varchar, "lifetime_amount decimal(18,2)", order_count integer, last_order_date date]}
+  - {name: mart.event_tags, columns: [event_id integer, tag varchar]}
+  - {name: mart.event_items, columns: [event_id integer, sku varchar, qty integer]}
