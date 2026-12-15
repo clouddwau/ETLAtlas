@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clouddwau.github.io/ETLAtlas/schemas/v1/upstreams.schema.json",
+  "title": "Upstream projects: where each benchmark runner's issues are filed",
+  "type": "object",
+  "required": ["version", "styles", "projects", "runners"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "styles": {
+      "description": "Issue body layouts, one per upstream issue template. A section is a heading and the parts of the draft it holds.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["sections"], "additionalProperties": false,
+        "properties": {
+          "heading": {"enum": ["bold", "h3"], "description": "How a section heading is written; default bold."},
+          "sections": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "required": ["heading", "parts"], "additionalProperties": false,
+            "properties": {"heading": {"type": "string"},
+                           "parts": {"type": "array", "items": {"enum": ["summary", "sql", "repro", "expected", "actual",
+                                                                          "versions", "docs", "dialect", "config", "affected", "evidence", "note"]}}}}}
+        }
+      }
+    },
+    "projects": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["name", "style"], "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "label": {"type": "string", "description": "Shown beside the name, e.g. 'our fork'."},
+          "repo": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+                   "description": "owner/name on GitHub; null when the upstream repository is not known: drafts are copy-only."},
+          "package": {"type": "object", "required": ["registry", "name"], "additionalProperties": false,
+                      "properties": {"registry": {"enum": ["pypi", "npm"]}, "name": {"type": "string"}}},
+          "style": {"type": "string"},
+          "title_prefix": {"type": "string"},
+          "template": {
+            "description": "The repo's issue template, read from .github/ISSUE_TEMPLATE; omit when the repo has none.",
+            "type": "object", "required": ["file", "kind"], "additionalProperties": false,
+            "properties": {"file": {"type": "string"}, "kind": {"enum": ["markdown", "form"]},
+                           "fields": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}},
+                                      "description": "Issue forms only: field id -> draft parts that fill it. A form whose fields have no id cannot be prefilled: leave this out."}}},
+          "checked": {"type": "string", "description": "Date the template was last read."}
+        }
+      }
+    },
+    "runners": {
+      "description": "Every bench runner: the project its failures belong to, or a reason to skip it.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "properties": {"project": {"type": "string"}, "skip": {"type": "string"}},
+        "oneOf": [{"required": ["project"]}, {"required": ["skip"]}]
+      }
+    }
+  }
+}

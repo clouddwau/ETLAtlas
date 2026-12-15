@@ -203,6 +203,41 @@ def validate_case(rep: Report, c):
                         _check_split(rep, fw, f["split"], f.get("text"))
 
 
+def validate_bench(rep: Report):
+    """bench/upstreams.yaml (where each runner's issues go) and bench/issues.yaml (the ledger), in a checkout."""
+    if not core.in_checkout():
+        return
+    from .bench import RUNNERS
+    b = root() / "bench"
+    if (p := b / "upstreams.yaml").is_file():
+        d = read_yaml(p) or {}
+        if _check(rep, _rel(p), d, "upstreams"):
+            for r in RUNNERS:
+                if r not in d["runners"]:
+                    rep.err(_rel(p), f"runner {r} has no project and no skip reason")
+            for r, m in d["runners"].items():
+                if r not in RUNNERS:
+                    rep.err(_rel(p), f"unknown runner {r}")
+                elif "project" in m and m["project"] not in d["projects"]:
+                    rep.err(_rel(p), f"runner {r}: unknown project {m['project']}")
+            for k, pr in d["projects"].items():
+                if pr["style"] not in d["styles"]:
+                    rep.err(_rel(p), f"project {k}: unknown style {pr['style']}")
+                if pr.get("template", {}).get("fields") and pr["template"].get("kind") != "form":
+                    rep.err(_rel(p), f"project {k}: template fields only apply to issue forms")
+    if (p := b / "issues.yaml").is_file():
+        from .issues import plain
+        d = plain(read_yaml(p) or {})
+        if _check(rep, _rel(p), d, "issues"):
+            known = {x.id for x in cases()}
+            for sid, e in d["signatures"].items():
+                if e.get("runner") and e["runner"] not in RUNNERS:
+                    rep.err(_rel(p), f"{sid}: unknown runner {e['runner']}")
+                for c in e.get("cases", []):
+                    if c.split("#")[0] not in known:
+                        rep.err(_rel(p), f"{sid}: unknown case {c}")
+
+
 def scan_secrets(rep: Report):
     for base in ("corpus", "formats", "registry"):
         for p in (root() / base).rglob("*"):
@@ -224,4 +259,5 @@ def validate_all(require_trust: bool = False) -> Report:
             rep.err(f"corpus/{c.id}", "not trusted: needs a provenance.verified entry with execute, execute-seeded or "
                                        "lineage-trace, reviewed: true with reviewed_by, or ai_reviewed")
     scan_secrets(rep)
+    validate_bench(rep)
     return rep

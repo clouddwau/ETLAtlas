@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clouddwau.github.io/ETLAtlas/schemas/v1/issues.schema.json",
+  "title": "Upstream issue ledger: what a human did with each issue draft",
+  "type": "object",
+  "required": ["version", "signatures"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "signatures": {
+      "description": "Draft id (runner:kind:signature, as shown on the Issues page) -> what happened to it.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["state", "date"], "additionalProperties": false,
+        "properties": {
+          "state": {"enum": ["draft", "filed", "not-a-bug"]},
+          "url": {"type": "string", "pattern": "^https://github\\.com/[^/]+/[^/]+/(issues|pull|discussions)/[0-9]+$"},
+          "reason": {"type": "string", "minLength": 3},
+          "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+          "runner": {"type": "string"},
+          "kind": {"enum": ["parse-error", "split", "table-missed", "table-extra", "column-missed", "column-extra"]},
+          "cases": {"type": "array", "items": {"type": "string"}, "description": "Case ids affected when it was filed; a regrouped draft still finds its filed issue through these."},
+          "version": {"type": "string", "description": "Tool version it failed on when filed."}
+        },
+        "allOf": [
+          {"if": {"properties": {"state": {"const": "filed"}}}, "then": {"required": ["url", "runner", "kind"]}},
+          {"if": {"properties": {"state": {"const": "not-a-bug"}}}, "then": {"required": ["reason"]}}
+        ]
+      }
+    }
+  }
+}

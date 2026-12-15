@@ -66,9 +66,39 @@ def cmd_coverage(a):
     return 0
 
 
+def cmd_issues(a):
+    import os
+
+    from . import issues as iss
+    if not in_checkout():
+        print("etlatlas issues needs a checkout of the repository (bench/upstreams.yaml, bench/issues.yaml)", file=sys.stderr)
+        return 2
+    res_dir = Path(a.results) if a.results else root() / "bench" / "results"
+    results = iss.load_results(res_dir)
+    if not results:
+        print(f"no bench results in {res_dir}: run etlatlas bench first", file=sys.stderr)
+        return 2
+    up = iss.load_upstreams()
+    rep = iss.make_report(results, iss.load_ledger(Path(a.ledger) if a.ledger else None), up, a.runner or None)
+    checks_path = Path(a.checks) if a.checks else None
+    if a.check_upstream:
+        checks = iss.check_upstream(rep, up, os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"), checks_path)
+        if not checks["searched"]:
+            print("note: no GITHUB_TOKEN: duplicate search skipped", file=sys.stderr)
+    else:
+        checks = iss.load_checks(checks_path)
+    text = iss.to_json(rep, up, checks) if a.format == "json" else iss.to_markdown(rep, up, checks)
+    if a.out:
+        Path(a.out).write_text(text, encoding="utf-8")
+        print(f"wrote {a.out}: {len(rep.drafts)} draft(s)")
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
 def cmd_site(a):
     from .site import build
-    n = build(Path(a.out), Path(a.results) if a.results else None)
+    n = build(Path(a.out), Path(a.results) if a.results else None, Path(a.checks) if a.checks else None)
     print(f"wrote {n} page(s) to {a.out}")
     return 0
 
@@ -163,7 +193,19 @@ def main(argv=None) -> int:
     p = sub.add_parser("site", help="build the static website: scoreboard, coverage, case browser, review queue")
     p.add_argument("--out", default="_site")
     p.add_argument("--results", help="folder of bench results (default: bench/results in a checkout)")
+    p.add_argument("--checks", help="JSON written by `etlatlas issues --check-upstream`: latest releases and possible duplicates")
     p.set_defaults(fn=cmd_site)
+    p = sub.add_parser("issues", help="draft upstream issues from the bench results (nothing is filed)")
+    p.add_argument("--runner", action="append", help="only this runner (repeatable)")
+    p.add_argument("--results", help="folder of bench results (default: bench/results)")
+    p.add_argument("--format", choices=["md", "json"], default="md")
+    p.add_argument("--out", help="write here instead of stdout")
+    p.add_argument("--ledger", help="ledger file (default: bench/issues.yaml)")
+    p.add_argument("--check-upstream", action="store_true",
+                   help="look up each tool's latest release and search its repository for duplicates (network; "
+                        "GITHUB_TOKEN enables the search; at most 25 requests a minute)")
+    p.add_argument("--checks", help="file for the --check-upstream results (also its cache), or to read them from")
+    p.set_defaults(fn=cmd_issues)
     p = sub.add_parser("bench", help="score parsers against the corpus")
     p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, "
                    "sqllineage-sqlparse, sqllineage-sqlparser, flowscope, sqlglot, sqlfluff, openlineage-sql, datahub")

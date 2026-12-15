@@ -1,0 +1,17 @@
+# Ledger for the Issues page: what a human did with each upstream issue draft. See docs/upstream-issues.md.
+# ETLAtlas never files anything itself; after you file (or decide not to), record it here:
+#
+#   "sqlfluff:parse-error:found-unparsable-section-ab12cd":
+#     state: filed            # draft | filed | not-a-bug
+#     url: https://github.com/sqlfluff/sqlfluff/issues/1234
+#     date: 2026-12-15
+#     runner: sqlfluff        # runner and kind let a regrouped draft find its issue again
+#     kind: parse-error
+#     cases: [sql/tsql/example]
+#     version: "4.5.0"        # tool version it failed on
+#   "...":
+#     state: not-a-bug
+#     reason: out of scope upstream, the maintainers said so in <link>
+#     date: 2026-12-15
+version: 1
+signatures: {}
