@@ -1,0 +1,7 @@
+id: sql/spark/lateral-view-explode-inline
+title: "LATERAL VIEW EXPLODE over an array and INLINE over an array of structs"
+dialect: spark
+features: [insert-select, spark-lateral-view, unnest-explode]
+tier: standard
+catalog: ../../../_catalogs/spark.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-lateral-view.html, verified: [{engine: Apache Spark with Delta Lake, version: 4.0.0 with delta-spark 4.0.0, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 1 direct column edges traced, 4 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

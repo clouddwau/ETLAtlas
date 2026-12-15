@@ -1,0 +1,19 @@
+datasets: {o: sales.orders, m: mart.orders_by_month, d: mart.daily_sales}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [m]
+    columns:
+      - {to: m.order_month, from: [o.order_date], transform: direct/transformation}
+      - {to: m.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: m.total_amount, from: [o.amount], transform: direct/aggregation}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [m]
+    writes: [d]
+    columns:
+      - {to: d.order_date, from: [m.order_month], transform: direct/identity}
+      - {to: d.total_amount, from: [m.total_amount], transform: direct/identity}

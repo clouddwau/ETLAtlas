@@ -1,0 +1,7 @@
+id: sql/trino/filter-aggregates-and-rank
+title: "FILTER (WHERE ...) aggregates with a window over an aggregate, in a derived table"
+dialect: trino
+features: [insert-select, subquery, window-function, aggregate, join]
+tier: hard
+catalog: ../../../_catalogs/trino.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://trino.io/docs/current/sql/select.html#aggregate-functions, verified: [{engine: Trino, version: 484 with the Iceberg connector, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 2 direct column edges traced (2 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 0 untraceable, 2 not direct/identity or direct/transformation skipped'}]}

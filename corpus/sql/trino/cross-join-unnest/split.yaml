@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-4", type: insert}
+  - {lines: "6-9", type: insert}
+  - {lines: "11-15", type: insert}

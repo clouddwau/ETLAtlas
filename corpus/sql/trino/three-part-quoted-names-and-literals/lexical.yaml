@@ -1,0 +1,5 @@
+checks:
+  - {at: "2:45", text: "\"order_date\"", class: identifier}
+  - {at: "6:17", text: "'O''Brien'", class: string}
+  - {at: "6:44", text: "U&'\\00E9'", class: string}
+  - {at: "3:79", text: "-- one row per day and region", class: comment}

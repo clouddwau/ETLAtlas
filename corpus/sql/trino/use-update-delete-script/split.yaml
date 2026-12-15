@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1", type: use}
+  - {lines: "3-5", type: update}
+  - {lines: "7-8", type: delete}

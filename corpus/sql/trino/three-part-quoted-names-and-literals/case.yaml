@@ -1,0 +1,7 @@
+id: sql/trino/three-part-quoted-names-and-literals
+title: "Catalog-qualified and double-quoted names, U& escapes, doubled quotes, GROUP BY ordinals"
+dialect: trino
+features: [three-part-names, quoted-identifiers, insert-select, comments, aggregate]
+tier: hard
+catalog: ../../../_catalogs/trino.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://trino.io/docs/current/language/sql-support.html, verified: [{engine: Trino, version: 484 with the Iceberg connector, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [execute, execute-seeded]}]}

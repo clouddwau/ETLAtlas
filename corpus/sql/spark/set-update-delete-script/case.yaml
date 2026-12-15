@@ -1,0 +1,8 @@
+id: sql/spark/set-update-delete-script
+title: "SET option, UPDATE and DELETE with plain predicates on Delta tables"
+dialect: spark
+features: [multi-statement-script, update, delete]
+tier: standard
+catalog: ../../../_catalogs/spark.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://docs.delta.io/latest/delta-update.html, verified: [{engine: Apache Spark with Delta Lake, version: 4.0.0 with delta-spark 4.0.0, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded]}]}
+notes: "Delta Lake does not accept subqueries in UPDATE or DELETE conditions (DELTA_UNSUPPORTED_SUBQUERY), so the predicates here are plain; use MERGE for set-based changes. Spark SQL itself has no MERGE, UPDATE or DELETE on its built-in sources; they need a table format that supports them (Delta Lake, Iceberg). The verify harness runs them on Delta tables."

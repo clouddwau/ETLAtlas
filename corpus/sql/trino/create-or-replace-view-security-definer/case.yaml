@@ -1,0 +1,7 @@
+id: sql/trino/create-or-replace-view-security-definer
+title: "CREATE OR REPLACE VIEW ... SECURITY DEFINER, then INSERT from the view"
+dialect: trino
+features: [create-view, insert-select, join, aggregate]
+tier: standard
+catalog: ../../../_catalogs/trino.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://trino.io/docs/current/sql/create-view.html, verified: [{engine: Trino, version: 484 with the Iceberg connector, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 5 direct column edges traced (1 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 1 untraceable, 1 not direct/identity or direct/transformation skipped'}]}

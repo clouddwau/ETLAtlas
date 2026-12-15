@@ -1,0 +1,7 @@
+id: sql/trino/cross-join-unnest
+title: "CROSS JOIN UNNEST over an array, an array of rows, and WITH ORDINALITY"
+dialect: trino
+features: [insert-select, unnest-explode]
+tier: standard
+catalog: ../../../_catalogs/trino.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://trino.io/docs/current/sql/select.html#unnest, verified: [{engine: Trino, version: 484 with the Iceberg connector, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded]}]}

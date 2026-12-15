@@ -1,0 +1,7 @@
+id: sql/trino/lambda-array-functions
+title: "Lambda arguments to reduce and transform over array columns"
+dialect: trino
+features: [insert-select, lambda-higher-order]
+tier: standard
+catalog: ../../../_catalogs/trino.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://trino.io/docs/current/functions/lambda.html, verified: [{engine: Trino, version: 484 with the Iceberg connector, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 2 direct column edges traced, 2 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

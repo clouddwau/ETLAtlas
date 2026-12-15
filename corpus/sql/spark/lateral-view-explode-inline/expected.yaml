@@ -1,0 +1,19 @@
+datasets: {e: sales.events, t: mart.event_tags, i: mart.event_items}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [e]
+    writes: [t]
+    columns:
+      - {to: t.event_id, from: [e.event_id], transform: direct/identity}
+      - {to: t.tag, from: [e.tags], transform: direct/transformation}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [e]
+    writes: [i]
+    columns:
+      - {to: i.event_id, from: [e.event_id], transform: direct/identity}
+      - {to: i.sku, from: [e.items], transform: direct/transformation}
+      - {to: i.qty, from: [e.items], transform: direct/transformation}

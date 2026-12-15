@@ -1,0 +1,7 @@
+id: sql/spark/pivot-ctas
+title: "CREATE TABLE AS SELECT * FROM a subquery PIVOT"
+dialect: spark
+features: [create-table-as-select, spark-pivot, subquery, join]
+tier: hard
+catalog: ../../../_catalogs/spark.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-pivot.html, verified: [{engine: Apache Spark with Delta Lake, version: 4.0.0 with delta-spark 4.0.0, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 1 direct column edges traced (1 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 0 untraceable, 4 not direct/identity or direct/transformation skipped'}]}

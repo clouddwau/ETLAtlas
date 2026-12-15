@@ -1,0 +1,7 @@
+id: sql/trino/use-update-delete-script
+title: "USE sets the catalog and schema; UPDATE and DELETE with IN subqueries"
+dialect: trino
+features: [multi-statement-script, update, delete, subquery]
+tier: standard
+catalog: ../../../_catalogs/trino.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://trino.io/docs/current/sql/use.html, verified: [{engine: Trino, version: 484 with the Iceberg connector, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded]}]}

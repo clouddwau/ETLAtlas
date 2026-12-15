@@ -1,0 +1,15 @@
+datasets: {o: iceberg.sales.orders, s: iceberg.mart.customer_summary, g: iceberg.staging.orders}
+processes:
+  - id: s0
+    kind: statement
+    statement: 1
+    reads: [o]
+    writes: [s]
+    columns:
+      - {to: s.lifetime_amount, from: [o.customer_id], transform: indirect/filter}
+      - {to: s.order_count, from: [o.customer_id], transform: indirect/filter}
+  - id: s1
+    kind: statement
+    statement: 2
+    reads: [o, g]
+    writes: [g]

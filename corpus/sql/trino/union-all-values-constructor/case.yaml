@@ -1,0 +1,7 @@
+id: sql/trino/union-all-values-constructor
+title: "UNION ALL of a join projection and a VALUES table-value constructor"
+dialect: trino
+features: [insert-select, union, table-value-constructor, join]
+tier: standard
+catalog: ../../../_catalogs/trino.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://trino.io/docs/current/sql/select.html#union-intersect-and-except, verified: [{engine: Trino, version: 484 with the Iceberg connector, date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 3 direct column edges traced (3 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 0 untraceable, 1 not direct/identity or direct/transformation skipped'}]}

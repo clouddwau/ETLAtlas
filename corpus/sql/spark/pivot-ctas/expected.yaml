@@ -1,0 +1,13 @@
+datasets: {o: sales.orders, c: sales.customers, r: mart.region_status_amounts}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o, c]
+    writes: [r]
+    columns:
+      - {to: r.region, from: [c.region], transform: direct/identity}
+      - {to: r.shipped, from: [o.amount], transform: direct/aggregation}
+      - {to: r.pending, from: [o.amount], transform: direct/aggregation}
+      - {to: r.cancelled, from: [o.amount], transform: direct/aggregation}
+      - {to: r.shipped, from: [o.status], transform: indirect/filter}
