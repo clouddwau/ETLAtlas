@@ -78,7 +78,7 @@ def norm_table(name: str, default_schema: str | None) -> str:
 
 
 def type_kind(t: str | None) -> str:
-    """int, num, bool, date, ts, str or other (variant, array<...>, json ...)."""
+    """int, num, bool, date, ts, str, json (json, jsonb) or other (variant, array<...> ...)."""
     t = (t or "").strip().lower()
     base = re.split(r"[\s(<]", t, maxsplit=1)[0]
     if base in {"int", "integer", "bigint", "smallint", "tinyint", "number"}:
@@ -93,6 +93,8 @@ def type_kind(t: str | None) -> str:
         return "ts"
     if base in {"varchar", "nvarchar", "char", "nchar", "string", "text"}:
         return "str"
+    if base in {"json", "jsonb"}:
+        return "json"
     return "other"
 
 
@@ -131,15 +133,18 @@ def marker_for(typ: str | None, n: int) -> Marker | None:
 
 
 PLAUSIBLE_BY_COLUMN = {"payload": "json", "status": "shipped", "region": "NA"}
+JSON_SEED = '{"items":[{"sku":"A1","qty":2}]}'
 FILTER_COLUMNS = frozenset({"status", "region"})  # statements often filter on these, so a marker would drop the row
 
 
 def plausible_marker_value(name: str, typ: str | None) -> tuple[str, str] | None:
     """(kind, text) for a plausible seed value of a column, or None to leave it NULL."""
     k = type_kind(typ)
+    if k == "json":
+        return ("str", JSON_SEED)
     if name.lower() in PLAUSIBLE_BY_COLUMN and k == "str":
         v = PLAUSIBLE_BY_COLUMN[name.lower()]
-        return ("str", '{"items":[{"sku":"A1","qty":2}]}' if v == "json" else v)
+        return ("str", JSON_SEED if v == "json" else v)
     return {"int": ("int", "1"), "num": ("num", "1"), "bool": ("int", "1"), "date": ("date", "2024-01-15"),
             "ts": ("ts", "2024-01-15"), "str": ("str", "x")}.get(k)
 
@@ -187,7 +192,7 @@ def seed_rows(cat: dict | None, markers: dict[tuple[str, str], Marker] | None = 
         for name, typ in t["columns"]:
             if markers is not None and (m := markers.get((tn, name.lower()))):
                 row[name] = (m.kind, m.token)
-            elif (markers is None or name.lower() in PLAUSIBLE_BY_COLUMN or type_kind(typ) == "bool") and (v := plausible_marker_value(name, typ)):
+            elif (markers is None or name.lower() in PLAUSIBLE_BY_COLUMN or type_kind(typ) in ("bool", "json")) and (v := plausible_marker_value(name, typ)):
                 row[name] = v
         out[tn] = row
     return out
@@ -397,8 +402,13 @@ class Engine:
             if not row:
                 continue
             cols = [c for c, _ in t["columns"] if c in row]
-            out.append(f"INSERT INTO {tn} ({', '.join(cols)}) VALUES ({', '.join(self.literal_text(*row[c]) for c in cols)})")
+            types = dict(t["columns"])
+            out.append(f"INSERT INTO {tn} ({', '.join(cols)}) VALUES ({', '.join(self.value_literal(types[c], *row[c]) for c in cols)})")
         return out
+
+    def value_literal(self, typ: str | None, kind: str, text: str) -> str:
+        """The seed value as a literal for a column of this (catalog) type; engines with a strict boolean override it."""
+        return self.literal_text(kind, text)
 
     def literal_text(self, kind: str, text: str) -> str:
         if kind in ("int", "num"):
@@ -725,7 +735,7 @@ class Spark(Engine):
     name = "Apache Spark with Delta Lake"
     image = "apache/spark:4.0.0"
     delta = "io.delta:delta-spark_2.13:4.0.0"
-    dialects = ("databricks",)
+    dialects = ("databricks", "spark")
     modes = ("compile", "execute", "execute-seeded", "lineage-trace")
     ERR = re.compile(r"(\[[A-Z_.]{4,}\]|Error in query|AnalysisException|ParseException|Exception in thread)")
 
@@ -740,7 +750,7 @@ class Spark(Engine):
                "--conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog "
                "--conf spark.ui.enabled=false --conf spark.driver.extraJavaOptions=-Duser.timezone=UTC "
                "-f /tmp/case.sql 2>&1")
-        return sh(["docker", "exec", self.container, "bash", "-c", cmd], check=False, timeout=900)
+        return sh(["docker", "exec", self.container, "bash", "-c", cmd], check=False, timeout=300)
 
     def ping(self):
         return "READY" in sh(["docker", "exec", self.container, "echo", "READY"], check=False)
@@ -812,7 +822,308 @@ class Spark(Engine):
                             probe_marker="@@probe-start ")
 
 
-ENGINES: dict[str, type[Engine]] = {"sqlserver": SqlServer, "oracle": Oracle, "spark": Spark}
+def end_statement(text: str) -> str:
+    """The statement ending in one semicolon. A comment after the closing semicolon is dropped (it would otherwise
+    become an empty statement); an unterminated one gets the semicolon on a line of its own, outside any comment."""
+    t = text.rstrip()
+    t = re.sub(r";(?:\s*(?:--[^\n]*|/\*(?:(?!\*/).)*\*/))+$", ";", t, flags=re.S)
+    return t if t.endswith(";") else t + "\n;"
+
+
+class DockerSql(Engine):
+    """Shared shape of the engines that run a script through a client in the container (PostgreSQL, MySQL, Trino): each
+    statement is sent as written, `@@unit` / `@@probe-start` rows say where an error belongs and `@@probe` rows carry
+    the target values. In `compile` mode DML runs under EXPLAIN and everything else runs for real, because later DML
+    needs the tables an earlier CREATE made."""
+    DML = re.compile(r"^(SELECT|WITH|INSERT|UPDATE|DELETE|MERGE|REPLACE|VALUES|TABLE)\b", re.I)
+    ERR = re.compile(r"^ERROR\b")
+    SETUP_DONE = "@@setup-done"
+
+    def literal(self, m):
+        return self.literal_text(m.kind, m.token)
+
+    def compilable(self, case):
+        return any(self.DML.match(s["text"].lstrip()) for s in case.statements())
+
+    def schemas_of(self, cat) -> list[str]:
+        mc = self.mapped_catalog(cat)
+        return sorted({t["name"].split(".")[-2] for t in (mc or {"tables": []})["tables"] if "." in t["name"]})
+
+    def setup_script(self, cat, seed) -> list[str]:
+        raise NotImplementedError
+
+    def case_prologue(self, cat) -> list[str]:
+        return []
+
+    def probe_sql(self, p: "Probe") -> str:
+        raise NotImplementedError
+
+    def mark_sql(self, text: str) -> str:
+        return f"SELECT '{text}';"
+
+    def end(self, text: str) -> str:
+        return end_statement(text)
+
+    def execute(self, script: list[str]) -> str:
+        raise NotImplementedError
+
+    def reset(self):
+        raise NotImplementedError
+
+    def run_script(self, case, cat, units, mode, seed, probes):
+        self.reset()
+        setup = self.execute(self.setup_script(cat, seed) + [self.mark_sql(self.SETUP_DONE)])
+        done = any(ln.strip().strip('"') == self.SETUP_DONE for ln in setup.splitlines())
+        if (errs := [ln.strip() for ln in setup.splitlines() if self.ERR.search(ln)]) or not done:
+            return [f"setup: {errs[0] if errs else setup[-300:]}"], {}
+        s = self.case_prologue(cat)
+        by_unit: dict[int, list[Probe]] = {}
+        for p in probes:
+            by_unit.setdefault(p.unit, []).append(p)
+        stmts = case.statements()
+        for u in units:
+            s.append(self.mark_sql(f"@@unit {u.index}"))
+            for i in u.statements:
+                st = self.end(stmts[i]["text"])
+                s.append("EXPLAIN " + st if mode == "compile" and self.DML.match(st.lstrip()) else st)
+            for p in by_unit.get(u.index, []):
+                s += [self.mark_sql(f"@@probe-start {p.index}"), self.probe_sql(p)]
+        return parse_marked(self.execute(s), self.ERR, False, unit_marker="@@unit ", probe_marker="@@probe-start ")
+
+
+class Postgres(DockerSql):
+    id = "postgres"
+    name = "PostgreSQL"
+    image = "postgres:17"
+    dialects = ("postgres",)
+    modes = ("compile", "execute", "execute-seeded", "lineage-trace")  # no parse-only check in psql
+    DB = "etlatlas_chk"
+    ERR = re.compile(r"^(psql:\S+\s)?ERROR:")
+
+    def docker_run_args(self):
+        return ["-e", "POSTGRES_PASSWORD=" + self.password, self.image]
+
+    def psql(self, script: str, db: str = "postgres") -> str:
+        return sh(["docker", "exec", "-i", self.container, "psql", "-U", "postgres", "-X", "-q", "-A", "-t",
+                   "-v", "VERBOSITY=terse", "-d", db], input=script, check=False)
+
+    def ping(self):
+        # the image's first start runs a throwaway server on the unix socket only: a TCP connection means the real one
+        out = sh(["docker", "exec", self.container, "bash", "-c",
+                  'PGPASSWORD="$POSTGRES_PASSWORD" psql -h 127.0.0.1 -U postgres -tAc "SELECT 1"'], check=False)
+        return out.split() == ["1"]
+
+    def version(self):
+        out = self.psql("SELECT 'v|' || current_setting('server_version') || '|' || split_part(version(), ' on ', 2);")
+        m = re.search(r"^v\|([^|]*)\|(.*)$", out, re.M)
+        if not m:
+            raise RuntimeError("could not read the PostgreSQL version: " + out[-300:])
+        return f"{m.group(1)} ({m.group(2).strip()})"
+
+    def map_type(self, typ):
+        t = (typ or "").strip()
+        k = type_kind(t)
+        if k == "bool":
+            return "boolean"
+        if k == "ts":
+            return {"timestamptz": "timestamptz", "datetimeoffset": "timestamptz"}.get(t.lower(), "timestamp")
+        if k == "str":
+            return "text" if re.search(r"\(\s*max\s*\)", t, re.I) or t.lower() == "string" else re.sub(r"^n(var)?char", r"\1char", t, flags=re.I)
+        if k in ("int", "num", "date"):
+            return {"tinyint": "smallint", "number": "numeric", "money": "numeric(19,4)", "smallmoney": "numeric(10,4)"}.get(t.lower(), t)
+        if re.match(r"(variant|struct|map)\b|array<", t, re.I):
+            return "jsonb"
+        return t or "text"
+
+    def value_literal(self, typ, kind, text):
+        return ("TRUE" if text not in ("0", "") else "FALSE") if type_kind(typ) == "bool" else self.literal_text(kind, text)
+
+    def reset(self):
+        out = self.psql(f"DROP DATABASE IF EXISTS {self.DB} WITH (FORCE);\nCREATE DATABASE {self.DB};\n")
+        if self.ERR.search(out):
+            raise RuntimeError("could not create the check database: " + out[-300:])
+
+    def execute(self, script):
+        return self.psql("\n".join(script) + "\n", self.DB)
+
+    def setup_script(self, cat, seed):
+        s = [f'CREATE SCHEMA "{sc}";' for sc in self.schemas_of(cat) if sc != "public"]
+        s += [st + ";" if not st.endswith(";") else st for st in self.create_statements(cat)]
+        return s + [st + ";" for st in self.insert_statements(cat, seed or {})]
+
+    def case_prologue(self, cat):
+        return [f"SET search_path TO {ds};"] if (ds := (cat or {}).get("default_schema")) else []
+
+    def probe_sql(self, p):
+        return f"SELECT '@@probe {p.index}|' || coalesce(CAST(\"{p.column}\" AS text), '<NULL>') FROM {p.table};"
+
+
+class MySql(DockerSql):
+    id = "mysql"
+    name = "MySQL"
+    image = "mysql:8.4"
+    dialects = ("mysql",)
+    modes = ("compile", "execute", "execute-seeded", "lineage-trace")
+    ERR = re.compile(r"^ERROR \d+")
+    SYSTEM = ("mysql", "information_schema", "performance_schema", "sys")
+
+    def docker_run_args(self):
+        return ["-e", "MYSQL_ROOT_PASSWORD=" + self.password, self.image]
+
+    def mysql(self, script: str, tcp: bool = False) -> str:
+        cmd = ('MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot --force --batch --raw --skip-column-names '
+               "--default-character-set=utf8mb4" + (" -h127.0.0.1" if tcp else ""))
+        return sh(["docker", "exec", "-i", self.container, "bash", "-c", cmd], input=script, check=False)
+
+    def ping(self):
+        # the image's first start runs a throwaway server with networking off: a TCP connection means the real one
+        return self.mysql("SELECT 1;", tcp=True).split() == ["1"]
+
+    def version(self):
+        out = self.mysql("SELECT CONCAT('v|', VERSION(), '|', @@version_comment);")
+        m = re.search(r"^v\|([^|]*)\|(.*)$", out, re.M)
+        if not m:
+            raise RuntimeError("could not read the MySQL version: " + out[-300:])
+        return f"{m.group(1)} ({m.group(2).strip()})"
+
+    def map_type(self, typ):
+        t = (typ or "").strip()
+        k = type_kind(t)
+        if k == "bool":
+            return "boolean"
+        if k == "ts":
+            return {"datetime2": "datetime", "smalldatetime": "datetime", "timestamptz": "timestamp",
+                    "datetimeoffset": "datetime"}.get(t.lower(), t)
+        if k == "str":
+            return "text" if re.search(r"\(\s*max\s*\)", t, re.I) or t.lower() in ("string", "text") else re.sub(r"^n(var)?char", r"\1char", t, flags=re.I)
+        if k in ("int", "num", "date"):
+            return {"number": "decimal(38,0)", "money": "decimal(19,4)", "smallmoney": "decimal(10,4)"}.get(t.lower(), t)
+        if re.match(r"(variant|struct|map)\b|array<", t, re.I):
+            return "json"
+        return t or "text"
+
+    STORED = re.compile(r"^CREATE\s+(DEFINER\s*=\s*\S+\s+)?(PROCEDURE|FUNCTION|TRIGGER|EVENT)\b", re.I)
+
+    def end(self, text):
+        """A stored routine has semicolons inside its body, so the client needs another delimiter around it."""
+        if self.STORED.match(text.lstrip()):
+            return f"DELIMITER ;;\n{text.rstrip().rstrip(';').rstrip()}\n;;\nDELIMITER ;"
+        return end_statement(text)
+
+    def reset(self):
+        out = self.mysql("SELECT schema_name FROM information_schema.schemata;")
+        drops = [f"DROP DATABASE `{n}`;" for n in out.split() if n.lower() not in self.SYSTEM and not self.ERR.search(n)]
+        self.mysql("\n".join(drops))
+
+    def execute(self, script):
+        return self.mysql("\n".join(script) + "\n")
+
+    def setup_script(self, cat, seed):
+        s = [f"CREATE DATABASE `{sc}`;" for sc in self.schemas_of(cat)]
+        if (ds := (cat or {}).get("default_schema")) and ds not in self.schemas_of(cat):
+            s.append(f"CREATE DATABASE `{ds}`;")
+        s += [st if st.endswith(";") else st + ";" for st in self.create_statements(cat)]
+        return s + [st + ";" for st in self.insert_statements(cat, seed or {})]
+
+    def case_prologue(self, cat):
+        return [f"USE `{ds}`;"] if (ds := (cat or {}).get("default_schema")) else []
+
+    def probe_sql(self, p):
+        return f"SELECT CONCAT('@@probe {p.index}|', COALESCE(CAST(`{p.column}` AS CHAR), '<NULL>')) FROM {p.table};"
+
+
+class Trino(DockerSql):
+    """Trino with its Iceberg connector on a file metastore inside the container: unlike the memory connector it takes
+    UPDATE, DELETE and MERGE, so the same engine covers the whole dialect."""
+    id = "trino"
+    name = "Trino"
+    image = "trinodb/trino:latest"
+    dialects = ("trino",)
+    modes = ("compile", "execute", "execute-seeded", "lineage-trace")
+    CATALOG = "iceberg"
+    ERR = re.compile(r"(^|\s)Query \S+ failed\b|^Error running command|^trino: error", re.I)
+    PROPERTIES = ("connector.name=iceberg\niceberg.catalog.type=TESTING_FILE_METASTORE\n"
+                  "hive.metastore.catalog.dir=file:///tmp/etlatlas-iceberg\nfs.hadoop.enabled=true\n")
+
+    def docker_run_args(self):
+        return [self.image]
+
+    def start(self, reuse: bool = False):
+        import os
+        import tempfile
+        if reuse and "true" in sh(["docker", "inspect", "-f", "{{.State.Running}}", self.container], check=False):
+            return
+        sh(["docker", "rm", "-f", self.container], check=False)
+        sh(["docker", "create", "--name", self.container, self.image])
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, f"{self.CATALOG}.properties")
+            with open(f, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(self.PROPERTIES)
+            sh(["docker", "cp", f, f"{self.container}:/etc/trino/catalog/{self.CATALOG}.properties"])
+        sh(["docker", "start", self.container])
+        self.wait_ready()
+
+    def trino(self, script: str) -> str:
+        sh(["docker", "exec", "-i", self.container, "bash", "-c", "cat > /tmp/case.sql"], input=script)
+        cmd = f"trino --catalog {self.CATALOG} --output-format CSV_UNQUOTED --file /tmp/case.sql 2>&1"
+        return sh(["docker", "exec", self.container, "bash", "-c", cmd], check=False, timeout=300)
+
+    def ping(self):
+        out = sh(["docker", "exec", self.container, "trino", "--catalog", self.CATALOG, "--output-format", "CSV_UNQUOTED",
+                  "--execute", "SELECT 'READY'"], check=False)
+        return out.split() == ["READY"]
+
+    def version(self):
+        out = self.trino("SELECT concat('v|', node_version) FROM system.runtime.nodes LIMIT 1;")
+        m = re.search(r"^v\|(\S+)", out, re.M)
+        if not m:
+            raise RuntimeError("could not read the Trino version: " + out[-300:])
+        return f"{m.group(1)} with the Iceberg connector"
+
+    def map_type(self, typ):
+        t = (typ or "").strip()
+        k = type_kind(t)
+        if k == "bool":
+            return "boolean"
+        if k == "ts":
+            return {"timestamptz": "timestamp(6) with time zone", "datetimeoffset": "timestamp(6) with time zone"}.get(t.lower(), "timestamp(6)")
+        if k == "str":
+            return "varchar" if re.search(r"\(\s*max\s*\)", t, re.I) or t.lower() in ("string", "text") else re.sub(r"^n(var)?char|^char", "varchar", t, flags=re.I)
+        if k in ("int", "num", "date"):
+            return {"tinyint": "tinyint", "number": "decimal(38,0)", "money": "decimal(19,4)", "smallmoney": "decimal(10,4)",
+                    "float": "double"}.get(t.lower(), t)
+        return t if re.match(r"(array|map|row)\(", t, re.I) else "varchar"
+
+    def value_literal(self, typ, kind, text):
+        return ("true" if text not in ("0", "") else "false") if type_kind(typ) == "bool" else self.literal_text(kind, text)
+
+    def reset(self):
+        out = self.trino(f"SHOW SCHEMAS FROM {self.CATALOG};")
+        drops = [f'DROP SCHEMA "{n}" CASCADE;' for n in out.split()
+                 if n.lower() not in ("information_schema", "system") and re.fullmatch(r"\w+", n)]
+        if drops:
+            self.trino("\n".join(drops))
+
+    def execute(self, script):
+        return self.trino("\n".join(script) + "\n")
+
+    def setup_script(self, cat, seed):
+        schemas = self.schemas_of(cat)
+        if (ds := (cat or {}).get("default_schema")) and ds not in schemas:
+            schemas.append(ds)
+        s = [f'CREATE SCHEMA IF NOT EXISTS "{sc}";' for sc in schemas]
+        s += [st if st.endswith(";") else st + ";" for st in self.create_statements(cat)]
+        return s + [st + ";" for st in self.insert_statements(cat, seed or {})]
+
+    def case_prologue(self, cat):
+        return [f"USE {self.CATALOG}.{ds};"] if (ds := (cat or {}).get("default_schema")) else []
+
+    def probe_sql(self, p):
+        return f"SELECT concat('@@probe {p.index}|', coalesce(CAST(\"{p.column}\" AS varchar), '<NULL>')) FROM {p.table};"
+
+
+ENGINES: dict[str, type[Engine]] = {"sqlserver": SqlServer, "oracle": Oracle, "spark": Spark, "postgres": Postgres,
+                                    "mysql": MySql, "trino": Trino}
 
 
 # ---------------------------------------------------------------------------------------------------------

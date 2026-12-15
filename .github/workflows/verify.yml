@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [sqlserver, oracle, spark]
+        engine: [sqlserver, oracle, spark, postgres, mysql, trino]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

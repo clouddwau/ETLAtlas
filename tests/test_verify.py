@@ -181,6 +181,56 @@ def test_write_verified_leaves_the_rest_of_a_real_case_file_alone():
 
 
 @pytest.mark.parametrize("t,k", [("int", "int"), ("decimal(18,2)", "num"), ("bit", "bool"), ("datetime2", "ts"),
-                                 ("nvarchar(max)", "str"), ("array<struct<a string>>", "other"), ("variant", "other")])
+                                 ("nvarchar(max)", "str"), ("array<struct<a string>>", "other"), ("variant", "other"),
+                                 ("json", "json"), ("JSONB", "json")])
 def test_type_kind(t, k):
     assert v.type_kind(t) == k
+
+
+@pytest.mark.parametrize("text,out", [("SELECT 1", "SELECT 1\n;"), ("SELECT 1;\n", "SELECT 1;"),
+                                      ("SELECT 1 -- trailing\n", "SELECT 1 -- trailing\n;"), ("SELECT 1; /* done */", "SELECT 1;"),
+                                      ("SELECT 1; -- done", "SELECT 1;"), ("SELECT '--' AS x", "SELECT '--' AS x\n;")])
+def test_end_statement_ends_with_one_semicolon_outside_comments(text, out):
+    assert v.end_statement(text) == out
+
+
+@pytest.mark.parametrize("name", ["postgres", "mysql", "trino"])
+def test_docker_sql_engines_are_registered_and_claim_their_dialect(name):
+    eng = v.ENGINES[name]()
+    assert eng.id == name and eng.dialects == (name,) and "lineage-trace" in eng.modes and "parse" not in eng.modes
+    assert eng.container == f"etlatlas-verify-{name}"
+
+
+def test_spark_engine_runs_spark_sql_cases_too():
+    assert set(v.Spark.dialects) == {"databricks", "spark"}
+
+
+def test_strict_boolean_engines_seed_true_and_false_not_numbers():
+    pg, tr, my = v.Postgres(), v.Trino(), v.MySql()
+    assert pg.value_literal("bit", "int", "1") == "TRUE" and tr.value_literal("boolean", "int", "1") == "true"
+    assert my.value_literal("bit", "int", "1") == "1"  # MySQL booleans are tinyint(1)
+    assert pg.value_literal("int", "int", "7") == "7"
+
+
+def test_insert_statements_cast_booleans_per_engine(tmp_path):
+    cat = {"default_schema": "public", "tables": [{"name": "public.t", "columns": ["id int", "ok bit", "d date"]}]}
+    seed = v.seed_rows(cat)
+    assert v.Postgres().insert_statements(cat, seed) == ["INSERT INTO public.t (id, ok, d) VALUES (1, TRUE, DATE '2024-01-15')"]
+    assert v.Trino().insert_statements(cat, seed)[0].endswith("VALUES (1, true, DATE '2024-01-15')")
+
+
+def test_column_types_map_to_the_engine():
+    pg, my, tr = v.Postgres(), v.MySql(), v.Trino()
+    assert [pg.map_type(t) for t in ("nvarchar(max)", "datetime2", "bit", "variant", "decimal(18,2)")] == \
+        ["text", "timestamp", "boolean", "jsonb", "decimal(18,2)"]
+    assert [my.map_type(t) for t in ("nvarchar(100)", "datetime2", "bit", "variant")] == ["varchar(100)", "datetime", "boolean", "json"]
+    assert [tr.map_type(t) for t in ("nvarchar(max)", "timestamp", "bit", "varchar(20)")] == \
+        ["varchar", "timestamp(6)", "boolean", "varchar(20)"]
+
+
+def test_mysql_wraps_stored_routines_in_a_delimiter_block():
+    e = v.MySql.__new__(v.MySql)
+    body = "CREATE PROCEDURE p()\nBEGIN\n  SELECT 1;\n  SELECT 2;\nEND;"
+    out = e.end(body)
+    assert out.startswith("DELIMITER ;;") and out.rstrip().endswith("DELIMITER ;") and "SELECT 1;\n  SELECT 2;" in out
+    assert e.end("SELECT 1") == "SELECT 1\n;"

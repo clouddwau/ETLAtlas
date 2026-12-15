@@ -14,6 +14,9 @@ Changed:
   expectation changed.
 
 Added:
+- `etlatlas verify --engine postgres|mysql|trino`: PostgreSQL 17, MySQL 8.4 and Trino (Iceberg connector on a file
+  metastore) in local Docker, with `compile` (EXPLAIN on DML), `execute`, `execute-seeded` and `lineage-trace`. The
+  Spark engine now also runs the `spark` dialect. The weekly verify workflow runs the new engines.
 - Depth pass over the nine ETL tools: 16 new cases (second case per tool, a third for SSIS, Talend, Matillion, DataStage,
   PowerCenter and the data flow tool), new tables in `corpus/_catalogs/depth-etl.yaml`. 76 of the 87 ETL features that had
   fewer than 2 cases now have at least 2. All new cases are AI-reviewed; each note states what could not be checked
