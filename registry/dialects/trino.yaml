@@ -1,0 +1,36 @@
+id: trino
+name: Trino
+aka: [Trino SQL, PrestoSQL, Presto]
+vendor: Trino Software Foundation
+status: current
+phase: 3
+description: Trino SQL with catalog.schema.table names, UNNEST, lambda functions, FILTER aggregates, and MERGE/UPDATE/DELETE on connectors that support them (Iceberg, Delta Lake, Hive transactional).
+docs:
+  - https://trino.io/docs/current/language/sql-support.html
+  - https://trino.io/docs/current/language/reserved.html
+  - https://trino.io/docs/current/sql/select.html
+  - https://trino.io/docs/current/sql/merge.html
+default_namespace: trino://{host}:8080
+parser_dialects: {sqlfluff: trino, sqllineage: trino, flowscope: null, sqlglot: trino, sqlparse: null}
+lexical:
+  identifier_quotes: ['""']
+  string_quotes: ["''"]
+  string_escapes: ["''"]
+  string_prefixes: ['U&', X]
+  comments: ['--', '/* */']
+  variables: []
+  parameters: ['?']
+  temp_table_prefixes: []
+  terminator: {char: ';', required: true}
+  batch_separator: null
+  block_delimiters: ['BEGIN/END', 'CASE/END']
+  identifier_case: lower
+  extra_keywords: [UNNEST, ORDINALITY, LAMBDA, TRY, MERGE, FILTER, TABLESAMPLE, SECURITY, DEFINER, INVOKER, CATALOG]
+notes:
+  - Identifiers fold to lower case; a double quote inside a delimited identifier is doubled. A name has up to three parts, catalog.schema.table, and an unqualified name resolves against the session catalog and schema (USE).
+  - Strings use single quotes only, with '' inside; there are no backslash escapes. U&'\00E9' is a Unicode escape string.
+  - "GROUP BY and ORDER BY accept output column positions (GROUP BY 1, 2)."
+  - "UNNEST(array) AS t (col) expands an array into rows; an array of rows expands into one column per field, and WITH ORDINALITY adds a position column. Comma and CROSS JOIN both attach it to the preceding table."
+  - "Lambda expressions (x -> x + 1, (s, x) -> s + x) are arguments to array functions; their parameters are not columns."
+  - "INSERT needs the query's column types to be implicitly coercible to the table's: count(*) is bigint and does not insert into an integer column without a CAST."
+  - "MERGE, UPDATE and DELETE depend on the connector. The memory connector has none of them; the Iceberg connector supports all three."

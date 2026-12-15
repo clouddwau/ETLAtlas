@@ -1,0 +1,7 @@
+id: sql/postgres/dollar-quoted-function-and-do-block
+title: "Dollar-quoted PL/pgSQL function body and an anonymous DO block"
+dialect: postgres
+features: [postgres-dollar-quoting, procedural-block, insert-select, aggregate]
+tier: hard
+catalog: ../../../_catalogs/postgres.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://www.postgresql.org/docs/17/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING, verified: [{engine: PostgreSQL, version: '17.12 (Debian 17.12-1.pgdg13+1) (x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit)', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded]}]}

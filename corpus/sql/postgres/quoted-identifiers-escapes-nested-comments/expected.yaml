@@ -1,0 +1,16 @@
+datasets: {f: 'staging."Customer Feed"', s: mart.customer_summary}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: []
+    writes: [f]
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [f]
+    writes: [s]
+    columns:
+      - {to: s.customer_id, from: ['f.Customer ID'], transform: direct/identity}
+      - {to: s.name, from: ['f.Full "Legal" Name'], transform: direct/transformation}
+      - {to: s.region, from: [f.Region], transform: direct/transformation}

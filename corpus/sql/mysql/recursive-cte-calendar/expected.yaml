@@ -1,0 +1,11 @@
+datasets: {o: sales.orders, d: mart.daily_sales}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [d]
+    columns:
+      - {to: d.total_amount, from: [o.amount], transform: direct/aggregation}
+      - {to: d.order_count, from: [o.order_id], transform: direct/aggregation}
+      - {to: d.total_amount, from: [o.order_date], transform: indirect/join}

@@ -1,0 +1,5 @@
+checks:
+  - {at: "10:8", text: "\"Full \"\"Legal\"\" Name\"", class: identifier}
+  - {at: "10:33", text: "E' (it\\'s fine)'", class: string}
+  - {at: "11:27", text: "$q$n/a$q$", class: string}
+  - {at: "13:32", text: "$$don't load$$", class: string}

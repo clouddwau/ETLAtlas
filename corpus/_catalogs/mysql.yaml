@@ -1,0 +1,13 @@
+# Tables of the MySQL cases. In MySQL a schema is a database; the verify harness creates one per schema name.
+default_schema: sales
+case_sensitivity: lower
+tables:
+  - {name: sales.customers, columns: [customer_id int, name varchar(100), email varchar(200), region varchar(20), created_at datetime]}
+  - {name: sales.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)]}
+  - {name: sales.order_items, columns: [order_id int, line_no int, product_id int, quantity int, "unit_price decimal(18,2)"]}
+  - {name: sales.events, columns: [event_id int, customer_id int, payload json]}
+  - {name: staging.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)]}
+  - {name: staging.customers, columns: [customer_id int, name varchar(100), email varchar(200), region varchar(20), updated_at datetime]}
+  - {name: mart.daily_sales, columns: [order_date date, region varchar(20), "total_amount decimal(18,2)", order_count int]}
+  - {name: mart.customer_summary, columns: [customer_id int, name varchar(100), region varchar(20), "lifetime_amount decimal(18,2)", order_count int, last_order_date date]}
+  - {name: mart.event_items, columns: [event_id int, sku varchar(20), qty int]}

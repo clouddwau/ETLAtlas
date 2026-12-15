@@ -1,0 +1,19 @@
+datasets: {o: public.orders, c: public.customers, t: {name: tmp_region_totals, kind: temp_table}, d: mart.daily_sales}
+processes:
+  - id: s0
+    kind: statement
+    statement: 1
+    reads: [o, c]
+    writes: [t]
+    columns:
+      - {to: t.region, from: [c.region], transform: direct/identity}
+      - {to: t.total_amount, from: [o.amount], transform: direct/aggregation}
+  - id: s1
+    kind: statement
+    statement: 2
+    reads: [t]
+    writes: [d]
+    columns:
+      - {to: d.region, from: [t.region], transform: direct/identity}
+      - {to: d.total_amount, from: [t.total_amount], transform: direct/identity}
+      - {to: d.order_count, from: [t.order_count], transform: direct/identity}

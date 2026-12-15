@@ -1,0 +1,7 @@
+id: sql/postgres/ctas-window-then-insert
+title: "CREATE TABLE AS with window functions, then INSERT from the new table"
+dialect: postgres
+features: [create-table-as-select, window-function, insert-select]
+tier: standard
+catalog: ../../../_catalogs/postgres.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://www.postgresql.org/docs/17/tutorial-window.html, verified: [{engine: PostgreSQL, version: '17.12 (Debian 17.12-1.pgdg13+1) (x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit)', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 4 direct column edges traced, 3 untraceable, 3 not direct/identity or direct/transformation skipped'}]}

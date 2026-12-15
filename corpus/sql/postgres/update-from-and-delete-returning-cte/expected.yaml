@@ -1,0 +1,22 @@
+datasets: {o: public.orders, s: mart.customer_summary, g: staging.orders}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [s]
+    columns:
+      - {to: s.lifetime_amount, from: [o.amount], transform: direct/aggregation}
+      - {to: s.last_order_date, from: [o.order_date], transform: direct/aggregation}
+      - {to: s.customer_id, from: [o.customer_id], transform: indirect/join}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [g]
+    writes: [g, o]
+    columns:
+      - {to: o.order_id, from: [g.order_id], transform: direct/identity}
+      - {to: o.customer_id, from: [g.customer_id], transform: direct/identity}
+      - {to: o.order_date, from: [g.order_date], transform: direct/identity}
+      - {to: o.amount, from: [g.amount], transform: direct/identity}
+      - {to: o.status, from: [g.status], transform: direct/identity}

@@ -1,0 +1,7 @@
+id: sql/mysql/backticks-hash-comments-and-quotes
+title: "Backtick identifiers, # and -- comments, doubled and backslash-escaped quotes, a-- without a space"
+dialect: mysql
+features: [insert-select, quoted-identifiers, comments, join, aggregate]
+tier: hard
+catalog: ../../../_catalogs/mysql.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: https://dev.mysql.com/doc/refman/8.4/en/identifiers.html, verified: [{engine: MySQL, version: 8.4.13 (MySQL Community Server - GPL), date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 2 direct column edges traced (2 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 0 untraceable, 2 not direct/identity or direct/transformation skipped'}]}
