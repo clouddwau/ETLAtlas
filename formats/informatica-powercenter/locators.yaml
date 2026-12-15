@@ -40,3 +40,33 @@ locators:
     select: "//SESSION//ATTRIBUTE[@NAME='Post SQL']/@VALUE"
     role: post_script
     dialect_from: Database type of the connection named by the SESSIONEXTENSION that carries the attribute.
+  - id: update-strategy-expression
+    description: Update Strategy Expression of an Update Strategy transformation (DD_INSERT, DD_UPDATE, DD_DELETE, DD_REJECT).
+    select: "//TRANSFORMATION[@TYPE='Update Strategy']/TABLEATTRIBUTE[@NAME='Update Strategy Expression']/@VALUE"
+    role: expression
+    notes: PowerCenter expression language, not SQL. Seen in real exports as TABLEATTRIBUTE on the TRANSFORMATION (vninave mp_update_strategy_transformation.XML). Decides per row whether the target is inserted, updated, deleted or the row rejected.
+  - id: source-qualifier-source-filter
+    description: Source Filter on a Source Qualifier, a WHERE condition appended to the generated query.
+    select: "//TRANSFORMATION[@TYPE='Source Qualifier']/TABLEATTRIBUTE[@NAME='Source Filter']/@VALUE"
+    role: expression
+    notes: Not a full statement. Present, empty, in a real export (mprimozic/Infodyn INFAPC/infa105dev/VGH/mapplet/mappletTemp.xml). Session instance overrides apply to this generated query but not to a Sql Query override.
+  - id: session-source-owner-name
+    description: Owner Name override on a source instance in the session (replaces the SOURCE OWNERNAME at run time).
+    select: "//SESSION/SESSTRANSFORMATIONINST[@TRANSFORMATIONTYPE='Source Definition']/ATTRIBUTE[@NAME='Owner Name']/@VALUE"
+    role: dataset_ref
+    notes: Seen in a real export (ahmedtaha89/EnterpriseDWH-InformaticaPowerCenter, Workflow Manager/wk_Gold_Load_All.XML) next to ATTRIBUTE Source Table Name.
+  - id: session-target-table-prefix
+    description: Table Name Prefix override on a target instance in the session (the owner or schema prefix used at run time).
+    select: "//SESSION/SESSTRANSFORMATIONINST[@TRANSFORMATIONTYPE='Target Definition']/ATTRIBUTE[@NAME='Table Name Prefix']/@VALUE"
+    role: dataset_ref
+    notes: Seen in the same real export next to ATTRIBUTE Target Table Name.
+  - id: session-parameter-filename
+    description: Parameter Filename attribute of a session, naming the parameter file that supplies $$ and $ values.
+    select: "//SESSION/ATTRIBUTE[@NAME='Parameter Filename']/@VALUE"
+    role: other
+    notes: Seen in real exports, empty in wk_Gold_Load_All.XML and set in vninave wkf_parmeter.XML. The file itself is not part of the export; its content must be supplied as a binding.
+  - id: mapplet-instance
+    description: Instance of a mapplet inside a mapping (TYPE MAPPLET, TRANSFORMATION_TYPE Mapplet); the mapplet is defined once as a MAPPLET element in the folder.
+    select: "//MAPPING/INSTANCE[@TYPE='MAPPLET']/@TRANSFORMATION_NAME"
+    role: other
+    notes: Seen in real exports (mprimozic/Infodyn mappingMT.xml and mappletMT.xml; MalakarS2026/informatica-mapping-validator m_RCV_PTS_INS_UPD_STG.XML). Connectors use FROMINSTANCETYPE or TOINSTANCETYPE Mapplet; mapplet input ports are the OUTPUT ports of an Input Transformation, output ports the INPUT ports of an Output Transformation.

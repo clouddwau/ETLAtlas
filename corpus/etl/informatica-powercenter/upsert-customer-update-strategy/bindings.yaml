@@ -1,0 +1,4 @@
+# Parameter file named by the session attribute "Parameter Filename" (D:\infa_shared\BWParam\crm_upsert.par):
+#   [CRM.WF:wf_upsert_customer_dim.ST:s_m_upsert_customer]
+#   $$LOAD_DATE=2024-06-01
+replace: {"$$LOAD_DATE": "2024-06-01"}

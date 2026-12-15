@@ -1,0 +1,11 @@
+id: etl/datastage/dsx-sequence-stage-variables
+title: "DSX export: parameter-set SQL, Transformer stage variables, Db2 target with before SQL, and a sequence job with a command activity"
+tool: datastage
+features: [datastage-dsx-text-export, datastage-connector-sql, datastage-connector-before-after-sql, datastage-connector-table-target, datastage-transformer-derivation, datastage-transformer-stage-variables, datastage-parameter-set-reference, datastage-sequence-job, datastage-command-activity]
+tier: hard
+input: input/
+bindings: bindings.yaml
+expect: {level: column}
+catalog: ../../../_catalogs/depth-etl.yaml
+default_namespace: "oracle://sales-db:1521"
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://www.ibm.com/docs/en/iis/11.7.0?topic=activities-job-activity-properties", "https://www.ibm.com/docs/en/iis/11.7.0?topic=ebts-defining-local-stage-variables", "https://www.ibm.com/docs/en/iis/11.7.0?topic=stages-defining-local-stage-variables", "https://raw.githubusercontent.com/AlvaroDelgadilloM/migration-factory/52821edd0706064b7c886b484a2369c41eacda27/backend/tests/fixtures/datastage/shop_flow.dsx", "https://raw.githubusercontent.com/reijnnn/IBM-DataStage-API/HEAD/Examples/ds/tst_api_job.dsx"], notes: "Checked: stage variables are local to the Transformer, assigned by expressions and usable in output derivations (IBM docs); job activity runs a named job with sequence parameters (IBM docs); public .dsx fixtures show StageVars CStageVar sub-records with Name/Expression/InitialValue/SqlType, Derivation plus StageVars on output columns, ParamType 13 parameter-set params referenced as #Set.$PARAM#, CJSJobActivity with Jobname. Gaps: IBM pages for parameter-set reference syntax and the Execute Command activity could not be read (only index pages and forum posts), and no public .dsx with an execute-command activity was found, so the CJSExecCmdActivity/CExecCommandActivity record shape, the Command sub-record and ConditionType value are assumed from this repo's existing locator; parameter set values are a design-default binding; Db2/Oracle lineage derived by hand from the derivations."}}

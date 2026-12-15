@@ -1,0 +1,1 @@
+SELECT product_id, quantity, unit_price, discount_pct FROM sales_core.order_lines WHERE line_date > '1970-01-01'

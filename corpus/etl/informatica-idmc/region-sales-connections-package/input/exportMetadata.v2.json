@@ -1,0 +1,129 @@
+{
+  "name": "job-1769990400000",
+  "sourceOrgId": "0103QGexampleorgid00001",
+  "sourceOrgName": "example-org",
+  "exportedObjects": [
+    {
+      "objectGuid": "Kq3ZtgtConnBBB2222222",
+      "objectName": "ora_mart_tgt",
+      "objectType": "Connection",
+      "path": "/SYS",
+      "metadata": {
+        "modelVersion": {
+          "major": 0,
+          "minor": 0
+        },
+        "repoInfo": null,
+        "objectRefs": [
+          "Kq3ZagentGrpCCC333333"
+        ],
+        "contextAttributes": [
+          {
+            "name": "id",
+            "value": "@1"
+          }
+        ],
+        "additionalInfo": {
+          "description": "",
+          "contentType": "JSON",
+          "documentState": "COMPLETE"
+        }
+      }
+    },
+    {
+      "objectGuid": "Kq3ZprojSalesEEE55555",
+      "objectName": "Sales",
+      "objectType": "Project",
+      "path": "/Explore",
+      "metadata": {
+        "modelVersion": {
+          "major": 0,
+          "minor": 0
+        },
+        "repoInfo": null,
+        "objectRefs": [],
+        "contextAttributes": [],
+        "additionalInfo": {
+          "description": "",
+          "contentType": "Binary",
+          "documentState": "COMPLETE"
+        }
+      }
+    },
+    {
+      "objectGuid": "Kq3ZsrcConnAAA1111111",
+      "objectName": "ora_sales_src",
+      "objectType": "Connection",
+      "path": "/SYS",
+      "metadata": {
+        "modelVersion": {
+          "major": 0,
+          "minor": 0
+        },
+        "repoInfo": null,
+        "objectRefs": [
+          "Kq3ZagentGrpCCC333333"
+        ],
+        "contextAttributes": [
+          {
+            "name": "id",
+            "value": "@1"
+          }
+        ],
+        "additionalInfo": {
+          "description": "",
+          "contentType": "JSON",
+          "documentState": "COMPLETE"
+        }
+      }
+    },
+    {
+      "objectGuid": "Kq3ZmapRegionDDD44444",
+      "objectName": "m_region_daily_sales",
+      "objectType": "DTEMPLATE",
+      "path": "/Explore/Sales",
+      "metadata": {
+        "modelVersion": {
+          "major": 0,
+          "minor": 0
+        },
+        "repoInfo": null,
+        "objectRefs": [
+          "Kq3ZtgtConnBBB2222222",
+          "Kq3ZsrcConnAAA1111111"
+        ],
+        "contextAttributes": [
+          {
+            "name": "id",
+            "value": "@1"
+          }
+        ],
+        "additionalInfo": {
+          "description": "",
+          "contentType": "JSON",
+          "documentState": "VALID"
+        }
+      }
+    },
+    {
+      "objectGuid": "Kq3ZagentGrpCCC333333",
+      "objectName": "hsc-agent-01",
+      "objectType": "AgentGroup",
+      "path": "/SYS",
+      "metadata": {
+        "modelVersion": {
+          "major": 0,
+          "minor": 0
+        },
+        "repoInfo": null,
+        "objectRefs": [],
+        "contextAttributes": [],
+        "additionalInfo": {
+          "description": "",
+          "contentType": "JSON",
+          "documentState": "COMPLETE"
+        }
+      }
+    }
+  ]
+}

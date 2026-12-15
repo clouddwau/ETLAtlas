@@ -1,0 +1,1 @@
+[{"@type":"connection","id":"@1","name":"ora_sales_src","runtimeEnvironmentId":"@Kq3ZagentGrpCCC333333","dateFormat":"MM/dd/yyyy HH:mm:ss","database":"SALESDB","codepage":"UTF-8","type":"Oracle","host":"db-sales.example.net","port":1521,"majorUpdateTime":"2026-03-02T09:15:00.000Z","timeout":60,"connParams":{"agentId":null,"agentGroupId":"0103QG25000000000002","orgId":"0103QG"}}]

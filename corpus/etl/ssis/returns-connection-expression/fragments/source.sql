@@ -1,0 +1,1 @@
+SELECT return_id, order_id, amount, reason, returned_at FROM dbo.returns WHERE status = 'APPROVED'

@@ -1,0 +1,1 @@
+INSERT INTO mart.refresh_log (table_name, refreshed_on, row_count) SELECT 'product_dim', '2026-02-01', COUNT(*) FROM mart.product_dim

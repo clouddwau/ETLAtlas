@@ -14,6 +14,18 @@ Changed:
   expectation changed.
 
 Added:
+- Depth pass over the nine ETL tools: 16 new cases (second case per tool, a third for SSIS, Talend, Matillion, DataStage,
+  PowerCenter and the data flow tool), new tables in `corpus/_catalogs/depth-etl.yaml`. 76 of the 87 ETL features that had
+  fewer than 2 cases now have at least 2. All new cases are AI-reviewed; each note states what could not be checked
+  (for example XML spellings known only from real exports, and Informatica docs that returned 403).
+  Still thin: datastage-isx-xml-export, -shared-container, -command-activity, -nextgen-flow-zip,
+  informatica-stored-procedure-transformation, -parameter-file-override, -export-package-dependencies,
+  pc-instance-overrides, pc-mapplet-reuse, pc-sql-transformation, matillion-branch-per-pipeline (no public real export or
+  readable doc to evidence the layout).
+- Extractor: `dfs_transformations` skips a leading `parameters{...}` block in data flow scripts; PowerCenter locators for
+  update strategy, source filter, owner/prefix overrides, parameter filename and mapplet instances.
+- Re-tagged existing cases where a feature was genuinely present (`talend-subjob-triggers`, `matillion-sql-component`,
+  `informatica-connection-reference`).
 - Oracle, Teradata and BTEQ depth: 23 new cases (16 Oracle, 6 Teradata, 1 BTEQ) lifting oracle-merge-delete, oracle-insert-all, oracle-execute-immediate, oracle-package, oracle-connect-by, oracle-synonym, oracle-database-link, oracle-q-quote-literal, teradata-volatile-table, teradata-set-multiset-table, bteq-dot-commands and teradata-fastload-mload to two or more cases, plus recursive-cte, cte, merge, update, truncate-table and mixed-join-syntax. New catalog `corpus/_catalogs/depth-oracle-td.yaml`; statement types `create_package` and `create_synonym` added. Teradata and database-link cases are AI-reviewed against the docs pages named in each case; the others are engine-verified on Oracle.
 - 22 T-SQL family depth cases (new catalog `corpus/_catalogs/depth-tsql.yaml`): 12 engine-verified on SQL Server
   (`tsql/select-into-cte-union`, `merge-output-audit`, `transaction-truncate-dynamic-reload`, `view-grant-revoke`,

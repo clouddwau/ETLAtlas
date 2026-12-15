@@ -1,0 +1,517 @@
+{
+ "content": {
+  "$$IID": "stringIdentity:@3",
+  "$$class": 1,
+  "name": "m_region_daily_sales",
+  "links": [
+   {
+    "$$ID": 47,
+    "$$class": 4,
+    "name": "Source.Edge",
+    "fromGroup": {
+     "##ID": 1,
+     "$$class": 5
+    },
+    "fromTransformation": {
+     "##ID": 2,
+     "$$class": 6
+    },
+    "toGroup": {
+     "##ID": 15,
+     "$$class": 5
+    },
+    "toTransformation": {
+     "##ID": 16,
+     "$$class": 24
+    }
+   },
+   {
+    "$$ID": 48,
+    "$$class": 4,
+    "name": "Edge1",
+    "fromGroup": {
+     "##ID": 15,
+     "$$class": 5
+    },
+    "fromTransformation": {
+     "##ID": 16,
+     "$$class": 24
+    },
+    "toGroup": {
+     "##ID": 25,
+     "$$class": 5
+    },
+    "toTransformation": {
+     "##ID": 26,
+     "$$class": 25
+    }
+   },
+   {
+    "$$ID": 49,
+    "$$class": 4,
+    "name": "Edge2",
+    "fromGroup": {
+     "##ID": 25,
+     "$$class": 5
+    },
+    "fromTransformation": {
+     "##ID": 26,
+     "$$class": 25
+    },
+    "toGroup": {
+     "##ID": 30,
+     "$$class": 5
+    },
+    "toTransformation": {
+     "##ID": 32,
+     "$$class": 27
+    }
+   },
+   {
+    "$$ID": 50,
+    "$$class": 4,
+    "name": "Edge3",
+    "fromGroup": {
+     "##ID": 30,
+     "$$class": 5
+    },
+    "fromTransformation": {
+     "##ID": 32,
+     "$$class": 27
+    },
+    "toGroup": {
+     "##ID": 37,
+     "$$class": 5
+    },
+    "toTransformation": {
+     "##ID": 38,
+     "$$class": 7
+    }
+   }
+  ],
+  "transformations": [
+   {
+    "$$ID": 2,
+    "$$class": 6,
+    "name": "SRC_SALE_LINES",
+    "advancedProperties": [
+     {
+      "$$ID": 3,
+      "$$class": 8,
+      "name": "Tracing Level",
+      "value": "Normal"
+     },
+     {
+      "$$ID": 4,
+      "$$class": 8,
+      "name": "Pre SQL",
+      "value": ""
+     },
+     {
+      "$$ID": 5,
+      "$$class": 8,
+      "name": "Post SQL",
+      "value": ""
+     },
+     {
+      "$$ID": 6,
+      "$$class": 8,
+      "name": "Sql Override",
+      "value": ""
+     },
+     {
+      "$$ID": 7,
+      "$$class": 8,
+      "name": "Output is deterministic",
+      "value": "false"
+     },
+     {
+      "$$ID": 8,
+      "$$class": 8,
+      "name": "Output is repeatable",
+      "value": ""
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 1,
+      "$$class": 5,
+      "input": "false",
+      "name": "DefaultGroup",
+      "output": "true"
+     }
+    ],
+    "generateFilenamePort": "false",
+    "useLabels": "false",
+    "fields": [
+     {
+      "$$ID": 9,
+      "$$class": 10,
+      "name": "sale_id",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 10,
+      "scale": 0
+     },
+     {
+      "$$ID": 10,
+      "$$class": 10,
+      "name": "store_id",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 10,
+      "scale": 0
+     },
+     {
+      "$$ID": 11,
+      "$$class": 10,
+      "name": "amount",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 18,
+      "scale": 2
+     },
+     {
+      "$$ID": 12,
+      "$$class": 10,
+      "name": "discount",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 18,
+      "scale": 2
+     }
+    ],
+    "dataAdapter": {
+     "$$ID": 14,
+     "$$class": 9,
+     "name": "",
+     "connectionId": "saas:@Kq3ZsrcConnAAA1111111",
+     "fwConfigId": "",
+     "multipleObject": "false",
+     "objectType": "QUERY",
+     "typeSystem": "TOOLKIT",
+     "object": {
+      "$$ID": 13,
+      "$$class": 15,
+      "name": "",
+      "customQuery": "SELECT sale_id, store_id, amount, discount FROM sales.sale_lines WHERE sale_date >= TO_DATE('$$START_DATE', 'YYYY-MM-DD')",
+      "dbSchema": "",
+      "label": "",
+      "objectName": "",
+      "parentPath": "",
+      "path": ""
+     }
+    }
+   },
+   {
+    "$$ID": 16,
+    "$$class": 24,
+    "name": "LKP_STORE",
+    "advancedProperties": [
+     {
+      "$$ID": 17,
+      "$$class": 8,
+      "name": "Tracing Level",
+      "value": "Normal"
+     },
+     {
+      "$$ID": 18,
+      "$$class": 8,
+      "name": "Lookup caching enabled",
+      "value": "true"
+     },
+     {
+      "$$ID": 19,
+      "$$class": 8,
+      "name": "Lookup source is static",
+      "value": "false"
+     },
+     {
+      "$$ID": 20,
+      "$$class": 8,
+      "name": "Optional",
+      "value": "true"
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 15,
+      "$$class": 5,
+      "input": "true",
+      "name": "DefaultGroup",
+      "output": "true"
+     }
+    ],
+    "unconnected": "false",
+    "useLabels": "false",
+    "fields": [
+     {
+      "$$ID": 21,
+      "$$class": 10,
+      "name": "store_id",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 10,
+      "scale": 0
+     },
+     {
+      "$$ID": 22,
+      "$$class": 10,
+      "name": "region",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/string",
+       "$$class": 12
+      },
+      "precision": 20,
+      "scale": 0
+     }
+    ],
+    "dataAdapter": {
+     "$$ID": 24,
+     "$$class": 9,
+     "name": "",
+     "connectionId": "saas:@Kq3ZsrcConnAAA1111111",
+     "fwConfigId": "",
+     "multipleObject": "false",
+     "objectType": "QUERY",
+     "typeSystem": "TOOLKIT",
+     "object": {
+      "$$ID": 23,
+      "$$class": 15,
+      "name": "",
+      "customQuery": "SELECT store_id, region FROM ref.store_dim WHERE active = 1",
+      "dbSchema": "",
+      "label": "",
+      "objectName": "",
+      "parentPath": "",
+      "path": ""
+     }
+    }
+   },
+   {
+    "$$ID": 26,
+    "$$class": 25,
+    "name": "EXP_NET",
+    "advancedProperties": [
+     {
+      "$$ID": 27,
+      "$$class": 8,
+      "name": "Tracing Level",
+      "value": "Normal"
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 25,
+      "$$class": 5,
+      "input": "true",
+      "name": "DefaultGroup",
+      "output": "true"
+     }
+    ],
+    "fields": [
+     {
+      "$$ID": 28,
+      "$$class": 26,
+      "name": "net_amount",
+      "expFieldType": "OUTPUT",
+      "expression": "amount - discount",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 18,
+      "scale": 2
+     },
+     {
+      "$$ID": 29,
+      "$$class": 26,
+      "name": "region_clean",
+      "expFieldType": "OUTPUT",
+      "expression": "IIF(ISNULL(region), 'UNKNOWN', region)",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/string",
+       "$$class": 12
+      },
+      "precision": 20,
+      "scale": 0
+     }
+    ]
+   },
+   {
+    "$$ID": 32,
+    "$$class": 27,
+    "name": "AGG_REGION",
+    "advancedProperties": [
+     {
+      "$$ID": 33,
+      "$$class": 8,
+      "name": "Tracing Level",
+      "value": "Normal"
+     },
+     {
+      "$$ID": 34,
+      "$$class": 8,
+      "name": "Sorted Input",
+      "value": "false"
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 30,
+      "$$class": 5,
+      "input": "true",
+      "name": "DefaultGroup",
+      "output": "true"
+     }
+    ],
+    "fields": [
+     {
+      "$$ID": 31,
+      "$$class": 28,
+      "name": "net_total",
+      "expFieldType": "OUTPUT",
+      "expression": "SUM(net_amount)",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 18,
+      "scale": 2
+     }
+    ],
+    "groupByFieldsList": {
+     "$$ID": 35,
+     "$$class": 29,
+     "fields": [
+      {
+       "$$ID": 36,
+       "$$class": 30,
+       "fieldName": "region_clean"
+      }
+     ]
+    }
+   },
+   {
+    "$$ID": 38,
+    "$$class": 7,
+    "name": "TGT_REGION_DAILY_SALES",
+    "advancedProperties": [
+     {
+      "$$ID": 39,
+      "$$class": 8,
+      "name": "Forward Rejected Rows",
+      "value": "true"
+     },
+     {
+      "$$ID": 40,
+      "$$class": 8,
+      "name": "Pre SQL",
+      "value": "TRUNCATE TABLE mart.region_daily_sales"
+     },
+     {
+      "$$ID": 41,
+      "$$class": 8,
+      "name": "Post SQL",
+      "value": "UPDATE mart.sales_load_control SET last_run = SYSDATE WHERE job_name = 'region_daily_sales'"
+     },
+     {
+      "$$ID": 42,
+      "$$class": 8,
+      "name": "Update Override",
+      "value": ""
+     }
+    ],
+    "groups": [
+     {
+      "$$ID": 37,
+      "$$class": 5,
+      "input": "true",
+      "name": "DefaultGroup",
+      "output": "false"
+     }
+    ],
+    "createTarget": "false",
+    "fieldMappingMode": "BY_NAME",
+    "useLabels": "false",
+    "fields": [
+     {
+      "$$ID": 43,
+      "$$class": 10,
+      "name": "region_clean",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/string",
+       "$$class": 12
+      },
+      "precision": 20,
+      "scale": 0
+     },
+     {
+      "$$ID": 44,
+      "$$class": 10,
+      "name": "net_total",
+      "platformType": {
+       "##SID": "smd:com.informatica.metadata.seed.platform.Platform.typesystem/decimal",
+       "$$class": 12
+      },
+      "precision": 18,
+      "scale": 2
+     }
+    ],
+    "dataAdapter": {
+     "$$ID": 46,
+     "$$class": 9,
+     "name": "",
+     "connectionId": "saas:@Kq3ZtgtConnBBB2222222",
+     "fwConfigId": "",
+     "multipleObject": "false",
+     "objectType": "SINGLE",
+     "typeSystem": "TOOLKIT",
+     "object": {
+      "$$ID": 45,
+      "$$class": 15,
+      "name": "mart/TABLE/region_daily_sales",
+      "customQuery": "",
+      "dbSchema": "mart",
+      "label": "mart/TABLE/region_daily_sales",
+      "objectName": "region_daily_sales",
+      "parentPath": "",
+      "path": "mart/TABLE/region_daily_sales"
+     }
+    }
+   }
+  ]
+ },
+ "metadata": {
+  "$$classInfo": {
+   "1": "com.informatica.metadata.template.common.Template",
+   "4": "com.informatica.metadata.template.common.TmplLink",
+   "5": "com.informatica.metadata.template.common.TmplGroup",
+   "6": "com.informatica.metadata.template.tx.tmplsource.TmplSource",
+   "7": "com.informatica.metadata.template.tx.tmpltarget.TmplTarget",
+   "8": "com.informatica.metadata.template.common.TxAdvancedProperty",
+   "9": "com.informatica.metadata.template.ext.da.cloud.common.BaseAdapter",
+   "10": "com.informatica.metadata.template.common.field.TxField",
+   "11": "com.informatica.metadata.template.ext.da.cloud.common.BaseAdapterField",
+   "15": "com.informatica.metadata.template.ext.da.cloud.common.DataObject",
+   "24": "com.informatica.metadata.template.tx.tmpllookup.TmplLookup",
+   "25": "com.informatica.metadata.template.tx.tmplexpression.TmplExpression",
+   "26": "com.informatica.metadata.template.tx.tmplexpression.TmplExpressionField",
+   "27": "com.informatica.metadata.template.tx.tmplaggregator.TmplAggregator",
+   "28": "com.informatica.metadata.template.tx.tmplaggregator.TmplAggregatorField",
+   "29": "com.informatica.metadata.template.tx.tmplaggregator.TmplAggregatorGroupByFields",
+   "30": "com.informatica.metadata.template.tx.tmplaggregator.TmplAggregatorGroupByField",
+   "12": "com.informatica.metadata.common.typesystem.DataType"
+  }
+ }
+}

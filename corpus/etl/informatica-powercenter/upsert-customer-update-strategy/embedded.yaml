@@ -1,0 +1,30 @@
+fragments:
+  - id: sq-query
+    file: input/wf_upsert_customer_dim.xml
+    locator: "//TRANSFORMATION[@NAME='SQ_customer_feed']/TABLEATTRIBUTE[@NAME='Sql Query']/@VALUE"
+    locator_ref: source-qualifier-sql-query
+    role: sql_override
+    dialect: tsql
+    sql: fragments/sq-query.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: mapping
+  - id: lookup
+    file: input/wf_upsert_customer_dim.xml
+    locator: "//TRANSFORMATION[@NAME='LKP_customer_dim']/TABLEATTRIBUTE[@NAME='Lookup Sql Override']/@VALUE"
+    locator_ref: lookup-sql-override
+    role: lookup_query
+    dialect: tsql
+    sql: fragments/lookup.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: mapping
+  - id: post-sql
+    file: input/wf_upsert_customer_dim.xml
+    locator: "//SESSION[@NAME='s_m_upsert_customer']//ATTRIBUTE[@NAME='Post SQL']/@VALUE"
+    locator_ref: session-post-sql
+    role: post_script
+    dialect: tsql
+    sql: fragments/post-sql.sql
+    split: {statements: [{lines: "1", type: update}]}
+    process: post-sql
+  - {id: name-expression, file: input/wf_upsert_customer_dim.xml, locator: "//TRANSFORMATION[@NAME='EXP_name']/TRANSFORMFIELD[@NAME='o_full_name']/@EXPRESSION", locator_ref: expression-port, role: expression, process: mapping}
+  - {id: update-strategy, file: input/wf_upsert_customer_dim.xml, locator: "//TRANSFORMATION[@NAME='UPD_upsert']/TABLEATTRIBUTE[@NAME='Update Strategy Expression']/@VALUE", locator_ref: update-strategy-expression, role: expression, process: mapping}

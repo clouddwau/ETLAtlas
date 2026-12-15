@@ -1,0 +1,1 @@
+UPDATE mart.load_control SET done = TRUE WHERE table_name = 'spend_daily'

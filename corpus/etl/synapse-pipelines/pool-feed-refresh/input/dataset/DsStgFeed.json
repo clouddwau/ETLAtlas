@@ -1,0 +1,3 @@
+{"name": "DsStgFeed", "properties": {"type": "AzureSqlDWTable",
+ "linkedServiceName": {"referenceName": "LsSynapsePool", "type": "LinkedServiceReference", "parameters": {"dbName": "sqlpool01"}},
+ "typeProperties": {"schema": "stg", "table": "sales_feed"}}}

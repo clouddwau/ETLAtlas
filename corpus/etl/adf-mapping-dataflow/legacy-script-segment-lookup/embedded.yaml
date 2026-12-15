@@ -1,0 +1,14 @@
+fragments:
+  - id: query
+    file: input/dataflow/df_crm_segments.json
+    locator: '/properties/typeProperties/script#crmCustomers.query'
+    locator_ref: dataflow-source-query
+    role: source_query
+    dialect: azure-sql
+    sql: fragments/query.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: flow
+  - {id: script, file: input/dataflow/df_crm_segments.json, locator: /properties/typeProperties/script, locator_ref: dataflow-script-legacy, role: script, process: flow}
+  - {id: source-segments, file: input/dataflow/df_crm_segments.json, locator: /properties/typeProperties/sources/1/dataset/referenceName, locator_ref: dataflow-source-dataset, role: dataset_ref, process: flow}
+  - {id: sink-dim, file: input/dataflow/df_crm_segments.json, locator: /properties/typeProperties/sinks/0/dataset/referenceName, locator_ref: dataflow-sink-dataset, role: dataset_ref, process: flow}
+  - {id: sink-counts, file: input/dataflow/df_crm_segments.json, locator: /properties/typeProperties/sinks/1/dataset/referenceName, locator_ref: dataflow-sink-dataset, role: dataset_ref, process: flow}

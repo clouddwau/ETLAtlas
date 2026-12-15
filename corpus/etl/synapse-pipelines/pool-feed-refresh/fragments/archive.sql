@@ -1,0 +1,1 @@
+INSERT INTO arch.sales_feed (feed_id, sku, quantity, price, loaded_at, batch_id) SELECT feed_id, sku, quantity, price, loaded_at, batch_id FROM stg.sales_feed WHERE batch_id = 42

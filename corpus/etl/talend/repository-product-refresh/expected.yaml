@@ -1,0 +1,14 @@
+datasets: {pr: inventory.products, pd: mart.product_dim, lg: mart.refresh_log}
+processes:
+  - {id: deactivate, kind: activity, type: tDBRow, name: Refresh_Products.tDBRow_1, writes: [pd]}
+  - id: job
+    kind: job
+    name: Refresh_Products
+    reads: [pr]
+    writes: [pd]
+    columns:
+      - {to: pd.product_sku, from: [pr.sku], transform: direct/transformation}
+      - {to: pd.product_name, from: [pr.name], transform: direct/transformation}
+      - {to: pd.list_price, from: [pr.list_price], transform: direct/identity}
+      - {to: pd.price_band, from: [pr.list_price], transform: direct/transformation}
+  - {id: log, kind: activity, type: tDBRow, name: Refresh_Products.tDBRow_2, reads: [pd], writes: [lg]}

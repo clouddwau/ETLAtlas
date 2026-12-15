@@ -1,0 +1,48 @@
+type: "orchestration"
+version: "1.0"
+pipeline:
+  components:
+    Start:
+      type: "start"
+      transitions:
+        unconditional:
+        - "Get Target Schema"
+      parameters:
+        componentName: "Start"
+    Get Target Schema:
+      type: "query-to-scalar"
+      transitions:
+        success:
+        - "Build Region Totals"
+      parameters:
+        componentName: "Get Target Schema"
+        mode: "Advanced"
+        query: "SELECT target_schema FROM etl.region_run_config WHERE job_name = 'region_totals'"
+        scalarVariableMapping:
+        - - "out_schema"
+          - "target_schema"
+    Build Region Totals:
+      type: "run-transformation"
+      transitions:
+        success:
+        - "Log Run"
+      parameters:
+        componentName: "Build Region Totals"
+        transformationJob: "region_totals"
+        setScalarVariables:
+        - - "out_schema"
+          - "${out_schema}"
+        setGridVariables:
+    Log Run:
+      type: "sql-script"
+      parameters:
+        componentName: "Log Run"
+        sqlScript: "INSERT INTO etl.region_run_log (job_name, logged_at, row_count) SELECT 'region_totals', CURRENT_TIMESTAMP, COUNT(*) FROM ${out_schema}.region_totals;"
+  variables:
+    out_schema:
+      metadata:
+        type: "TEXT"
+        description: "Schema that receives the region totals"
+        scope: "COPIED"
+        visibility: "PRIVATE"
+      defaultValue: "mart"

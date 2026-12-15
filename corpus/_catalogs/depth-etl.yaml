@@ -1,0 +1,358 @@
+# Tables for the depth-etl cases (second and third ETL cases per tool).
+default_schema: dbo
+case_sensitivity: insensitive
+tables:
+- name: dbo.regional_orders
+  columns:
+  - order_id int
+  - customer_id int
+  - region_code varchar(10)
+  - order_date date
+  - amount decimal(18,2)
+- name: etl.region_control
+  columns:
+  - region_code varchar(10)
+  - target_table varchar(100)
+  - enabled bit
+- name: stg.orders_emea
+  columns:
+  - order_key int
+  - customer_key int
+  - order_date date
+  - order_amount decimal(18,2)
+- name: etl.load_audit
+  columns:
+  - load_date date
+  - region_count int
+- name: dw.orders_flagged
+  columns:
+  - order_key int
+  - customer_key int
+  - order_date date
+  - order_amount decimal(18,2)
+  - is_large bit
+- name: dbo.sales_feed_src
+  columns:
+  - feed_id int
+  - sku varchar(20)
+  - qty int
+  - unit_price decimal(18,2)
+  - feed_ts datetime2
+  - batch_id int
+- name: stg.sales_feed
+  columns:
+  - feed_id int
+  - sku varchar(20)
+  - quantity int
+  - price decimal(18,2)
+  - loaded_at datetime2
+  - batch_id int
+- name: arch.sales_feed
+  columns:
+  - feed_id int
+  - sku varchar(20)
+  - quantity int
+  - price decimal(18,2)
+  - loaded_at datetime2
+  - batch_id int
+- name: dw.batch_control
+  columns:
+  - batch_id int
+  - status varchar(10)
+  - started_at datetime2
+- name: dw.sales_feed_priced
+  columns:
+  - feed_id int
+  - sku varchar(20)
+  - quantity int
+  - price decimal(18,2)
+  - line_total decimal(18,2)
+- name: dbo.orders
+  columns:
+  - order_id int
+  - customer_id int
+  - order_date date
+  - amount decimal(18,2)
+  - status varchar(10)
+- name: dbo.customers
+  columns:
+  - customer_id int
+  - name varchar(100)
+  - region varchar(20)
+  - created_at datetime2
+- name: dbo.region_labels
+  columns:
+  - region_code varchar(20)
+  - region_label varchar(100)
+- name: dw.order_enriched
+  columns:
+  - order_id int
+  - customer_id int
+  - order_date date
+  - amount decimal(18,2)
+  - status varchar(10)
+  - customer_name varchar(100)
+  - region_label varchar(100)
+  - amount_band varchar(10)
+- name: dw.region_order_totals
+  columns:
+  - region_label varchar(100)
+  - total_amount decimal(18,2)
+- name: stg.web_orders
+  columns:
+  - order_id int
+  - sku varchar(20)
+  - qty int
+  - unit_price decimal(10,2)
+  - discount_pct decimal(5,2)
+  - channel varchar(20)
+  - order_date date
+- name: dw.web_orders_clean
+  columns:
+  - order_id int
+  - sku varchar(20)
+  - qty int
+  - unit_price decimal(10,2)
+  - net_price decimal(12,4)
+  - discount_pct decimal(5,2)
+  - channel varchar(20)
+  - order_date date
+- name: stg.crm_customers
+  columns:
+  - customer_id int
+  - full_name varchar(100)
+  - email varchar(200)
+  - segment_code varchar(10)
+  - status varchar(1)
+  - updated_at datetime2
+  - internal_note varchar(400)
+- name: ref.segments
+  columns:
+  - segment_code varchar(10)
+  - segment_name varchar(100)
+- name: dw.dim_crm_customer
+  columns:
+  - customer_id int
+  - full_name varchar(100)
+  - email varchar(200)
+  - status varchar(1)
+  - updated_at datetime2
+  - segment_name varchar(100)
+- name: dw.segment_counts
+  columns:
+  - segment_name varchar(100)
+  - customer_count int
+- name: raw.orders
+  columns:
+  - order_id int
+  - customer_id int
+  - order_date date
+  - amount decimal(18,2)
+  - status varchar(10)
+- name: ref.customers
+  columns:
+  - customer_id int
+  - region varchar(20)
+- name: etl.region_run_config
+  columns:
+  - job_name varchar(100)
+  - target_schema varchar(50)
+- name: etl.region_run_log
+  columns:
+  - job_name varchar(100)
+  - logged_at timestamp
+  - row_count int
+- name: mart.region_totals
+  columns:
+  - region varchar(20)
+  - sum_net_amount decimal(18,2)
+- name: crm.customer_feed
+  columns:
+  - customer_id int
+  - first_name varchar(50)
+  - last_name varchar(50)
+  - region_code varchar(10)
+  - updated_at datetime2
+- name: dw.customer_dim
+  columns:
+  - customer_key int
+  - customer_id int
+  - full_name varchar(101)
+  - region_code varchar(10)
+- name: etl.customer_load_audit
+  columns:
+  - table_name varchar(100)
+  - last_loaded_at datetime2
+- name: sales.sale_lines
+  columns:
+  - sale_id int
+  - store_id int
+  - amount decimal(18,2)
+  - discount decimal(18,2)
+  - sale_date date
+- name: ref.store_dim
+  columns:
+  - store_id int
+  - region varchar(20)
+  - active int
+- name: mart.region_daily_sales
+  columns:
+  - region_clean varchar(20)
+  - net_total decimal(18,2)
+- name: mart.sales_load_control
+  columns:
+  - job_name varchar(100)
+  - last_run date
+- name: dbo.payments
+  columns:
+  - payment_id int
+  - order_id int
+  - customer_id int
+  - amount decimal(18,2)
+  - currency_code char(3)
+  - paid_at datetime2
+  - channel varchar(20)
+- name: dw.dim_customer
+  columns:
+  - customer_key int
+  - customer_id int
+  - name varchar(100)
+  - region varchar(20)
+  - valid_from date
+  - valid_to date
+  - is_current bit
+- name: dw.ledger_entries
+  columns:
+  - payment_id int
+  - customer_key int
+  - amount_usd decimal(18,2)
+  - paid_year int
+  - paid_at datetime2
+- name: SALES.ORDER_LINES
+  columns:
+  - ORDER_ID int
+  - CUST_ID varchar(20)
+  - AMOUNT decimal(18,2)
+  - DISCOUNT decimal(18,2)
+  - STATUS varchar(10)
+- name: MART.CUSTOMER_SPEND
+  columns:
+  - CUST_ID varchar(20)
+  - NET_AMOUNT decimal(18,2)
+  - TIER varchar(10)
+- name: sales.payments
+  columns:
+  - payment_id int
+  - customer_id int
+  - amount decimal(18,2)
+  - currency_code char(3)
+  - paid_at timestamp
+- name: currency_rates
+  columns:
+  - currency_code char(3)
+  - rate_to_usd decimal(12,6)
+- name: mart.spend_daily
+  columns:
+  - payment_id int
+  - customer_id int
+  - amount_usd decimal(18,2)
+  - paid_date varchar(10)
+- name: mart.load_control
+  columns:
+  - table_name varchar(100)
+  - done boolean
+- name: dbo.returns
+  columns:
+  - return_id int
+  - order_id int
+  - amount decimal(18,2)
+  - reason varchar(50)
+  - returned_at datetime2
+  - status varchar(20)
+- name: stg.returns_clean
+  columns:
+  - return_id int
+  - order_id int
+  - refund_amount decimal(18,2)
+  - reason_code varchar(50)
+  - return_month int
+- name: inventory.products
+  columns:
+  - sku varchar(20)
+  - name varchar(100)
+  - list_price decimal(12,2)
+  - category_id int
+- name: mart.product_dim
+  columns:
+  - product_sku varchar(20)
+  - product_name varchar(100)
+  - list_price decimal(12,2)
+  - price_band varchar(10)
+  - is_active boolean
+  - refreshed_on varchar(10)
+- name: mart.refresh_log
+  columns:
+  - table_name varchar(100)
+  - refreshed_on varchar(10)
+  - row_count int
+- name: etl.revenue_watermark
+  columns:
+  - job_name varchar(100)
+  - loaded_through date
+- name: sales_core.order_lines
+  columns:
+  - line_id int
+  - product_id int
+  - quantity int
+  - unit_price decimal(18,2)
+  - discount_pct decimal(5,2)
+  - line_date date
+- name: analytics.product_revenue
+  columns:
+  - product_id int
+  - sum_line_revenue decimal(18,2)
+  - sum_quantity int
+- name: billing.invoices
+  columns:
+  - invoice_id int
+  - customer_id int
+  - net_amount decimal(18,2)
+  - tax_amount decimal(18,2)
+  - currency char(3)
+  - posted bit
+- name: rpt.invoice_facts
+  columns:
+  - invoice_id int
+  - customer_id int
+  - gross_amount decimal(18,2)
+  - band varchar(10)
+  - currency char(3)
+- name: rpt.customer_totals
+  columns:
+  - customer_id int
+  - invoice_count int
+  - total_gross decimal(18,2)
+- name: ord.order_items
+  columns:
+  - item_id int
+  - customer_id int
+  - amount decimal(18,2)
+  - discount decimal(18,2)
+  - cancel_flag char(1)
+  - updated_at datetime2
+- name: rpt.order_item_net
+  columns:
+  - item_id int
+  - customer_id int
+  - net_amount decimal(18,2)
+- name: ord.return_items
+  columns:
+  - item_id int
+  - customer_id int
+  - amount decimal(18,2)
+  - discount decimal(18,2)
+- name: rpt.return_item_net
+  columns:
+  - item_id int
+  - customer_id int
+  - net_amount decimal(18,2)

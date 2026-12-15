@@ -1,0 +1,16 @@
+datasets:
+  s: SALES.ORDER_LINES
+  t: {namespace: "db2://stg-db:50000", name: MART.CUSTOMER_SPEND}
+processes:
+  - {id: before, kind: statement, name: tgt_spend.BeforeSQL, parent: build, writes: [t]}
+  - id: build
+    kind: job
+    name: BuildCustomerSpend
+    reads: [s]
+    writes: [t]
+    columns:
+      - {to: t.CUST_ID, from: [s.CUST_ID], transform: direct/transformation}
+      - {to: t.NET_AMOUNT, from: [s.AMOUNT, s.DISCOUNT], transform: direct/transformation}
+      - {to: t.TIER, from: [s.AMOUNT, s.DISCOUNT], transform: direct/transformation}
+  - {id: seq, kind: job, name: NightlySpendSeq}
+  - {id: notify, kind: activity, type: ExecCommand, name: NightlySpendSeq.act_notify, parent: seq}

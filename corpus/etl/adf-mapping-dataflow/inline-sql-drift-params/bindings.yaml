@@ -1,0 +1,3 @@
+# The query option interpolates the two data flow parameters; replace maps them to their default values.
+parameters: {tableName: "stg.web_orders", sinceDate: "2025-01-01"}
+replace: {"{$tableName}": "stg.web_orders", "{$sinceDate}": "2025-01-01"}

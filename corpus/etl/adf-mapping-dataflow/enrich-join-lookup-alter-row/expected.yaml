@@ -1,0 +1,29 @@
+datasets:
+  o: dbo.orders
+  c: dbo.customers
+  r: dbo.region_labels
+  e: dw.order_enriched
+  t: dw.region_order_totals
+processes:
+  - id: flow
+    kind: job
+    name: df_order_enrich
+    reads: [o, c, r]
+    writes: [e, t]
+    columns:
+      - {to: e.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: e.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: e.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: e.amount, from: [o.amount], transform: direct/identity}
+      - {to: e.status, from: [o.status], transform: direct/identity}
+      - {to: e.customer_name, from: [c.name], transform: direct/transformation}
+      - {to: e.region_label, from: [r.region_label], transform: direct/identity}
+      - {to: e.amount_band, from: [o.amount], transform: direct/transformation}
+      - {to: e.order_id, from: [o.amount], transform: indirect/filter}
+      - {to: e.order_id, from: [o.customer_id, c.customer_id], transform: indirect/join}
+      - {to: e.region_label, from: [c.region, r.region_code], transform: indirect/join}
+      - {to: e.order_id, from: [o.status], transform: indirect/conditional}
+      - {to: t.region_label, from: [r.region_label], transform: direct/identity}
+      - {to: t.total_amount, from: [o.amount], transform: direct/aggregation}
+      - {to: t.total_amount, from: [r.region_label], transform: indirect/group_by}
+      - {to: t.total_amount, from: [o.amount], transform: indirect/filter}

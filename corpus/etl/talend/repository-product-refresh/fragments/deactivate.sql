@@ -1,0 +1,1 @@
+UPDATE mart.product_dim SET is_active = FALSE

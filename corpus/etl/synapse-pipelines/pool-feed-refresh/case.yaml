@@ -1,0 +1,10 @@
+id: etl/synapse-pipelines/pool-feed-refresh
+title: "Synapse pipeline: lookup by dataset, Copy into a dedicated pool, ForEach script, pool procedure, data flow and child pipeline"
+tool: synapse-pipelines
+features: [lookup-activity, copy-activity, copy-sql-reader-query, copy-pre-script, copy-column-mapping, foreach, script-activity, stored-procedure-activity, execute-pipeline, pipeline-parameters, dynamic-content-expressions, parameterized-datasets, linked-service-parameters, mapping-data-flow-reference]
+tier: hard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/depth-etl.yaml
+default_namespace: "mssql://syn-contoso.sql.azuresynapse.net:1433"
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/data-factory/control-flow-lookup-activity", "https://learn.microsoft.com/en-us/azure/data-factory/control-flow-for-each-activity", "https://learn.microsoft.com/en-us/azure/data-factory/control-flow-execute-pipeline-activity", "https://learn.microsoft.com/en-us/azure/data-factory/control-flow-execute-data-flow-activity", "https://learn.microsoft.com/en-us/azure/data-factory/copy-activity-schema-and-type-mapping", "https://learn.microsoft.com/en-us/azure/data-factory/parameterize-linked-services", "https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-sql-data-warehouse", "https://learn.microsoft.com/en-us/azure/data-factory/transform-data-using-script", "https://learn.microsoft.com/en-us/azure/synapse-analytics/data-integration/sql-pool-stored-procedure-activity"], notes: "Dedicated pool dataset AzureSqlDWTable, SqlDWSource/SqlDWSink with preCopyScript and allowCopyCommand, AzureSqlDW linked service, TabularTranslator, Script, ExecuteDataFlow and SqlPoolStoredProcedure shapes checked. Gaps: Synapse-hosted JSON layout for pipelines is taken to match ADF; dataset parameter plumbing not verbatim in docs."}}

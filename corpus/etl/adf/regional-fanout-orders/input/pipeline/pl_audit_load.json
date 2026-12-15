@@ -1,0 +1,21 @@
+{
+  "name": "pl_audit_load",
+  "properties": {
+    "parameters": {"loadDate": {"type": "String"}},
+    "activities": [
+      {
+        "name": "WriteAudit",
+        "type": "Script",
+        "linkedServiceName": {"referenceName": "LsSalesSql", "type": "LinkedServiceReference", "parameters": {"dbName": "sales"}},
+        "typeProperties": {
+          "scripts": [
+            {
+              "type": "NonQuery",
+              "text": {"value": "INSERT INTO etl.load_audit (load_date, region_count) SELECT '@{pipeline().parameters.loadDate}', COUNT(region_code) FROM etl.region_control WHERE enabled = 1", "type": "Expression"}
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

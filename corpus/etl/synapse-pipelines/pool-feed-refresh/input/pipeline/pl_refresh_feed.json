@@ -1,0 +1,111 @@
+{
+  "name": "pl_refresh_feed",
+  "properties": {
+    "parameters": {
+      "batchId": {"type": "Int", "defaultValue": 42},
+      "tables": {"type": "Array", "defaultValue": ["sales_feed"]}
+    },
+    "activities": [
+      {
+        "name": "GetBatch",
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {"type": "SqlDWSource"},
+          "dataset": {
+            "referenceName": "DsPoolTable",
+            "type": "DatasetReference",
+            "parameters": {"dbName": "sqlpool01", "schemaName": "dw", "tableName": "batch_control"}
+          },
+          "firstRowOnly": true
+        }
+      },
+      {
+        "name": "LoadStage",
+        "type": "Copy",
+        "dependsOn": [{"activity": "GetBatch", "dependencyConditions": ["Succeeded"]}],
+        "inputs": [
+          {"referenceName": "DsFeedSql", "type": "DatasetReference", "parameters": {"schemaName": "dbo", "tableName": "sales_feed_src"}}
+        ],
+        "outputs": [
+          {"referenceName": "DsPoolTable", "type": "DatasetReference", "parameters": {"dbName": "sqlpool01", "schemaName": "stg", "tableName": "sales_feed"}}
+        ],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {"value": "SELECT feed_id, sku, qty, unit_price, feed_ts, batch_id FROM dbo.sales_feed_src WHERE batch_id = @{pipeline().parameters.batchId}", "type": "Expression"}
+          },
+          "sink": {
+            "type": "SqlDWSink",
+            "allowCopyCommand": true,
+            "preCopyScript": {"value": "DELETE FROM stg.sales_feed WHERE batch_id = @{pipeline().parameters.batchId}", "type": "Expression"}
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "mappings": [
+              {"source": {"name": "feed_id"}, "sink": {"name": "feed_id"}},
+              {"source": {"name": "sku"}, "sink": {"name": "sku"}},
+              {"source": {"name": "qty"}, "sink": {"name": "quantity"}},
+              {"source": {"name": "unit_price"}, "sink": {"name": "price"}},
+              {"source": {"name": "feed_ts"}, "sink": {"name": "loaded_at"}},
+              {"source": {"name": "batch_id"}, "sink": {"name": "batch_id"}}
+            ]
+          }
+        }
+      },
+      {
+        "name": "ArchiveEach",
+        "type": "ForEach",
+        "dependsOn": [{"activity": "LoadStage", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "items": {"value": "@pipeline().parameters.tables", "type": "Expression"},
+          "isSequential": true,
+          "activities": [
+            {
+              "name": "ArchiveTable",
+              "type": "Script",
+              "linkedServiceName": {"referenceName": "LsSynapsePool", "type": "LinkedServiceReference", "parameters": {"dbName": "sqlpool01"}},
+              "typeProperties": {
+                "scripts": [
+                  {
+                    "type": "NonQuery",
+                    "text": {"value": "INSERT INTO arch.@{item()} (feed_id, sku, quantity, price, loaded_at, batch_id) SELECT feed_id, sku, quantity, price, loaded_at, batch_id FROM stg.@{item()} WHERE batch_id = @{pipeline().parameters.batchId}", "type": "Expression"}
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "BuildMart",
+        "type": "SqlPoolStoredProcedure",
+        "dependsOn": [{"activity": "ArchiveEach", "dependencyConditions": ["Succeeded"]}],
+        "sqlPool": {"referenceName": "sqlpool01", "type": "SqlPoolReference"},
+        "typeProperties": {
+          "storedProcedureName": "[etl].[usp_build_sales_feed_mart]",
+          "storedProcedureParameters": {
+            "batch_id": {"value": {"value": "@pipeline().parameters.batchId", "type": "Expression"}, "type": "Int"}
+          }
+        }
+      },
+      {
+        "name": "PriceFeed",
+        "type": "ExecuteDataFlow",
+        "dependsOn": [{"activity": "BuildMart", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "dataflow": {"referenceName": "df_price_feed", "type": "DataFlowReference"}
+        }
+      },
+      {
+        "name": "NotifyDone",
+        "type": "ExecutePipeline",
+        "dependsOn": [{"activity": "PriceFeed", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "pipeline": {"referenceName": "pl_notify_done", "type": "PipelineReference"},
+          "parameters": {"batchId": {"value": "@pipeline().parameters.batchId", "type": "Expression"}},
+          "waitOnCompletion": true
+        }
+      }
+    ]
+  }
+}
