@@ -1,0 +1,19 @@
+# ${analytics_schema} resolves to its project default (analytics); ${watermark_date} to its default (1970-01-01).
+datasets: {wm: etl.revenue_watermark, ol: sales_core.order_lines, pr: analytics.product_revenue}
+processes:
+  - {id: scalar, kind: activity, name: "refresh_product_revenue.Get Watermark", reads: [wm]}
+  - id: build
+    kind: job
+    name: product_revenue
+    reads: [ol]
+    writes: [pr]
+    columns:
+      - {to: pr.product_id, from: [ol.product_id], transform: direct/identity}
+      - {to: pr.sum_line_revenue, from: [ol.quantity, ol.unit_price, ol.discount_pct], transform: direct/aggregation}
+      - {to: pr.sum_quantity, from: [ol.quantity], transform: direct/aggregation}
+      - {to: pr.sum_line_revenue, from: [ol.product_id], transform: indirect/group_by}
+      - {to: pr.sum_quantity, from: [ol.product_id], transform: indirect/group_by}
+      - {to: pr.product_id, from: [ol.line_date], transform: indirect/filter}
+      - {to: pr.sum_line_revenue, from: [ol.line_date], transform: indirect/filter}
+      - {to: pr.sum_quantity, from: [ol.line_date], transform: indirect/filter}
+  - {id: advance, kind: activity, name: "refresh_product_revenue.Advance Watermark", reads: [ol], writes: [wm]}

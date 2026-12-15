@@ -1,0 +1,26 @@
+fragments:
+  - id: source
+    file: input/InvoiceFacts.dsx
+    locator: '<SelectStatement[^>]*><!\[CDATA\[(SELECT i\..*?)\]\]>'
+    locator_ref: datastage-connector-sql
+    role: source_query
+    dialect: tsql
+    sql: fragments/source.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: facts
+  - id: agg
+    file: input/InvoiceFacts.dsx
+    locator: '<SelectStatement[^>]*><!\[CDATA\[(SELECT f\..*?)\]\]>'
+    locator_ref: datastage-connector-sql
+    role: source_query
+    dialect: tsql
+    sql: fragments/agg.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: totals
+  - {id: target-facts, file: input/InvoiceFacts.dsx, locator: '<TableName[^>]*><!\[CDATA\[(#DbParams\.\$TGT_SCHEMA#\.invoice_facts)\]\]>', locator_ref: datastage-connector-table, role: table_ref, process: facts}
+  - {id: target-totals, file: input/InvoiceFacts.dsx, locator: '<TableName[^>]*><!\[CDATA\[(#DbParams\.\$TGT_SCHEMA#\.customer_totals)\]\]>', locator_ref: datastage-connector-table, role: table_ref, process: totals}
+  - {id: sv-gross, file: input/InvoiceFacts.dsx, locator: 'Name "svGross"\s+Expression "((?:[^"\\]|\\.)*)"', role: column_mapping, process: facts, notes: "Stage variable; Expression, not Derivation."}
+  - {id: sv-band, file: input/InvoiceFacts.dsx, locator: 'Name "svBand"\s+Expression "((?:[^"\\]|\\.)*)"', role: column_mapping, process: facts}
+  - {id: drv-gross, file: input/InvoiceFacts.dsx, locator: 'Name "GROSS_AMOUNT"\s+SqlType "\d+"\s+Derivation "((?:[^"\\]|\\.)*)"', locator_ref: datastage-transformer-derivation, role: column_mapping, process: facts}
+  - {id: drv-band, file: input/InvoiceFacts.dsx, locator: 'Name "BAND"\s+SqlType "\d+"\s+Derivation "((?:[^"\\]|\\.)*)"', locator_ref: datastage-transformer-derivation, role: column_mapping, process: facts}
+  - {id: drv-currency, file: input/InvoiceFacts.dsx, locator: 'Name "CURRENCY"\s+SqlType "\d+"\s+Derivation "((?:[^"\\]|\\.)*)"', locator_ref: datastage-transformer-derivation, role: column_mapping, process: facts}

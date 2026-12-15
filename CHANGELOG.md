@@ -6,6 +6,18 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- Depth pass over the nine ETL tools: 16 new cases (second case per tool, a third for SSIS, Talend, Matillion, DataStage,
+  PowerCenter and the data flow tool), new tables in `corpus/_catalogs/depth-etl.yaml`. 76 of the 87 ETL features that had
+  fewer than 2 cases now have at least 2. All new cases are AI-reviewed; each note states what could not be checked
+  (for example XML spellings known only from real exports, and Informatica docs that returned 403).
+  Still thin: datastage-isx-xml-export, -shared-container, -command-activity, -nextgen-flow-zip,
+  informatica-stored-procedure-transformation, -parameter-file-override, -export-package-dependencies,
+  pc-instance-overrides, pc-mapplet-reuse, pc-sql-transformation, matillion-branch-per-pipeline (no public real export or
+  readable doc to evidence the layout).
+- Extractor: `dfs_transformations` skips a leading `parameters{...}` block in data flow scripts; PowerCenter locators for
+  update strategy, source filter, owner/prefix overrides, parameter filename and mapplet instances.
+- Re-tagged existing cases where a feature was genuinely present (`talend-subjob-triggers`, `matillion-sql-component`,
+  `informatica-connection-reference`).
 - AI review of `etl/informatica-powercenter/sq-override-lookup-pre-sql` against powrmart.dtd and real POWERMART
   exports (input layout confirmed; SQL attribute values now use `&apos;` as real exports do, TASKINSTANCE gets the
   DTD-required `REUSABLE`). Expectations unchanged.

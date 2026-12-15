@@ -1,0 +1,37 @@
+# DbParams resolves to SRC_SCHEMA = billing, TGT_SCHEMA = rpt. The second job reads what the first wrote; the sequence
+# job only orders them (act_load, then act_totals on the OK trigger).
+datasets:
+  i: billing.invoices
+  f: rpt.invoice_facts
+  t: rpt.customer_totals
+processes:
+  - {id: seq, kind: job, name: SeqInvoices}
+  - id: facts
+    kind: job
+    name: LoadInvoiceFacts
+    parent: seq
+    reads: [i]
+    writes: [f]
+    columns:
+      - {to: f.INVOICE_ID, from: [i.INVOICE_ID], transform: direct/identity}
+      - {to: f.CUSTOMER_ID, from: [i.CUSTOMER_ID], transform: direct/identity}
+      - {to: f.GROSS_AMOUNT, from: [i.NET_AMOUNT, i.TAX_AMOUNT], transform: direct/transformation}
+      - {to: f.BAND, from: [i.NET_AMOUNT, i.TAX_AMOUNT], transform: direct/transformation}
+      - {to: f.CURRENCY, from: [i.CURRENCY], transform: direct/transformation}
+      - {to: f.INVOICE_ID, from: [i.POSTED], transform: indirect/filter}
+      - {to: f.CUSTOMER_ID, from: [i.POSTED], transform: indirect/filter}
+      - {to: f.GROSS_AMOUNT, from: [i.POSTED], transform: indirect/filter}
+      - {to: f.BAND, from: [i.POSTED], transform: indirect/filter}
+      - {to: f.CURRENCY, from: [i.POSTED], transform: indirect/filter}
+  - id: totals
+    kind: job
+    name: AggInvoiceTotals
+    parent: seq
+    reads: [f]
+    writes: [t]
+    columns:
+      - {to: t.CUSTOMER_ID, from: [f.CUSTOMER_ID], transform: direct/identity}
+      - {to: t.INVOICE_COUNT, from: [f.INVOICE_ID], transform: direct/aggregation}
+      - {to: t.TOTAL_GROSS, from: [f.GROSS_AMOUNT], transform: direct/aggregation}
+      - {to: t.INVOICE_COUNT, from: [f.CUSTOMER_ID], transform: indirect/group_by}
+      - {to: t.TOTAL_GROSS, from: [f.CUSTOMER_ID], transform: indirect/group_by}

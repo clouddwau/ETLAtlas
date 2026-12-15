@@ -261,3 +261,98 @@ tables:
   columns:
   - table_name varchar(100)
   - done boolean
+- name: dbo.returns
+  columns:
+  - return_id int
+  - order_id int
+  - amount decimal(18,2)
+  - reason varchar(50)
+  - returned_at datetime2
+  - status varchar(20)
+- name: stg.returns_clean
+  columns:
+  - return_id int
+  - order_id int
+  - refund_amount decimal(18,2)
+  - reason_code varchar(50)
+  - return_month int
+- name: inventory.products
+  columns:
+  - sku varchar(20)
+  - name varchar(100)
+  - list_price decimal(12,2)
+  - category_id int
+- name: mart.product_dim
+  columns:
+  - product_sku varchar(20)
+  - product_name varchar(100)
+  - list_price decimal(12,2)
+  - price_band varchar(10)
+  - is_active boolean
+  - refreshed_on varchar(10)
+- name: mart.refresh_log
+  columns:
+  - table_name varchar(100)
+  - refreshed_on varchar(10)
+  - row_count int
+- name: etl.revenue_watermark
+  columns:
+  - job_name varchar(100)
+  - loaded_through date
+- name: sales_core.order_lines
+  columns:
+  - line_id int
+  - product_id int
+  - quantity int
+  - unit_price decimal(18,2)
+  - discount_pct decimal(5,2)
+  - line_date date
+- name: analytics.product_revenue
+  columns:
+  - product_id int
+  - sum_line_revenue decimal(18,2)
+  - sum_quantity int
+- name: billing.invoices
+  columns:
+  - invoice_id int
+  - customer_id int
+  - net_amount decimal(18,2)
+  - tax_amount decimal(18,2)
+  - currency char(3)
+  - posted bit
+- name: rpt.invoice_facts
+  columns:
+  - invoice_id int
+  - customer_id int
+  - gross_amount decimal(18,2)
+  - band varchar(10)
+  - currency char(3)
+- name: rpt.customer_totals
+  columns:
+  - customer_id int
+  - invoice_count int
+  - total_gross decimal(18,2)
+- name: ord.order_items
+  columns:
+  - item_id int
+  - customer_id int
+  - amount decimal(18,2)
+  - discount decimal(18,2)
+  - cancel_flag char(1)
+  - updated_at datetime2
+- name: rpt.order_item_net
+  columns:
+  - item_id int
+  - customer_id int
+  - net_amount decimal(18,2)
+- name: ord.return_items
+  columns:
+  - item_id int
+  - customer_id int
+  - amount decimal(18,2)
+  - discount decimal(18,2)
+- name: rpt.return_item_net
+  columns:
+  - item_id int
+  - customer_id int
+  - net_amount decimal(18,2)

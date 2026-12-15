@@ -1,0 +1,5 @@
+# Property expressions resolved with the Project.params design values $Project::StageSchema = stg and
+# $Project::ServerName = sqlsrv02. Each whole expression text is replaced by the value it yields.
+replace:
+  '"TRUNCATE TABLE " + @[$Project::StageSchema] + ".returns_clean"': "TRUNCATE TABLE stg.returns_clean"
+  '"Data Source=" + @[$Project::ServerName] + ";Initial Catalog=Returns;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;"': "Data Source=sqlsrv02;Initial Catalog=Returns;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;"

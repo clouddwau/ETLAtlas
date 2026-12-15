@@ -1,0 +1,15 @@
+datasets: {r: dbo.returns, c: stg.returns_clean}
+processes:
+  - {id: clear, kind: activity, type: ExecuteSQLTask, name: LoadReturns.Clear stage, writes: [c]}
+  - id: dataflow
+    kind: activity
+    type: Pipeline
+    name: LoadReturns.Load returns
+    reads: [r]
+    writes: [c]
+    columns:
+      - {to: c.return_id, from: [r.return_id], transform: direct/identity}
+      - {to: c.order_id, from: [r.order_id], transform: direct/identity}
+      - {to: c.refund_amount, from: [r.amount], transform: direct/transformation}
+      - {to: c.reason_code, from: [r.reason], transform: direct/transformation}
+      - {to: c.return_month, from: [r.returned_at], transform: direct/transformation}

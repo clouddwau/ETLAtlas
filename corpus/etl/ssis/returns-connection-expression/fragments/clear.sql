@@ -1,0 +1,1 @@
+TRUNCATE TABLE stg.returns_clean

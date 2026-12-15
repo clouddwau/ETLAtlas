@@ -1,0 +1,31 @@
+fragments:
+  - id: scalar
+    file: input/orchestration/refresh_product_revenue.orch.yaml
+    locator: '/pipeline/components/Get Watermark/parameters/query'
+    locator_ref: orch-query-to-scalar
+    role: lookup_query
+    dialect: snowflake
+    sql: fragments/scalar.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: scalar
+  - id: advance
+    file: input/orchestration/refresh_product_revenue.orch.yaml
+    locator: '/pipeline/components/Advance Watermark/parameters/sqlScript'
+    locator_ref: orch-sql-script
+    role: script
+    dialect: snowflake
+    sql: fragments/advance.sql
+    split: {statements: [{lines: "1", type: update}]}
+    process: advance
+  - id: recent
+    file: input/transformation/product_revenue.tran.yaml
+    locator: '/pipeline/components/Recent Lines/parameters/query'
+    locator_ref: tran-sql-component
+    role: source_query
+    dialect: snowflake
+    sql: fragments/recent.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: build
+  - {id: calc, file: input/transformation/product_revenue.tran.yaml, locator: '/pipeline/components/Line Revenue/parameters/calculations', locator_ref: tran-calculator-expressions, role: expression, process: build}
+  - {id: agg, file: input/transformation/product_revenue.tran.yaml, locator: '/pipeline/components/Sum By Product/parameters/aggregations', locator_ref: tran-aggregate-expressions, role: expression, process: build}
+  - {id: run, file: input/orchestration/refresh_product_revenue.orch.yaml, locator: '/pipeline/components/Build Product Revenue/parameters/transformationJob', locator_ref: orch-run-transformation, role: other, process: build}

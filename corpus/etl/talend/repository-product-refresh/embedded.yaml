@@ -1,0 +1,35 @@
+fragments:
+  - id: deactivate
+    file: input/Refresh_Products_0.1.item
+    locator: "//*[local-name()='node'][@componentName='tDBRow'][*[@name='UNIQUE_NAME'][@value='tDBRow_1']]/*[local-name()='elementParameter'][@name='QUERY']/@value"
+    locator_ref: talend-tdbrow-script
+    role: script
+    sql: fragments/deactivate.sql
+    split: {statements: [{lines: "1", type: update}]}
+    process: deactivate
+    notes: Runs first; its OnSubjobOk trigger starts the tDBInput subjob. PostgreSQL via a repository connection; not benchmarked.
+  - id: products-table
+    file: input/Refresh_Products_0.1.item
+    locator: "//*[local-name()='node'][@componentName='tDBInput'][*[@name='UNIQUE_NAME'][@value='tDBInput_1']]/*[local-name()='elementParameter'][@name='TABLE']/@value"
+    locator_ref: talend-tdbinput-table
+    role: table_ref
+    process: job
+  - id: target
+    file: input/Refresh_Products_0.1.item
+    locator: "//*[local-name()='node'][@componentName='tDBOutput']/*[local-name()='elementParameter'][@name='TABLE']/@value"
+    locator_ref: talend-tdboutput-table
+    role: table_ref
+    process: job
+  - {id: product-sku, file: input/Refresh_Products_0.1.item, locator: "//*[local-name()='node'][@componentName='tMap']//*[local-name()='outputTables']/*[@name='product_sku']/@expression", locator_ref: talend-tmap-expression, role: column_mapping, process: job}
+  - {id: product-name, file: input/Refresh_Products_0.1.item, locator: "//*[local-name()='node'][@componentName='tMap']//*[local-name()='outputTables']/*[@name='product_name']/@expression", locator_ref: talend-tmap-expression, role: column_mapping, process: job}
+  - {id: price-band, file: input/Refresh_Products_0.1.item, locator: "//*[local-name()='node'][@componentName='tMap']//*[local-name()='outputTables']/*[@name='price_band']/@expression", locator_ref: talend-tmap-expression, role: column_mapping, process: job}
+  - {id: refreshed-on, file: input/Refresh_Products_0.1.item, locator: "//*[local-name()='node'][@componentName='tMap']//*[local-name()='outputTables']/*[@name='refreshed_on']/@expression", locator_ref: talend-tmap-expression, role: column_mapping, process: job}
+  - id: log
+    file: input/Refresh_Products_0.1.item
+    locator: "//*[local-name()='node'][@componentName='tDBRow'][*[@name='UNIQUE_NAME'][@value='tDBRow_2']]/*[local-name()='elementParameter'][@name='QUERY']/@value"
+    locator_ref: talend-tdbrow-script
+    role: script
+    sql: fragments/log.sql
+    split: {statements: [{lines: "1", type: insert}]}
+    process: log
+    notes: Runs after tDBOutput_1 through an OnComponentOk trigger; PostgreSQL, not benchmarked.
