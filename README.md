@@ -59,7 +59,8 @@ Other ways in:
   [release](https://github.com/clouddwau/ETLAtlas/releases). See
   [using the bundle](https://github.com/clouddwau/ETLAtlas/blob/main/docs/using-the-bundle.md).
 - **Your parser on the scoreboard:** see
-  [adding a runner](https://github.com/clouddwau/ETLAtlas/blob/main/docs/adding-a-runner.md).
+  [adding a runner](https://github.com/clouddwau/ETLAtlas/blob/main/docs/adding-a-runner.md). Failures become
+  [upstream issue drafts](https://github.com/clouddwau/ETLAtlas/blob/main/docs/upstream-issues.md) that a person files.
 - **Your own SQL:** `etlatlas survey path/to/sql --dialect tsql` reports which features it uses, which ones no
   case covers, and where the parsers fail or disagree. Install with `pip install "etlatlas[bench]"`.
 
