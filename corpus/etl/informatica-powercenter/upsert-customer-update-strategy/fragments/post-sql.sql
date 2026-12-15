@@ -1,0 +1,1 @@
+UPDATE etl.customer_load_audit SET last_loaded_at = GETDATE() WHERE table_name = 'dw.customer_dim'

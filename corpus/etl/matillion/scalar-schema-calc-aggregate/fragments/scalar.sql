@@ -1,0 +1,1 @@
+SELECT target_schema FROM etl.region_run_config WHERE job_name = 'region_totals'

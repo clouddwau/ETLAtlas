@@ -1,0 +1,54 @@
+datasets:
+  src: {namespace: "mssql://sqlsrv-sales.database.windows.net:1433", name: dbo.sales_feed_src}
+  ctl: dw.batch_control
+  stg: stg.sales_feed
+  arch: arch.sales_feed
+  pr: dw.sales_feed_priced
+processes:
+  - {id: lookup, kind: activity, type: Lookup, name: pl_refresh_feed.GetBatch, reads: [ctl]}
+  - {id: pre-copy, kind: statement, name: LoadStage.preCopyScript, parent: copy, writes: [stg]}
+  - id: copy
+    kind: activity
+    type: Copy
+    name: pl_refresh_feed.LoadStage
+    reads: [src]
+    writes: [stg]
+    columns:
+      - {to: stg.feed_id, from: [src.feed_id], transform: direct/identity}
+      - {to: stg.sku, from: [src.sku], transform: direct/identity}
+      - {to: stg.quantity, from: [src.qty], transform: direct/identity}
+      - {to: stg.price, from: [src.unit_price], transform: direct/identity}
+      - {to: stg.loaded_at, from: [src.feed_ts], transform: direct/identity}
+      - {to: stg.batch_id, from: [src.batch_id], transform: direct/identity}
+      - {to: stg.feed_id, from: [src.batch_id], transform: indirect/filter}
+  - {id: foreach, kind: activity, type: ForEach, name: pl_refresh_feed.ArchiveEach}
+  - id: archive
+    kind: activity
+    type: Script
+    name: pl_refresh_feed.ArchiveEach.ArchiveTable
+    parent: foreach
+    reads: [stg]
+    writes: [arch]
+    columns:
+      - {to: arch.feed_id, from: [stg.feed_id], transform: direct/identity}
+      - {to: arch.sku, from: [stg.sku], transform: direct/identity}
+      - {to: arch.quantity, from: [stg.quantity], transform: direct/identity}
+      - {to: arch.price, from: [stg.price], transform: direct/identity}
+      - {to: arch.loaded_at, from: [stg.loaded_at], transform: direct/identity}
+      - {to: arch.batch_id, from: [stg.batch_id], transform: direct/identity}
+      - {to: arch.feed_id, from: [stg.batch_id], transform: indirect/filter}
+  - {id: sproc, kind: activity, type: SqlPoolStoredProcedure, name: pl_refresh_feed.BuildMart}
+  - {id: flowact, kind: activity, type: ExecuteDataFlow, name: pl_refresh_feed.PriceFeed}
+  - id: flow
+    kind: job
+    name: df_price_feed
+    parent: flowact
+    reads: [stg]
+    writes: [pr]
+    columns:
+      - {to: pr.feed_id, from: [stg.feed_id], transform: direct/identity}
+      - {to: pr.sku, from: [stg.sku], transform: direct/identity}
+      - {to: pr.quantity, from: [stg.quantity], transform: direct/identity}
+      - {to: pr.price, from: [stg.price], transform: direct/identity}
+      - {to: pr.line_total, from: [stg.quantity, stg.price], transform: direct/transformation}
+  - {id: child, kind: activity, type: ExecutePipeline, name: pl_refresh_feed.NotifyDone}

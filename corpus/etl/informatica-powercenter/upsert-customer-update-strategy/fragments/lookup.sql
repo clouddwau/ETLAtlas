@@ -1,0 +1,1 @@
+SELECT customer_dim.customer_key AS customer_key, customer_dim.customer_id AS customer_id FROM dw.customer_dim

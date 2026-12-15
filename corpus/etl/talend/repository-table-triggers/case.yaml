@@ -1,0 +1,10 @@
+id: etl/talend/repository-table-triggers
+title: "Job item: repository connection, query and whole-table tDBInput, tMap join, tDBOutput, tDBRow before and after through OnSubjobOk and OnComponentOk"
+tool: talend
+features: [talend-job-item-xml, talend-tdbinput-query, talend-tdbinput-table, talend-tdboutput-table, talend-tdbrow-script, talend-tmap-expression, talend-context-variables, talend-java-string-concatenation, talend-subjob-triggers, talend-repository-connection]
+tier: hard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/depth-etl.yaml
+default_namespace: "postgres://db.example.internal:5432"
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://help.qlik.com/talend/en-US/components/8.0/jdbc/tjdbcinput-standard-properties", "https://help.qlik.com/talend/en-US/components/8.0/jdbc/tjdbcoutput-standard-properties", "https://help.qlik.com/talend/en-US/components/7.3/jdbc/tjdbcrow-standard-properties", "https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2024-05/trigger-connections", "https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2026-11/contexts-and-variables", "https://help.qlik.com/talend/en-US/job-script-reference-guide/7.2/tmap-example"], notes: "Checked against docs: input Table/Query/Property Type Repository (reuses Repository > Metadata connection), output Table and Data Action, tDBRow free SQL query, OnSubjobOk vs OnComponentOk semantics, context variables defined per context, tMap output EXPRESSION and lookup join via the lookup column EXPRESSION (row2.currency_code <- row1.currency_code). Gaps: the .item XML spelling (PROPERTY_TYPE/REPOSITORY_PROPERTY_TYPE, TABLE and QUERY elementParameters, COMPONENT_OK connectorName and lineStyle, context.name Java syntax) is from memory of exported items and the repo's existing case, not a Qlik page; the shared connection .item itself is not included, so the repository connection is only a reference; a whole-table tDBInput also carries a generated QUERY (Guess Query) in the export; PostgreSQL has no registry dialect, so SQL fragments are not benchmarked."}}

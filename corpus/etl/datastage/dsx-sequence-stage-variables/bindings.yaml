@@ -1,0 +1,2 @@
+# Parameter set RunParams: design values SRC_SCHEMA = SALES, TGT_SCHEMA = MART (parameter set value file default).
+replace: {"#RunParams.$SRC_SCHEMA#": SALES, "#RunParams.$TGT_SCHEMA#": MART}

@@ -1,0 +1,7 @@
+fragments:
+  - {id: script, file: input/dataflow/df_order_enrich.json, locator: /properties/typeProperties/scriptLines, locator_ref: dataflow-script-lines, role: script, process: flow}
+  - {id: source-orders, file: input/dataflow/df_order_enrich.json, locator: /properties/typeProperties/sources/0/dataset/referenceName, locator_ref: dataflow-source-dataset, role: dataset_ref, process: flow}
+  - {id: source-customers, file: input/dataflow/df_order_enrich.json, locator: /properties/typeProperties/sources/1/dataset/referenceName, locator_ref: dataflow-source-dataset, role: dataset_ref, process: flow}
+  - {id: source-labels, file: input/dataflow/df_order_enrich.json, locator: /properties/typeProperties/sources/2/dataset/referenceName, locator_ref: dataflow-source-dataset, role: dataset_ref, process: flow}
+  - {id: sink-enriched, file: input/dataflow/df_order_enrich.json, locator: /properties/typeProperties/sinks/0/dataset/referenceName, locator_ref: dataflow-sink-dataset, role: dataset_ref, process: flow}
+  - {id: sink-totals, file: input/dataflow/df_order_enrich.json, locator: /properties/typeProperties/sinks/1/dataset/referenceName, locator_ref: dataflow-sink-dataset, role: dataset_ref, process: flow}

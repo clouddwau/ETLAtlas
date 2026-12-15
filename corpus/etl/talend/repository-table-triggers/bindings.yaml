@@ -1,0 +1,1 @@
+context: {load_date: '2026-01-31', src_schema: sales, tgt_schema: mart}

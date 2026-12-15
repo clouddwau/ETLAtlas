@@ -248,6 +248,16 @@ def dfs_transformations(script: str) -> list[dict]:
     Each statement is `[input, ...] kind(args) ~> name`. Only options whose value is a string literal or an
     array of string literals are read (query, preSQLs, postSQLs, format, ...); expressions are skipped."""
     out, start, depth, i = [], 0, 0, 0
+    lead = re.match(r"\s*parameters\s*\{", script)  # a leading `parameters{ name as type (default), ... }` block
+    if lead:
+        i, depth = lead.end(), 1
+        while i < len(script) and depth:
+            if script[i] in "'\"`":
+                i = _dfs_skip(script, i)
+                continue
+            depth += {"{": 1, "}": -1}.get(script[i], 0)
+            i += 1
+        start = i
     while i < len(script):
         c = script[i]
         if c in "'\"`":

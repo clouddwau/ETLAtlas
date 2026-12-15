@@ -1,0 +1,1 @@
+INSERT INTO etl.load_audit (load_date, region_count) SELECT '2026-12-01', COUNT(region_code) FROM etl.region_control WHERE enabled = 1

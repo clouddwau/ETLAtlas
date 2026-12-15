@@ -1,0 +1,3 @@
+{"name": "DsPricedFeed", "properties": {"type": "AzureSqlDWTable",
+ "linkedServiceName": {"referenceName": "LsSynapsePool", "type": "LinkedServiceReference", "parameters": {"dbName": "sqlpool01"}},
+ "typeProperties": {"schema": "dw", "table": "sales_feed_priced"}}}

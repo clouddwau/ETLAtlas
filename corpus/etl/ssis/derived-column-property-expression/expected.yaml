@@ -1,0 +1,16 @@
+datasets: {p: dbo.payments, d: dw.dim_customer, f: dw.ledger_entries}
+processes:
+  - {id: clear, kind: activity, type: ExecuteSQLTask, name: LoadLedger.Clear ledger, writes: [f]}
+  - id: dataflow
+    kind: activity
+    type: Pipeline
+    name: LoadLedger.Load ledger
+    reads: [p, d]
+    writes: [f]
+    columns:
+      - {to: f.payment_id, from: [p.payment_id], transform: direct/identity}
+      - {to: f.customer_key, from: [d.customer_key], transform: direct/identity}
+      - {to: f.customer_key, from: [p.customer_id, d.customer_id], transform: indirect/join}
+      - {to: f.amount_usd, from: [p.amount, p.currency_code], transform: direct/transformation}
+      - {to: f.paid_year, from: [p.paid_at], transform: direct/transformation}
+      - {to: f.paid_at, from: [p.paid_at], transform: direct/identity}

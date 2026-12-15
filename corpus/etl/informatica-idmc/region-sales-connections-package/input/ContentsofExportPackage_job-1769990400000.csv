@@ -1,0 +1,6 @@
+objectPath,objectName,objectType,id
+/SYS,ora_mart_tgt,Connection,Kq3ZtgtConnBBB2222222
+/Explore,Sales,Project,Kq3ZprojSalesEEE55555
+/SYS,ora_sales_src,Connection,Kq3ZsrcConnAAA1111111
+/Explore/Sales,m_region_daily_sales,DTEMPLATE,Kq3ZmapRegionDDD44444
+/SYS,hsc-agent-01,AgentGroup,Kq3ZagentGrpCCC333333

@@ -1,0 +1,2 @@
+# Mapping task parameter value: $$START_DATE = 2026-03-01
+replace: {"$$START_DATE": "2026-03-01"}

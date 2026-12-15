@@ -1,0 +1,38 @@
+{
+  "name": "df_price_feed",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {"dataset": {"referenceName": "DsStgFeed", "type": "DatasetReference"}, "name": "stagedFeed"}
+      ],
+      "sinks": [
+        {"dataset": {"referenceName": "DsPricedFeed", "type": "DatasetReference"}, "name": "pricedOut"}
+      ],
+      "transformations": [
+        {"name": "priced"}
+      ],
+      "scriptLines": [
+        "source(output(",
+        "          feed_id as integer,",
+        "          sku as string,",
+        "          quantity as integer,",
+        "          price as decimal(18,2)",
+        "     ),",
+        "     allowSchemaDrift: false,",
+        "     validateSchema: false,",
+        "     format: 'table') ~> stagedFeed",
+        "stagedFeed derive(line_total = quantity * price) ~> priced",
+        "priced sink(allowSchemaDrift: false,",
+        "     validateSchema: false,",
+        "     deletable: false,",
+        "     insertable: true,",
+        "     updateable: false,",
+        "     upsertable: false,",
+        "     format: 'table',",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true) ~> pricedOut"
+      ]
+    }
+  }
+}

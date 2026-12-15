@@ -1,0 +1,1 @@
+DELETE FROM mart.spend_daily WHERE paid_date = '2026-01-31'

@@ -1,0 +1,58 @@
+{
+  "name": "df_crm_segments",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {
+          "linkedService": {
+            "referenceName": "ls_crm_sql",
+            "type": "LinkedServiceReference"
+          },
+          "name": "crmCustomers"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_segments",
+            "type": "DatasetReference"
+          },
+          "name": "segments"
+        }
+      ],
+      "sinks": [
+        {
+          "dataset": {
+            "referenceName": "ds_dim_crm_customer",
+            "type": "DatasetReference"
+          },
+          "name": "dimOut"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_segment_counts",
+            "type": "DatasetReference"
+          },
+          "name": "segmentCountsOut"
+        }
+      ],
+      "transformations": [
+        {
+          "name": "withSegment"
+        },
+        {
+          "name": "normalised"
+        },
+        {
+          "name": "dropInternal"
+        },
+        {
+          "name": "upsertAll"
+        },
+        {
+          "name": "bySegment"
+        }
+      ],
+      "script": "source(output(\n\t\tcustomer_id as integer,\n\t\tfull_name as string,\n\t\temail as string,\n\t\tsegment_code as string,\n\t\tstatus as string,\n\t\tupdated_at as timestamp\n\t),\n\tallowSchemaDrift: true,\n\tvalidateSchema: false,\n\tisolationLevel: 'READ_UNCOMMITTED',\n\tquery: 'select customer_id, full_name, email, segment_code, status, updated_at, internal_note from stg.crm_customers where status <> \\'X\\'',\n\tformat: 'query') ~> crmCustomers\nsource(output(\n\t\tsegment_code as string,\n\t\tsegment_name as string\n\t),\n\tallowSchemaDrift: false,\n\tvalidateSchema: false,\n\tisolationLevel: 'READ_UNCOMMITTED',\n\tformat: 'table') ~> segments\ncrmCustomers, segments lookup(crmCustomers@segment_code == segments@segment_code,\n\tmultiple: false,\n\tpickup: 'any',\n\tbroadcast: 'auto')~> withSegment\nwithSegment derive(email = lower(email),\n\tsegment_name = coalesce(segment_name, 'Unassigned')) ~> normalised\nnormalised select(mapColumn(\n\t\teach(match(name != 'internal_note' && name != 'segment_code'))\n\t),\n\tskipDuplicateMapInputs: true,\n\tskipDuplicateMapOutputs: true) ~> dropInternal\ndropInternal alterRow(upsertIf(true())) ~> upsertAll\ndropInternal aggregate(groupBy(segment_name),\n\tcustomer_count = count(customer_id)) ~> bySegment\nupsertAll sink(allowSchemaDrift: true,\n\tvalidateSchema: false,\n\tdeletable: false,\n\tinsertable: false,\n\tupdateable: false,\n\tupsertable: true,\n\tkeys:['customer_id'],\n\tformat: 'table',\n\tskipDuplicateMapInputs: true,\n\tskipDuplicateMapOutputs: true,\n\terrorHandlingOption: 'stopOnFirstError') ~> dimOut\nbySegment sink(allowSchemaDrift: false,\n\tvalidateSchema: false,\n\tdeletable: false,\n\tinsertable: true,\n\tupdateable: false,\n\tupsertable: false,\n\tformat: 'table',\n\tskipDuplicateMapInputs: true,\n\tskipDuplicateMapOutputs: true,\n\terrorHandlingOption: 'stopOnFirstError') ~> segmentCountsOut"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "df_web_orders",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {
+          "linkedService": {
+            "referenceName": "ls_web_sql",
+            "type": "LinkedServiceReference"
+          },
+          "name": "webOrders"
+        }
+      ],
+      "sinks": [
+        {
+          "dataset": {
+            "referenceName": "ds_web_orders_clean",
+            "type": "DatasetReference"
+          },
+          "name": "cleanOut"
+        }
+      ],
+      "transformations": [
+        {
+          "name": "cleaned"
+        }
+      ],
+      "script": "parameters{\n\ttableName as string ('stg.web_orders'),\n\tsinceDate as string ('2025-01-01')\n}\nsource(output(\n\t\torder_id as integer,\n\t\tsku as string,\n\t\tqty as integer,\n\t\tunit_price as decimal(10,2)\n\t),\n\tallowSchemaDrift: true,\n\tvalidateSchema: false,\n\tisolationLevel: 'READ_UNCOMMITTED',\n\tquery: \"select * from {$tableName} where order_date >= '{$sinceDate}'\",\n\tformat: 'query') ~> webOrders\nwebOrders derive(each(match(type=='string'), $$ = trim($$)),\n\tnet_price = unit_price * (1 - toDecimal(byName('discount_pct')))) ~> cleaned\ncleaned sink(allowSchemaDrift: true,\n\tvalidateSchema: false,\n\tdeletable: false,\n\tinsertable: true,\n\tupdateable: false,\n\tupsertable: false,\n\tformat: 'table',\n\tskipDuplicateMapInputs: true,\n\tskipDuplicateMapOutputs: true,\n\terrorHandlingOption: 'stopOnFirstError') ~> cleanOut"
+    }
+  }
+}

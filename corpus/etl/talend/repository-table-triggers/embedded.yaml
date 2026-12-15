@@ -1,0 +1,41 @@
+fragments:
+  - id: clean
+    file: input/Refresh_Spend_0.1.item
+    locator: "//*[local-name()='node'][@componentName='tDBRow'][*[@name='UNIQUE_NAME'][@value='tDBRow_1']]/*[local-name()='elementParameter'][@name='QUERY']/@value"
+    locator_ref: talend-tdbrow-script
+    role: script
+    sql: fragments/clean.sql
+    split: {statements: [{lines: "1", type: delete}]}
+    process: clean
+    notes: PostgreSQL (DB_VERSION=POSTGRE); no postgres dialect in the registry yet, so this is resolved and checked but not benchmarked.
+  - id: query
+    file: input/Refresh_Spend_0.1.item
+    locator: "//*[local-name()='node'][@componentName='tDBInput'][*[@name='UNIQUE_NAME'][@value='tDBInput_1']]/*[local-name()='elementParameter'][@name='QUERY']/@value"
+    locator_ref: talend-tdbinput-query
+    role: source_query
+    sql: fragments/query.sql
+    process: job
+    notes: Connection comes from a repository metadata item (PROPERTY_TYPE REPOSITORY), so no DRIVER on this node; PostgreSQL, not benchmarked.
+  - id: rates-table
+    file: input/Refresh_Spend_0.1.item
+    locator: "//*[local-name()='node'][@componentName='tDBInput'][*[@name='UNIQUE_NAME'][@value='tDBInput_2']]/*[local-name()='elementParameter'][@name='TABLE']/@value"
+    locator_ref: talend-tdbinput-table
+    role: table_ref
+    process: job
+  - id: target
+    file: input/Refresh_Spend_0.1.item
+    locator: "//*[local-name()='node'][@componentName='tDBOutput']/*[local-name()='elementParameter'][@name='TABLE']/@value"
+    locator_ref: talend-tdboutput-table
+    role: table_ref
+    process: job
+  - {id: amount-usd, file: input/Refresh_Spend_0.1.item, locator: "//*[local-name()='node'][@componentName='tMap']//*[local-name()='outputTables']/*[@name='amount_usd']/@expression", locator_ref: talend-tmap-expression, role: column_mapping, process: job}
+  - {id: paid-date, file: input/Refresh_Spend_0.1.item, locator: "//*[local-name()='node'][@componentName='tMap']//*[local-name()='outputTables']/*[@name='paid_date']/@expression", locator_ref: talend-tmap-expression, role: column_mapping, process: job}
+  - id: mark
+    file: input/Refresh_Spend_0.1.item
+    locator: "//*[local-name()='node'][@componentName='tDBRow'][*[@name='UNIQUE_NAME'][@value='tDBRow_2']]/*[local-name()='elementParameter'][@name='QUERY']/@value"
+    locator_ref: talend-tdbrow-script
+    role: script
+    sql: fragments/mark.sql
+    split: {statements: [{lines: "1", type: update}]}
+    process: mark
+    notes: Runs after tDBOutput_1 through an OnComponentOk trigger; PostgreSQL, not benchmarked.

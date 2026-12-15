@@ -1,0 +1,1 @@
+SELECT feed_id, sku, qty, unit_price, feed_ts, batch_id FROM dbo.sales_feed_src WHERE batch_id = 42

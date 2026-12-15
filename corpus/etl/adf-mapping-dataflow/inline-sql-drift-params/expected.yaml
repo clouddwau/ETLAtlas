@@ -1,0 +1,22 @@
+# The source is an inline dataset, so its table is only known from the query. discount_pct, channel and
+# order_date are not in the declared projection: they are drifted columns, string-typed, and so matched
+# by the string column pattern and trimmed; the sink allows drift and auto-maps them.
+datasets:
+  w: stg.web_orders
+  c: dw.web_orders_clean
+processes:
+  - id: flow
+    kind: job
+    name: df_web_orders
+    reads: [w]
+    writes: [c]
+    columns:
+      - {to: c.order_id, from: [w.order_id], transform: direct/identity}
+      - {to: c.sku, from: [w.sku], transform: direct/transformation}
+      - {to: c.qty, from: [w.qty], transform: direct/identity}
+      - {to: c.unit_price, from: [w.unit_price], transform: direct/identity}
+      - {to: c.net_price, from: [w.unit_price, w.discount_pct], transform: direct/transformation}
+      - {to: c.discount_pct, from: [w.discount_pct], transform: direct/transformation}
+      - {to: c.channel, from: [w.channel], transform: direct/transformation}
+      - {to: c.order_date, from: [w.order_date], transform: direct/transformation}
+      - {to: c.order_id, from: [w.order_date], transform: indirect/filter}

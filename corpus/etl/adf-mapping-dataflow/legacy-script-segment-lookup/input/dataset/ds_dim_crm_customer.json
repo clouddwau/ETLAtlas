@@ -1,0 +1,2 @@
+{"name": "ds_dim_crm_customer", "properties": {"type": "AzureSqlTable", "linkedServiceName": {"referenceName": "ls_sales_sql", "type": "LinkedServiceReference"},
+ "typeProperties": {"schema": "dw", "table": "dim_crm_customer"}}}

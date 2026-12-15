@@ -1,0 +1,1 @@
+SELECT customer_key, customer_id FROM dw.dim_customer WHERE valid_to IS NULL

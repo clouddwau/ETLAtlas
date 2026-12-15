@@ -1,0 +1,5 @@
+# ${out_schema} is a pipeline variable whose value the orchestration reads from etl.region_run_config
+# (default in the transformation file: mart). ${min_amount} defaults to 0.
+replace:
+  "${out_schema}": mart
+  "${min_amount}": "0"

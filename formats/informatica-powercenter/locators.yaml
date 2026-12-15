@@ -40,3 +40,8 @@ locators:
     select: "//SESSION//ATTRIBUTE[@NAME='Post SQL']/@VALUE"
     role: post_script
     dialect_from: Database type of the connection named by the SESSIONEXTENSION that carries the attribute.
+  - id: update-strategy-expression
+    description: Update Strategy Expression of an Update Strategy transformation (DD_INSERT, DD_UPDATE, DD_DELETE, DD_REJECT).
+    select: "//TRANSFORMATION[@TYPE='Update Strategy']/TABLEATTRIBUTE[@NAME='Update Strategy Expression']/@VALUE"
+    role: expression
+    notes: PowerCenter expression language, not SQL. Seen in real exports as TABLEATTRIBUTE on the TRANSFORMATION (vninave mp_update_strategy_transformation.XML). Decides per row whether the target is inserted, updated, deleted or the row rejected.

@@ -1,0 +1,185 @@
+BEGIN HEADER
+   CharacterSet "CP1252"
+   ExportingTool "IBM InfoSphere DataStage Export"
+   ToolVersion "8"
+   ServerName "DSSERVER01"
+   ToolInstanceID "EXPORT02"
+   Date "2026-02-03"
+   ServerVersion "11.7"
+END HEADER
+BEGIN DSJOB
+   Identifier "BuildCustomerSpend"
+   DateModified "2026-02-03"
+   TimeModified "09:30:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CJobDefn"
+      Readonly "0"
+      Name "BuildCustomerSpend"
+      Description "Net spend and tier per customer from shipped order lines"
+      JobType "3"
+      Parameters "CParameters"
+      BEGIN DSSUBRECORD
+         Name "RunParams"
+         Prompt "Run parameter set"
+         Default "(As pre-defined)"
+         ParamType "13"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S0"
+      OLEType "CCustomStage"
+      Readonly "0"
+      Name "src_lines"
+      NextID "2"
+      OutputPins "V0S0P1"
+      StageType "OracleConnectorPX"
+      Properties "CCustomProperty"
+      BEGIN DSSUBRECORD
+         Name "XMLProperties"
+         Value =+=+=+=
+<?xml version='1.0' encoding='UTF-16'?><Properties version='1.1'><Connection><Server modified='1' type='string'><![CDATA[sales-db]]></Server><Username modified='1' type='string'><![CDATA[etl_user]]></Username><Password modified='1' type='string'><![CDATA[<secret>]]></Password></Connection><Usage><SQL><SelectStatement modified='1' type='string'><![CDATA[SELECT o.CUST_ID, o.AMOUNT, o.DISCOUNT FROM #RunParams.$SRC_SCHEMA#.ORDER_LINES o WHERE o.STATUS = 'SHIPPED']]></SelectStatement></SQL></Usage></Properties >
+=+=+=+=
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S0P1"
+      OLEType "CCustomOutput"
+      Readonly "0"
+      Name "lnk_src"
+      Partner "V0S1|V0S1P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1"
+      OLEType "CTransformerStage"
+      Readonly "0"
+      Name "xfm_spend"
+      InputPins "V0S1P1"
+      OutputPins "V0S1P2"
+      StageType "CTransformerStage"
+      StageVars "CStageVar"
+      BEGIN DSSUBRECORD
+         Name "svNet"
+         Expression "lnk_src.AMOUNT - lnk_src.DISCOUNT"
+         InitialValue "0"
+         SqlType "3"
+      END DSSUBRECORD
+      BEGIN DSSUBRECORD
+         Name "svTier"
+         Expression "If svNet >= 1000 Then \"GOLD\" Else \"STD\""
+         InitialValue ""
+         SqlType "12"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1P1"
+      OLEType "CTrxInput"
+      Readonly "0"
+      Name "lnk_src"
+      Partner "V0S0|V0S0P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1P2"
+      OLEType "CTrxOutput"
+      Readonly "0"
+      Name "lnk_tgt"
+      Partner "V0S2|V0S2P1"
+      Columns "COutputColumn"
+      BEGIN DSSUBRECORD
+         Name "CUST_ID"
+         SqlType "12"
+         Derivation "Trim(lnk_src.CUST_ID)"
+      END DSSUBRECORD
+      BEGIN DSSUBRECORD
+         Name "NET_AMOUNT"
+         SqlType "3"
+         Derivation "svNet"
+         StageVars "svNet"
+      END DSSUBRECORD
+      BEGIN DSSUBRECORD
+         Name "TIER"
+         SqlType "12"
+         Derivation "svTier"
+         StageVars "svTier"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S2"
+      OLEType "CCustomStage"
+      Readonly "0"
+      Name "tgt_spend"
+      NextID "2"
+      InputPins "V0S2P1"
+      StageType "DB2ConnectorPX"
+      Properties "CCustomProperty"
+      BEGIN DSSUBRECORD
+         Name "XMLProperties"
+         Value =+=+=+=
+<?xml version='1.0' encoding='UTF-16'?><Properties version='1.1'><Connection><Database modified='1' type='string'><![CDATA[stg-db]]></Database><Username modified='1' type='string'><![CDATA[etl_user]]></Username><Password modified='1' type='string'><![CDATA[<secret>]]></Password></Connection><Usage><WriteMode modified='1' type='int'><![CDATA[0]]></WriteMode><GenerateSQL modified='1' type='bool'><![CDATA[1]]></GenerateSQL><TableName modified='1' type='string'><![CDATA[#RunParams.$TGT_SCHEMA#.CUSTOMER_SPEND]]></TableName><BeforeAfter modified='1' type='bool'><![CDATA[1]]><before modified='1' type='string'><![CDATA[DELETE FROM #RunParams.$TGT_SCHEMA#.CUSTOMER_SPEND]]></before></BeforeAfter></Usage></Properties >
+=+=+=+=
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S2P1"
+      OLEType "CCustomInput"
+      Readonly "0"
+      Name "lnk_tgt"
+      Partner "V0S1|V0S1P2"
+   END DSRECORD
+END DSJOB
+BEGIN DSJOB
+   Identifier "NightlySpendSeq"
+   DateModified "2026-02-03"
+   TimeModified "09:45:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CJobDefn"
+      Readonly "0"
+      Name "NightlySpendSeq"
+      Description "Build the spend table, then notify operations"
+      JobType "2"
+      Parameters "CParameters"
+      BEGIN DSSUBRECORD
+         Name "RunParams"
+         Prompt "Run parameter set"
+         Default "(As pre-defined)"
+         ParamType "13"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "S1"
+      OLEType "CJSJobActivity"
+      Readonly "0"
+      Name "act_build"
+      StageType "CJobActivity"
+      Jobname "BuildCustomerSpend"
+      OutputPins "S1P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "S1P1"
+      OLEType "CJSActivityOutput"
+      Readonly "0"
+      Name "ok"
+      Partner "S2|S2P1"
+      ConditionType "1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "S2"
+      OLEType "CJSExecCmdActivity"
+      Readonly "0"
+      Name "act_notify"
+      StageType "CExecCommandActivity"
+      InputPins "S2P1"
+      BEGIN DSSUBRECORD
+         Name "Command"
+         Value "/opt/etl/bin/notify_spend.sh"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "S2P1"
+      OLEType "CJSActivityInput"
+      Readonly "0"
+      Name "ok"
+      Partner "S1|S1P1"
+   END DSRECORD
+END DSJOB

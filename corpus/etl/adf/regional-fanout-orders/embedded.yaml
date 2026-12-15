@@ -1,0 +1,42 @@
+fragments:
+  - id: lookup
+    file: input/pipeline/pl_load_regions.json
+    locator: /properties/activities/0/typeProperties/source/sqlReaderQuery
+    locator_ref: lookup-sql-reader-query
+    role: lookup_query
+    dialect: azure-sql
+    sql: fragments/lookup.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: lookup
+  - {id: items, file: input/pipeline/pl_load_regions.json, locator: /properties/activities/1/typeProperties/items, locator_ref: foreach-items-expression, role: expression, process: foreach}
+  - id: source-query
+    file: input/pipeline/pl_load_regions.json
+    locator: /properties/activities/1/typeProperties/activities/0/typeProperties/source/sqlReaderQuery
+    locator_ref: copy-source-sql-reader-query
+    role: source_query
+    dialect: azure-sql
+    sql: fragments/source-query.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: copy
+  - id: pre-copy
+    file: input/pipeline/pl_load_regions.json
+    locator: /properties/activities/1/typeProperties/activities/0/typeProperties/sink/preCopyScript
+    locator_ref: copy-sink-pre-copy-script
+    role: pre_script
+    dialect: azure-sql
+    sql: fragments/pre-copy.sql
+    split: {statements: [{lines: "1", type: truncate_table}]}
+    process: pre-copy
+  - {id: mapping, file: input/pipeline/pl_load_regions.json, locator: /properties/activities/1/typeProperties/activities/0/typeProperties/translator/mappings, locator_ref: copy-translator-mappings, role: column_mapping, process: copy}
+  - {id: child, file: input/pipeline/pl_load_regions.json, locator: /properties/activities/2/typeProperties/pipeline/referenceName, locator_ref: execute-pipeline-child, role: other, process: child}
+  - id: audit
+    file: input/pipeline/pl_audit_load.json
+    locator: /properties/activities/0/typeProperties/scripts/0/text
+    locator_ref: script-activity-text
+    role: script
+    dialect: azure-sql
+    sql: fragments/audit.sql
+    split: {statements: [{lines: "1", type: insert}]}
+    process: audit
+  - {id: flow-source, file: input/dataflow/df_flag_large_orders.json, locator: /properties/typeProperties/sources/0/dataset/referenceName, locator_ref: dataflow-source-dataset-ref, role: dataset_ref, process: flow}
+  - {id: flow-sink, file: input/dataflow/df_flag_large_orders.json, locator: /properties/typeProperties/sinks/0/dataset/referenceName, locator_ref: dataflow-sink-dataset-ref, role: dataset_ref, process: flow}

@@ -1,0 +1,40 @@
+{
+  "name": "df_flag_large_orders",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {"dataset": {"referenceName": "DsOrdersEmea", "type": "DatasetReference"}, "name": "emeaOrders"}
+      ],
+      "sinks": [
+        {"dataset": {"referenceName": "DsOrdersFlagged", "type": "DatasetReference"}, "name": "flaggedOut"}
+      ],
+      "transformations": [
+        {"name": "flagged"}
+      ],
+      "scriptLines": [
+        "source(output(",
+        "          order_key as integer,",
+        "          customer_key as integer,",
+        "          order_date as date,",
+        "          order_amount as decimal(18,2)",
+        "     ),",
+        "     allowSchemaDrift: false,",
+        "     validateSchema: false,",
+        "     isolationLevel: 'READ_UNCOMMITTED',",
+        "     format: 'table') ~> emeaOrders",
+        "emeaOrders derive(is_large = order_amount >= 1000) ~> flagged",
+        "flagged sink(allowSchemaDrift: false,",
+        "     validateSchema: false,",
+        "     deletable: false,",
+        "     insertable: true,",
+        "     updateable: false,",
+        "     upsertable: false,",
+        "     format: 'table',",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true,",
+        "     errorHandlingOption: 'stopOnFirstError') ~> flaggedOut"
+      ]
+    }
+  }
+}
