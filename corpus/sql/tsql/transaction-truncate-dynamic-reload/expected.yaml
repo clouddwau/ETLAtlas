@@ -1,0 +1,21 @@
+datasets: {o: dbo.orders, c: dbo.customers, ds: dw.daily_sales, f: dw.fact_sales, so: stg.orders}
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1, writes: [ds]}
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [o, c]
+    writes: [ds]
+    columns:
+      - {to: ds.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: ds.region, from: [c.region], transform: direct/identity}
+      - {to: ds.total_amount, from: [o.amount], transform: direct/aggregation}
+  - id: s4
+    kind: statement
+    statement: 4
+    reads: [so]
+    writes: [f]
+    columns:
+      - {to: f.amount, from: [so.amount], transform: direct/identity}
+  - {id: s5, kind: statement, statement: 5}

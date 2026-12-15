@@ -1,0 +1,7 @@
+id: sql/tsql/string-agg-within-group
+title: "STRING_AGG ... WITHIN GROUP into a summary table"
+dialect: tsql
+features: [within-group-aggregate, aggregate, insert-select, no-terminators]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 1 direct column edges traced, 0 untraceable, 2 not direct/identity or direct/transformation skipped'}]}

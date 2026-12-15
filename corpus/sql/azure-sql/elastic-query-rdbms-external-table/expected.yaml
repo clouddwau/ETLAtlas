@@ -1,0 +1,18 @@
+datasets:
+  r: {namespace: "mssql://sales-srv.database.windows.net:1433", name: SalesDb.dbo.orders, kind: table}
+  x: {name: dbo.remote_orders, kind: external_table}
+  t: stg.orders
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1, reads: [r], writes: [x]}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [x]
+    writes: [t]
+    columns:
+      - {to: t.order_id, from: [x.order_id], transform: direct/identity}
+      - {to: t.customer_id, from: [x.customer_id], transform: direct/identity}
+      - {to: t.order_date, from: [x.order_date], transform: direct/identity}
+      - {to: t.amount, from: [x.amount], transform: direct/identity}
+      - {to: t.status, from: [x.status], transform: direct/identity}

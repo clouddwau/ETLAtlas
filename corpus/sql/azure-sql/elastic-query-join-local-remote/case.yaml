@@ -1,0 +1,9 @@
+id: sql/azure-sql/elastic-query-join-local-remote
+title: "Elastic query: join a local table with a remote table exposed under a different object name"
+dialect: azure-sql
+features: [external-data-source, external-table-definition, elastic-query-external-table, join, aggregate, insert-select]
+tier: hard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  OBJECT_NAME and SCHEMA_NAME point the local name dbo.remote_customers at CrmDb.crm.accounts. Assumes the credential exists.
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-query-horizontal-partitioning", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-table-transact-sql", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-data-source-transact-sql"], notes: "SCHEMA_NAME and OBJECT_NAME map the local external table name to CrmDb.crm.accounts; join of local and external table; aggregation edge"}}

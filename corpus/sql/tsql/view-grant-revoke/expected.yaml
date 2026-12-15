@@ -1,0 +1,13 @@
+datasets: {ds: dw.daily_sales, v: {name: dw.v_daily_sales, kind: view}}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [ds]
+    writes: [v]
+    columns:
+      - {to: v.order_date, from: [ds.order_date], transform: direct/identity}
+      - {to: v.region, from: [ds.region], transform: direct/identity}
+      - {to: v.total_amount, from: [ds.total_amount], transform: direct/identity}
+  - {id: s1, kind: statement, statement: 1}
+  - {id: s2, kind: statement, statement: 2}

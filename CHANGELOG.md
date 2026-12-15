@@ -14,6 +14,13 @@ Changed:
   expectation changed.
 
 Added:
+- 22 T-SQL family depth cases (new catalog `corpus/_catalogs/depth-tsql.yaml`): 12 engine-verified on SQL Server
+  (`tsql/select-into-cte-union`, `merge-output-audit`, `transaction-truncate-dynamic-reload`, `view-grant-revoke`,
+  `string-agg-within-group`, `mixed-join-comma-after-join`, `openjson-default-schema`;
+  `azure-sql/grant-revoke-schema-load`, `percentile-within-group`, `mixed-join-values-select-into`,
+  `at-time-zone-shipments`, `string-line-continuation-load-log`) and 10 AI-reviewed against Microsoft Learn
+  (Synapse dedicated/serverless external tables, CTAS options, filepath()/filename(), Fabric FROM-first and
+  GROUP BY ALL, Azure SQL elastic query external tables, BULK INSERT from Blob Storage).
 - Ten cloud-warehouse depth cases (Snowflake 3, Redshift 3, BigQuery 2, Databricks 2) on the new catalog
   `corpus/_catalogs/depth-cloud.yaml`, all AI-reviewed against vendor docs: COPY INTO with `$n` transformation and
   FLATTEN, `EXECUTE IMMEDIATE $$` blocks and `$$` procedures, recursive CTEs, Redshift temp-table COPY/MERGE/UPDATE,

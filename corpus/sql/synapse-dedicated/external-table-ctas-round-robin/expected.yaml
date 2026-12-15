@@ -1,0 +1,18 @@
+datasets:
+  f: {namespace: "abfss://raw@contoso.dfs.core.windows.net", name: /orders/, kind: file}
+  x: {name: dbo.orders_ext, kind: external_table}
+  t: stg.orders_copy
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1}
+  - {id: s2, kind: statement, statement: 2, reads: [f], writes: [x]}
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [x]
+    writes: [t]
+    columns:
+      - {to: t.order_id, from: [x.order_id], transform: direct/identity}
+      - {to: t.customer_id, from: [x.customer_id], transform: direct/identity}
+      - {to: t.order_date, from: [x.order_date], transform: direct/identity}
+      - {to: t.amount, from: [x.amount], transform: direct/identity}

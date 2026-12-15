@@ -1,0 +1,9 @@
+id: sql/fabric-warehouse/from-first-insert-group-by-all
+title: "FROM-first SELECT and INSERT with GROUP BY ALL over three-part names"
+dialect: fabric-warehouse
+features: [from-first-select, group-by-all, cross-database-query, join, aggregate]
+tier: hard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  FROM-first puts the table sources before SELECT; semantics equal the SELECT-first form. GROUP BY ALL groups by the non-aggregated select-list expressions (order_date, region). The INSERT has no column list, so targets are positional.
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/sql/t-sql/queries/from-select-transact-sql", "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql"], notes: "FROM-first SELECT is supported in Fabric Warehouse including INSERT INTO ... FROM ... SELECT; GROUP BY ALL with no column list groups by non-aggregated select-list expressions in Fabric; three-part names; edges follow positional INSERT"}}

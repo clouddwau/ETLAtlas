@@ -1,0 +1,11 @@
+datasets: {o: dbo.orders, c: dbo.customers, m: dw.region_median}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o, c]
+    writes: [m]
+    columns:
+      - {to: m.region, from: [c.region], transform: direct/identity}
+      - {to: m.median_amount, from: [o.amount], transform: direct/aggregation}
+      - {to: m.median_amount, from: [c.region], transform: indirect/window}
