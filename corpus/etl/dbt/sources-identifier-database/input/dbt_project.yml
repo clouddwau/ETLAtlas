@@ -1,0 +1,8 @@
+name: crm
+version: "1.0.0"
+config-version: 2
+profile: crm
+model-paths: ["models"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+target-path: "target"

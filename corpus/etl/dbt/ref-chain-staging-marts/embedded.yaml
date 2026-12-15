@@ -1,0 +1,61 @@
+fragments:
+  - id: stg_orders
+    file: input/target/manifest.json
+    locator: '/nodes/model.shop.stg_orders/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/stg_orders.sql
+    split: {statements: [{lines: "1-7", type: select}]}
+    process: stg_orders
+  - id: stg_orders-raw
+    file: input/models/staging/stg_orders.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: stg_orders
+  - id: stg_customers
+    file: input/target/manifest.json
+    locator: '/nodes/model.shop.stg_customers/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/stg_customers.sql
+    split: {statements: [{lines: "1-5", type: select}]}
+    process: stg_customers
+  - id: stg_customers-raw
+    file: input/models/staging/stg_customers.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: stg_customers
+  - id: fct_orders
+    file: input/target/manifest.json
+    locator: '/nodes/model.shop.fct_orders/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/fct_orders.sql
+    split: {statements: [{lines: "1-10", type: select}]}
+    process: fct_orders
+  - id: fct_orders-raw
+    file: input/models/marts/fct_orders.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: fct_orders
+  - id: customer_totals
+    file: input/target/manifest.json
+    locator: '/nodes/model.shop.customer_totals/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/customer_totals.sql
+    split: {statements: [{lines: "1-7", type: select}]}
+    process: customer_totals
+  - id: customer_totals-raw
+    file: input/models/marts/customer_totals.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: customer_totals

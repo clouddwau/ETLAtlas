@@ -1,0 +1,10 @@
+id: etl/dbt/sources-identifier-database
+title: "source() tables whose dbt names differ from the physical tables (identifier), joined with a ref()"
+tool: dbt
+features: [dbt-manifest-compiled-code, dbt-source-function, dbt-source-identifier-override, dbt-ref-function]
+tier: standard
+input: input/
+catalog: ../../../_catalogs/dbt.yaml
+default_namespace: "postgres://localhost:5432"
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.getdbt.com/reference/artifacts/manifest-json", verified: [{engine: "PostgreSQL (dbt build)", version: '16.15 (Debian 16.15-1.pgdg13+2) (x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit)', date: '2026-12-15', harness: "dbt build (dbt-core 1.12.8, dbt-postgres 1.11.0), manifest from the last run", checks: [execute, execute-seeded], notes: "dbt build PASS=2 of 2 against seeded raw tables; input/check.sql compares account_regions with input/check.expected: the join through source identifiers produced region names for all 3 accounts"}]}
+notes: "The sources file names the tables accounts and regions and sets identifier to customers and crm_regions_v2, so source('crm','accounts') reads raw.customers and source('crm','regions') reads raw.crm_regions_v2. The dbt names never appear in compiled_code or in the warehouse."

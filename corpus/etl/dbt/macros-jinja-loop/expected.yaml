@@ -1,0 +1,27 @@
+datasets:
+  p: etlatlas_chk.raw.payments
+  o: etlatlas_chk.raw.orders
+  pu: {name: etlatlas_chk.analytics.payments_usd, kind: view}
+  osa: etlatlas_chk.analytics.order_status_amounts
+processes:
+  - id: payments_usd
+    kind: transformation
+    name: mac.payments_usd
+    reads: [p]
+    writes: [pu]
+    columns:
+      - {to: pu.payment_id, from: [p.payment_id], transform: direct/identity}
+      - {to: pu.order_id, from: [p.order_id], transform: direct/identity}
+      - {to: pu.method, from: [p.method], transform: direct/identity}
+      - {to: pu.amount_usd, from: [p.amount_cents], transform: direct/transformation}
+  - id: order_status_amounts
+    kind: transformation
+    name: mac.order_status_amounts
+    reads: [o]
+    writes: [osa]
+    columns:
+      - {to: osa.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: osa.placed_amount, from: [o.amount], transform: direct/aggregation}
+      - {to: osa.placed_amount, from: [o.status], transform: indirect/conditional, required: false}
+      - {to: osa.shipped_amount, from: [o.amount], transform: direct/aggregation}
+      - {to: osa.shipped_amount, from: [o.status], transform: indirect/conditional, required: false}

@@ -1,0 +1,31 @@
+fragments:
+  - id: orders_incremental
+    file: input/target/manifest.json
+    locator: '/nodes/model.inc.orders_incremental/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/orders_incremental.sql
+    split: {statements: [{lines: "1-11", type: select}]}
+    process: orders_incremental
+  - id: orders_incremental-raw
+    file: input/models/orders_incremental.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: orders_incremental
+  - id: daily_revenue
+    file: input/target/manifest.json
+    locator: '/nodes/model.inc.daily_revenue/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/daily_revenue.sql
+    split: {statements: [{lines: "1-8", type: select}]}
+    process: daily_revenue
+  - id: daily_revenue-raw
+    file: input/models/daily_revenue.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: daily_revenue

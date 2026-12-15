@@ -1,0 +1,25 @@
+# source('crm', 'accounts') is raw.customers and source('crm', 'regions') is raw.crm_regions_v2 (identifier overrides).
+datasets:
+  c: etlatlas_chk.raw.customers
+  r: etlatlas_chk.raw.crm_regions_v2
+  sa: {name: etlatlas_chk.analytics.stg_accounts, kind: view}
+  ar: etlatlas_chk.analytics.account_regions
+processes:
+  - id: stg_accounts
+    kind: transformation
+    name: crm.stg_accounts
+    reads: [c]
+    writes: [sa]
+    columns:
+      - {to: sa.account_id, from: [c.customer_id], transform: direct/identity}
+      - {to: sa.account_name, from: [c.name], transform: direct/identity}
+      - {to: sa.region_code, from: [c.region], transform: direct/transformation}
+  - id: account_regions
+    kind: transformation
+    name: crm.account_regions
+    reads: [sa, r]
+    writes: [ar]
+    columns:
+      - {to: ar.account_id, from: [sa.account_id], transform: direct/identity}
+      - {to: ar.account_name, from: [sa.account_name], transform: direct/identity}
+      - {to: ar.region_name, from: [r.region_name], transform: direct/identity}

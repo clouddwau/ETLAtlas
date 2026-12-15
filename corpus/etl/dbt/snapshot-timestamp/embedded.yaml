@@ -1,0 +1,31 @@
+fragments:
+  - id: customers_snapshot
+    file: input/target/manifest.json
+    locator: '/nodes/snapshot.snap.customers_snapshot/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/customers_snapshot.sql
+    split: {statements: [{lines: "1-5", type: select}]}
+    process: customers_snapshot
+  - id: customers_snapshot-raw
+    file: input/snapshots/customers_snapshot.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: snapshot-sql
+    role: other
+    process: customers_snapshot
+  - id: current_customers
+    file: input/target/manifest.json
+    locator: '/nodes/model.snap.current_customers/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/current_customers.sql
+    split: {statements: [{lines: "1-6", type: select}]}
+    process: current_customers
+  - id: current_customers-raw
+    file: input/models/current_customers.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: current_customers

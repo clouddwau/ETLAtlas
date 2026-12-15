@@ -1,0 +1,10 @@
+id: etl/dbt/incremental-is-incremental
+title: "Incremental model with an is_incremental() filter that reads its own target, plus a downstream aggregate"
+tool: dbt
+features: [dbt-manifest-compiled-code, dbt-incremental-is-incremental, dbt-source-function, dbt-ref-function]
+tier: standard
+input: input/
+catalog: ../../../_catalogs/dbt.yaml
+default_namespace: "postgres://localhost:5432"
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.getdbt.com/reference/artifacts/manifest-json", verified: [{engine: "PostgreSQL (dbt build)", version: '16.15 (Debian 16.15-1.pgdg13+2) (x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit)', date: '2026-12-15', harness: "dbt build (dbt-core 1.12.8, dbt-postgres 1.11.0), manifest from the last run", checks: [execute, execute-seeded], notes: "dbt build run twice (PASS=2 of 2 each) with input/second_load.sql applied in between; the second run inserted 2 rows through the is_incremental() branch; input/check.sql shows order 11 updated to 95.00, new order 14, 6 rows in total"}]}
+notes: "dbt build was run twice, with raw.orders changed in between (second_load.sql), so the manifest holds the compiled SELECT of the second run, where is_incremental() is true and the filter reads {{ this }}. The first run compiled the same model without the WHERE. The self-read is listed as a read of the target."

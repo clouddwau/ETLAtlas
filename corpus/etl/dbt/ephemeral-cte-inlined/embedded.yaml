@@ -1,0 +1,31 @@
+fragments:
+  - id: customer_value
+    file: input/target/manifest.json
+    locator: '/nodes/model.eph.customer_value/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/customer_value.sql
+    split: {statements: [{lines: "1-20", type: select}]}
+    process: customer_value
+  - id: customer_value-raw
+    file: input/models/customer_value.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: customer_value
+  - id: repeat_buyers
+    file: input/target/manifest.json
+    locator: '/nodes/model.eph.repeat_buyers/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/repeat_buyers.sql
+    split: {statements: [{lines: "1-17", type: select}]}
+    process: repeat_buyers
+  - id: repeat_buyers-raw
+    file: input/models/repeat_buyers.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: repeat_buyers
