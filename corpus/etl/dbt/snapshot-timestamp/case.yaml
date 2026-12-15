@@ -1,0 +1,10 @@
+id: etl/dbt/snapshot-timestamp
+title: "Timestamp-strategy snapshot of raw.customers and a view over its current rows"
+tool: dbt
+features: [dbt-manifest-compiled-code, dbt-snapshot, dbt-source-function, dbt-ref-function]
+tier: standard
+input: input/
+catalog: ../../../_catalogs/dbt.yaml
+default_namespace: "postgres://localhost:5432"
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.getdbt.com/reference/artifacts/manifest-json", verified: [{engine: "PostgreSQL (dbt build)", version: '16.15 (Debian 16.15-1.pgdg13+2) (x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit)', date: '2026-12-15', harness: "dbt build (dbt-core 1.12.8, dbt-postgres 1.11.0), manifest from the last run", checks: [execute, execute-seeded], notes: "dbt build run twice (PASS=2 of 2 each) with input/second_load.sql applied in between; input/check.sql shows customer 1 with two snapshot rows (emea closed, apac current) and 3 rows in current_customers"}]}
+notes: "dbt build run twice with a customer's region changed in between: the snapshot closed the old row (dbt_valid_to set) and inserted a new one. The compiled SELECT is only select * from raw.customers; dbt_scd_id, dbt_updated_at, dbt_valid_from and dbt_valid_to are added by the snapshot materialization and are not column lineage of the SQL."

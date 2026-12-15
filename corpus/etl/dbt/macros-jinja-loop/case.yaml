@@ -1,0 +1,10 @@
+id: etl/dbt/macros-jinja-loop
+title: "Project macros: a scalar macro and a macro whose for loop generates the select list"
+tool: dbt
+features: [dbt-manifest-compiled-code, dbt-macro-call, dbt-jinja-loop, dbt-source-function]
+tier: hard
+input: input/
+catalog: ../../../_catalogs/dbt.yaml
+default_namespace: "postgres://localhost:5432"
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.getdbt.com/reference/artifacts/manifest-json", verified: [{engine: "PostgreSQL (dbt build)", version: '16.15 (Debian 16.15-1.pgdg13+2) (x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit)', date: '2026-12-15', harness: "dbt build (dbt-core 1.12.8, dbt-postgres 1.11.0), manifest from the last run", checks: [execute, execute-seeded], notes: "dbt build PASS=2 of 2 against seeded raw tables; input/check.sql compares payments_usd (cents to dollars) and order_status_amounts (per-status sums from the loop) with input/check.expected"}]}
+notes: "cents_to_dollars() and amount_by_status() are text substitution: raw_code contains the calls, compiled_code the expanded expressions (round(amount_cents / 100.0, 2); one sum(case ...) per status in the loop). Only the compiled SQL shows the columns placed_amount and shipped_amount."

@@ -1,0 +1,27 @@
+# The manifest holds the compiled SELECT of the second dbt build, where is_incremental() was true: the WHERE reads the
+# model's own relation, so orders_incremental is both read and written.
+datasets:
+  o: etlatlas_chk.raw.orders
+  oi: etlatlas_chk.analytics.orders_incremental
+  dr: etlatlas_chk.analytics.daily_revenue
+processes:
+  - id: orders_incremental
+    kind: transformation
+    name: inc.orders_incremental
+    reads: [o, oi]
+    writes: [oi]
+    columns:
+      - {to: oi.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: oi.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: oi.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: oi.amount, from: [o.amount], transform: direct/identity}
+      - {to: oi.updated_at, from: [o.updated_at], transform: direct/identity}
+  - id: daily_revenue
+    kind: transformation
+    name: inc.daily_revenue
+    reads: [oi]
+    writes: [dr]
+    columns:
+      - {to: dr.order_date, from: [oi.order_date], transform: direct/identity}
+      - {to: dr.revenue, from: [oi.amount], transform: direct/aggregation}
+      - {to: dr.order_count, from: [oi.order_id], transform: direct/aggregation}

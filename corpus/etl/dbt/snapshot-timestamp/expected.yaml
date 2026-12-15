@@ -1,0 +1,25 @@
+# The snapshot's dbt_* columns are added by the materialization, not by the compiled SELECT, so they have no edge here.
+datasets:
+  c: etlatlas_chk.raw.customers
+  cs: etlatlas_chk.analytics.customers_snapshot
+  cc: {name: etlatlas_chk.analytics.current_customers, kind: view}
+processes:
+  - id: customers_snapshot
+    kind: transformation
+    name: snap.customers_snapshot
+    reads: [c]
+    writes: [cs]
+    columns:
+      - {to: cs.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: cs.name, from: [c.name], transform: direct/identity}
+      - {to: cs.region, from: [c.region], transform: direct/identity}
+      - {to: cs.updated_at, from: [c.updated_at], transform: direct/identity}
+  - id: current_customers
+    kind: transformation
+    name: snap.current_customers
+    reads: [cs]
+    writes: [cc]
+    columns:
+      - {to: cc.customer_id, from: [cs.customer_id], transform: direct/identity}
+      - {to: cc.name, from: [cs.name], transform: direct/identity}
+      - {to: cc.region, from: [cs.region], transform: direct/identity}

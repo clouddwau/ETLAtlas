@@ -1,0 +1,53 @@
+id: dbt
+name: dbt (dbt Core / dbt Fusion projects)
+aka:
+  - dbt Core
+  - data build tool
+vendor: dbt Labs
+status: current
+phase: 3
+description: "SQL transformation framework. A project is Jinja-templated SELECT files plus YAML; dbt renders them, resolves ref() and source() to relations, and wraps each SELECT in the DDL/DML of a materialization (view, table, incremental, snapshot, ephemeral). `dbt compile` and `dbt build` write target/manifest.json, the project graph with the compiled SQL of every node."
+docs:
+  - https://docs.getdbt.com/reference/artifacts/manifest-json
+  - https://schemas.getdbt.com/dbt/manifest/v12.json
+  - https://docs.getdbt.com/docs/build/sources
+  - https://docs.getdbt.com/reference/dbt-jinja-functions/ref
+  - https://docs.getdbt.com/docs/build/incremental-models
+  - https://docs.getdbt.com/docs/build/snapshots
+  - https://docs.getdbt.com/docs/build/materializations
+  - https://docs.getdbt.com/docs/build/jinja-macros
+artifact:
+  syntax: mixed
+  extensions:
+    - .sql
+    - .yml
+    - .json
+  layout: "A project folder: dbt_project.yml, models/ (*.sql and the YAML files that declare sources and document models), snapshots/, macros/, seeds/, tests/. dbt writes target/manifest.json, target/compiled/ and target/run/ when it compiles or runs."
+  export: "Git repository of the project; `dbt compile` or `dbt build` (or `dbt parse`, without compiled SQL) produces target/manifest.json. dbt Cloud also serves the same manifest as a job artifact."
+embedded_sql: [postgres, snowflake, bigquery, redshift, databricks, spark, trino, tsql]
+concepts:
+  - name: Project
+    role: container
+    description: Folder with dbt_project.yml; names the profile (connection) and the folders to read.
+  - name: Model
+    role: process
+    description: A SELECT in models/; dbt materializes it as a view, table, incremental table or ephemeral CTE, and builds the relation named database.schema.alias.
+  - name: Source
+    role: dataset
+    description: A table dbt does not build, declared in YAML under sources:, read with source('name', 'table').
+  - name: ref
+    role: mapping
+    description: ref('model') reads another model, resolves to its relation and adds an edge to the dependency graph.
+  - name: Snapshot
+    role: process
+    description: Type 2 slowly changing dimension of a SELECT; dbt adds dbt_valid_from, dbt_valid_to and dbt_scd_id.
+  - name: Macro
+    role: expression
+    description: A Jinja function in macros/ that returns SQL text; it is expanded before the SQL reaches the warehouse.
+  - name: Profile
+    role: connection
+    description: Warehouse connection in profiles.yml (adapter type, database, schema), kept outside the project.
+notes:
+  - "The compiled SQL is in the manifest, but the CREATE TABLE AS / MERGE / INSERT statements dbt builds around it come from materialization macros and appear only in target/run/ after `dbt run` or `dbt build`."
+  - "Incremental models compile to a different SELECT on the first run (no filter) and on later runs (is_incremental() true); the manifest keeps the SELECT of the last invocation."
+  - "Python models (language: python) have no SQL; their manifest nodes carry Python in raw_code and compiled_code."

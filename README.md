@@ -12,9 +12,9 @@ dot-commands, or SQL buried in an Azure Data Factory pipeline. ETLAtlas collects
 the database or ETL tool really gives. You can see where a parser stands, and catch regressions when it changes.
 
 - **90 cases** in **14 SQL dialects** (T-SQL, Azure SQL, Synapse dedicated and serverless, Fabric
-  Warehouse, Snowflake, Databricks, BigQuery, Redshift, Teradata and BTEQ, Oracle, PostgreSQL, MySQL) and **9 ETL formats** (Azure
+  Warehouse, Snowflake, Databricks, BigQuery, Redshift, Teradata and BTEQ, Oracle, PostgreSQL, MySQL) and **10 ETL formats** (Azure
   Data Factory and Mapping Data Flow, Synapse pipelines, SSIS, Informatica PowerCenter and IDMC, Talend,
-  DataStage, Matillion).
+  DataStage, Matillion, dbt).
 - **Expected results in layers**, so each tool is scored only on what it claims to do.
 - **11 parser runners benchmarked weekly**: sqlparse, sqlparser, sqllineage, FlowScope, sqlglot, sqlfluff,
   openlineage-sql and DataHub's SQL lineage. The

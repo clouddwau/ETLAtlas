@@ -118,3 +118,43 @@ def test_matillion_dpl_locators_scan(tmp_path):
     assert hits["orch-run-orchestration"] == "folder/other"
     assert hits["orch-query-to-scalar"] == "SELECT MAX(d) FROM a.b"
     assert hits["tran-table-input-sql"] == "SELECT 1 FROM $T{Read Orders}"
+
+
+# ---- dbt: per-locator syntax and files ------------------------------------------------------
+def test_glob_re_star_stays_in_folder_and_double_star_spans_folders():
+    from etlatlas.extract import glob_re
+    g = glob_re("models/**/*.sql")
+    assert g.match("models/a.sql") and g.match("models/staging/a.sql") and g.match("models/x/y/a.sql")
+    assert not g.match("macros/a.sql") and not g.match("models/a.sqlx")
+    assert not glob_re("models/*.sql").match("models/x/a.sql")
+    assert glob_re("dbt_project.yml").match("dbt_project.yml") and not glob_re("dbt_project.yml").match("x/dbt_project.yml")
+
+
+def test_dbt_scan_reads_manifest_sql_and_yaml_by_file():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent / "formats" / "dbt" / "examples"
+    hits = scan("dbt", root)
+    by = {}
+    for h in hits:
+        by.setdefault(h["locator"], []).append(h)
+    compiled = {h["path"]: h["value"] for h in by["manifest-compiled-code"]}
+    fct = next(v for p, v in compiled.items() if "fct_orders" in p)
+    assert '"etlatlas_chk"."analytics"."stg_orders"' in fct and "{{" not in fct
+    assert [h["value"] for h in by["manifest-source-relation"]] == ['"etlatlas_chk"."raw"."orders"']
+    assert any(h["value"] == ["model.shop.stg_orders", "model.shop.stg_customers"] for h in by["manifest-depends-on-nodes"])
+    assert all(h["file"].endswith(".sql") and "{{" in h["value"] for h in by["model-sql"])
+    assert len(by["model-sql"]) == 2
+    assert [h["value"] for h in by["yaml-source-tables"]] == ["orders", "customers"]
+    assert by["project-on-run-end"][0]["value"] == ["grant usage on schema analytics to reporting"]
+    # a locator only reads the files it names: the manifest locators never fire on sources.yml
+    assert not any(h["file"].endswith(".yml") and h["locator"].startswith("manifest-") for h in hits)
+
+
+def test_dbt_scan_filters_project_macros_from_adapter_macros(tmp_path):
+    (tmp_path / "target").mkdir()
+    macros = {"macro.shop.cents": {"unique_id": "macro.shop.cents", "macro_sql": "{% macro cents() %}1{% endmacro %}"},
+              "macro.dbt.is_incremental": {"unique_id": "macro.dbt.is_incremental", "macro_sql": "x"},
+              "macro.dbt_postgres.pg": {"unique_id": "macro.dbt_postgres.pg", "macro_sql": "y"}}
+    (tmp_path / "target" / "manifest.json").write_text(json.dumps({"nodes": {}, "sources": {}, "macros": macros}))
+    vals = [h["value"] for h in scan("dbt", tmp_path) if h["locator"] == "manifest-project-macros"]
+    assert vals == ["{% macro cents() %}1{% endmacro %}"]

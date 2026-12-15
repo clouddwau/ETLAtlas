@@ -1,0 +1,31 @@
+fragments:
+  - id: stg_accounts
+    file: input/target/manifest.json
+    locator: '/nodes/model.crm.stg_accounts/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/stg_accounts.sql
+    split: {statements: [{lines: "1-5", type: select}]}
+    process: stg_accounts
+  - id: stg_accounts-raw
+    file: input/models/stg_accounts.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: stg_accounts
+  - id: account_regions
+    file: input/target/manifest.json
+    locator: '/nodes/model.crm.account_regions/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/account_regions.sql
+    split: {statements: [{lines: "1-9", type: select}]}
+    process: account_regions
+  - id: account_regions-raw
+    file: input/models/account_regions.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: account_regions

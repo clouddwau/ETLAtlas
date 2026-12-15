@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: crm
+    database: etlatlas_chk
+    schema: raw
+    tables:
+      - name: accounts          # dbt name; the physical table is raw.customers
+        identifier: customers
+      - name: regions           # dbt name; the physical table is raw.crm_regions_v2
+        identifier: crm_regions_v2
