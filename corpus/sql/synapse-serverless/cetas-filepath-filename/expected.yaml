@@ -1,0 +1,12 @@
+datasets:
+  f: {namespace: "https://contoso.dfs.core.windows.net", name: "/lake/raw/orders/year=*/*.parquet", kind: file}
+  x: {name: dbo.orders_by_file, kind: external_table}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [f]
+    writes: [x]
+    columns:
+      - {to: x.order_id, from: [f.order_id], transform: direct/identity}
+      - {to: x.amount, from: [f.amount], transform: direct/identity}

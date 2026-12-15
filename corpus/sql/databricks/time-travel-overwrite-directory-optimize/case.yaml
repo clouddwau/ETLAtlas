@@ -1,0 +1,8 @@
+id: sql/databricks/time-travel-overwrite-directory-optimize
+title: "INSERT OVERWRITE from a version-pinned Delta table with a VALUES join, INSERT OVERWRITE DIRECTORY, then OPTIMIZE ZORDER"
+dialect: databricks
+features: [databricks-insert-overwrite, delta-time-travel, delta-maintenance, table-value-constructor, case-expression, operators-without-spaces, aggregate, multi-statement-script]
+tier: hard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into", "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-overwrite-directory", "https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize", "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-table-reference", "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-values"], notes: "INSERT OVERWRITE table and DIRECTORY, VERSION AS OF in a subquery, inline VALUES join and OPTIMIZE ZORDER match docs; not run on an engine"}}
+notes: "stg.orders VERSION AS OF 0 is still the dataset stg.orders (a pinned snapshot of it). The VALUES list only filters statuses, so it adds no dataset. OPTIMIZE rewrites files and moves no rows."

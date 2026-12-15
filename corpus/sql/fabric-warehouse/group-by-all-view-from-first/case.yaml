@@ -1,0 +1,7 @@
+id: sql/fabric-warehouse/group-by-all-view-from-first
+title: "View using GROUP BY ALL, read back with a FROM-first query"
+dialect: fabric-warehouse
+features: [group-by-all, from-first-select, create-view, join, aggregate]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/sql/t-sql/queries/from-select-transact-sql", "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql"], notes: "Views support FROM-first and GROUP BY ALL in Fabric; CREATE VIEW first in its batch; view edges identity and aggregation"}}

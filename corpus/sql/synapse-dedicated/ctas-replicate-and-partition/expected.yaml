@@ -1,0 +1,21 @@
+datasets: {c: dbo.customers, dc: dw.dim_customer_copy, f: dw.fact_sales, d: dw.dim_customer, fp: dw.fact_sales_p}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [c]
+    writes: [dc]
+    columns:
+      - {to: dc.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: dc.name, from: [c.name], transform: direct/identity}
+      - {to: dc.region, from: [c.region], transform: direct/identity}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [f, d]
+    writes: [fp]
+    columns:
+      - {to: fp.order_id, from: [f.order_id], transform: direct/identity}
+      - {to: fp.customer_key, from: [f.customer_key], transform: direct/identity}
+      - {to: fp.order_date, from: [f.order_date], transform: direct/identity}
+      - {to: fp.amount, from: [f.amount], transform: direct/identity}

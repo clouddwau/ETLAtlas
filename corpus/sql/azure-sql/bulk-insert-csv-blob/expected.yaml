@@ -1,0 +1,6 @@
+datasets:
+  f: {namespace: "https://contosolanding.blob.core.windows.net", name: /landing/orders/2024/orders.csv, kind: file}
+  t: stg.orders
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1, reads: [f], writes: [t]}

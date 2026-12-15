@@ -1,0 +1,11 @@
+datasets: {o: dbo.orders, c: dbo.customers, r: dbo.regions, sc: stg.customers, t: dw.region_orders}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o, c, r, sc]
+    writes: [t]
+    columns:
+      - {to: t.region, from: [c.region], transform: direct/identity}
+      - {to: t.region_label, from: [r.region_label], transform: direct/identity}
+      - {to: t.amount_gross, from: [o.amount], transform: direct/transformation}

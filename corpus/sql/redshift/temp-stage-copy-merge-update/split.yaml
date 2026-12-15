@@ -1,0 +1,7 @@
+statements:
+  - {lines: "1", type: transaction}
+  - {lines: "2", type: create_table}
+  - {lines: "3-7", type: copy_into}
+  - {lines: "8-12", type: merge}
+  - {lines: "13-16", type: update}
+  - {lines: "17", type: transaction}

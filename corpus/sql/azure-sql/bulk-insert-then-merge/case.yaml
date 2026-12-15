@@ -1,0 +1,9 @@
+id: sql/azure-sql/bulk-insert-then-merge
+title: "BULK INSERT into a staging table, then upsert into the dimension"
+dialect: azure-sql
+features: [bulk-insert-blob, merge, external-data-source]
+tier: hard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  BULK INSERT maps columns by position, so only the MERGE has column edges.
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/sql/t-sql/statements/bulk-insert-transact-sql", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-data-source-transact-sql", "https://learn.microsoft.com/en-us/sql/t-sql/statements/merge-transact-sql"], notes: "BULK INSERT maps columns by position so only the MERGE has column edges; BLOB_STORAGE data source; relative path"}}
