@@ -1,0 +1,25 @@
+# int_order_totals is ephemeral: no relation, not a dataset. Both models read raw.orders through its inlined CTE.
+datasets:
+  o: etlatlas_chk.raw.orders
+  c: etlatlas_chk.raw.customers
+  cv: etlatlas_chk.analytics.customer_value
+  rb: {name: etlatlas_chk.analytics.repeat_buyers, kind: view}
+processes:
+  - id: customer_value
+    kind: transformation
+    name: eph.customer_value
+    reads: [c, o]
+    writes: [cv]
+    columns:
+      - {to: cv.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: cv.name, from: [c.name], transform: direct/identity}
+      - {to: cv.lifetime_amount, from: [o.amount], transform: direct/aggregation}
+      - {to: cv.order_count, from: [o.order_id], transform: direct/aggregation}
+  - id: repeat_buyers
+    kind: transformation
+    name: eph.repeat_buyers
+    reads: [o]
+    writes: [rb]
+    columns:
+      - {to: rb.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: rb.order_count, from: [o.order_id], transform: direct/aggregation}

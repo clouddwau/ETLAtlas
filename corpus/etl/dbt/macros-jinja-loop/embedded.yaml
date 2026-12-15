@@ -1,0 +1,31 @@
+fragments:
+  - id: payments_usd
+    file: input/target/manifest.json
+    locator: '/nodes/model.mac.payments_usd/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/payments_usd.sql
+    split: {statements: [{lines: "1-8", type: select}]}
+    process: payments_usd
+  - id: payments_usd-raw
+    file: input/models/payments_usd.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: payments_usd
+  - id: order_status_amounts
+    file: input/target/manifest.json
+    locator: '/nodes/model.mac.order_status_amounts/compiled_code'
+    locator_ref: manifest-compiled-code
+    role: source_query
+    dialect: postgres
+    sql: fragments/order_status_amounts.sql
+    split: {statements: [{lines: "1-10", type: select}]}
+    process: order_status_amounts
+  - id: order_status_amounts-raw
+    file: input/models/order_status_amounts.sql
+    locator: '(?s)\A(.*)\Z'
+    locator_ref: model-sql
+    role: other
+    process: order_status_amounts

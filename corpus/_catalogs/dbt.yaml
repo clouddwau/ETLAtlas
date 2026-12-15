@@ -1,0 +1,25 @@
+# Tables of the dbt cases (corpus/etl/dbt). Names are schema.table; the database is etlatlas_chk, the PostgreSQL
+# database the dbt profiles and `etlatlas verify --engine postgres` both use. raw.* are the loaded sources; analytics.*
+# are what dbt builds (views, tables, a snapshot).
+default_catalog: etlatlas_chk
+default_schema: analytics
+case_sensitivity: sensitive
+tables:
+  - {name: raw.customers, columns: [customer_id int, name text, region text, updated_at timestamp]}
+  - {name: raw.orders, columns: [order_id int, customer_id int, order_date date, "amount numeric(18,2)", status text, updated_at timestamp]}
+  - {name: raw.payments, columns: [payment_id int, order_id int, method text, amount_cents int, created_at timestamp]}
+  - {name: raw.crm_regions_v2, columns: [region_code text, region_name text]}
+  - {name: analytics.stg_orders, kind: view, columns: [order_id int, customer_id int, order_date date, "amount numeric(18,2)"]}
+  - {name: analytics.stg_customers, kind: view, columns: [customer_id int, customer_name text, region text]}
+  - {name: analytics.fct_orders, columns: [order_id int, customer_id int, customer_name text, region text, order_date date, "amount numeric(18,2)"]}
+  - {name: analytics.customer_totals, columns: [customer_id int, customer_name text, "total_amount numeric(18,2)", order_count bigint]}
+  - {name: analytics.stg_accounts, kind: view, columns: [account_id int, account_name text, region_code text]}
+  - {name: analytics.account_regions, columns: [account_id int, account_name text, region_name text]}
+  - {name: analytics.orders_incremental, columns: [order_id int, customer_id int, order_date date, "amount numeric(18,2)", updated_at timestamp]}
+  - {name: analytics.daily_revenue, columns: [order_date date, "revenue numeric(18,2)", order_count bigint]}
+  - {name: analytics.customers_snapshot, columns: [customer_id int, name text, region text, updated_at timestamp, dbt_scd_id text, dbt_updated_at timestamp, dbt_valid_from timestamp, dbt_valid_to timestamp]}
+  - {name: analytics.current_customers, kind: view, columns: [customer_id int, name text, region text]}
+  - {name: analytics.payments_usd, kind: view, columns: [payment_id int, order_id int, method text, "amount_usd numeric"]}
+  - {name: analytics.order_status_amounts, columns: [customer_id int, "placed_amount numeric", "shipped_amount numeric"]}
+  - {name: analytics.customer_value, columns: [customer_id int, name text, "lifetime_amount numeric(18,2)", order_count bigint]}
+  - {name: analytics.repeat_buyers, kind: view, columns: [customer_id int, order_count bigint]}

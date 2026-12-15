@@ -1,0 +1,50 @@
+datasets:
+  o: etlatlas_chk.raw.orders
+  c: etlatlas_chk.raw.customers
+  so: {name: etlatlas_chk.analytics.stg_orders, kind: view}
+  sc: {name: etlatlas_chk.analytics.stg_customers, kind: view}
+  fo: etlatlas_chk.analytics.fct_orders
+  ct: etlatlas_chk.analytics.customer_totals
+processes:
+  - id: stg_orders
+    kind: transformation
+    name: shop.staging.stg_orders
+    reads: [o]
+    writes: [so]
+    columns:
+      - {to: so.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: so.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: so.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: so.amount, from: [o.amount], transform: direct/identity}
+      - {to: so.order_id, from: [o.status], transform: indirect/filter, required: false}
+  - id: stg_customers
+    kind: transformation
+    name: shop.staging.stg_customers
+    reads: [c]
+    writes: [sc]
+    columns:
+      - {to: sc.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: sc.customer_name, from: [c.name], transform: direct/identity}
+      - {to: sc.region, from: [c.region], transform: direct/transformation}
+  - id: fct_orders
+    kind: transformation
+    name: shop.marts.fct_orders
+    reads: [so, sc]
+    writes: [fo]
+    columns:
+      - {to: fo.order_id, from: [so.order_id], transform: direct/identity}
+      - {to: fo.customer_id, from: [so.customer_id], transform: direct/identity}
+      - {to: fo.customer_name, from: [sc.customer_name], transform: direct/identity}
+      - {to: fo.region, from: [sc.region], transform: direct/identity}
+      - {to: fo.order_date, from: [so.order_date], transform: direct/identity}
+      - {to: fo.amount, from: [so.amount], transform: direct/identity}
+  - id: customer_totals
+    kind: transformation
+    name: shop.marts.customer_totals
+    reads: [fo]
+    writes: [ct]
+    columns:
+      - {to: ct.customer_id, from: [fo.customer_id], transform: direct/identity}
+      - {to: ct.customer_name, from: [fo.customer_name], transform: direct/identity}
+      - {to: ct.total_amount, from: [fo.amount], transform: direct/aggregation}
+      - {to: ct.order_count, from: [fo.order_id], transform: direct/aggregation}

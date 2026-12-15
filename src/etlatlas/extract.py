@@ -386,29 +386,52 @@ def scan_script_options(found: list, opt: dict) -> list[tuple[str, str]]:
     return out
 
 
+def glob_re(pattern: str) -> re.Pattern:
+    """Compile a path glob: `*` stays inside one folder, `**/` spans any number of folders, `/` separates."""
+    out, i = [], 0
+    while i < len(pattern):
+        if pattern.startswith("**/", i):
+            out.append("(?:.*/)?")
+            i += 3
+        elif pattern[i] == "*":
+            out.append("[^/]*")
+            i += 1
+        else:
+            out.append(re.escape(pattern[i]))
+            i += 1
+    return re.compile("".join(out) + r"\Z")
+
+
 def scan(tool: str, target: Path) -> list[dict]:
-    """Apply formats/<tool>/locators.yaml to every artifact file under target."""
+    """Apply formats/<tool>/locators.yaml to every artifact file under target.
+
+    A locator may carry its own `syntax` (default: the file's) and `files` (globs relative to `target`; default: all)."""
     spec = locators(tool)
     if not spec:
         raise ValueError(f"no locators for tool {tool}")
     files = [target] if target.is_file() else sorted(p for p in target.rglob("*") if p.is_file())
+    base = target.parent if target.is_file() else target
     hits = []
     for f in files:
         try:
             doc = load_doc(f)
         except Exception:
             continue
+        rel = f.relative_to(base).as_posix()
         for L in spec["locators"]:
+            syntax = L.get("syntax", spec["syntax"])
+            if L.get("files") and not any(glob_re(g).match(rel) for g in L["files"]):
+                continue
             try:
-                if spec["syntax"] in ("json", "yaml") and isinstance(doc, (dict, list)):
+                if syntax in ("json", "yaml") and isinstance(doc, (dict, list)):
                     from jsonpath_ng.ext import parse
                     found = [(str(m.full_path), m.value) for m in parse(L["select"]).find(doc)]
                     if L.get("script_option"):
                         found = scan_script_options(found, L["script_option"])
-                elif spec["syntax"] == "xml" and hasattr(doc, "xpath"):
+                elif syntax == "xml" and hasattr(doc, "xpath"):
                     found = [(L["select"], r if isinstance(r, str) else "".join(r.itertext()))
                              for r in doc.xpath(L["select"], namespaces=spec.get("namespaces") or {})]
-                elif spec["syntax"] == "text" and isinstance(doc, str):
+                elif syntax == "text" and isinstance(doc, str):
                     found = [(L["select"], m.group(1) if m.groups() else m.group())
                              for m in re.finditer(L["select"], doc, re.M | re.S)]
                 else:

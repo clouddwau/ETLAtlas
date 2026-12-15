@@ -44,6 +44,16 @@
             "type": "string",
             "description": "JSONPath (jsonpath-ng ext syntax) for json/yaml, XPath 1.0 for xml, regex for text"
           },
+          "syntax": {
+            "enum": ["json", "xml", "yaml", "text"],
+            "description": "Overrides the file-level syntax for this locator (a tool whose artifacts mix formats, such as dbt)"
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"},
+            "description": "Path globs relative to the scanned folder (`*` within a folder, `**/` across folders); the locator applies only to matching files"
+          },
           "role": {
             "enum": [
               "source_query",

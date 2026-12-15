@@ -1,0 +1,12 @@
+mac:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_PG_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_PG_PORT', '5432') | as_number }}"
+      user: postgres
+      password: "{{ env_var('DBT_PG_PASSWORD') }}"
+      dbname: etlatlas_chk
+      schema: analytics
+      threads: 4
