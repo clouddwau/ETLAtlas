@@ -21,6 +21,16 @@ uv run etlatlas verify --engine sqlserver --case sql/tsql/merge-scd1 --checks ex
 uv run etlatlas verify --engine sqlserver --write            # also record the passing checks
 ```
 
+To use a Docker engine other than the `docker` on your PATH, set `ETLATLAS_DOCKER` to the command that runs its
+CLI. On Windows, for the engine inside a WSL distro instead of Docker Desktop:
+
+```
+$env:ETLATLAS_DOCKER = "wsl -d Ubuntu -- docker"
+```
+
+With a `wsl` command, file paths passed to `docker cp` are translated to `/mnt/<drive>/...` and the
+throwaway password variable is forwarded through `WSLENV`. No Docker port is opened.
+
 | Engine | Image | Cases | Needs |
 | --- | --- | --- | --- |
 | `sqlserver` | `mcr.microsoft.com/mssql/server:2022-latest` | `tsql`, `azure-sql` | about 2 GB RAM |

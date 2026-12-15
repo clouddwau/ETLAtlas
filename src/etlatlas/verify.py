@@ -307,8 +307,34 @@ class CaseReport:
 # Engines
 
 
+def docker_command() -> list[str]:
+    """The command that runs the Docker CLI: `ETLATLAS_DOCKER` if set (e.g. `wsl -d Ubuntu -- docker` to use the
+    Docker engine inside a WSL distro instead of Docker Desktop), else `docker`."""
+    import os
+    import shlex
+    return shlex.split(os.environ.get("ETLATLAS_DOCKER") or "docker", posix=True)
+
+
+def _wsl_path(a: str) -> str:
+    """C:\\x\\y -> /mnt/c/x/y for an existing Windows path handed to a Docker CLI inside WSL."""
+    m = re.match(r"^([A-Za-z]):[\\/](.*)$", a)
+    if not m or not Path(a).exists():
+        return a
+    return f"/mnt/{m.group(1).lower()}/" + m.group(2).replace("\\", "/")
+
+
 def sh(args: list[str], input: str | None = None, env: dict | None = None, check: bool = True, timeout: int = 900):
     import os
+    if args and args[0] == "docker":
+        prefix = docker_command()
+        if Path(prefix[0]).name.lower() in ("wsl", "wsl.exe"):
+            # host paths must be WSL paths, and env vars only cross into WSL when WSLENV names them
+            args = prefix + [_wsl_path(a) for a in args[1:]]
+            if env:
+                names = [x for x in os.environ.get("WSLENV", "").split(":") if x]
+                env = {**env, "WSLENV": ":".join(names + [k for k in env if k not in names])}
+        else:
+            args = prefix + args[1:]
     p = subprocess.run(args, input=None if input is None else input.replace("\r\n", "\n").encode("utf-8"),
                        capture_output=True, env={**os.environ, **(env or {})}, timeout=timeout)
     out = p.stdout.decode("utf-8", "replace") + p.stderr.decode("utf-8", "replace")

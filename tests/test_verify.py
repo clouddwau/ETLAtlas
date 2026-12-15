@@ -234,3 +234,25 @@ def test_mysql_wraps_stored_routines_in_a_delimiter_block():
     out = e.end(body)
     assert out.startswith("DELIMITER ;;") and out.rstrip().endswith("DELIMITER ;") and "SELECT 1;\n  SELECT 2;" in out
     assert e.end("SELECT 1") == "SELECT 1\n;"
+
+
+def test_docker_command_can_run_inside_wsl(monkeypatch, tmp_path):
+    seen = {}
+
+    def run(args, **kw):
+        seen["args"], seen["env"] = args, kw["env"]
+        return type("P", (), {"stdout": b"ok", "stderr": b"", "returncode": 0})()
+
+    monkeypatch.setattr(v.subprocess, "run", run)
+    monkeypatch.delenv("ETLATLAS_DOCKER", raising=False)
+    v.sh(["docker", "ps"])
+    assert seen["args"] == ["docker", "ps"]
+    monkeypatch.setenv("ETLATLAS_DOCKER", "wsl -d Ubuntu -- docker")
+    monkeypatch.setenv("WSLENV", "X/u")
+    f = tmp_path / "a.properties"
+    f.write_text("x")
+    v.sh(["docker", "cp", str(f), "c:/etc/a"], env={"ETLATLAS_PW": "p"})
+    a = seen["args"]
+    assert a[:5] == ["wsl", "-d", "Ubuntu", "--", "docker"] and a[5] == "cp" and a[7] == "c:/etc/a"
+    assert a[6] == str(f) if not str(f)[1:2] == ":" else a[6].startswith("/mnt/") and a[6].endswith("/a.properties")
+    assert seen["env"]["WSLENV"] == "X/u:ETLATLAS_PW"
