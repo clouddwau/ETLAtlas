@@ -2,101 +2,47 @@
  "runner": "sqlfluff",
  "version": "4.5.0",
  "etlatlas": "0.2.0",
- "corpus_sha256": "54d4c52774f6847d7ff8365bc7400939d7639ccbd9832a3d12a541e3f846cf27",
+ "corpus_sha256": "f931fdad6ea1242c3206e8c3e94098ead1c3486720fdacddac77d31954a37963",
  "layers": [
   "L1",
   "L2"
  ],
  "totals": {
-  "units": 81,
-  "parse_ok": 75,
+  "units": 214,
+  "parse_ok": 190,
   "split": {
-   "tp": 126,
-   "fp": 1,
-   "fn": 5,
-   "precision": 0.992,
-   "recall": 0.962,
-   "f1": 0.977
+   "tp": 324,
+   "fp": 5,
+   "fn": 52,
+   "precision": 0.985,
+   "recall": 0.862,
+   "f1": 0.919
   },
-  "type_accuracy": 0.833,
-  "lexical_accuracy": 0.871,
-  "skipped": 1
+  "type_accuracy": 0.836,
+  "lexical_accuracy": 0.849,
+  "skipped": 2
  },
  "skipped": [
-  "sql/teradata-bteq/dot-commands-export"
+  "sql/teradata-bteq/dot-commands-export",
+  "sql/teradata-bteq/import-repeat-goto-label"
  ],
  "by_dialect": {
   "azure-sql": {
-   "units": 9,
-   "parse_ok": 9,
+   "units": 25,
+   "parse_ok": 21,
    "split": {
-    "tp": 10,
+    "tp": 24,
     "fp": 0,
-    "fn": 0,
+    "fn": 11,
     "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+    "recall": 0.686,
+    "f1": 0.814
    },
-   "type_accuracy": 0.9
+   "type_accuracy": 0.875
   },
   "bigquery": {
-   "units": 6,
-   "parse_ok": 6,
-   "split": {
-    "tp": 10,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "type_accuracy": 0.9,
-   "lexical_accuracy": 0.833
-  },
-  "databricks": {
-   "units": 4,
-   "parse_ok": 4,
-   "split": {
-    "tp": 9,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "type_accuracy": 0.667,
-   "lexical_accuracy": 1.0
-  },
-  "fabric-warehouse": {
-   "units": 2,
-   "parse_ok": 2,
-   "split": {
-    "tp": 2,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
-   },
-   "type_accuracy": 1.0
-  },
-  "oracle": {
-   "units": 9,
-   "parse_ok": 7,
-   "split": {
-    "tp": 11,
-    "fp": 0,
-    "fn": 1,
-    "precision": 1.0,
-    "recall": 0.917,
-    "f1": 0.957
-   },
-   "type_accuracy": 1.0,
-   "lexical_accuracy": 0.4
-  },
-  "redshift": {
-   "units": 7,
-   "parse_ok": 6,
+   "units": 8,
+   "parse_ok": 8,
    "split": {
     "tp": 16,
     "fp": 0,
@@ -105,41 +51,138 @@
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.938,
-   "lexical_accuracy": 0.933
+   "type_accuracy": 0.875,
+   "lexical_accuracy": 0.833
   },
-  "snowflake": {
-   "units": 14,
-   "parse_ok": 14,
+  "databricks": {
+   "units": 6,
+   "parse_ok": 5,
    "split": {
-    "tp": 21,
+    "tp": 13,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.929,
+    "recall": 0.929,
+    "f1": 0.929
+   },
+   "type_accuracy": 0.692,
+   "lexical_accuracy": 1.0
+  },
+  "fabric-warehouse": {
+   "units": 4,
+   "parse_ok": 2,
+   "split": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 4,
+    "precision": 0.667,
+    "recall": 0.333,
+    "f1": 0.444
+   },
+   "type_accuracy": 1.0
+  },
+  "mysql": {
+   "units": 8,
+   "parse_ok": 8,
+   "split": {
+    "tp": 12,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.923,
+    "recall": 0.923,
+    "f1": 0.923
+   },
+   "type_accuracy": 0.917,
+   "lexical_accuracy": 1.0
+  },
+  "oracle": {
+   "units": 30,
+   "parse_ok": 26,
+   "split": {
+    "tp": 41,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.953,
+    "f1": 0.976
+   },
+   "type_accuracy": 0.756,
+   "lexical_accuracy": 0.4
+  },
+  "postgres": {
+   "units": 24,
+   "parse_ok": 24,
+   "split": {
+    "tp": 37,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.762,
+   "type_accuracy": 0.865,
+   "lexical_accuracy": 1.0
+  },
+  "redshift": {
+   "units": 10,
+   "parse_ok": 6,
+   "split": {
+    "tp": 28,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.966,
+    "recall": 0.933,
+    "f1": 0.949
+   },
+   "type_accuracy": 0.964,
+   "lexical_accuracy": 0.933
+  },
+  "snowflake": {
+   "units": 23,
+   "parse_ok": 23,
+   "split": {
+    "tp": 35,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "type_accuracy": 0.8,
    "lexical_accuracy": 0.962
   },
-  "synapse-dedicated": {
-   "units": 3,
-   "parse_ok": 2,
+  "spark": {
+   "units": 8,
+   "parse_ok": 7,
    "split": {
-    "tp": 4,
-    "fp": 1,
+    "tp": 12,
+    "fp": 0,
     "fn": 1,
-    "precision": 0.8,
-    "recall": 0.8,
-    "f1": 0.8
+    "precision": 1.0,
+    "recall": 0.923,
+    "f1": 0.96
    },
-   "type_accuracy": 0.5
+   "type_accuracy": 0.917,
+   "lexical_accuracy": 0.2
+  },
+  "synapse-dedicated": {
+   "units": 7,
+   "parse_ok": 4,
+   "split": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.875,
+    "recall": 0.538,
+    "f1": 0.667
+   },
+   "type_accuracy": 0.571
   },
   "synapse-serverless": {
-   "units": 3,
-   "parse_ok": 3,
+   "units": 5,
+   "parse_ok": 5,
    "split": {
-    "tp": 5,
+    "tp": 10,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -149,31 +192,45 @@
    "type_accuracy": 0.4
   },
   "teradata": {
-   "units": 2,
-   "parse_ok": 0,
+   "units": 8,
+   "parse_ok": 4,
    "split": {
-    "tp": 1,
+    "tp": 11,
     "fp": 0,
-    "fn": 3,
+    "fn": 22,
     "precision": 1.0,
-    "recall": 0.25,
-    "f1": 0.4
+    "recall": 0.333,
+    "f1": 0.5
    },
-   "type_accuracy": 0.0,
+   "type_accuracy": 0.818,
    "lexical_accuracy": 0.5
   },
-  "tsql": {
-   "units": 22,
-   "parse_ok": 22,
+  "trino": {
+   "units": 9,
+   "parse_ok": 8,
    "split": {
-    "tp": 37,
+    "tp": 14,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.933
+   },
+   "type_accuracy": 1.0,
+   "lexical_accuracy": 0.75
+  },
+  "tsql": {
+   "units": 39,
+   "parse_ok": 39,
+   "split": {
+    "tp": 62,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
    },
-   "type_accuracy": 0.892,
+   "type_accuracy": 0.871,
    "lexical_accuracy": 0.848
   }
  },
@@ -253,6 +310,66 @@
     2
    ]
   },
+  "etl/adf/regional-fanout-orders#lookup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/adf/regional-fanout-orders#source-query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/adf/regional-fanout-orders#pre-copy": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    1
+   ]
+  },
+  "etl/adf/regional-fanout-orders#audit": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
   "etl/adf-mapping-dataflow/derive-aggregate-sink#query": {
    "ok": true,
    "split": {
@@ -268,7 +385,292 @@
     1
    ]
   },
+  "etl/adf-mapping-dataflow/inline-sql-drift-params#query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/adf-mapping-dataflow/legacy-script-segment-lookup#query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
   "etl/datastage/dsx-connector-sql#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/datastage/dsx-invoice-facts-sequence#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/datastage/dsx-invoice-facts-sequence#agg": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/datastage/dsx-sequence-stage-variables#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/ephemeral-cte-inlined#customer_value": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/ephemeral-cte-inlined#repeat_buyers": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/incremental-is-incremental#orders_incremental": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/incremental-is-incremental#daily_revenue": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/macros-jinja-loop#payments_usd": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/macros-jinja-loop#order_status_amounts": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/ref-chain-staging-marts#stg_orders": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/ref-chain-staging-marts#stg_customers": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/ref-chain-staging-marts#fct_orders": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/ref-chain-staging-marts#customer_totals": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/snapshot-timestamp#customers_snapshot": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/snapshot-timestamp#current_customers": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/sources-identifier-database#stg_accounts": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/dbt/sources-identifier-database#account_regions": {
    "ok": true,
    "split": {
     "tp": 1,
@@ -344,6 +746,66 @@
     1
    ]
   },
+  "etl/informatica-idmc/region-sales-connections-package#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/informatica-idmc/region-sales-connections-package#lookup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/informatica-idmc/region-sales-connections-package#pre-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    1
+   ]
+  },
+  "etl/informatica-idmc/region-sales-connections-package#post-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#sq-query": {
    "ok": true,
    "split": {
@@ -375,6 +837,96 @@
    ]
   },
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#pre-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/informatica-powercenter/upsert-customer-update-strategy#sq-query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/informatica-powercenter/upsert-customer-update-strategy#lookup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/informatica-powercenter/upsert-customer-update-strategy#post-sql": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/matillion/incremental-product-revenue#scalar": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/matillion/incremental-product-revenue#advance": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/matillion/incremental-product-revenue#recent": {
    "ok": true,
    "split": {
     "tp": 1,
@@ -434,6 +986,51 @@
     1
    ]
   },
+  "etl/matillion/scalar-schema-calc-aggregate#scalar": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/matillion/scalar-schema-calc-aggregate#log": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/matillion/scalar-schema-calc-aggregate#join": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
   "etl/ssis/dataflow-source-lookup-destination#truncate": {
    "ok": true,
    "split": {
@@ -479,6 +1076,51 @@
     1
    ]
   },
+  "etl/ssis/derived-column-property-expression#clear": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/ssis/derived-column-property-expression#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/ssis/derived-column-property-expression#lookup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
   "etl/ssis/execute-sql-go-parameters#refresh": {
    "ok": true,
    "split": {
@@ -492,6 +1134,81 @@
    "types": [
     2,
     2
+   ]
+  },
+  "etl/ssis/returns-connection-expression#clear": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    1
+   ]
+  },
+  "etl/ssis/returns-connection-expression#source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/synapse-pipelines/pool-feed-refresh#source-query": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/synapse-pipelines/pool-feed-refresh#pre-copy": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "etl/synapse-pipelines/pool-feed-refresh#archive": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
    ]
   },
   "etl/synapse-pipelines/sqlscript-and-pool-sproc#script": {
@@ -509,7 +1226,165 @@
     1
    ]
   },
+  "sql/azure-sql/at-time-zone-shipments": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/azure-sql/bulk-insert-csv-blob": {
+   "ok": false,
+   "error": "unparsable: CREATE EXTERNAL DATA SOURCE landing_blob\nWITH (TYPE = BLOB_S; Line 1, Position 1: Found unparsable section: \"CREATE EXTERNAL DATA SOURCE landing_blob\\nWITH (TYPE = BLOB_STORAGE, LOCATION =",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "CREATE EXTERNAL DATA SOURCE landing_blob WITH (TYPE = BLOB_STORAGE, LOCATION = 'https://contosolanding.blob.core.wind...",
+     "BULK INSERT stg.orders FROM 'orders/2024/orders.csv' WITH (DATA_SOURCE = 'landing_blob', FORMAT = 'CSV', FIRSTROW = 2..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/azure-sql/bulk-insert-then-merge": {
+   "ok": false,
+   "error": "unparsable: CREATE EXTERNAL DATA SOURCE landing_blob\nWITH (TYPE = BLOB_S; Line 1, Position 1: Found unparsable section: \"CREATE EXTERNAL DATA SOURCE landing_blob\\nWITH (TYPE = BLOB_STORAGE, LOCATION =",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "CREATE EXTERNAL DATA SOURCE landing_blob WITH (TYPE = BLOB_STORAGE, LOCATION = 'https://contosolanding.blob.core.wind...",
+     "BULK INSERT stg.customers FROM 'customers/customers.csv' WITH (DATA_SOURCE = 'landing_blob', FORMAT = 'CSV', FIRSTROW...",
+     "MERGE dw.dim_customer AS tgt USING stg.customers AS src ON tgt.customer_id = src.customer_id WHEN MATCHED THEN UPDATE..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
   "sql/azure-sql/cross-apply-openjson": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/azure-sql/elastic-query-join-local-remote": {
+   "ok": false,
+   "error": "unparsable: CREATE EXTERNAL DATA SOURCE remote_crm\nWITH (TYPE = RDBMS, L; Line 1, Position 1: Found unparsable section: \"CREATE EXTERNAL DATA SOURCE remote_crm\\nWITH (TYPE = RDBMS, LOCATION = 'crm-srv",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "CREATE EXTERNAL DATA SOURCE remote_crm WITH (TYPE = RDBMS, LOCATION = 'crm-srv.database.windows.net', DATABASE_NAME =...",
+     "CREATE EXTERNAL TABLE dbo.remote_customers (customer_id int, region varchar(20)) WITH (DATA_SOURCE = remote_crm, SCHE...",
+     "INSERT INTO dw.daily_sales (order_date, region, total_amount, order_count) SELECT o.order_date, rc.region, SUM(o.amou..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/azure-sql/elastic-query-rdbms-external-table": {
+   "ok": false,
+   "error": "unparsable: CREATE EXTERNAL DATA SOURCE remote_sales\nWITH (TYPE = RDBMS,; Line 1, Position 1: Found unparsable section: \"CREATE EXTERNAL DATA SOURCE remote_sales\\nWITH (TYPE = RDBMS, LOCATION = 'sales",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "CREATE EXTERNAL DATA SOURCE remote_sales WITH (TYPE = RDBMS, LOCATION = 'sales-srv.database.windows.net', DATABASE_NA...",
+     "CREATE EXTERNAL TABLE dbo.remote_orders (order_id int, customer_id int, order_date date, amount decimal(18,2), status...",
+     "INSERT INTO stg.orders (order_id, customer_id, order_date, amount, status) SELECT order_id, customer_id, order_date, ..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/azure-sql/grant-revoke-schema-load": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    3
+   ]
+  },
+  "sql/azure-sql/mixed-join-values-select-into": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    1
+   ]
+  },
+  "sql/azure-sql/percentile-within-group": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/azure-sql/string-line-continuation-load-log": {
    "ok": true,
    "split": {
     "tp": 1,
@@ -641,6 +1516,21 @@
     5
    ]
   },
+  "sql/bigquery/script-temp-recursive-execute-immediate": {
+   "ok": true,
+   "split": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    4
+   ]
+  },
   "sql/bigquery/unnest-wildcard-tables": {
    "ok": true,
    "split": {
@@ -654,6 +1544,21 @@
    "types": [
     1,
     1
+   ]
+  },
+  "sql/bigquery/wildcard-unnest-array-struct-rollup": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
    ]
   },
   "sql/databricks/ctas-delta-replace": {
@@ -705,6 +1610,43 @@
     1
    ]
   },
+  "sql/databricks/materialized-view-refresh": {
+   "ok": false,
+   "error": "unparsable: VIEW dw.mv_region_totals;; Line 6, Position 22: Found unparsable section: 'VIEW dw.mv_region_totals;'. Expected: Nothing else in FileSegment.",
+   "split": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "missed": [
+     "REFRESH MATERIALIZED VIEW dw.mv_region_totals;"
+    ],
+    "extra": [
+     "REFRESH MATERIALIZED"
+    ]
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/databricks/time-travel-overwrite-directory-optimize": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    3
+   ]
+  },
   "sql/databricks/view-qualify-backticks": {
    "ok": true,
    "split": {
@@ -754,6 +1696,179 @@
     1
    ]
   },
+  "sql/fabric-warehouse/from-first-insert-group-by-all": {
+   "ok": false,
+   "error": "unparsable: FROM lakehouse_raw.dbo.orders AS o\nSELECT o.order_id, o.amou; Line 1, Position 1: Found unparsable section: 'FROM lakehouse_raw.dbo.orders AS o\\nSELECT o.order_id, o.amount\\nWHERE o.status",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "FROM lakehouse_raw.dbo.orders AS o SELECT o.order_id, o.amount WHERE o.status = 'open';",
+     "INSERT INTO dw.daily_sales FROM lakehouse_raw.dbo.orders AS o JOIN lakehouse_raw.dbo.customers AS c ON c.customer_id ..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/fabric-warehouse/group-by-all-view-from-first": {
+   "ok": false,
+   "error": "unparsable: GROUP BY ALL;\n\nFROM dw.v_region_totals\nSELECT region, total_; Line 5, Position 1: Found unparsable section: 'GROUP BY ALL;\\n\\nFROM dw.v_region_totals\\nSELECT region, total_amount\\nWHERE to",
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "CREATE VIEW dw.v_region_totals AS SELECT c.region, SUM(o.amount) AS total_amount, COUNT(*) AS order_count FROM stg.or...",
+     "FROM dw.v_region_totals SELECT region, total_amount WHERE total_amount > 1000;"
+    ],
+    "extra": [
+     "CREATE VIEW dw.v_region_totals AS SELECT c.region, SUM(o.amount) AS total_amount, COUNT(*) AS order_count FROM stg.or..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/mysql/backticks-hash-comments-and-quotes": {
+   "ok": true,
+   "split": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "# feed the daily mart; a hash comment runs to the end of the line INSERT INTO `mart`.`daily_sales` (`order_date`, `re..."
+    ],
+    "extra": [
+     "INSERT INTO `mart`.`daily_sales` (`order_date`, `region`, `total_amount`, `order_count`) /* column list done */ SELEC..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    5,
+    5
+   ]
+  },
+  "sql/mysql/cte-window-ctas": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/mysql/insert-on-duplicate-key-update": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/mysql/json-table-items": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/mysql/recursive-cte-calendar": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/mysql/replace-into-and-insert-ignore": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
+   ]
+  },
+  "sql/mysql/stored-procedure-delimiter": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/mysql/update-join-and-multi-table-delete": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
   "sql/oracle/concat-comment-no-space": {
    "ok": true,
    "split": {
@@ -773,6 +1888,36 @@
     3
    ]
   },
+  "sql/oracle/connect-by-ctas-path": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/oracle/connect-by-insert-rollup": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
   "sql/oracle/create-procedure-declarations": {
    "ok": true,
    "split": {
@@ -788,6 +1933,51 @@
     2
    ],
    "lexical": [
+    1,
+    1
+   ]
+  },
+  "sql/oracle/dblink-insert-select": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/oracle/dblink-synonym-merge": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
+   ]
+  },
+  "sql/oracle/execute-immediate-using-bind": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
     1,
     1
    ]
@@ -815,6 +2005,115 @@
     1
    ]
   },
+  "sql/oracle/insert-all-unconditional-control": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    3
+   ]
+  },
+  "sql/oracle/insert-first-cte-routing": {
+   "ok": false,
+   "error": "unparsable: INSERT FIRST\n  WHEN status = 'closed' THEN\n    INTO stg.orde; Line 1, Position 1: Found unparsable section: \"INSERT FIRST\\n  WHEN status = 'closed' THEN\\n    INTO stg.orders_closed (order_",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "INSERT FIRST WHEN status = 'closed' THEN INTO stg.orders_closed (order_id, customer_id, order_date, amount) VALUES (o..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/oracle/merge-delete-union-source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/oracle/merge-delete-where": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/oracle/mixed-join-case-control": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/oracle/package-spec-body-refresh": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    3
+   ]
+  },
+  "sql/oracle/package-update-delete-constant": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    3
+   ]
+  },
   "sql/oracle/plsql-block-slash": {
    "ok": true,
    "split": {
@@ -828,6 +2127,209 @@
    "types": [
     1,
     1
+   ]
+  },
+  "sql/oracle/q-quote-delimiters": {
+   "ok": false,
+   "error": "AssertionError: Root variant not successfully parsed."
+  },
+  "sql/oracle/subquery-factoring-org-paths": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/oracle/synonym-over-view": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    3
+   ]
+  },
+  "sql/oracle/synonym-read-write": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    3
+   ]
+  },
+  "sql/postgres/ctas-window-then-insert": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
+   ]
+  },
+  "sql/postgres/cte-insert-select": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    1
+   ]
+  },
+  "sql/postgres/dollar-quoted-function-and-do-block": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    3
+   ]
+  },
+  "sql/postgres/insert-on-conflict-upsert": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/postgres/lateral-unnest-jsonb-elements": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/postgres/merge-matched-delete-insert": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/postgres/quoted-identifiers-escapes-nested-comments": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ],
+   "lexical": [
+    4,
+    4
+   ]
+  },
+  "sql/postgres/temp-table-transaction-script": {
+   "ok": true,
+   "split": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    4
+   ]
+  },
+  "sql/postgres/update-from-and-delete-returning-cte": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
+   ]
+  },
+  "sql/postgres/views-and-materialized-views": {
+   "ok": true,
+   "split": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    4,
+    4
    ]
   },
   "sql/redshift/begin-transaction-modes": {
@@ -902,6 +2404,22 @@
     1
    ]
   },
+  "sql/redshift/spectrum-insert-unload-mv": {
+   "ok": false,
+   "error": "unparsable: FROM raw.events; Line 19, Position 1: Found unparsable section: 'FROM raw.events'. Expected: Nothing here. Found <WordSegment: ([L: 19, P:  1]) 'FROM'>",
+   "split": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    6,
+    6
+   ]
+  },
   "sql/redshift/spectrum-super-navigation": {
    "ok": true,
    "split": {
@@ -915,6 +2433,45 @@
    "types": [
     1,
     2
+   ]
+  },
+  "sql/redshift/super-listagg-regex-bracket": {
+   "ok": false,
+   "error": "unparsable: FROM raw.events_super AS e, e.payload.items AS i\nWHERE e.pay; unparsable: FROM raw.events_super; Line 5, Position 1: Found unparsable section: 'FROM raw.events_super AS e, e.payload.items ",
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/redshift/temp-stage-copy-merge-update": {
+   "ok": false,
+   "error": "unparsable: FROM raw.orders AS r\nWHERE orders.order_id = r.order_id AND ; Line 15, Position 1: Found unparsable section: \"FROM raw.orders AS r\\nWHERE orders.order_id = r.order_id AND r.status = 'void'",
+   "split": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.8,
+    "recall": 0.667,
+    "f1": 0.727,
+    "missed": [
+     "UPDATE stg.orders SET status = 'void' FROM raw.orders AS r WHERE orders.order_id = r.order_id AND r.status = 'void';",
+     "COMMIT;"
+    ],
+    "extra": [
+     "UPDATE stg.orders SET status = 'void'"
+    ]
+   },
+   "types": [
+    4,
+    4
    ]
   },
   "sql/redshift/timestamptz-cast-alias": {
@@ -1009,6 +2566,36 @@
     1
    ]
   },
+  "sql/snowflake/copy-transform-flatten-temp": {
+   "ok": true,
+   "split": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    4,
+    4
+   ]
+  },
+  "sql/snowflake/execute-immediate-block-recursive-view": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
+   ]
+  },
   "sql/snowflake/join-then-comma-from": {
    "ok": true,
    "split": {
@@ -1092,6 +2679,21 @@
     2
    ]
   },
+  "sql/snowflake/procedure-dollar-body-call": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
+   ]
+  },
   "sql/snowflake/select-list-scalar-aliases": {
    "ok": true,
    "split": {
@@ -1149,6 +2751,134 @@
     2
    ]
   },
+  "sql/spark/backticks-raw-strings-nested-comments": {
+   "ok": false,
+   "error": "unparsable: still inside the outer bracketed comment */\n-- line comment\n; Line 1, Position 22: Found unparsable section: 'still inside the outer bracketed comment */\\n-- line comment\\nINSERT INTO `mar",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "/* load /* nested */ still inside the outer bracketed comment */ -- line comment INSERT INTO `mart`.`customer_summary..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ],
+   "lexical": [
+    1,
+    5
+   ]
+  },
+  "sql/spark/higher-order-functions": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/spark/insert-overwrite-cte": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/spark/lateral-view-explode-inline": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/spark/merge-into-delta-not-matched-by-source": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/spark/pivot-ctas": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/spark/set-update-delete-script": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    3
+   ]
+  },
+  "sql/spark/temp-view-ctas-using-parquet": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    3
+   ]
+  },
   "sql/synapse-dedicated/copy-into-from-lake": {
    "ok": false,
    "error": "unparsable: INTO stg.orders (order_id, customer_id, order_date, amount, ; Line 1, Position 6: Found unparsable section: \"INTO stg.orders (order_id, customer_id, order_date, amount, status)\\nFROM 'http",
@@ -1186,6 +2916,47 @@
     3
    ]
   },
+  "sql/synapse-dedicated/ctas-replicate-and-partition": {
+   "ok": false,
+   "error": "unparsable: CREATE TABLE dw.fact_sales_p\nWITH (DISTRIBUTION = HASH(custo; Line 6, Position 1: Found unparsable section: 'CREATE TABLE dw.fact_sales_p\\nWITH (DISTRIBUTION = HASH(customer_key), CLUSTERE",
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "CREATE TABLE dw.fact_sales_p WITH (DISTRIBUTION = HASH(customer_key), CLUSTERED COLUMNSTORE INDEX, PARTITION (order_d..."
+    ]
+   },
+   "types": [
+    0,
+    1
+   ]
+  },
+  "sql/synapse-dedicated/external-table-ctas-round-robin": {
+   "ok": false,
+   "error": "unparsable: CREATE EXTERNAL DATA SOURCE lake_raw\nWITH (LOCATION = 'abfss; Line 1, Position 1: Found unparsable section: \"CREATE EXTERNAL DATA SOURCE lake_raw\\nWITH (LOCATION = 'abfss://raw@contoso.dfs",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "CREATE EXTERNAL DATA SOURCE lake_raw WITH (LOCATION = 'abfss://raw@contoso.dfs.core.windows.net', TYPE = HADOOP);",
+     "CREATE EXTERNAL FILE FORMAT parquet_ff WITH (FORMAT_TYPE = PARQUET);",
+     "CREATE EXTERNAL TABLE dbo.orders_ext (order_id int, customer_id int, order_date date, amount decimal(18,2)) WITH (LOC...",
+     "CREATE TABLE stg.orders_copy WITH (DISTRIBUTION = ROUND_ROBIN, HEAP) AS SELECT order_id, customer_id, order_date, amo..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
   "sql/synapse-serverless/cetas-external-objects": {
    "ok": true,
    "split": {
@@ -1199,6 +2970,36 @@
    "types": [
     0,
     3
+   ]
+  },
+  "sql/synapse-serverless/cetas-filepath-filename": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    0,
+    1
+   ]
+  },
+  "sql/synapse-serverless/external-table-and-filename-view": {
+   "ok": true,
+   "split": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    4
    ]
   },
   "sql/synapse-serverless/openrowset-csv-with-schema": {
@@ -1231,6 +3032,76 @@
     1
    ]
   },
+  "sql/teradata/fastload-define-insert": {
+   "ok": false,
+   "error": "unparsable: LOGON tdpid/etl_user,etl_password;\nDATABASE stg;\nBEGIN LOADI; Line 1, Position 1: Found unparsable section: 'LOGON tdpid/etl_user,etl_password;\\nDATABASE stg;\\nBEGIN LOADING stg.orders_loa",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "LOGON tdpid/etl_user,etl_password;",
+     "DATABASE stg;",
+     "BEGIN LOADING stg.orders_load ERRORFILES stg.orders_load_err1, stg.orders_load_err2;",
+     "DEFINE order_id (INTEGER), customer_id (INTEGER), status (CHAR(10)) FILE = /data/in/orders.dat;",
+     "INSERT INTO stg.orders_load (order_id, customer_id, status) VALUES (:order_id, :customer_id, :status);",
+     "END LOADING;",
+     "LOGOFF;"
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/teradata/global-temp-recursive-view": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    3
+   ]
+  },
+  "sql/teradata/mload-layout-apply": {
+   "ok": false,
+   "error": "unparsable: .LOGTABLE dw.fact_sales_log;\n.LOGON tdpid/etl_user,etl_passw; Line 1, Position 1: Found unparsable section: '.LOGTABLE dw.fact_sales_log;\\n.LOGON tdpid/etl_user,etl_password;\\n.BEGIN IMPOR",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 12,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     ".LOGTABLE dw.fact_sales_log;",
+     ".LOGON tdpid/etl_user,etl_password;",
+     ".BEGIN IMPORT MLOAD TABLES dw.fact_sales CHECKPOINT 0;",
+     ".LAYOUT sales_layout;",
+     ".FIELD order_id * INTEGER;",
+     ".FIELD customer_key * INTEGER;",
+     ".FIELD amount * DECIMAL(18,2);",
+     ".DML LABEL ins_sales;",
+     "INSERT INTO dw.fact_sales (order_id, customer_key, amount) VALUES (:order_id, :customer_key, :amount);",
+     ".IMPORT INFILE \"/data/in/sales.dat\" LAYOUT sales_layout APPLY ins_sales;",
+     ".END MLOAD;",
+     ".LOGOFF;"
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
   "sql/teradata/multiset-copy-definition": {
    "ok": false,
    "error": "unparsable: CREATE MULTISET TABLE stg.orders_hist, NO FALLBACK AS stg.or; Line 1, Position 1: Found unparsable section: 'CREATE MULTISET TABLE stg.orders_hist, NO FALLBACK AS stg.orders WITH NO DATA\\n",
@@ -1249,6 +3120,51 @@
    "types": [
     0,
     0
+   ]
+  },
+  "sql/teradata/recursive-view-aggregate": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/teradata/volatile-ctas-merge": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
+   ]
+  },
+  "sql/teradata/volatile-set-update-from": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    3
    ]
   },
   "sql/teradata/volatile-table-short-keywords": {
@@ -1272,6 +3188,150 @@
    "lexical": [
     1,
     2
+   ]
+  },
+  "sql/trino/create-or-replace-view-security-definer": {
+   "ok": false,
+   "error": "unparsable: CREATE OR REPLACE VIEW mart.v_live_orders SECURITY DEFINER A; Line 1, Position 1: Found unparsable section: 'CREATE OR REPLACE VIEW mart.v_live_orders SECURITY DEFINER AS\\nSELECT o.order_i",
+   "split": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "CREATE OR REPLACE VIEW mart.v_live_orders SECURITY DEFINER AS SELECT o.order_id, o.customer_id, o.order_date, o.amoun...",
+     "INSERT INTO mart.daily_sales (order_date, region, total_amount, order_count) SELECT v.order_date, c.region, sum(v.amo..."
+    ]
+   },
+   "types": [
+    0,
+    0
+   ]
+  },
+  "sql/trino/cross-join-unnest": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    3
+   ]
+  },
+  "sql/trino/ctas-with-properties-group-by-position": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/trino/filter-aggregates-and-rank": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/trino/lambda-array-functions": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
+  },
+  "sql/trino/merge-iceberg-upsert": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/trino/three-part-quoted-names-and-literals": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ],
+   "lexical": [
+    3,
+    4
+   ]
+  },
+  "sql/trino/union-all-values-constructor": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/trino/use-update-delete-script": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    3
    ]
   },
   "sql/tsql/apply-derived-tables": {
@@ -1437,6 +3497,21 @@
     2
    ]
   },
+  "sql/tsql/merge-output-audit": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
   "sql/tsql/merge-scd1": {
    "ok": true,
    "split": {
@@ -1450,6 +3525,51 @@
    "types": [
     1,
     1
+   ]
+  },
+  "sql/tsql/mixed-join-comma-after-join": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/tsql/openjson-default-schema": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
+   ]
+  },
+  "sql/tsql/select-into-cte-union": {
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    2
    ]
   },
   "sql/tsql/select-list-expressions": {
@@ -1469,6 +3589,21 @@
    "lexical": [
     2,
     2
+   ]
+  },
+  "sql/tsql/string-agg-within-group": {
+   "ok": true,
+   "split": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    1,
+    1
    ]
   },
   "sql/tsql/string-line-continuation": {
@@ -1509,6 +3644,21 @@
     5
    ]
   },
+  "sql/tsql/transaction-truncate-dynamic-reload": {
+   "ok": true,
+   "split": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    4,
+    6
+   ]
+  },
   "sql/tsql/update-set-case": {
    "ok": true,
    "split": {
@@ -1545,6 +3695,21 @@
    "lexical": [
     2,
     2
+   ]
+  },
+  "sql/tsql/view-grant-revoke": {
+   "ok": true,
+   "split": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    3,
+    3
    ]
   }
  }

@@ -43,7 +43,7 @@ def test_site_builds_with_working_links(tmp_path):
         "units": {c.id: {"ok": True, "tables": {"tp": 0, "fp": 1, "fn": 1, "precision": 0, "recall": 0, "f1": 0,
                                                  "missed": ["read dbo.<x>"], "extra": ["read dbo.y"]}}}}), encoding="utf-8")
     n = build(tmp_path / "site", res)
-    assert n == len(cases()) + 4 and broken_links(tmp_path / "site") == []
+    assert n == len(cases()) + 5 and broken_links(tmp_path / "site") == []
     page = (tmp_path / "site" / "cases" / case_file(c)).read_text(encoding="utf-8")
     assert "read dbo.&lt;x&gt;" in page and "fake" in page and __version__ in page
 

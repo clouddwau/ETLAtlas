@@ -1,0 +1,137 @@
+# Where each benchmark runner's issues are filed, and how the draft is shaped for that repo's issue template.
+# Read by `etlatlas issues` and the Issues page; checked by `etlatlas validate`. See docs/upstream-issues.md.
+# Templates were read (read-only) from each repo's .github/ISSUE_TEMPLATE on the `checked` date.
+version: 1
+
+styles:
+  # Markdown templates: sections keep the template's headings; the draft is the issue body.
+  sqlglot:      # tobymao/sqlglot bug_report.md
+    sections:
+      - {heading: Fully reproducible code snippet, parts: [sql, repro, expected, actual]}
+      - {heading: Official Documentation, parts: [docs]}
+      - {heading: Additional context, parts: [versions, dialect, affected, evidence, note]}
+  sqllineage:   # reata/sqllineage bug_report.md
+    sections:
+      - {heading: Describe the bug, parts: [summary]}
+      - {heading: SQL, parts: [sql]}
+      - {heading: To Reproduce, parts: [repro]}
+      - {heading: Expected behavior, parts: [expected, actual]}
+      - {heading: Versions, parts: [versions, dialect]}
+      - {heading: Additional context, parts: [affected, evidence, note]}
+  sqlparse:     # andialbrecht/sqlparse and clouddwau/sqlparse bug_report.md
+    sections:
+      - {heading: Describe the bug, parts: [summary]}
+      - {heading: To Reproduce, parts: [sql, repro]}
+      - {heading: Expected behavior, parts: [expected, actual]}
+      - {heading: Versions, parts: [versions, dialect]}
+      - {heading: Additional context, parts: [affected, evidence, note]}
+  datahub:      # datahub-project/datahub --bug-report.md
+    sections:
+      - {heading: Describe the bug, parts: [summary]}
+      - {heading: To Reproduce, parts: [sql, repro, versions, dialect]}
+      - {heading: Expected behavior, parts: [expected, actual]}
+      - {heading: Additional context, parts: [affected, evidence, note]}
+  generic:      # repos with no issue template
+    sections:
+      - {heading: Summary, parts: [summary]}
+      - {heading: Reproduction, parts: [sql, repro]}
+      - {heading: Expected, parts: [expected]}
+      - {heading: Actual, parts: [actual]}
+      - {heading: Version, parts: [versions, dialect]}
+      - {heading: Additional context, parts: [affected, evidence, note]}
+  # Issue forms: each section is one form field (heading = the field label); paste each into its field.
+  sqlfluff:     # sqlfluff/sqlfluff bug-report.yml
+    heading: h3
+    sections:
+      - {heading: What Happened, parts: [summary]}
+      - {heading: Expected Behaviour, parts: [expected]}
+      - {heading: Observed Behaviour, parts: [actual]}
+      - {heading: How to reproduce, parts: [sql, repro]}
+      - {heading: Dialect, parts: [dialect]}
+      - {heading: Version, parts: [versions]}
+      - {heading: Configuration, parts: [config]}
+      - {heading: Additional context, parts: [affected, evidence, note]}
+  openlineage:  # OpenLineage/OpenLineage bug_report.yml
+    heading: h3
+    sections:
+      - {heading: OpenLineage integration/client, parts: [docs]}
+      - {heading: OpenLineage version, parts: [versions, dialect]}
+      - {heading: Problem details, parts: [summary, actual]}
+      - {heading: What you think should happen instead, parts: [expected]}
+      - {heading: How to reproduce, parts: [sql, repro]}
+      - {heading: Additional details, parts: [affected, evidence, note]}
+
+projects:
+  sqlglot:
+    name: sqlglot
+    repo: tobymao/sqlglot
+    package: {registry: pypi, name: sqlglot}
+    style: sqlglot
+    template: {file: bug_report.md, kind: markdown}
+    checked: "2026-12-15"
+  sqllineage:
+    name: sqllineage
+    repo: reata/sqllineage
+    package: {registry: pypi, name: sqllineage}
+    style: sqllineage
+    template: {file: bug_report.md, kind: markdown}
+    checked: "2026-12-15"
+  sqlparse:
+    name: sqlparse
+    repo: andialbrecht/sqlparse
+    package: {registry: pypi, name: sqlparse}
+    style: sqlparse
+    template: {file: bug_report.md, kind: markdown}
+    checked: "2026-12-15"
+  sqlfluff:
+    name: SQLFluff
+    repo: sqlfluff/sqlfluff
+    package: {registry: pypi, name: sqlfluff}
+    style: sqlfluff
+    # bug-report.yml is an issue form whose fields have no `id`, so GitHub cannot prefill them from the URL:
+    # the link prefills the title and the draft is pasted into the fields. blank_issues_enabled is false.
+    template: {file: bug-report.yml, kind: form}
+    checked: "2026-12-15"
+  openlineage-sql:
+    name: OpenLineage SQL parser
+    repo: OpenLineage/OpenLineage
+    package: {registry: pypi, name: openlineage-sql}
+    style: openlineage
+    title_prefix: "[BUG] "
+    template: {file: bug_report.yml, kind: form}   # fields have no `id` either
+    checked: "2026-12-15"
+  datahub:
+    name: DataHub SQL parser
+    repo: datahub-project/datahub
+    package: {registry: pypi, name: acryl-datahub}
+    style: datahub
+    template: {file: "--bug-report.md", kind: markdown}
+    checked: "2026-12-15"
+  flowscope:
+    name: FlowScope
+    # From the npm metadata of @pondpilot/flowscope-core (repository.url, homepage, bugs.url), 2026-12-15.
+    repo: pondpilot/flowscope
+    package: {registry: npm, name: "@pondpilot/flowscope-core"}
+    style: generic          # the repo has no .github/ISSUE_TEMPLATE
+    checked: "2026-12-15"
+  sqlparse-fork:
+    name: sqlparse (clouddwau fork)
+    label: our fork
+    repo: clouddwau/sqlparse
+    package: {registry: pypi, name: clouddw-sqlparser}
+    style: sqlparse
+    template: {file: bug_report.md, kind: markdown}
+    checked: "2026-12-15"
+
+runners:
+  sqlglot: {project: sqlglot}
+  sqllineage: {project: sqllineage}
+  sqllineage-sqlparse: {skip: "sqllineage's `non-validating` analyzer, which sqllineage has deprecated and plans to remove in 1.6: not worth an upstream report"}
+  sqlparse: {project: sqlparse}
+  sqlfluff: {project: sqlfluff}
+  openlineage-sql: {project: openlineage-sql}
+  datahub: {project: datahub}
+  flowscope: {project: flowscope}
+  sqlparser: {project: sqlparse-fork}             # sqlparser* is ours: drafts go to our fork, not upstream sqlparse
+  sqllineage-sqlparser: {project: sqlparse-fork}
+  sqlparse-profile: {skip: "internal variant of the sqlparse runner (it adds a dialect's keywords to the lexer); sqlparse itself has no dialects"}

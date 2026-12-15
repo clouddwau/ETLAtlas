@@ -6,6 +6,10 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- Upstream issue drafts: `etlatlas issues` and an Issues page on the site list ready-to-file drafts for each benchmarked
+  tool's repository (grouped by root cause, with a tier, a direct-call repro and a prefilled link). Nothing is filed
+  automatically. Ledger `bench/issues.yaml`, upstream map `bench/upstreams.yaml` (both validated), and the bench workflow
+  checks latest releases and possible duplicates read-only. See `docs/upstream-issues.md`.
 - Spark SQL and Trino dialects with 17 cases (8 and 9), verified on Spark 4.0 with Delta and on Trino with the Iceberg
   connector (`execute`, `execute-seeded`, `lineage-trace` where traceable). Catalogs `corpus/_catalogs/{spark,trino}.yaml`;
   three Databricks cases are now tagged `spark-using-format`. The Spark engine creates every catalog schema, runs

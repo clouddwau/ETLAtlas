@@ -2,41 +2,42 @@
  "runner": "sqllineage",
  "version": "1.5.9",
  "etlatlas": "0.2.0",
- "corpus_sha256": "49eada1e7478b3a3e11d27ac689017067654dafeeb729de33a6d143bf11c48ed",
+ "corpus_sha256": "f931fdad6ea1242c3206e8c3e94098ead1c3486720fdacddac77d31954a37963",
  "layers": [
   "L3",
   "L4"
  ],
  "totals": {
-  "units": 81,
-  "parse_ok": 75,
+  "units": 214,
+  "parse_ok": 189,
   "tables": {
-   "tp": 124,
-   "fp": 1,
-   "fn": 30,
-   "precision": 0.992,
-   "recall": 0.805,
-   "f1": 0.889
+   "tp": 299,
+   "fp": 8,
+   "fn": 85,
+   "precision": 0.974,
+   "recall": 0.779,
+   "f1": 0.865
   },
   "columns": {
-   "tp": 153,
-   "fp": 33,
-   "fn": 62,
-   "precision": 0.823,
-   "recall": 0.712,
-   "f1": 0.763
+   "tp": 350,
+   "fp": 118,
+   "fn": 164,
+   "precision": 0.748,
+   "recall": 0.681,
+   "f1": 0.713
   },
-  "skipped": 1
+  "skipped": 2
  },
  "skipped": [
-  "sql/teradata-bteq/dot-commands-export"
+  "sql/teradata-bteq/dot-commands-export",
+  "sql/teradata-bteq/import-repeat-goto-label"
  ],
  "by_dialect": {
   "azure-sql": {
-   "units": 8,
-   "parse_ok": 8,
+   "units": 25,
+   "parse_ok": 21,
    "tables": {
-    "tp": 6,
+    "tp": 18,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -44,56 +45,56 @@
     "f1": 1.0
    },
    "columns": {
-    "tp": 5,
+    "tp": 16,
     "fp": 2,
-    "fn": 2,
-    "precision": 0.714,
-    "recall": 0.714,
-    "f1": 0.714
+    "fn": 3,
+    "precision": 0.889,
+    "recall": 0.842,
+    "f1": 0.865
    }
   },
   "bigquery": {
-   "units": 6,
-   "parse_ok": 6,
+   "units": 8,
+   "parse_ok": 8,
    "tables": {
-    "tp": 15,
+    "tp": 20,
     "fp": 0,
-    "fn": 3,
+    "fn": 5,
     "precision": 1.0,
-    "recall": 0.833,
-    "f1": 0.909
+    "recall": 0.8,
+    "f1": 0.889
    },
    "columns": {
-    "tp": 16,
-    "fp": 6,
-    "fn": 4,
-    "precision": 0.727,
-    "recall": 0.8,
-    "f1": 0.762
+    "tp": 21,
+    "fp": 10,
+    "fn": 10,
+    "precision": 0.677,
+    "recall": 0.677,
+    "f1": 0.677
    }
   },
   "databricks": {
-   "units": 4,
-   "parse_ok": 4,
+   "units": 6,
+   "parse_ok": 5,
    "tables": {
-    "tp": 9,
+    "tp": 12,
     "fp": 0,
-    "fn": 3,
+    "fn": 5,
     "precision": 1.0,
-    "recall": 0.75,
-    "f1": 0.857
+    "recall": 0.706,
+    "f1": 0.828
    },
    "columns": {
-    "tp": 15,
-    "fp": 2,
+    "tp": 18,
+    "fp": 5,
     "fn": 8,
-    "precision": 0.882,
-    "recall": 0.652,
-    "f1": 0.75
+    "precision": 0.783,
+    "recall": 0.692,
+    "f1": 0.735
    }
   },
   "fabric-warehouse": {
-   "units": 2,
+   "units": 4,
    "parse_ok": 2,
    "tables": {
     "tp": 5,
@@ -112,28 +113,68 @@
     "f1": 0.75
    }
   },
-  "oracle": {
-   "units": 9,
-   "parse_ok": 7,
+  "mysql": {
+   "units": 8,
+   "parse_ok": 8,
    "tables": {
-    "tp": 4,
+    "tp": 19,
     "fp": 0,
     "fn": 4,
     "precision": 1.0,
-    "recall": 0.5,
+    "recall": 0.826,
+    "f1": 0.905
+   },
+   "columns": {
+    "tp": 22,
+    "fp": 8,
+    "fn": 9,
+    "precision": 0.733,
+    "recall": 0.71,
+    "f1": 0.721
+   }
+  },
+  "oracle": {
+   "units": 30,
+   "parse_ok": 25,
+   "tables": {
+    "tp": 23,
+    "fp": 5,
+    "fn": 18,
+    "precision": 0.821,
+    "recall": 0.561,
     "f1": 0.667
    },
    "columns": {
-    "tp": 2,
-    "fp": 2,
-    "fn": 10,
-    "precision": 0.5,
-    "recall": 0.167,
-    "f1": 0.25
+    "tp": 30,
+    "fp": 21,
+    "fn": 37,
+    "precision": 0.588,
+    "recall": 0.448,
+    "f1": 0.508
+   }
+  },
+  "postgres": {
+   "units": 24,
+   "parse_ok": 24,
+   "tables": {
+    "tp": 29,
+    "fp": 0,
+    "fn": 9,
+    "precision": 1.0,
+    "recall": 0.763,
+    "f1": 0.866
+   },
+   "columns": {
+    "tp": 32,
+    "fp": 14,
+    "fn": 18,
+    "precision": 0.696,
+    "recall": 0.64,
+    "f1": 0.667
    }
   },
   "redshift": {
-   "units": 7,
+   "units": 10,
    "parse_ok": 6,
    "tables": {
     "tp": 14,
@@ -153,28 +194,48 @@
    }
   },
   "snowflake": {
-   "units": 14,
-   "parse_ok": 14,
+   "units": 23,
+   "parse_ok": 23,
    "tables": {
-    "tp": 29,
+    "tp": 39,
+    "fp": 0,
+    "fn": 9,
+    "precision": 1.0,
+    "recall": 0.812,
+    "f1": 0.897
+   },
+   "columns": {
+    "tp": 52,
+    "fp": 4,
+    "fn": 24,
+    "precision": 0.929,
+    "recall": 0.684,
+    "f1": 0.788
+   }
+  },
+  "spark": {
+   "units": 8,
+   "parse_ok": 7,
+   "tables": {
+    "tp": 21,
     "fp": 0,
     "fn": 3,
     "precision": 1.0,
-    "recall": 0.906,
-    "f1": 0.951
+    "recall": 0.875,
+    "f1": 0.933
    },
    "columns": {
-    "tp": 46,
-    "fp": 3,
-    "fn": 12,
-    "precision": 0.939,
-    "recall": 0.793,
-    "f1": 0.86
+    "tp": 25,
+    "fp": 16,
+    "fn": 9,
+    "precision": 0.61,
+    "recall": 0.735,
+    "f1": 0.667
    }
   },
   "synapse-dedicated": {
-   "units": 3,
-   "parse_ok": 2,
+   "units": 7,
+   "parse_ok": 4,
    "tables": {
     "tp": 0,
     "fp": 0,
@@ -193,47 +254,83 @@
    }
   },
   "synapse-serverless": {
-   "units": 3,
-   "parse_ok": 3,
+   "units": 5,
+   "parse_ok": 5,
    "tables": {
-    "tp": 1,
+    "tp": 2,
     "fp": 0,
-    "fn": 4,
+    "fn": 9,
     "precision": 1.0,
-    "recall": 0.2,
-    "f1": 0.333
+    "recall": 0.182,
+    "f1": 0.308
    },
    "columns": {
     "tp": 0,
-    "fp": 3,
-    "fn": 5,
+    "fp": 5,
+    "fn": 9,
     "precision": 0.0,
     "recall": 0.0,
     "f1": 0.0
    }
   },
   "teradata": {
-   "units": 2,
-   "parse_ok": 0
-  },
-  "tsql": {
-   "units": 23,
-   "parse_ok": 23,
+   "units": 8,
+   "parse_ok": 4,
    "tables": {
-    "tp": 41,
-    "fp": 0,
-    "fn": 7,
-    "precision": 1.0,
-    "recall": 0.854,
-    "f1": 0.921
+    "tp": 14,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.933,
+    "recall": 0.875,
+    "f1": 0.903
    },
    "columns": {
-    "tp": 55,
-    "fp": 8,
-    "fn": 10,
-    "precision": 0.873,
-    "recall": 0.846,
-    "f1": 0.859
+    "tp": 21,
+    "fp": 3,
+    "fn": 2,
+    "precision": 0.875,
+    "recall": 0.913,
+    "f1": 0.894
+   }
+  },
+  "trino": {
+   "units": 9,
+   "parse_ok": 8,
+   "tables": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.885,
+    "f1": 0.939
+   },
+   "columns": {
+    "tp": 22,
+    "fp": 12,
+    "fn": 6,
+    "precision": 0.647,
+    "recall": 0.786,
+    "f1": 0.71
+   }
+  },
+  "tsql": {
+   "units": 39,
+   "parse_ok": 39,
+   "tables": {
+    "tp": 60,
+    "fp": 1,
+    "fn": 12,
+    "precision": 0.984,
+    "recall": 0.833,
+    "f1": 0.902
+   },
+   "columns": {
+    "tp": 77,
+    "fp": 11,
+    "fn": 18,
+    "precision": 0.875,
+    "recall": 0.811,
+    "f1": 0.842
    }
   }
  },
@@ -253,15 +350,84 @@
   "etl/adf/lookup-foreach-script#script": {
    "ok": true
   },
+  "etl/adf/regional-fanout-orders#lookup": {
+   "ok": true
+  },
+  "etl/adf/regional-fanout-orders#source-query": {
+   "ok": true
+  },
+  "etl/adf/regional-fanout-orders#pre-copy": {
+   "ok": true
+  },
+  "etl/adf/regional-fanout-orders#audit": {
+   "ok": true
+  },
   "etl/adf-mapping-dataflow/derive-aggregate-sink#query": {
+   "ok": true
+  },
+  "etl/adf-mapping-dataflow/inline-sql-drift-params#query": {
+   "ok": true
+  },
+  "etl/adf-mapping-dataflow/legacy-script-segment-lookup#query": {
    "ok": true
   },
   "etl/datastage/dsx-connector-sql#source": {
    "ok": true
   },
+  "etl/datastage/dsx-invoice-facts-sequence#source": {
+   "ok": true
+  },
+  "etl/datastage/dsx-invoice-facts-sequence#agg": {
+   "ok": true
+  },
+  "etl/datastage/dsx-sequence-stage-variables#source": {
+   "ok": true
+  },
+  "etl/dbt/ephemeral-cte-inlined#customer_value": {
+   "ok": true
+  },
+  "etl/dbt/ephemeral-cte-inlined#repeat_buyers": {
+   "ok": true
+  },
+  "etl/dbt/incremental-is-incremental#orders_incremental": {
+   "ok": true
+  },
+  "etl/dbt/incremental-is-incremental#daily_revenue": {
+   "ok": true
+  },
+  "etl/dbt/macros-jinja-loop#payments_usd": {
+   "ok": true
+  },
+  "etl/dbt/macros-jinja-loop#order_status_amounts": {
+   "ok": true
+  },
+  "etl/dbt/ref-chain-staging-marts#stg_orders": {
+   "ok": true
+  },
+  "etl/dbt/ref-chain-staging-marts#stg_customers": {
+   "ok": true
+  },
+  "etl/dbt/ref-chain-staging-marts#fct_orders": {
+   "ok": true
+  },
+  "etl/dbt/ref-chain-staging-marts#customer_totals": {
+   "ok": true
+  },
+  "etl/dbt/snapshot-timestamp#customers_snapshot": {
+   "ok": true
+  },
+  "etl/dbt/snapshot-timestamp#current_customers": {
+   "ok": true
+  },
+  "etl/dbt/sources-identifier-database#stg_accounts": {
+   "ok": true
+  },
+  "etl/dbt/sources-identifier-database#account_regions": {
+   "ok": true
+  },
   "etl/informatica-idmc/mapping-overrides-pre-post-sql#source": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nSELECT order_id, customer_id, amount FROM raw.orders WHERE load_date = '2026-01-01'\nLine 1, Position 38: Found unparsable"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nSELECT order_id, customer_id, amount FROM raw.orders_landing WHERE load_date = '2026-01-01'\nLine 1, Position 38: Found un"
   },
   "etl/informatica-idmc/mapping-overrides-pre-post-sql#lookup": {
    "ok": true
@@ -270,6 +436,18 @@
    "ok": true
   },
   "etl/informatica-idmc/mapping-overrides-pre-post-sql#post-sql": {
+   "ok": true
+  },
+  "etl/informatica-idmc/region-sales-connections-package#source": {
+   "ok": true
+  },
+  "etl/informatica-idmc/region-sales-connections-package#lookup": {
+   "ok": true
+  },
+  "etl/informatica-idmc/region-sales-connections-package#pre-sql": {
+   "ok": true
+  },
+  "etl/informatica-idmc/region-sales-connections-package#post-sql": {
    "ok": true
   },
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#sq-query": {
@@ -281,13 +459,40 @@
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#pre-sql": {
    "ok": true
   },
+  "etl/informatica-powercenter/upsert-customer-update-strategy#sq-query": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/upsert-customer-update-strategy#lookup": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/upsert-customer-update-strategy#post-sql": {
+   "ok": true
+  },
+  "etl/matillion/incremental-product-revenue#scalar": {
+   "ok": true
+  },
+  "etl/matillion/incremental-product-revenue#advance": {
+   "ok": true
+  },
+  "etl/matillion/incremental-product-revenue#recent": {
+   "ok": true
+  },
   "etl/matillion/orchestration-and-transformation#truncate": {
    "ok": true
   },
   "etl/matillion/orchestration-and-transformation#check": {
    "ok": true
   },
-  "etl/matillion/orchestration-and-transformation#input": {
+  "etl/matillion/orchestration-and-transformation#query": {
+   "ok": true
+  },
+  "etl/matillion/scalar-schema-calc-aggregate#scalar": {
+   "ok": true
+  },
+  "etl/matillion/scalar-schema-calc-aggregate#log": {
+   "ok": true
+  },
+  "etl/matillion/scalar-schema-calc-aggregate#join": {
    "ok": true
   },
   "etl/ssis/dataflow-source-lookup-destination#truncate": {
@@ -299,11 +504,62 @@
   "etl/ssis/dataflow-source-lookup-destination#lookup": {
    "ok": true
   },
+  "etl/ssis/derived-column-property-expression#clear": {
+   "ok": true
+  },
+  "etl/ssis/derived-column-property-expression#source": {
+   "ok": true
+  },
+  "etl/ssis/derived-column-property-expression#lookup": {
+   "ok": true
+  },
   "etl/ssis/execute-sql-go-parameters#refresh": {
+   "ok": true
+  },
+  "etl/ssis/returns-connection-expression#clear": {
+   "ok": true
+  },
+  "etl/ssis/returns-connection-expression#source": {
+   "ok": true
+  },
+  "etl/synapse-pipelines/pool-feed-refresh#source-query": {
+   "ok": true
+  },
+  "etl/synapse-pipelines/pool-feed-refresh#pre-copy": {
+   "ok": true
+  },
+  "etl/synapse-pipelines/pool-feed-refresh#archive": {
    "ok": true
   },
   "etl/synapse-pipelines/sqlscript-and-pool-sproc#script": {
    "ok": true
+  },
+  "sql/azure-sql/at-time-zone-shipments": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/bulk-insert-csv-blob": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE landing_blob\nWITH (TYPE = BLOB_STORAGE, LOCATION = 'https://contosolanding.blob.core.windows."
+  },
+  "sql/azure-sql/bulk-insert-then-merge": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE landing_blob\nWITH (TYPE = BLOB_STORAGE, LOCATION = 'https://contosolanding.blob.core.windows."
   },
   "sql/azure-sql/cross-apply-openjson": {
    "ok": true,
@@ -330,6 +586,93 @@
      "<default>.j.qty -> stg.event_items.qty",
      "<default>.j.sku -> stg.event_items.sku"
     ]
+   }
+  },
+  "sql/azure-sql/elastic-query-join-local-remote": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE remote_crm\nWITH (TYPE = RDBMS, LOCATION = 'crm-srv.database.windows.net', DATABASE_NAME = 'Cr"
+  },
+  "sql/azure-sql/elastic-query-rdbms-external-table": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE remote_sales\nWITH (TYPE = RDBMS, LOCATION = 'sales-srv.database.windows.net', DATABASE_NAME ="
+  },
+  "sql/azure-sql/grant-revoke-schema-load": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/mixed-join-values-select-into": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/percentile-within-group": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "dbo.orders.amount -> dw.region_median.median_amount"
+    ]
+   }
+  },
+  "sql/azure-sql/string-line-continuation-load-log": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    }
   },
   "sql/azure-sql/update-from-join": {
@@ -453,8 +796,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "raw.orders.amount -> stg.orders.amount",
-     "raw.orders.order_id -> stg.orders.order_id"
+     "raw.orders.order_id -> stg.orders.order_id",
+     "raw.orders.amount -> stg.orders.amount"
     ]
    }
   },
@@ -484,6 +827,34 @@
     ]
    }
   },
+  "sql/bigquery/script-temp-recursive-execute-immediate": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "read org_tree",
+     "write dw.org_paths"
+    ]
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.571,
+    "missed": [
+     "org_tree.path -> dw.org_paths.path",
+     "org_tree.depth -> dw.org_paths.depth",
+     "org_tree.unit_id -> dw.org_paths.unit_id"
+    ]
+   }
+  },
   "sql/bigquery/unnest-wildcard-tables": {
    "ok": true,
    "tables": {
@@ -502,12 +873,42 @@
     "recall": 0.333,
     "f1": 0.333,
     "missed": [
-     "contoso-dw.raw.events_2024*.items -> stg.event_items.qty",
-     "contoso-dw.raw.events_2024*.items -> stg.event_items.sku"
+     "contoso-dw.raw.events_2024*.items -> stg.event_items.sku",
+     "contoso-dw.raw.events_2024*.items -> stg.event_items.qty"
     ],
     "extra": [
      "<default>.i.qty -> stg.event_items.qty",
      "<default>.i.sku -> stg.event_items.sku"
+    ]
+   }
+  },
+  "sql/bigquery/wildcard-unnest-array-struct-rollup": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 4,
+    "fn": 3,
+    "precision": 0.429,
+    "recall": 0.5,
+    "f1": 0.462,
+    "missed": [
+     "contoso-dw.raw.sessions_*.pages -> dw.session_pages.url",
+     "contoso-dw.raw.sessions_*.pages -> dw.session_pages.ms",
+     "contoso-dw.raw.sessions_*.pages -> dw.user_page_rollup.pages"
+    ],
+    "extra": [
+     "<default>.p.ms -> dw.session_pages.ms",
+     "<default>.p.ms -> dw.user_page_rollup.pages",
+     "<default>.p.url -> dw.session_pages.url",
+     "<default>.p.url -> dw.user_page_rollup.pages"
     ]
    }
   },
@@ -557,14 +958,14 @@
     "recall": 0.333,
     "f1": 0.5,
     "missed": [
-     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key",
-     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id",
-     "dw.fact_sales_delta.order_id -> dw.fact_sales_snapshot.order_id",
-     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
-     "dw.fact_sales_delta.order_date -> dw.fact_sales_snapshot.order_date",
-     "dw.fact_sales_delta.amount -> dw.fact_sales_dev.amount",
      "dw.fact_sales_delta.amount -> dw.fact_sales_snapshot.amount",
-     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date"
+     "dw.fact_sales_delta.amount -> dw.fact_sales_dev.amount",
+     "dw.fact_sales_delta.order_id -> dw.fact_sales_snapshot.order_id",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_snapshot.order_date",
+     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date",
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key"
     ]
    }
   },
@@ -585,6 +986,38 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
+   }
+  },
+  "sql/databricks/materialized-view-refresh": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE OR REPLACE MATERIALIZED VIEW dw.mv_region_totals AS\nSELECT c.region, SUM(o.amount) AS total_amount, COUNT(*) AS or"
+  },
+  "sql/databricks/time-travel-overwrite-directory-optimize": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.6,
+    "f1": 0.75,
+    "missed": [
+     "read dw.daily_sales",
+     "write /tmp/export/daily_sales"
+    ]
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.667,
+    "extra": [
+     "stg.customers.* -> dw.daily_sales.order_count",
+     "stg.orders.* -> dw.daily_sales.order_count",
+     "stg.orders.status -> dw.daily_sales.total_amount"
+    ]
    }
   },
   "sql/databricks/view-qualify-backticks": {
@@ -648,6 +1081,209 @@
     ]
    }
   },
+  "sql/fabric-warehouse/from-first-insert-group-by-all": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nFROM lakehouse_raw.dbo.orders AS o\nSELECT o.order_id, o.amount\nWHERE o.status = 'open';\n\nINSERT INTO dw.daily_sales\nFROM "
+  },
+  "sql/fabric-warehouse/group-by-all-view-from-first": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE VIEW dw.v_region_totals AS\nSELECT c.region, SUM(o.amount) AS total_amount, COUNT(*) AS order_count\nFROM stg.orders"
+  },
+  "sql/mysql/backticks-hash-comments-and-quotes": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75,
+    "extra": [
+     "sales.customers.* -> mart.daily_sales.order_count",
+     "sales.orders.* -> mart.daily_sales.order_count"
+    ]
+   }
+  },
+  "sql/mysql/cte-window-ctas": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.714,
+    "recall": 0.714,
+    "f1": 0.714,
+    "missed": [
+     "mart.latest_orders.order_date -> mart.customer_summary.last_order_date",
+     "mart.latest_orders.amount -> mart.customer_summary.lifetime_amount"
+    ],
+    "extra": [
+     "mart.latest_orders.amount -> mart.customer_summary.sum(amount)",
+     "mart.latest_orders.order_date -> mart.customer_summary.max(order_date)"
+    ]
+   }
+  },
+  "sql/mysql/insert-on-duplicate-key-update": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857,
+    "extra": [
+     "sales.orders.* -> mart.customer_totals.order_count"
+    ]
+   }
+  },
+  "sql/mysql/json-table-items": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333,
+    "missed": [
+     "sales.events.payload -> mart.event_items.sku",
+     "sales.events.payload -> mart.event_items.qty"
+    ],
+    "extra": [
+     "<default>.jt.qty -> mart.event_items.qty",
+     "<default>.jt.sku -> mart.event_items.sku"
+    ]
+   }
+  },
+  "sql/mysql/recursive-cte-calendar": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/mysql/replace-into-and-insert-ignore": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8,
+    "missed": [
+     "read staging.customers"
+    ]
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "staging.customers.customer_id -> mart.customer_summary.customer_id",
+     "staging.customers.region -> mart.customer_summary.region",
+     "staging.customers.name -> mart.customer_summary.name"
+    ]
+   }
+  },
+  "sql/mysql/stored-procedure-delimiter": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.833,
+    "recall": 1.0,
+    "f1": 0.909,
+    "extra": [
+     "sales.orders.order_id -> mart.customer_summary.order_count"
+    ]
+   }
+  },
+  "sql/mysql/update-join-and-multi-table-delete": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed": [
+     "read sales.orders",
+     "read staging.orders",
+     "write staging.orders"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "sales.orders.amount -> mart.customer_summary.lifetime_amount",
+     "sales.orders.order_date -> mart.customer_summary.last_order_date"
+    ]
+   }
+  },
   "sql/oracle/concat-comment-no-space": {
    "ok": true,
    "tables": {
@@ -666,13 +1302,54 @@
     "recall": 0.4,
     "f1": 0.444,
     "missed": [
-     "stg.customers.region -> dw.dim_customer.name",
      "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.region -> dw.dim_customer.name",
      "stg.customers.name -> dw.dim_customer.name"
     ],
     "extra": [
      "stg.customers.name -> dw.dim_customer.c.name ||-- append the region; reports show this label\n       ' (' || c.region || ')",
      "stg.customers.region -> dw.dim_customer.c.name ||-- append the region; reports show this label\n       ' (' || c.region || ')"
+    ]
+   }
+  },
+  "sql/oracle/connect-by-ctas-path": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/connect-by-insert-rollup": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8,
+    "extra": [
+     "org.employees.* -> dw.dept_payroll.headcount"
     ]
    }
   },
@@ -697,16 +1374,248 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.customers.customer_id -> dw.dim_customer.customer_id",
-     "stg.customers.region -> dw.dim_customer.region",
+     "stg.customers.name -> dw.dim_customer.name",
      "stg.customers.customer_id -> dw.dim_customer.customer_key",
-     "stg.customers.name -> dw.dim_customer.name"
+     "stg.customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers.region -> dw.dim_customer.region"
+    ]
+   }
+  },
+  "sql/oracle/dblink-insert-select": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "missed": [
+     "read ods.orders@sales_link"
+    ],
+    "extra": [
+     "read ods.orders.sales_link"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 5,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "ods.orders@sales_link.amount -> stg.orders.amount",
+     "ods.orders@sales_link.order_id -> stg.orders.order_id",
+     "ods.orders@sales_link.order_date -> stg.orders.order_date",
+     "ods.orders@sales_link.status -> stg.orders.status",
+     "ods.orders@sales_link.customer_id -> stg.orders.customer_id"
+    ],
+    "extra": [
+     "ods.orders.sales_link.amount -> stg.orders.amount",
+     "ods.orders.sales_link.customer_id -> stg.orders.customer_id",
+     "ods.orders.sales_link.order_date -> stg.orders.order_date",
+     "ods.orders.sales_link.order_id -> stg.orders.order_id",
+     "ods.orders.sales_link.status -> stg.orders.status"
+    ]
+   }
+  },
+  "sql/oracle/dblink-synonym-merge": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "missed": [
+     "read stg.customers@crm_link"
+    ],
+    "extra": [
+     "read stg.remote_customers"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "stg.customers@crm_link.name -> dw.dim_customer.name",
+     "stg.customers@crm_link.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers@crm_link.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers@crm_link.region -> dw.dim_customer.region"
+    ],
+    "extra": [
+     "stg.remote_customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.remote_customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.remote_customers.name -> dw.dim_customer.name",
+     "stg.remote_customers.region -> dw.dim_customer.region"
+    ]
+   }
+  },
+  "sql/oracle/execute-immediate-using-bind": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read ods.orders",
+     "write stg.orders_closed"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "ods.orders.order_id -> stg.orders_closed.order_id",
+     "ods.orders.customer_id -> stg.orders_closed.customer_id",
+     "ods.orders.amount -> stg.orders_closed.amount",
+     "ods.orders.order_date -> stg.orders_closed.order_date"
     ]
    }
   },
   "sql/oracle/insert-all-q-quote": {
    "ok": false,
    "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT ALL\n  WHEN status = 'closed' THEN\n    INTO dw.fact_sales (order_id, customer_key, order_date, amount)\n    VALUES ("
+  },
+  "sql/oracle/insert-all-unconditional-control": {
+   "ok": false,
+   "error": "SQLLineageException: "
+  },
+  "sql/oracle/insert-first-cte-routing": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT FIRST\n  WHEN status = 'closed' THEN\n    INTO stg.orders_closed (order_id, customer_id, order_date, amount)\n    VAL"
+  },
+  "sql/oracle/merge-delete-union-source": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/merge-delete-where": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/mixed-join-case-control": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857,
+    "missed": [
+     "read dw.dim_customer"
+    ]
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "missed": [
+     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key"
+    ],
+    "extra": [
+     "<default>.c.customer_key -> dw.fact_sales.customer_key"
+    ]
+   }
+  },
+  "sql/oracle/package-spec-body-refresh": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read dw.dim_customer",
+     "read stg.orders",
+     "write dw.daily_sales"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "dw.dim_customer.region -> dw.daily_sales.region",
+     "stg.orders.order_date -> dw.daily_sales.order_date"
+    ]
+   }
+  },
+  "sql/oracle/package-update-delete-constant": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read stg.customers",
+     "write dw.dim_customer",
+     "write etl.control"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
   },
   "sql/oracle/plsql-block-slash": {
    "ok": true,
@@ -732,8 +1641,376 @@
     "f1": 0.0,
     "missed": [
      "stg.orders.amount -> dw.daily_sales.total_amount",
-     "stg.orders.order_date -> dw.daily_sales.order_date",
-     "dw.dim_customer.region -> dw.daily_sales.region"
+     "dw.dim_customer.region -> dw.daily_sales.region",
+     "stg.orders.order_date -> dw.daily_sales.order_date"
+    ]
+   }
+  },
+  "sql/oracle/q-quote-delimiters": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT INTO etl.control (table_name, enabled) VALUES (q'{it's; {nested}}', 1);\nUPDATE etl.control SET table_name = q'<a;b"
+  },
+  "sql/oracle/subquery-factoring-org-paths": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "org.employees.emp_id -> dw.org_paths.root_id",
+     "org.employees.emp_name -> dw.org_paths.path"
+    ]
+   }
+  },
+  "sql/oracle/synonym-over-view": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "missed": [
+     "read stg.open_orders"
+    ],
+    "extra": [
+     "read stg.current_orders"
+    ]
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "missed": [
+     "stg.open_orders.order_date -> stg.orders_open.order_date",
+     "stg.open_orders.customer_id -> stg.orders_open.customer_id",
+     "stg.open_orders.order_id -> stg.orders_open.order_id",
+     "stg.open_orders.amount -> stg.orders_open.amount"
+    ],
+    "extra": [
+     "stg.current_orders.amount -> stg.orders_open.amount",
+     "stg.current_orders.customer_id -> stg.orders_open.customer_id",
+     "stg.current_orders.order_date -> stg.orders_open.order_date",
+     "stg.current_orders.order_id -> stg.orders_open.order_id"
+    ]
+   }
+  },
+  "sql/oracle/synonym-read-write": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read ods.orders",
+     "write dw.fact_sales"
+    ],
+    "extra": [
+     "read stg.src_orders",
+     "write dw.sales"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "ods.orders.order_date -> dw.fact_sales.order_date",
+     "ods.orders.order_id -> dw.fact_sales.order_id",
+     "ods.orders.customer_id -> dw.fact_sales.customer_key",
+     "ods.orders.amount -> dw.fact_sales.amount"
+    ],
+    "extra": [
+     "stg.src_orders.amount -> dw.sales.amount",
+     "stg.src_orders.customer_id -> dw.sales.customer_key",
+     "stg.src_orders.order_date -> dw.sales.order_date",
+     "stg.src_orders.order_id -> dw.sales.order_id"
+    ]
+   }
+  },
+  "sql/postgres/ctas-window-then-insert": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 6,
+    "fp": 3,
+    "fn": 2,
+    "precision": 0.667,
+    "recall": 0.75,
+    "f1": 0.706,
+    "missed": [
+     "mart.latest_orders.order_date -> mart.customer_summary.last_order_date",
+     "mart.latest_orders.customer_total -> mart.customer_summary.lifetime_amount"
+    ],
+    "extra": [
+     "mart.latest_orders.customer_total -> mart.customer_summary.customer_total",
+     "mart.latest_orders.order_date -> mart.customer_summary.order_date",
+     "public.orders.customer_id -> mart.latest_orders.customer_total"
+    ]
+   }
+  },
+  "sql/postgres/cte-insert-select": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857,
+    "extra": [
+     "public.customers.* -> mart.daily_sales.order_count"
+    ]
+   }
+  },
+  "sql/postgres/dollar-quoted-function-and-do-block": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read public.customers",
+     "read public.orders",
+     "write mart.audit_log",
+     "write mart.daily_sales"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "public.orders.order_date -> mart.daily_sales.order_date",
+     "public.orders.amount -> mart.daily_sales.total_amount",
+     "public.orders.order_id -> mart.audit_log.message",
+     "public.customers.region -> mart.daily_sales.region"
+    ]
+   }
+  },
+  "sql/postgres/insert-on-conflict-upsert": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857,
+    "extra": [
+     "public.orders.* -> mart.customer_totals.order_count"
+    ]
+   }
+  },
+  "sql/postgres/lateral-unnest-jsonb-elements": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333,
+    "missed": [
+     "public.events.payload -> mart.event_tags.tag",
+     "public.events.tags -> mart.event_tags.tag"
+    ],
+    "extra": [
+     "<default>.t.tag -> mart.event_tags.tag",
+     "public.events.item -> mart.event_tags.tag"
+    ]
+   }
+  },
+  "sql/postgres/merge-matched-delete-insert": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.833,
+    "recall": 1.0,
+    "f1": 0.909,
+    "extra": [
+     "public.orders.order_id -> mart.customer_summary.order_count"
+    ]
+   }
+  },
+  "sql/postgres/quoted-identifiers-escapes-nested-comments": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "staging.\"Customer Feed\".Customer ID -> mart.customer_summary.customer_id",
+     "staging.\"Customer Feed\".Region -> mart.customer_summary.region",
+     "staging.\"Customer Feed\".Full \"Legal\" Name -> mart.customer_summary.name"
+    ],
+    "extra": [
+     "staging.Customer Feed.Customer ID -> mart.customer_summary.Customer ID",
+     "staging.Customer Feed.Full \"\"Legal\"\" Name -> mart.customer_summary.Full \"\"Legal\"\" Name\" || E' (it\\'s fine)",
+     "staging.Customer Feed.Region -> mart.customer_summary.coalesce(\"Region\", $q$n/a$q$)"
+    ]
+   }
+  },
+  "sql/postgres/temp-table-transaction-script": {
+   "ok": true,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.714,
+    "recall": 1.0,
+    "f1": 0.833,
+    "extra": [
+     "public.customers.* -> public.tmp_region_totals.order_count",
+     "public.orders.* -> public.tmp_region_totals.order_count"
+    ]
+   }
+  },
+  "sql/postgres/update-from-and-delete-returning-cte": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.6,
+    "f1": 0.75,
+    "missed": [
+     "read staging.orders",
+     "write staging.orders"
+    ]
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.667,
+    "recall": 0.286,
+    "f1": 0.4,
+    "missed": [
+     "staging.orders.order_id -> public.orders.order_id",
+     "staging.orders.amount -> public.orders.amount",
+     "staging.orders.status -> public.orders.status",
+     "staging.orders.order_date -> public.orders.order_date",
+     "staging.orders.customer_id -> public.orders.customer_id"
+    ],
+    "extra": [
+     "public.orders.* -> mart.customer_summary.order_count"
+    ]
+   }
+  },
+  "sql/postgres/views-and-materialized-views": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.571,
+    "f1": 0.727,
+    "missed": [
+     "read mart.v_live_orders",
+     "read public.customers",
+     "write mart.mv_region_sales"
+    ]
+   },
+   "columns": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.778,
+    "f1": 0.875,
+    "missed": [
+     "public.customers.region -> mart.mv_region_sales.region",
+     "mart.v_live_orders.amount -> mart.mv_region_sales.total_amount"
     ]
    }
   },
@@ -797,8 +2074,8 @@
     "recall": 0.6,
     "f1": 0.667,
     "missed": [
-     "stg.customers.updated_at -> dw.dim_customer.valid_from",
-     "stg.customers.customer_id -> dw.dim_customer.customer_key"
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.updated_at -> dw.dim_customer.valid_from"
     ],
     "extra": [
      "stg.customers.updated_at -> dw.dim_customer.cast(updated_at as date)"
@@ -834,6 +2111,10 @@
     ]
    }
   },
+  "sql/redshift/spectrum-insert-unload-mv": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL TABLE spectrum.orders_curated (\n  order_id INT,\n  order_date DATE,\n  amount DECIMAL(18,2),\n  region VARCH"
+  },
   "sql/redshift/spectrum-super-navigation": {
    "ok": true,
    "tables": {
@@ -863,6 +2144,14 @@
      "e.items.sku -> stg.event_items.sku"
     ]
    }
+  },
+  "sql/redshift/super-listagg-regex-bracket": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT INTO dw.order_summary (order_id, products, total_quantity)\nSELECT e.payload.order_id::INT,\n       LISTAGG(i.sku::V"
+  },
+  "sql/redshift/temp-stage-copy-merge-update": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nBEGIN;\nCREATE TEMP TABLE orders_load (LIKE stg.orders);\nCOPY orders_load\nFROM 's3://contoso-lake/raw/orders/manifest.json"
   },
   "sql/redshift/timestamptz-cast-alias": {
    "ok": false,
@@ -944,32 +2233,86 @@
     "f1": 1.0
    }
   },
-  "sql/snowflake/join-then-comma-from": {
+  "sql/snowflake/copy-transform-flatten-temp": {
    "ok": true,
    "tables": {
-    "tp": 3,
+    "tp": 7,
     "fp": 0,
     "fn": 1,
     "precision": 1.0,
-    "recall": 0.75,
-    "f1": 0.857,
+    "recall": 0.875,
+    "f1": 0.933,
     "missed": [
-     "read dw.dim_customer"
+     "read @raw.orders_stage/orders/"
     ]
    },
    "columns": {
     "tp": 4,
-    "fp": 1,
-    "fn": 1,
-    "precision": 0.8,
-    "recall": 0.8,
-    "f1": 0.8,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.667,
+    "recall": 0.444,
+    "f1": 0.533,
     "missed": [
-     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key"
+     "@raw.orders_stage/orders/.$2 -> stg.orders.customer_id",
+     "raw.events_json.v -> tmp_event_items.sku",
+     "@raw.orders_stage/orders/.$4 -> stg.orders.amount",
+     "@raw.orders_stage/orders/.$1 -> stg.orders.order_id",
+     "raw.events_json.v -> tmp_event_items.qty"
     ],
     "extra": [
-     "<default>.d.customer_key -> dw.fact_sales.customer_key"
+     "<default>.f.value -> dbo.tmp_event_items.qty",
+     "<default>.f.value -> dbo.tmp_event_items.sku"
     ]
+   }
+  },
+  "sql/snowflake/execute-immediate-block-recursive-view": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.571,
+    "missed": [
+     "read stg.customers",
+     "read stg.orders",
+     "write dw.daily_sales"
+    ]
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.333,
+    "missed": [
+     "stg.customers.region -> dw.daily_sales.region",
+     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "ref.org_units.name -> dw.v_org_paths.path",
+     "stg.orders.order_date -> dw.daily_sales.order_date"
+    ]
+   }
+  },
+  "sql/snowflake/join-then-comma-from": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    }
   },
   "sql/snowflake/lateral-flatten-variant": {
@@ -1056,6 +2399,36 @@
     "f1": 1.0
    }
   },
+  "sql/snowflake/procedure-dollar-body-call": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read dw.dim_customer",
+     "read stg.orders",
+     "write dw.fact_sales"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key",
+     "stg.orders.order_id -> dw.fact_sales.order_id",
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.fact_sales.order_date"
+    ]
+   }
+  },
   "sql/snowflake/select-list-scalar-aliases": {
    "ok": true,
    "tables": {
@@ -1116,21 +2489,206 @@
     "recall": 0.308,
     "f1": 0.471,
     "missed": [
-     "dw.fact_sales.customer_key -> dw.fact_sales_backup.customer_key",
-     "stg.orders.order_id -> stg.orders_before_load.order_id",
-     "dw.fact_sales.order_id -> dw.fact_sales_backup.order_id",
-     "stg.orders.customer_id -> stg.orders_before_load.customer_id",
-     "stg.orders.order_date -> stg.orders_before_load.order_date",
-     "stg.orders.status -> stg.orders_before_load.status",
-     "stg.orders.amount -> stg.orders_before_load.amount",
      "dw.fact_sales.amount -> dw.fact_sales_backup.amount",
-     "dw.fact_sales.order_date -> dw.fact_sales_backup.order_date"
+     "dw.fact_sales.customer_key -> dw.fact_sales_backup.customer_key",
+     "stg.orders.amount -> stg.orders_before_load.amount",
+     "stg.orders.order_date -> stg.orders_before_load.order_date",
+     "dw.fact_sales.order_id -> dw.fact_sales_backup.order_id",
+     "dw.fact_sales.order_date -> dw.fact_sales_backup.order_date",
+     "stg.orders.order_id -> stg.orders_before_load.order_id",
+     "stg.orders.customer_id -> stg.orders_before_load.customer_id",
+     "stg.orders.status -> stg.orders_before_load.status"
+    ]
+   }
+  },
+  "sql/spark/backticks-raw-strings-nested-comments": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\n/* load /* nested */ still inside the outer bracketed comment */\n-- line comment\nINSERT INTO `mart`.`customer_summary` (`"
+  },
+  "sql/spark/higher-order-functions": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 6,
+    "fn": 0,
+    "precision": 0.4,
+    "recall": 1.0,
+    "f1": 0.571,
+    "extra": [
+     "<default>.x.qty -> mart.event_totals.positive_lines",
+     "<default>.x.qty -> mart.event_totals.total_qty",
+     "sales.events.acc -> mart.event_totals.total_qty",
+     "sales.events.t -> mart.event_totals.tags_upper",
+     "sales.events.x -> mart.event_totals.positive_lines",
+     "sales.events.x -> mart.event_totals.total_qty"
+    ]
+   }
+  },
+  "sql/spark/insert-overwrite-cte": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857,
+    "extra": [
+     "sales.customers.* -> mart.daily_sales.order_count"
+    ]
+   }
+  },
+  "sql/spark/lateral-view-explode-inline": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4,
+    "missed": [
+     "sales.events.items -> mart.event_items.qty",
+     "sales.events.items -> mart.event_items.sku",
+     "sales.events.tags -> mart.event_tags.tag"
+    ],
+    "extra": [
+     "<default>.i.qty -> mart.event_items.qty",
+     "<default>.i.sku -> mart.event_items.sku",
+     "<default>.t.tag -> mart.event_tags.tag"
+    ]
+   }
+  },
+  "sql/spark/merge-into-delta-not-matched-by-source": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.833,
+    "recall": 1.0,
+    "f1": 0.909,
+    "extra": [
+     "sales.orders.order_id -> mart.customer_summary.order_count"
+    ]
+   }
+  },
+  "sql/spark/pivot-ctas": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.333,
+    "recall": 0.25,
+    "f1": 0.286,
+    "missed": [
+     "sales.orders.amount -> mart.region_status_amounts.cancelled",
+     "sales.orders.amount -> mart.region_status_amounts.pending",
+     "sales.orders.amount -> mart.region_status_amounts.shipped"
+    ],
+    "extra": [
+     "sales.orders.amount -> mart.region_status_amounts.amount",
+     "sales.orders.status -> mart.region_status_amounts.status"
+    ]
+   }
+  },
+  "sql/spark/set-update-delete-script": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed": [
+     "read mart.customer_summary",
+     "read staging.orders",
+     "write staging.orders"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/spark/temp-view-ctas-using-parquet": {
+   "ok": true,
+   "tables": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 10,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.769,
+    "recall": 0.769,
+    "f1": 0.769,
+    "missed": [
+     "recent_orders.status -> mart.orders_by_status.status",
+     "mart.orders_by_status.amount -> mart.customer_summary.lifetime_amount",
+     "mart.orders_by_status.order_date -> mart.customer_summary.last_order_date"
+    ],
+    "extra": [
+     "mart.orders_by_status.amount -> mart.customer_summary.sum(amount)",
+     "mart.orders_by_status.order_date -> mart.customer_summary.max(order_date)",
+     "sales.recent_orders.status -> mart.orders_by_status.amount"
     ]
    }
   },
   "sql/synapse-dedicated/copy-into-from-lake": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCOPY INTO stg.orders (order_id, customer_id, order_date, amount, status)\nFROM 'https://contoso.blob.core.windows.net/lake"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCOPY INTO stg.orders (order_id, customer_id, order_date, amount, status)\nFROM 'https://contoso.dfs.core.windows.net/lake/"
   },
   "sql/synapse-dedicated/ctas-hash-distribution": {
    "ok": true,
@@ -1155,12 +2713,20 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "stg.orders.order_date -> dw.fact_sales_new.order_date",
      "stg.orders.amount -> dw.fact_sales_new.amount",
      "stg.orders.order_id -> dw.fact_sales_new.order_id",
-     "dw.dim_customer.customer_key -> dw.fact_sales_new.customer_key",
-     "stg.orders.order_date -> dw.fact_sales_new.order_date"
+     "dw.dim_customer.customer_key -> dw.fact_sales_new.customer_key"
     ]
    }
+  },
+  "sql/synapse-dedicated/ctas-replicate-and-partition": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE TABLE dw.dim_customer_copy\nWITH (DISTRIBUTION = REPLICATE, CLUSTERED INDEX (customer_id))\nAS\nSELECT customer_id, n"
+  },
+  "sql/synapse-dedicated/external-table-ctas-round-robin": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE lake_raw\nWITH (LOCATION = 'abfss://raw@contoso.dfs.core.windows.net', TYPE = HADOOP);\nCREATE "
   },
   "sql/synapse-serverless/cetas-external-objects": {
    "ok": true,
@@ -1186,6 +2752,65 @@
     "missed": [
      "dbo.v_orders_raw.order_year -> dbo.daily_sales_ext.order_year",
      "dbo.v_orders_raw.amount -> dbo.daily_sales_ext.total_amount"
+    ]
+   }
+  },
+  "sql/synapse-serverless/cetas-filepath-filename": {
+   "ok": true,
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read /lake/raw/orders/year=*/*.parquet",
+     "write dbo.orders_by_file"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.orders_by_file.amount",
+     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.orders_by_file.order_id"
+    ]
+   }
+  },
+  "sql/synapse-serverless/external-table-and-filename-view": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed": [
+     "read /lake/raw/customers/",
+     "read /lake/raw/customers/*.parquet",
+     "write dbo.customers_ext"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "/lake/raw/customers/*.parquet.customer_id -> dbo.v_customer_files.customer_id",
+     "/lake/raw/customers/*.parquet.name -> dbo.v_customer_files.name"
+    ],
+    "extra": [
+     "<default>.r.customer_id -> dbo.v_customer_files.customer_id",
+     "<default>.r.name -> dbo.v_customer_files.name"
     ]
    }
   },
@@ -1232,8 +2857,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.v_orders_raw.amount",
      "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.v_orders_raw.order_id",
+     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.v_orders_raw.amount",
      "/lake/raw/orders/year=*/*.parquet.customer_id -> dbo.v_orders_raw.customer_id"
     ],
     "extra": [
@@ -1243,13 +2868,312 @@
     ]
    }
   },
+  "sql/teradata/fastload-define-insert": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nLOGON tdpid/etl_user,etl_password;\nDATABASE stg;\nBEGIN LOADING stg.orders_load\n  ERRORFILES stg.orders_load_err1, stg.ord"
+  },
+  "sql/teradata/global-temp-recursive-view": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/teradata/mload-layout-apply": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\n.LOGTABLE dw.fact_sales_log;\n.LOGON tdpid/etl_user,etl_password;\n.BEGIN IMPORT MLOAD TABLES dw.fact_sales CHECKPOINT 0;\n."
+  },
   "sql/teradata/multiset-copy-definition": {
    "ok": false,
    "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE MULTISET TABLE stg.orders_hist, NO FALLBACK AS stg.orders WITH NO DATA\nPRIMARY INDEX (order_id);\nINSERT INTO stg.o"
   },
+  "sql/teradata/recursive-view-aggregate": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.833,
+    "recall": 1.0,
+    "f1": 0.909,
+    "extra": [
+     "dw.reports_v.* -> dw.dept_payroll.headcount"
+    ]
+   }
+  },
+  "sql/teradata/volatile-ctas-merge": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/teradata/volatile-set-update-from": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.667,
+    "recall": 0.5,
+    "f1": 0.571,
+    "missed": [
+     "read vt_latest",
+     "write dw.dim_customer"
+    ],
+    "extra": [
+     "write <default>.d"
+    ]
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.6,
+    "recall": 0.6,
+    "f1": 0.6,
+    "missed": [
+     "vt_latest.region -> dw.dim_customer.region",
+     "vt_latest.name -> dw.dim_customer.name"
+    ],
+    "extra": [
+     "<default>.v.name -> <default>.d.name",
+     "<default>.v.region -> <default>.d.region"
+    ]
+   }
+  },
   "sql/teradata/volatile-table-short-keywords": {
    "ok": false,
    "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE VOLATILE TABLE vt_orders AS (\n  SEL order_id, customer_id, order_date, amount\n  FROM stg.orders\n  QUALIFY ROW_NUMB"
+  },
+  "sql/trino/create-or-replace-view-security-definer": {
+   "ok": false,
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE OR REPLACE VIEW mart.v_live_orders SECURITY DEFINER AS\nSELECT o.order_id, o.customer_id, o.order_date, o.amount\nFR"
+  },
+  "sql/trino/cross-join-unnest": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4,
+    "missed": [
+     "sales.events.items -> mart.event_items.qty",
+     "sales.events.items -> mart.event_items.sku",
+     "sales.events.tags -> mart.event_tags.tag"
+    ],
+    "extra": [
+     "<default>.i.qty -> mart.event_items.qty",
+     "<default>.i.sku -> mart.event_items.sku",
+     "<default>.t.tag -> mart.event_tags.tag"
+    ]
+   }
+  },
+  "sql/trino/ctas-with-properties-group-by-position": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.6,
+    "recall": 0.6,
+    "f1": 0.6,
+    "missed": [
+     "sales.orders.amount -> mart.orders_by_month.total_amount",
+     "mart.orders_by_month.order_month -> mart.daily_sales.order_date"
+    ],
+    "extra": [
+     "mart.orders_by_month.order_month -> mart.daily_sales.order_month",
+     "sales.orders.amount -> mart.orders_by_month.customer_id"
+    ]
+   }
+  },
+  "sql/trino/filter-aggregates-and-rank": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.667,
+    "extra": [
+     "sales.customers.* -> mart.daily_sales.order_count",
+     "sales.orders.* -> mart.daily_sales.order_count",
+     "sales.orders.status -> mart.daily_sales.order_count"
+    ]
+   }
+  },
+  "sql/trino/lambda-array-functions": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.889,
+    "extra": [
+     "sales.events.t -> mart.event_tags.tag"
+    ]
+   }
+  },
+  "sql/trino/merge-iceberg-upsert": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "missed": [
+     "staging.customers.customer_id -> mart.customer_summary.customer_id"
+    ],
+    "extra": [
+     "sales.orders.order_id -> mart.customer_summary.order_count"
+    ]
+   }
+  },
+  "sql/trino/three-part-quoted-names-and-literals": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75,
+    "extra": [
+     "iceberg.sales.customers.* -> iceberg.mart.daily_sales.order_count",
+     "iceberg.sales.orders.* -> iceberg.mart.daily_sales.order_count"
+    ]
+   }
+  },
+  "sql/trino/union-all-values-constructor": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/trino/use-update-delete-script": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed": [
+     "read iceberg.sales.orders",
+     "read iceberg.staging.orders",
+     "write iceberg.staging.orders"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
   },
   "sql/tsql/apply-derived-tables": {
    "ok": true,
@@ -1342,10 +3266,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.orders.amount -> dw.fact_sales.amount",
-     "stg.orders.order_date -> dw.fact_sales.order_date",
+     "stg.orders.customer_id -> dw.fact_sales.customer_key",
      "stg.orders.order_id -> dw.fact_sales.order_id",
-     "stg.orders.customer_id -> dw.fact_sales.customer_key"
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.fact_sales.order_date"
     ]
    }
   },
@@ -1459,6 +3383,32 @@
     "f1": 1.0
    }
   },
+  "sql/tsql/merge-output-audit": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8,
+    "missed": [
+     "write dw.customer_audit"
+    ]
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.6,
+    "f1": 0.75,
+    "missed": [
+     "dbo.customers.customer_id -> dw.customer_audit.customer_id",
+     "dbo.customers.name -> dw.customer_audit.name"
+    ]
+   }
+  },
   "sql/tsql/merge-scd1": {
    "ok": true,
    "tables": {
@@ -1478,6 +3428,80 @@
     "f1": 1.0
    }
   },
+  "sql/tsql/mixed-join-comma-after-join": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889,
+    "missed": [
+     "read dbo.customers"
+    ]
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.667,
+    "recall": 0.667,
+    "f1": 0.667,
+    "missed": [
+     "dbo.customers.region -> dw.region_orders.region"
+    ],
+    "extra": [
+     "<default>.c.region -> dw.region_orders.region"
+    ]
+   }
+  },
+  "sql/tsql/openjson-default-schema": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "f1": 0.333,
+    "missed": [
+     "dbo.events.payload -> stg.event_items.qty",
+     "dbo.events.payload -> stg.event_items.sku"
+    ],
+    "extra": [
+     "<default>.i.value -> stg.event_items.qty",
+     "<default>.i.value -> stg.event_items.sku"
+    ]
+   }
+  },
+  "sql/tsql/select-into-cte-union": {
+   "ok": true,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/tsql/select-list-expressions": {
    "ok": true,
    "tables": {
@@ -1490,6 +3514,25 @@
    },
    "columns": {
     "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/string-agg-within-group": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -1542,6 +3585,38 @@
     "f1": 1.0
    }
   },
+  "sql/tsql/transaction-truncate-dynamic-reload": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.667,
+    "recall": 0.4,
+    "f1": 0.5,
+    "missed": [
+     "read dbo.customers",
+     "read dbo.orders",
+     "write dw.daily_sales"
+    ],
+    "extra": [
+     "read dw.fact_sales"
+    ]
+   },
+   "columns": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed": [
+     "dbo.orders.amount -> dw.daily_sales.total_amount",
+     "dbo.orders.order_date -> dw.daily_sales.order_date",
+     "dbo.customers.region -> dw.daily_sales.region"
+    ]
+   }
+  },
   "sql/tsql/update-set-case": {
    "ok": true,
    "tables": {
@@ -1560,8 +3635,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.customers.region -> dw.dim_customer.region",
-     "stg.customers.name -> dw.dim_customer.name"
+     "stg.customers.name -> dw.dim_customer.name",
+     "stg.customers.region -> dw.dim_customer.region"
     ]
    }
   },
@@ -1585,6 +3660,25 @@
     "extra": [
      "<default>.v.sign_factor -> dw.fact_sales.amount"
     ]
+   }
+  },
+  "sql/tsql/view-grant-revoke": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    }
   }
  }

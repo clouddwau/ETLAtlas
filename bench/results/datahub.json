@@ -2,77 +2,147 @@
  "runner": "datahub",
  "version": "1.9.0.5",
  "etlatlas": "0.2.0",
- "corpus_sha256": "54d4c52774f6847d7ff8365bc7400939d7639ccbd9832a3d12a541e3f846cf27",
+ "corpus_sha256": "f931fdad6ea1242c3206e8c3e94098ead1c3486720fdacddac77d31954a37963",
  "layers": [
   "L3",
   "L4"
  ],
  "totals": {
-  "units": 81,
-  "parse_ok": 55,
+  "units": 165,
+  "parse_ok": 107,
   "tables": {
-   "tp": 140,
-   "fp": 9,
-   "fn": 28,
-   "precision": 0.94,
-   "recall": 0.833,
-   "f1": 0.883
+   "tp": 270,
+   "fp": 22,
+   "fn": 78,
+   "precision": 0.925,
+   "recall": 0.776,
+   "f1": 0.844
   },
   "columns": {
-   "tp": 167,
-   "fp": 7,
-   "fn": 73,
-   "precision": 0.96,
-   "recall": 0.696,
-   "f1": 0.807
+   "tp": 282,
+   "fp": 36,
+   "fn": 184,
+   "precision": 0.887,
+   "recall": 0.605,
+   "f1": 0.719
   },
-  "skipped": 1
+  "skipped": 51
  },
  "skipped": [
-  "sql/teradata-bteq/dot-commands-export"
+  "etl/dbt/ephemeral-cte-inlined#customer_value",
+  "etl/dbt/ephemeral-cte-inlined#repeat_buyers",
+  "etl/dbt/incremental-is-incremental#orders_incremental",
+  "etl/dbt/incremental-is-incremental#daily_revenue",
+  "etl/dbt/macros-jinja-loop#payments_usd",
+  "etl/dbt/macros-jinja-loop#order_status_amounts",
+  "etl/dbt/ref-chain-staging-marts#stg_orders",
+  "etl/dbt/ref-chain-staging-marts#stg_customers",
+  "etl/dbt/ref-chain-staging-marts#fct_orders",
+  "etl/dbt/ref-chain-staging-marts#customer_totals",
+  "etl/dbt/snapshot-timestamp#customers_snapshot",
+  "etl/dbt/snapshot-timestamp#current_customers",
+  "etl/dbt/sources-identifier-database#stg_accounts",
+  "etl/dbt/sources-identifier-database#account_regions",
+  "sql/mysql/backticks-hash-comments-and-quotes",
+  "sql/mysql/cte-window-ctas",
+  "sql/mysql/insert-on-duplicate-key-update",
+  "sql/mysql/json-table-items",
+  "sql/mysql/recursive-cte-calendar",
+  "sql/mysql/replace-into-and-insert-ignore",
+  "sql/mysql/stored-procedure-delimiter",
+  "sql/mysql/update-join-and-multi-table-delete",
+  "sql/postgres/ctas-window-then-insert",
+  "sql/postgres/cte-insert-select",
+  "sql/postgres/dollar-quoted-function-and-do-block",
+  "sql/postgres/insert-on-conflict-upsert",
+  "sql/postgres/lateral-unnest-jsonb-elements",
+  "sql/postgres/merge-matched-delete-insert",
+  "sql/postgres/quoted-identifiers-escapes-nested-comments",
+  "sql/postgres/temp-table-transaction-script",
+  "sql/postgres/update-from-and-delete-returning-cte",
+  "sql/postgres/views-and-materialized-views",
+  "sql/spark/backticks-raw-strings-nested-comments",
+  "sql/spark/higher-order-functions",
+  "sql/spark/insert-overwrite-cte",
+  "sql/spark/lateral-view-explode-inline",
+  "sql/spark/merge-into-delta-not-matched-by-source",
+  "sql/spark/pivot-ctas",
+  "sql/spark/set-update-delete-script",
+  "sql/spark/temp-view-ctas-using-parquet",
+  "sql/teradata-bteq/dot-commands-export",
+  "sql/teradata-bteq/import-repeat-goto-label",
+  "sql/trino/create-or-replace-view-security-definer",
+  "sql/trino/cross-join-unnest",
+  "sql/trino/ctas-with-properties-group-by-position",
+  "sql/trino/filter-aggregates-and-rank",
+  "sql/trino/lambda-array-functions",
+  "sql/trino/merge-iceberg-upsert",
+  "sql/trino/three-part-quoted-names-and-literals",
+  "sql/trino/union-all-values-constructor",
+  "sql/trino/use-update-delete-script"
  ],
  "by_dialect": {
   "azure-sql": {
-   "units": 9,
-   "parse_ok": 8,
+   "units": 25,
+   "parse_ok": 19,
    "tables": {
-    "tp": 6,
+    "tp": 24,
     "fp": 1,
-    "fn": 0,
-    "precision": 0.857,
-    "recall": 1.0,
-    "f1": 0.923
+    "fn": 9,
+    "precision": 0.96,
+    "recall": 0.727,
+    "f1": 0.828
    },
    "columns": {
-    "tp": 5,
+    "tp": 21,
     "fp": 0,
-    "fn": 2,
+    "fn": 9,
     "precision": 1.0,
-    "recall": 0.714,
-    "f1": 0.833
+    "recall": 0.7,
+    "f1": 0.824
    }
   },
   "bigquery": {
-   "units": 6,
-   "parse_ok": 4,
+   "units": 8,
+   "parse_ok": 5,
    "tables": {
-    "tp": 14,
-    "fp": 2,
-    "fn": 4,
-    "precision": 0.875,
-    "recall": 0.778,
-    "f1": 0.824
+    "tp": 18,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.857,
+    "recall": 0.72,
+    "f1": 0.783
    },
    "columns": {
-    "tp": 15,
-    "fp": 3,
-    "fn": 5,
-    "precision": 0.833,
-    "recall": 0.75,
-    "f1": 0.789
+    "tp": 17,
+    "fp": 9,
+    "fn": 14,
+    "precision": 0.654,
+    "recall": 0.548,
+    "f1": 0.596
    }
   },
   "databricks": {
+   "units": 6,
+   "parse_ok": 3,
+   "tables": {
+    "tp": 17,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.944,
+    "recall": 0.85,
+    "f1": 0.895
+   },
+   "columns": {
+    "tp": 14,
+    "fp": 1,
+    "fn": 14,
+    "precision": 0.933,
+    "recall": 0.5,
+    "f1": 0.651
+   }
+  },
+  "fabric-warehouse": {
    "units": 4,
    "parse_ok": 3,
    "tables": {
@@ -84,172 +154,152 @@
     "f1": 0.957
    },
    "columns": {
-    "tp": 10,
-    "fp": 0,
-    "fn": 13,
-    "precision": 1.0,
-    "recall": 0.435,
-    "f1": 0.606
-   }
-  },
-  "fabric-warehouse": {
-   "units": 2,
-   "parse_ok": 1,
-   "tables": {
-    "tp": 4,
-    "fp": 0,
+    "tp": 7,
+    "fp": 1,
     "fn": 1,
-    "precision": 1.0,
-    "recall": 0.8,
-    "f1": 0.889
-   },
-   "columns": {
-    "tp": 3,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875
    }
   },
   "oracle": {
-   "units": 9,
-   "parse_ok": 5,
+   "units": 30,
+   "parse_ok": 15,
    "tables": {
-    "tp": 7,
-    "fp": 2,
-    "fn": 4,
-    "precision": 0.778,
-    "recall": 0.636,
-    "f1": 0.7
+    "tp": 37,
+    "fp": 8,
+    "fn": 15,
+    "precision": 0.822,
+    "recall": 0.712,
+    "f1": 0.763
    },
    "columns": {
-    "tp": 8,
-    "fp": 0,
-    "fn": 12,
-    "precision": 1.0,
-    "recall": 0.4,
-    "f1": 0.571
+    "tp": 41,
+    "fp": 16,
+    "fn": 51,
+    "precision": 0.719,
+    "recall": 0.446,
+    "f1": 0.55
    }
   },
   "redshift": {
-   "units": 7,
-   "parse_ok": 2,
+   "units": 10,
+   "parse_ok": 3,
    "tables": {
-    "tp": 15,
-    "fp": 0,
-    "fn": 4,
-    "precision": 1.0,
-    "recall": 0.789,
-    "f1": 0.882
+    "tp": 27,
+    "fp": 1,
+    "fn": 7,
+    "precision": 0.964,
+    "recall": 0.794,
+    "f1": 0.871
    },
    "columns": {
-    "tp": 18,
-    "fp": 0,
-    "fn": 4,
-    "precision": 1.0,
-    "recall": 0.818,
-    "f1": 0.9
+    "tp": 28,
+    "fp": 3,
+    "fn": 12,
+    "precision": 0.903,
+    "recall": 0.7,
+    "f1": 0.789
    }
   },
   "snowflake": {
-   "units": 14,
-   "parse_ok": 12,
+   "units": 23,
+   "parse_ok": 19,
    "tables": {
-    "tp": 31,
+    "tp": 45,
     "fp": 1,
-    "fn": 1,
-    "precision": 0.969,
-    "recall": 0.969,
-    "f1": 0.969
+    "fn": 3,
+    "precision": 0.978,
+    "recall": 0.938,
+    "f1": 0.957
    },
    "columns": {
-    "tp": 49,
+    "tp": 64,
     "fp": 0,
-    "fn": 9,
+    "fn": 12,
     "precision": 1.0,
-    "recall": 0.845,
-    "f1": 0.916
+    "recall": 0.842,
+    "f1": 0.914
    }
   },
   "synapse-dedicated": {
-   "units": 3,
-   "parse_ok": 0,
+   "units": 7,
+   "parse_ok": 2,
    "tables": {
-    "tp": 2,
+    "tp": 6,
     "fp": 0,
-    "fn": 3,
+    "fn": 8,
     "precision": 1.0,
-    "recall": 0.4,
-    "f1": 0.571
+    "recall": 0.429,
+    "f1": 0.6
    },
    "columns": {
     "tp": 0,
     "fp": 0,
-    "fn": 4,
+    "fn": 15,
     "precision": 1.0,
     "recall": 0.0,
     "f1": 0.0
    }
   },
   "synapse-serverless": {
-   "units": 3,
+   "units": 5,
    "parse_ok": 0,
    "tables": {
-    "tp": 1,
+    "tp": 3,
     "fp": 0,
-    "fn": 4,
+    "fn": 8,
     "precision": 1.0,
-    "recall": 0.2,
-    "f1": 0.333
+    "recall": 0.273,
+    "f1": 0.429
    },
    "columns": {
     "tp": 0,
     "fp": 0,
-    "fn": 5,
+    "fn": 9,
     "precision": 1.0,
     "recall": 0.0,
     "f1": 0.0
    }
   },
   "teradata": {
-   "units": 2,
-   "parse_ok": 1,
+   "units": 8,
+   "parse_ok": 5,
    "tables": {
-    "tp": 7,
-    "fp": 0,
-    "fn": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+    "tp": 24,
+    "fp": 4,
+    "fn": 3,
+    "precision": 0.857,
+    "recall": 0.889,
+    "f1": 0.873
    },
    "columns": {
-    "tp": 8,
-    "fp": 0,
-    "fn": 5,
-    "precision": 1.0,
-    "recall": 0.615,
-    "f1": 0.762
+    "tp": 25,
+    "fp": 2,
+    "fn": 17,
+    "precision": 0.926,
+    "recall": 0.595,
+    "f1": 0.725
    }
   },
   "tsql": {
-   "units": 22,
-   "parse_ok": 19,
+   "units": 39,
+   "parse_ok": 33,
    "tables": {
-    "tp": 42,
+    "tp": 58,
     "fp": 3,
-    "fn": 6,
-    "precision": 0.933,
-    "recall": 0.875,
-    "f1": 0.903
+    "fn": 14,
+    "precision": 0.951,
+    "recall": 0.806,
+    "f1": 0.872
    },
    "columns": {
-    "tp": 51,
+    "tp": 65,
     "fp": 4,
-    "fn": 14,
-    "precision": 0.927,
-    "recall": 0.785,
-    "f1": 0.85
+    "fn": 30,
+    "precision": 0.942,
+    "recall": 0.684,
+    "f1": 0.793
    }
   }
  },
@@ -269,10 +319,37 @@
   "etl/adf/lookup-foreach-script#script": {
    "ok": true
   },
+  "etl/adf/regional-fanout-orders#lookup": {
+   "ok": true
+  },
+  "etl/adf/regional-fanout-orders#source-query": {
+   "ok": true
+  },
+  "etl/adf/regional-fanout-orders#pre-copy": {
+   "ok": true
+  },
+  "etl/adf/regional-fanout-orders#audit": {
+   "ok": true
+  },
   "etl/adf-mapping-dataflow/derive-aggregate-sink#query": {
    "ok": true
   },
+  "etl/adf-mapping-dataflow/inline-sql-drift-params#query": {
+   "ok": true
+  },
+  "etl/adf-mapping-dataflow/legacy-script-segment-lookup#query": {
+   "ok": true
+  },
   "etl/datastage/dsx-connector-sql#source": {
+   "ok": true
+  },
+  "etl/datastage/dsx-invoice-facts-sequence#source": {
+   "ok": true
+  },
+  "etl/datastage/dsx-invoice-facts-sequence#agg": {
+   "ok": true
+  },
+  "etl/datastage/dsx-sequence-stage-variables#source": {
    "ok": true
   },
   "etl/informatica-idmc/mapping-overrides-pre-post-sql#source": {
@@ -287,6 +364,18 @@
   "etl/informatica-idmc/mapping-overrides-pre-post-sql#post-sql": {
    "ok": true
   },
+  "etl/informatica-idmc/region-sales-connections-package#source": {
+   "ok": true
+  },
+  "etl/informatica-idmc/region-sales-connections-package#lookup": {
+   "ok": true
+  },
+  "etl/informatica-idmc/region-sales-connections-package#pre-sql": {
+   "ok": true
+  },
+  "etl/informatica-idmc/region-sales-connections-package#post-sql": {
+   "ok": true
+  },
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#sq-query": {
    "ok": true
   },
@@ -294,6 +383,24 @@
    "ok": true
   },
   "etl/informatica-powercenter/sq-override-lookup-pre-sql#pre-sql": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/upsert-customer-update-strategy#sq-query": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/upsert-customer-update-strategy#lookup": {
+   "ok": true
+  },
+  "etl/informatica-powercenter/upsert-customer-update-strategy#post-sql": {
+   "ok": true
+  },
+  "etl/matillion/incremental-product-revenue#scalar": {
+   "ok": true
+  },
+  "etl/matillion/incremental-product-revenue#advance": {
+   "ok": true
+  },
+  "etl/matillion/incremental-product-revenue#recent": {
    "ok": true
   },
   "etl/matillion/orchestration-and-transformation#truncate": {
@@ -305,6 +412,15 @@
   "etl/matillion/orchestration-and-transformation#query": {
    "ok": true
   },
+  "etl/matillion/scalar-schema-calc-aggregate#scalar": {
+   "ok": true
+  },
+  "etl/matillion/scalar-schema-calc-aggregate#log": {
+   "ok": true
+  },
+  "etl/matillion/scalar-schema-calc-aggregate#join": {
+   "ok": true
+  },
   "etl/ssis/dataflow-source-lookup-destination#truncate": {
    "ok": true
   },
@@ -314,12 +430,100 @@
   "etl/ssis/dataflow-source-lookup-destination#lookup": {
    "ok": true
   },
+  "etl/ssis/derived-column-property-expression#clear": {
+   "ok": true
+  },
+  "etl/ssis/derived-column-property-expression#source": {
+   "ok": true
+  },
+  "etl/ssis/derived-column-property-expression#lookup": {
+   "ok": true
+  },
   "etl/ssis/execute-sql-go-parameters#refresh": {
+   "ok": true
+  },
+  "etl/ssis/returns-connection-expression#clear": {
+   "ok": true
+  },
+  "etl/ssis/returns-connection-expression#source": {
+   "ok": true
+  },
+  "etl/synapse-pipelines/pool-feed-refresh#source-query": {
+   "ok": true
+  },
+  "etl/synapse-pipelines/pool-feed-refresh#pre-copy": {
+   "ok": true
+  },
+  "etl/synapse-pipelines/pool-feed-refresh#archive": {
    "ok": true
   },
   "etl/synapse-pipelines/sqlscript-and-pool-sproc#script": {
    "ok": false,
    "error": "UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sqlglot.expressions.ddl.Create'> (outer statement type: <class 's; ParseError: Expec"
+  },
+  "sql/azure-sql/at-time-zone-shipments": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/bulk-insert-csv-blob": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE EXTERNAL DATA SOURCE landing_blob; ParseError: Expected CTE to have alias. Line 1, Col: 93.\n  WITH (TYPE = BLOB_STORAGE, LOC",
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read /landing/orders/2024/orders.csv",
+     "write stg.orders"
+    ]
+   }
+  },
+  "sql/azure-sql/bulk-insert-then-merge": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE EXTERNAL DATA SOURCE landing_blob; ParseError: Expected CTE to have alias. Line 1, Col: 93.\n  WITH (TYPE = BLOB_STORAGE, LOC",
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "read /landing/customers/customers.csv",
+     "write stg.customers"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "stg.customers.name -> dw.dim_customer.name",
+     "stg.customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers.region -> dw.dim_customer.region"
+    ]
+   }
   },
   "sql/azure-sql/cross-apply-openjson": {
    "ok": false,
@@ -340,9 +544,143 @@
     "recall": 0.333,
     "f1": 0.5,
     "missed": [
-     "dbo.events.payload -> stg.event_items.sku",
-     "dbo.events.payload -> stg.event_items.qty"
+     "dbo.events.payload -> stg.event_items.qty",
+     "dbo.events.payload -> stg.event_items.sku"
     ]
+   }
+  },
+  "sql/azure-sql/elastic-query-join-local-remote": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE EXTERNAL DATA SOURCE remote_crm; ParseError: Expected CTE to have alias. Line 1, Col: 113.\n   RDBMS, LOCATION = 'crm-srv.dat",
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889,
+    "missed": [
+     "read CrmDb.crm.accounts"
+    ]
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/elastic-query-rdbms-external-table": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE EXTERNAL DATA SOURCE remote_sales; ParseError: Expected CTE to have alias. Line 1, Col: 117.\n  MS, LOCATION = 'sales-srv.dat",
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857,
+    "missed": [
+     "read SalesDb.dbo.orders"
+    ]
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/grant-revoke-schema-load": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: REVOKE UPDATE ON OBJECT::dw.fact_sales FROM public; ParseError: Invalid expression / Unexpected token. Line 5, Col: 5.\n  ROM stg.or",
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read dw.dim_customer",
+     "read stg.orders",
+     "write dw.fact_sales"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key",
+     "stg.orders.order_id -> dw.fact_sales.order_id",
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.fact_sales.order_date"
+    ]
+   }
+  },
+  "sql/azure-sql/mixed-join-values-select-into": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/percentile-within-group": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/azure-sql/string-line-continuation-load-log": {
+   "ok": true,
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    }
   },
   "sql/azure-sql/update-from-join": {
@@ -466,8 +804,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "raw.orders.amount -> stg.orders.amount",
-     "raw.orders.order_id -> stg.orders.order_id"
+     "raw.orders.order_id -> stg.orders.order_id",
+     "raw.orders.amount -> stg.orders.amount"
     ]
    }
   },
@@ -497,6 +835,35 @@
     "f1": 1.0
    }
   },
+  "sql/bigquery/script-temp-recursive-execute-immediate": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sqlglot.expressions.ddl.Declare'> (outer statement type: <class '; UnsupportedStatem",
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "read org_tree",
+     "write dw.org_paths"
+    ]
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.571,
+    "missed": [
+     "org_tree.path -> dw.org_paths.path",
+     "org_tree.depth -> dw.org_paths.depth",
+     "org_tree.unit_id -> dw.org_paths.unit_id"
+    ]
+   }
+  },
   "sql/bigquery/unnest-wildcard-tables": {
    "ok": true,
    "tables": {
@@ -521,14 +888,55 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "contoso-dw.raw.events_2024*.items -> stg.event_items.sku",
      "contoso-dw.raw.events_2024*.event_id -> stg.event_items.event_id",
+     "contoso-dw.raw.events_2024*.items -> stg.event_items.sku",
      "contoso-dw.raw.events_2024*.items -> stg.event_items.qty"
     ],
     "extra": [
      "contoso-dw.raw.events_yyyymmdd.event_id -> stg.event_items.event_id",
      "contoso-dw.raw.events_yyyymmdd.items -> stg.event_items.qty",
      "contoso-dw.raw.events_yyyymmdd.items -> stg.event_items.sku"
+    ]
+   }
+  },
+  "sql/bigquery/wildcard-unnest-array-struct-rollup": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.667,
+    "recall": 0.667,
+    "f1": 0.667,
+    "missed": [
+     "read contoso-dw.raw.sessions_*"
+    ],
+    "extra": [
+     "read contoso-dw.raw.sessions_yyyymmdd"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 6,
+    "fn": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "contoso-dw.raw.sessions_*.pages -> dw.session_pages.url",
+     "contoso-dw.raw.sessions_*.user_id -> dw.user_page_rollup.user_id",
+     "contoso-dw.raw.sessions_*.session_id -> dw.session_pages.session_id",
+     "contoso-dw.raw.sessions_*.pages -> dw.session_pages.ms",
+     "contoso-dw.raw.sessions_*.tags -> dw.session_pages.first_tag",
+     "contoso-dw.raw.sessions_*.pages -> dw.user_page_rollup.pages"
+    ],
+    "extra": [
+     "contoso-dw.raw.sessions_yyyymmdd.pages -> dw.session_pages.ms",
+     "contoso-dw.raw.sessions_yyyymmdd.pages -> dw.session_pages.url",
+     "contoso-dw.raw.sessions_yyyymmdd.pages -> dw.user_page_rollup.pages",
+     "contoso-dw.raw.sessions_yyyymmdd.session_id -> dw.session_pages.session_id",
+     "contoso-dw.raw.sessions_yyyymmdd.tags -> dw.session_pages.first_tag",
+     "contoso-dw.raw.sessions_yyyymmdd.user_id -> dw.user_page_rollup.user_id"
     ]
    }
   },
@@ -573,14 +981,14 @@
     "recall": 0.333,
     "f1": 0.5,
     "missed": [
-     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
-     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date",
-     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key",
+     "dw.fact_sales_delta.amount -> dw.fact_sales_snapshot.amount",
      "dw.fact_sales_delta.amount -> dw.fact_sales_dev.amount",
      "dw.fact_sales_delta.order_id -> dw.fact_sales_snapshot.order_id",
-     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id",
      "dw.fact_sales_delta.order_date -> dw.fact_sales_snapshot.order_date",
-     "dw.fact_sales_delta.amount -> dw.fact_sales_snapshot.amount"
+     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date",
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key"
     ]
    }
   },
@@ -602,11 +1010,64 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "raw.orders.amount -> stg.orders.amount",
-     "raw.orders.status -> stg.orders.status",
-     "raw.orders.order_date -> stg.orders.order_date",
+     "raw.orders.order_id -> stg.orders.order_id",
      "raw.orders.customer_id -> stg.orders.customer_id",
-     "raw.orders.order_id -> stg.orders.order_id"
+     "raw.orders.status -> stg.orders.status",
+     "raw.orders.amount -> stg.orders.amount",
+     "raw.orders.order_date -> stg.orders.order_date"
+    ]
+   }
+  },
+  "sql/databricks/materialized-view-refresh": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sqlglot.expressions.core.Refresh'> (outer statement type: <class ",
+   "tables": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857,
+    "extra": [
+     "read dw.mv_region_totals"
+    ]
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/databricks/time-travel-overwrite-directory-optimize": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 2, Col: 5.\n  INSERT OVERWRITE DIRECTORY '/tmp/export/daily_sales'\n\u001b[4mUSING\u001b[0m parquet\nSELECT order_date,; UnsupportedStatementTypeError: Got u",
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.6,
+    "f1": 0.75,
+    "missed": [
+     "read dw.daily_sales",
+     "write /tmp/export/daily_sales"
+    ]
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.667,
+    "recall": 0.667,
+    "f1": 0.667,
+    "missed": [
+     "stg.orders.amount -> dw.daily_sales.total_amount"
+    ],
+    "extra": [
+     "stg.orders.status -> dw.daily_sales.total_amount"
     ]
    }
   },
@@ -671,6 +1132,50 @@
     "f1": 1.0
    }
   },
+  "sql/fabric-warehouse/from-first-insert-group-by-all": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.667,
+    "recall": 0.667,
+    "f1": 0.667,
+    "missed": [
+     "lakehouse_raw.dbo.orders.amount -> dw.daily_sales.total_amount"
+    ],
+    "extra": [
+     "lakehouse_raw.dbo.orders.amount -> dw.daily_sales.sum([o].[amount])"
+    ]
+   }
+  },
+  "sql/fabric-warehouse/group-by-all-view-from-first": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/oracle/concat-comment-no-space": {
    "ok": false,
    "error": "UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sqlglot.expressions.ddl.Commit'> (outer statement type: <class 's",
@@ -687,6 +1192,44 @@
    },
    "columns": {
     "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/connect-by-ctas-path": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/connect-by-insert-rollup": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -716,10 +1259,96 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.customers.region -> dw.dim_customer.region",
      "stg.customers.name -> dw.dim_customer.name",
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
      "stg.customers.customer_id -> dw.dim_customer.customer_id",
-     "stg.customers.customer_id -> dw.dim_customer.customer_key"
+     "stg.customers.region -> dw.dim_customer.region"
+    ]
+   }
+  },
+  "sql/oracle/dblink-insert-select": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/dblink-synonym-merge": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE OR REPLACE SYNONYM stg.remote_customers FOR stg.customers@crm_link",
+   "tables": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "missed": [
+     "read stg.customers@crm_link"
+    ],
+    "extra": [
+     "read stg.remote_customers"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 3,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "stg.customers@crm_link.name -> dw.dim_customer.name",
+     "stg.customers@crm_link.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers@crm_link.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers@crm_link.region -> dw.dim_customer.region"
+    ],
+    "extra": [
+     "stg.remote_customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.remote_customers.name -> dw.dim_customer.name",
+     "stg.remote_customers.region -> dw.dim_customer.region"
+    ]
+   }
+  },
+  "sql/oracle/execute-immediate-using-bind": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 2, Col: 19.\n  DECLARE\n  v_sql    \u001b[4mVARCHAR2\u001b[0m(400); ParseError: Invalid expression / Unexpected token. Line 1, Col: 16.\n  v_cutoff DATE \u001b[4m",
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read ods.orders",
+     "write stg.orders_closed"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "ods.orders.order_id -> stg.orders_closed.order_id",
+     "ods.orders.customer_id -> stg.orders_closed.customer_id",
+     "ods.orders.amount -> stg.orders_closed.amount",
+     "ods.orders.order_date -> stg.orders_closed.order_date"
     ]
    }
   },
@@ -747,15 +1376,200 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "ods.orders.order_id -> stg.orders.order_id",
-     "ods.orders.amount -> dw.fact_sales.amount",
      "ods.orders.order_date -> dw.fact_sales.order_date",
+     "ods.orders.order_id -> stg.orders.order_id",
+     "ods.orders.order_id -> dw.fact_sales.order_id",
      "ods.orders.customer_id -> stg.orders.customer_id",
+     "ods.orders.amount -> stg.orders.amount",
      "ods.orders.order_date -> stg.orders.order_date",
      "ods.orders.customer_id -> dw.fact_sales.customer_key",
-     "ods.orders.amount -> stg.orders.amount",
-     "ods.orders.order_id -> dw.fact_sales.order_id"
+     "ods.orders.amount -> dw.fact_sales.amount"
     ]
+   }
+  },
+  "sql/oracle/insert-all-unconditional-control": {
+   "ok": false,
+   "error": "ParseError: Expected table name but got <Token token_type: TokenType.SENTINEL, text: SENTINEL, line: 1, col: 1, start: 0, end: 0, comments: []>. Line 5, Col: 18.\n; UnsupportedStatementTypeError: Can o",
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8,
+    "missed": [
+     "write dw.dim_customer"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.name -> etl.control.table_name",
+     "stg.customers.region -> dw.dim_customer.region",
+     "stg.customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers.name -> dw.dim_customer.name"
+    ]
+   }
+  },
+  "sql/oracle/insert-first-cte-routing": {
+   "ok": false,
+   "error": "ParseError: Expected table name but got <Token token_type: TokenType.SENTINEL, text: SENTINEL, line: 1, col: 1, start: 0, end: 0, comments: []>. Line 10, Col: 91.",
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed": [
+     "write stg.orders_big",
+     "write stg.orders_closed",
+     "write stg.orders_open"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 12,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "ods.orders.order_id -> stg.orders_closed.order_id",
+     "ods.orders.order_id -> stg.orders_open.order_id",
+     "ods.orders.customer_id -> stg.orders_open.customer_id",
+     "ods.orders.order_id -> stg.orders_big.order_id",
+     "ods.orders.customer_id -> stg.orders_closed.customer_id",
+     "ods.orders.customer_id -> stg.orders_big.customer_id",
+     "ods.orders.amount -> stg.orders_open.amount",
+     "ods.orders.amount -> stg.orders_closed.amount",
+     "ods.orders.amount -> stg.orders_big.amount",
+     "ods.orders.order_date -> stg.orders_closed.order_date",
+     "ods.orders.order_date -> stg.orders_big.order_date",
+     "ods.orders.order_date -> stg.orders_open.order_date"
+    ]
+   }
+  },
+  "sql/oracle/merge-delete-union-source": {
+   "ok": false,
+   "error": "ParseError: Expected table name but got <Token token_type: TokenType.WHERE, text: WHERE, line: 1, col: 12, start: 7, end: 11, comments: []>. Line 1, Col: 12.\n  DE",
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "missed": [
+     "stg.orders.customer_id -> dw.fact_sales.customer_key",
+     "ods.orders.customer_id -> dw.fact_sales.customer_key"
+    ],
+    "extra": [
+     "ods.orders.customer_id -> dw.fact_sales.customer_id",
+     "stg.orders.customer_id -> dw.fact_sales.customer_id"
+    ]
+   }
+  },
+  "sql/oracle/merge-delete-where": {
+   "ok": false,
+   "error": "ParseError: Expected table name but got <Token token_type: TokenType.WHERE, text: WHERE, line: 1, col: 12, start: 7, end: 11, comments: []>. Line 1, Col: 12.\n  DE",
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "stg.customers.name -> dw.dim_customer.name",
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers.region -> dw.dim_customer.region"
+    ]
+   }
+  },
+  "sql/oracle/mixed-join-case-control": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/package-spec-body-refresh": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE OR REPLACE PACKAGE dw.load_pkg AS\n  PROCEDURE refresh_daily_sales; UnsupportedStatementTypeError: Can only generate column-l",
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/package-update-delete-constant": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE OR REPLACE PACKAGE dw.customer_pkg AS\n  c_closed CONSTANT VARCHAR2(10) := 'CLOSED'; UnsupportedStatementTypeError: Can only ",
+   "tables": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857,
+    "extra": [
+     "read dw.dim_customer"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    }
   },
   "sql/oracle/plsql-block-slash": {
@@ -779,6 +1593,134 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
+   }
+  },
+  "sql/oracle/q-quote-delimiters": {
+   "ok": false,
+   "error": "TokenError: Error tokenizing 'able_name = q'<a;b>' WHERE table_name = q'!x;y!';'",
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "write etl.control"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/oracle/subquery-factoring-org-paths": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8,
+    "extra": [
+     "read stg.tree"
+    ]
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.571,
+    "recall": 1.0,
+    "f1": 0.727,
+    "extra": [
+     "stg.tree.lvl -> dw.org_paths.lvl",
+     "stg.tree.path -> dw.org_paths.path",
+     "stg.tree.root_id -> dw.org_paths.root_id"
+    ]
+   }
+  },
+  "sql/oracle/synonym-over-view": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE OR REPLACE SYNONYM stg.current_orders FOR stg.open_orders",
+   "tables": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "missed": [
+     "read stg.open_orders"
+    ],
+    "extra": [
+     "read stg.current_orders"
+    ]
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "missed": [
+     "stg.open_orders.order_date -> stg.orders_open.order_date",
+     "stg.open_orders.customer_id -> stg.orders_open.customer_id",
+     "stg.open_orders.order_id -> stg.orders_open.order_id",
+     "stg.open_orders.amount -> stg.orders_open.amount"
+    ],
+    "extra": [
+     "stg.current_orders.amount -> stg.orders_open.amount",
+     "stg.current_orders.customer_id -> stg.orders_open.customer_id",
+     "stg.current_orders.order_date -> stg.orders_open.order_date",
+     "stg.current_orders.order_id -> stg.orders_open.order_id"
+    ]
+   }
+  },
+  "sql/oracle/synonym-read-write": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE OR REPLACE SYNONYM stg.src_orders FOR ods.orders; UnsupportedStatementTypeError: Got unsupported syntax for statement: CREAT",
+   "tables": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read ods.orders",
+     "write dw.fact_sales"
+    ],
+    "extra": [
+     "read stg.src_orders",
+     "write dw.sales"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "ods.orders.order_date -> dw.fact_sales.order_date",
+     "ods.orders.order_id -> dw.fact_sales.order_id",
+     "ods.orders.customer_id -> dw.fact_sales.customer_key",
+     "ods.orders.amount -> dw.fact_sales.amount"
+    ],
+    "extra": [
+     "stg.src_orders.amount -> dw.sales.amount",
+     "stg.src_orders.customer_id -> dw.sales.customer_key",
+     "stg.src_orders.order_date -> dw.sales.order_date",
+     "stg.src_orders.order_id -> dw.sales.order_id"
+    ]
    }
   },
   "sql/redshift/begin-transaction-modes": {
@@ -862,6 +1804,30 @@
     "f1": 1.0
    }
   },
+  "sql/redshift/spectrum-insert-unload-mv": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: UNLOAD ('SELECT order_date, region, total_amount FROM dw.daily_sales WHERE order_date >= ''2024-01-01''')\nTO 's3; UnsupportedStatem",
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.714,
+    "f1": 0.833,
+    "missed": [
+     "read dw.daily_sales",
+     "write /export/daily_sales_"
+    ]
+   },
+   "columns": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/redshift/spectrum-super-navigation": {
    "ok": false,
    "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE EXTERNAL SCHEMA IF NOT EXISTS spectrum\nFROM DATA CATALOG DATABASE 'lake'\nIAM_ROLE 'arn:aws:iam::123456789",
@@ -880,6 +1846,68 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0
+   }
+  },
+  "sql/redshift/super-listagg-regex-bracket": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "missed": [
+     "raw.events_super.payload -> stg.event_items.sku",
+     "raw.events_super.payload -> stg.event_items.qty",
+     "raw.events_super.payload -> dw.order_summary.order_id"
+    ],
+    "extra": [
+     "raw.events_super.payload.items -> stg.event_items.qty",
+     "raw.events_super.payload.items -> stg.event_items.sku",
+     "raw.events_super.payload.order_id -> dw.order_summary.order_id"
+    ]
+   }
+  },
+  "sql/redshift/temp-stage-copy-merge-update": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sqlglot.expressions.ddl.Transaction'> (outer statement type: <cla; UnsupportedStatem",
+   "tables": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "missed": [
+     "read /raw/orders/manifest.json"
+    ],
+    "extra": [
+     "read stg.orders"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "orders_load.order_date -> stg.orders.order_date",
+     "orders_load.order_id -> stg.orders.order_id",
+     "orders_load.amount -> stg.orders.amount",
+     "orders_load.customer_id -> stg.orders.customer_id",
+     "orders_load.status -> stg.orders.status"
+    ]
    }
   },
   "sql/redshift/timestamptz-cast-alias": {
@@ -904,10 +1932,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "raw.events.event_ts -> stg.events.event_ts_utc",
      "raw.events.user_id -> stg.events.user_id",
      "raw.events.event_id -> stg.events.event_id",
-     "raw.events.event_ts -> stg.events.event_date",
-     "raw.events.event_ts -> stg.events.event_ts_utc"
+     "raw.events.event_ts -> stg.events.event_date"
     ]
    }
   },
@@ -992,6 +2020,54 @@
    },
    "columns": {
     "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/snowflake/copy-transform-flatten-temp": {
+   "ok": true,
+   "tables": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857,
+    "missed": [
+     "read @raw.orders_stage/events/",
+     "read @raw.orders_stage/orders/"
+    ]
+   },
+   "columns": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8,
+    "missed": [
+     "@raw.orders_stage/orders/.$2 -> stg.orders.customer_id",
+     "@raw.orders_stage/orders/.$4 -> stg.orders.amount",
+     "@raw.orders_stage/orders/.$1 -> stg.orders.order_id"
+    ]
+   }
+  },
+  "sql/snowflake/execute-immediate-block-recursive-view": {
+   "ok": false,
+   "error": "TokenError: Error tokenizing 'IATE $$\nDECLARE\n  cutoff DATE DEFAULT '2024-06-30'; UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sq",
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -1094,6 +2170,26 @@
     "f1": 1.0
    }
   },
+  "sql/snowflake/procedure-dollar-body-call": {
+   "ok": false,
+   "error": "TokenError: Error tokenizing 'run_date DATE)\nRETURNS VARCHAR\nLANGUAGE SQL\nAS\n$'; UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sql",
+   "tables": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
   "sql/snowflake/select-list-scalar-aliases": {
    "ok": true,
    "tables": {
@@ -1151,15 +2247,15 @@
     "recall": 0.308,
     "f1": 0.471,
     "missed": [
-     "dw.fact_sales.customer_key -> dw.fact_sales_backup.customer_key",
-     "dw.fact_sales.order_date -> dw.fact_sales_backup.order_date",
-     "stg.orders.status -> stg.orders_before_load.status",
-     "dw.fact_sales.order_id -> dw.fact_sales_backup.order_id",
      "dw.fact_sales.amount -> dw.fact_sales_backup.amount",
-     "stg.orders.customer_id -> stg.orders_before_load.customer_id",
-     "stg.orders.order_id -> stg.orders_before_load.order_id",
+     "dw.fact_sales.customer_key -> dw.fact_sales_backup.customer_key",
      "stg.orders.amount -> stg.orders_before_load.amount",
-     "stg.orders.order_date -> stg.orders_before_load.order_date"
+     "stg.orders.order_date -> stg.orders_before_load.order_date",
+     "dw.fact_sales.order_id -> dw.fact_sales_backup.order_id",
+     "dw.fact_sales.order_date -> dw.fact_sales_backup.order_date",
+     "stg.orders.order_id -> stg.orders_before_load.order_id",
+     "stg.orders.customer_id -> stg.orders_before_load.customer_id",
+     "stg.orders.status -> stg.orders_before_load.status"
     ]
    }
   },
@@ -1209,10 +2305,74 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.orders.order_id -> dw.fact_sales_new.order_id",
-     "stg.orders.amount -> dw.fact_sales_new.amount",
      "stg.orders.order_date -> dw.fact_sales_new.order_date",
+     "stg.orders.amount -> dw.fact_sales_new.amount",
+     "stg.orders.order_id -> dw.fact_sales_new.order_id",
      "dw.dim_customer.customer_key -> dw.fact_sales_new.customer_key"
+    ]
+   }
+  },
+  "sql/synapse-dedicated/ctas-replicate-and-partition": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sqlglot.expressions.ddl.Create'> (outer statement type: <class 's; ParseError: Expec",
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1": 0.571,
+    "missed": [
+     "read dbo.customers",
+     "read dw.dim_customer",
+     "read dw.fact_sales"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "dbo.customers.name -> dw.dim_customer_copy.name",
+     "dbo.customers.region -> dw.dim_customer_copy.region",
+     "dw.fact_sales.amount -> dw.fact_sales_p.amount",
+     "dw.fact_sales.order_date -> dw.fact_sales_p.order_date",
+     "dw.fact_sales.order_id -> dw.fact_sales_p.order_id",
+     "dbo.customers.customer_id -> dw.dim_customer_copy.customer_id",
+     "dw.fact_sales.customer_key -> dw.fact_sales_p.customer_key"
+    ]
+   }
+  },
+  "sql/synapse-dedicated/external-table-ctas-round-robin": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE EXTERNAL DATA SOURCE lake_raw; ParseError: Expected CTE to have alias. Line 1, Col: 75.\n  WITH (LOCATION = 'abfss://raw@cont",
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "read /orders/",
+     "read dbo.orders_ext"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "dbo.orders_ext.order_id -> stg.orders_copy.order_id",
+     "dbo.orders_ext.amount -> stg.orders_copy.amount",
+     "dbo.orders_ext.order_date -> stg.orders_copy.order_date",
+     "dbo.orders_ext.customer_id -> stg.orders_copy.customer_id"
     ]
    }
   },
@@ -1240,6 +2400,62 @@
     "missed": [
      "dbo.v_orders_raw.order_year -> dbo.daily_sales_ext.order_year",
      "dbo.v_orders_raw.amount -> dbo.daily_sales_ext.total_amount"
+    ]
+   }
+  },
+  "sql/synapse-serverless/cetas-filepath-filename": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sqlglot.expressions.ddl.Create'> (outer statement type: <class 's; ParseError: Expec",
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "read /lake/raw/orders/year=*/*.parquet"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.orders_by_file.amount",
+     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.orders_by_file.order_id"
+    ]
+   }
+  },
+  "sql/synapse-serverless/external-table-and-filename-view": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: CREATE EXTERNAL DATA SOURCE raw_lake; ParseError: Expected CTE to have alias. Line 1, Col: 65.\n  WITH (LOCATION = 'https://contoso.",
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "missed": [
+     "read /lake/raw/customers/",
+     "read /lake/raw/customers/*.parquet",
+     "write dbo.v_customer_files"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "/lake/raw/customers/*.parquet.customer_id -> dbo.v_customer_files.customer_id",
+     "/lake/raw/customers/*.parquet.name -> dbo.v_customer_files.name"
     ]
    }
   },
@@ -1289,9 +2505,87 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.v_orders_raw.order_id",
      "/lake/raw/orders/year=*/*.parquet.amount -> dbo.v_orders_raw.amount",
-     "/lake/raw/orders/year=*/*.parquet.customer_id -> dbo.v_orders_raw.customer_id",
-     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.v_orders_raw.order_id"
+     "/lake/raw/orders/year=*/*.parquet.customer_id -> dbo.v_orders_raw.customer_id"
+    ]
+   }
+  },
+  "sql/teradata/fastload-define-insert": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 1, Col: 12.\n  LOGON tdpid\u001b[4m/\u001b[0metl_user,etl_password; UnsupportedStatementTypeError: Can only generate column-level lineage for select-like i",
+   "tables": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "missed": [
+     "read /data/in/orders.dat"
+    ],
+    "extra": [
+     "read stg.stg"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "/data/in/orders.dat.customer_id -> stg.orders_load.customer_id",
+     "/data/in/orders.dat.order_id -> stg.orders_load.order_id",
+     "/data/in/orders.dat.status -> stg.orders_load.status"
+    ]
+   }
+  },
+  "sql/teradata/global-temp-recursive-view": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/teradata/mload-layout-apply": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 1, Col: 1.\n  \u001b[4m.\u001b[0mLOGTABLE dw.fact_sales_log; ParseError: Invalid expression / Unexpected token. Line 1, Col: 1.\n  \u001b[4m.\u001b[0mLOGON tdpid/etl_",
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "read /data/in/sales.dat"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "/data/in/sales.dat.customer_key -> dw.fact_sales.customer_key",
+     "/data/in/sales.dat.amount -> dw.fact_sales.amount",
+     "/data/in/sales.dat.order_id -> dw.fact_sales.order_id"
     ]
    }
   },
@@ -1315,10 +2609,89 @@
     "f1": 0.0,
     "missed": [
      "stg.orders.status -> stg.orders_hist.status",
-     "stg.orders.customer_id -> stg.orders_hist.customer_id",
-     "stg.orders.order_date -> stg.orders_hist.order_date",
      "stg.orders.amount -> stg.orders_hist.amount",
-     "stg.orders.order_id -> stg.orders_hist.order_id"
+     "stg.orders.customer_id -> stg.orders_hist.customer_id",
+     "stg.orders.order_id -> stg.orders_hist.order_id",
+     "stg.orders.order_date -> stg.orders_hist.order_date"
+    ]
+   }
+  },
+  "sql/teradata/recursive-view-aggregate": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/teradata/volatile-ctas-merge": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667,
+    "missed": [
+     "vt_day.order_id -> dw.fact_sales.order_id",
+     "vt_day.order_date -> dw.fact_sales.order_date",
+     "vt_day.amount -> dw.fact_sales.amount",
+     "vt_day.customer_id -> dw.fact_sales.customer_key"
+    ]
+   }
+  },
+  "sql/teradata/volatile-set-update-from": {
+   "ok": true,
+   "tables": {
+    "tp": 3,
+    "fp": 3,
+    "fn": 1,
+    "precision": 0.5,
+    "recall": 0.75,
+    "f1": 0.6,
+    "missed": [
+     "write dw.dim_customer"
+    ],
+    "extra": [
+     "read dw.dim_customer",
+     "read stg.d",
+     "write stg.d"
+    ]
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.6,
+    "recall": 0.6,
+    "f1": 0.6,
+    "missed": [
+     "vt_latest.region -> dw.dim_customer.region",
+     "vt_latest.name -> dw.dim_customer.name"
+    ],
+    "extra": [
+     "stg.vt_latest.name -> stg.d.name",
+     "stg.vt_latest.region -> stg.d.region"
     ]
    }
   },
@@ -1359,10 +2732,10 @@
     "recall": 0.2,
     "f1": 0.2,
     "missed": [
+     "stg.orders.order_id -> dw.fact_sales.order_id",
      "stg.orders.amount -> dw.fact_sales.amount",
      "stg.orders.order_date -> dw.fact_sales.order_date",
-     "stg.orders.order_date -> dw.dim_customer.valid_from",
-     "stg.orders.order_id -> dw.fact_sales.order_id"
+     "stg.orders.order_date -> dw.dim_customer.valid_from"
     ],
     "extra": [
      "dw.dim_customer.customer_id -> dw.dim_customer.valid_from",
@@ -1438,9 +2811,9 @@
     "f1": 0.0,
     "missed": [
      "stg.orders.customer_id -> dw.fact_sales.customer_key",
+     "stg.orders.order_id -> dw.fact_sales.order_id",
      "stg.orders.amount -> dw.fact_sales.amount",
-     "stg.orders.order_date -> dw.fact_sales.order_date",
-     "stg.orders.order_id -> dw.fact_sales.order_id"
+     "stg.orders.order_date -> dw.fact_sales.order_date"
     ]
    }
   },
@@ -1467,8 +2840,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "dbo.orders.amount -> stg.orders.amount",
-     "dbo.orders.order_id -> stg.orders.order_id"
+     "dbo.orders.order_id -> stg.orders.order_id",
+     "dbo.orders.amount -> stg.orders.amount"
     ]
    }
   },
@@ -1551,6 +2924,38 @@
     "f1": 1.0
    }
   },
+  "sql/tsql/merge-output-audit": {
+   "ok": false,
+   "error": "ParseError: Invalid expression / Unexpected token. Line 10, Col: 12.\n  ustomer_id, src.name, src.region, 1)\nOUTPUT inserted.customer_id, inserted.name, $action\n  ",
+   "tables": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "read dbo.customers",
+     "write dw.customer_audit",
+     "write dw.dim_customer"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "dbo.customers.customer_id -> dw.customer_audit.customer_id",
+     "dbo.customers.region -> dw.dim_customer.region",
+     "dbo.customers.customer_id -> dw.dim_customer.customer_id",
+     "dbo.customers.name -> dw.customer_audit.name",
+     "dbo.customers.name -> dw.dim_customer.name"
+    ]
+   }
+  },
   "sql/tsql/merge-scd1": {
    "ok": true,
    "tables": {
@@ -1570,6 +2975,77 @@
     "f1": 1.0
    }
   },
+  "sql/tsql/mixed-join-comma-after-join": {
+   "ok": true,
+   "tables": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.667,
+    "f1": 0.8,
+    "missed": [
+     "dbo.orders.amount -> dw.region_orders.amount_gross"
+    ]
+   }
+  },
+  "sql/tsql/openjson-default-schema": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/select-into-cte-union": {
+   "ok": true,
+   "tables": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.889,
+    "missed": [
+     "write #priority_orders"
+    ]
+   },
+   "columns": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.333,
+    "f1": 0.5,
+    "missed": [
+     "dbo.orders.amount -> #priority_orders.amount",
+     "dbo.orders.order_id -> #priority_orders.order_id",
+     "stg.orders.amount -> #priority_orders.amount",
+     "dbo.orders.customer_id -> #priority_orders.customer_id",
+     "stg.orders.customer_id -> #priority_orders.customer_id",
+     "stg.orders.order_id -> #priority_orders.order_id"
+    ]
+   }
+  },
   "sql/tsql/select-list-expressions": {
    "ok": true,
    "tables": {
@@ -1582,6 +3058,25 @@
    },
    "columns": {
     "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/string-agg-within-group": {
+   "ok": true,
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
@@ -1631,9 +3126,41 @@
     "f1": 0.0,
     "missed": [
      "stg.orders.customer_id -> dw.fact_sales.customer_key",
+     "stg.orders.order_id -> dw.fact_sales.order_id",
      "stg.orders.amount -> dw.fact_sales.amount",
-     "stg.orders.order_date -> dw.fact_sales.order_date",
-     "stg.orders.order_id -> dw.fact_sales.order_id"
+     "stg.orders.order_date -> dw.fact_sales.order_date"
+    ]
+   }
+  },
+  "sql/tsql/transaction-truncate-dynamic-reload": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Can only generate column-level lineage for select-like inner statements, not <class 'sqlglot.expressions.ddl.Transaction'> (outer statement type: <cla; UnsupportedStatem",
+   "tables": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.333,
+    "missed": [
+     "read dbo.customers",
+     "read dbo.orders",
+     "read stg.orders",
+     "write dw.fact_sales"
+    ]
+   },
+   "columns": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "missed": [
+     "dbo.orders.amount -> dw.daily_sales.total_amount",
+     "dbo.orders.order_date -> dw.daily_sales.order_date",
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "dbo.customers.region -> dw.daily_sales.region"
     ]
    }
   },
@@ -1671,6 +3198,26 @@
    },
    "columns": {
     "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "sql/tsql/view-grant-revoke": {
+   "ok": false,
+   "error": "UnsupportedStatementTypeError: Got unsupported syntax for statement: GO\nGRANT SELECT ON dw.v_daily_sales TO public\nREVOKE SELECT ON dw.daily_sales FROM public",
+   "tables": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "columns": {
+    "tp": 3,
     "fp": 0,
     "fn": 0,
     "precision": 1.0,
