@@ -29,6 +29,13 @@ jobs:
       - run: uv run etlatlas bench
         env:
           ETLATLAS_DATAHUB_PYTHON: ${{ github.workspace }}/.venv-datahub/bin/python
+      # Issue drafts: run each repro on its tool alone (a failure caused only by GO, DELIMITER, `/` or BTEQ lines is not a
+      # parser bug), so the drafts name the smallest statement that fails. Results stay in the checkout for the next steps.
+      - name: Issue drafts - run each repro directly on its tool
+        continue-on-error: true
+        run: uv run etlatlas issues --probe --format json > /dev/null
+        env:
+          ETLATLAS_DATAHUB_PYTHON: ${{ github.workspace }}/.venv-datahub/bin/python
       # Issue drafts: look up each tool's latest release and search its repository for similar issues, so the Issues page
       # can warn about stale results and show "possible duplicate" links. Read-only (the default token searches public
       # repositories), at most 25 searches a minute, and best effort: without the token or the network the page is

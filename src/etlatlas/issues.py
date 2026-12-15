@@ -14,7 +14,7 @@ import json
 import re
 import time
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlencode
@@ -26,6 +26,7 @@ KINDS = ("parse-error", "split", "table-missed", "table-extra", "column-missed",
 MAX_URL = 7500           # longer prefilled links are not offered: copy the Markdown instead
 MAX_REPRO_LINES = 60
 READY = {"engine-verified", "reviewed"}
+TOP_PER_PROJECT = 10     # drafts shown per project: the most impactful; the rest are `lower priority`
 PER_MINUTE = 25          # duplicate-search requests per minute, at most
 
 # The tool's own name for its dialect (the key in registry parser_dialects), per runner.
@@ -82,6 +83,10 @@ class Finding:
     missed: list[str] = field(default_factory=list)   # expected, not reported
     extra: list[str] = field(default_factory=list)    # reported, not expected
     message: str = ""                # parse errors
+    sql: str | None = None           # the repro: the smallest statement(s) that still fail, without client-side directives
+    stmt_kind: str = ""              # kind of the failing statement (a split.yaml type), "" when it is the whole script
+    construct: str = ""              # keywords around the error position, for parse errors
+    token: str = ""                  # class of the token at the error position, when it is not a keyword
 
     @property
     def items(self) -> list[str]:
@@ -184,6 +189,10 @@ EXCLUSIONS = (
               "sqlglot has no table or column lineage for scripts. The adapter finds targets, sources and the UPDATE, MERGE and "
               "INSERT ALL edges by walking the syntax tree; only sqlglot.lineage covers a SELECT. Its misses cannot be pinned on sqlglot.",
               _everything),
+    Exclusion("sqlglot-lineage-call", ("sqlglot",), ("parse-error",),
+              "An error that starts 'lineage ' was raised inside the adapter's call to sqlglot.lineage.lineage, whose column and scope "
+              "arguments are the adapter's choice. Plain sqlglot.parse accepts the statement, so there is no repro to give.",
+              _msg(r"^lineage \w+Error")),
     Exclusion("openlineage-multiple-writes", ("openlineage-sql",), ("column-missed",),
               "When a statement writes several tables and the parser does not say which one a column goes to, the adapter drops the edge.",
               _multi_write),
@@ -223,8 +232,8 @@ def exclude(f: Finding, unit: dict, counts: Counter) -> Finding | None:
         if not (dm or dx or dmsg):
             continue
         counts[ex.id] += 1
-        f = Finding(f.runner, f.kind, f.key, f.case, [m for m in f.missed if m not in dm],
-                    [x for x in f.extra if x not in dx], "" if dmsg else f.message)
+        f = replace(f, missed=[m for m in f.missed if m not in dm], extra=[x for x in f.extra if x not in dx],
+                    message="" if dmsg else f.message)
         if (f.kind == "parse-error" and not f.message) or (f.kind != "parse-error" and not (f.missed or f.extra)):
             return None
     return f
@@ -244,6 +253,163 @@ def exclude_all(fs: list[Finding], idx: dict[str, dict], counts: Counter) -> lis
         if x := exclude(both, idx[key], counts):
             out += [Finding(runner, f"{layer}-{w}", key, x.case, **{w: getattr(x, w)}) for w in ("missed", "extra") if getattr(x, w)]
     return out
+
+
+# ---------------------------------------------------------------- client-side directives
+
+# Lines a database client or a loader tool reads, not the database: they are not SQL, so a parser that chokes on them
+# is not buggy unless it says it handles them. Per-tool decisions, with the documentation each rests on, are in
+# DIRECTIVE_DECISIONS; docs/upstream-issues.md lists them.
+DIRECTIVES = {
+    "go": "T-SQL batch separator `GO` (sqlcmd, SSMS)",
+    "delimiter": "MySQL client command `DELIMITER`",
+    "slash": "Oracle `/` buffer-execute line (SQL*Plus)",
+    "sqlplus": "other SQL*Plus commands (`SET`, `SPOOL`, `PROMPT`, `WHENEVER`, ...)",
+    "bteq": "BTEQ dot commands (`.LOGON`, `.IF`, `.IMPORT`, ...)",
+    "fastload-multiload": "Teradata FastLoad and MultiLoad script commands (`LOGON`, `BEGIN LOADING`, `DEFINE`, `.LAYOUT`, ...)",
+}
+TSQL_FAMILY = {"tsql", "azure-sql", "synapse-dedicated", "synapse-serverless", "fabric-warehouse"}
+_GO = re.compile(r"(?im)^[ \t]*GO(?:[ \t]+\d+)?[ \t]*;?[ \t]*$")
+_DELIMITER = re.compile(r"(?im)^[ \t]*DELIMITER[ \t]+\S+[ \t]*$")
+_SLASH = re.compile(r"(?m)^[ \t]*/[ \t]*$")
+_SQLPLUS = re.compile(r"(?im)^[ \t]*(?:SET[ \t]+(?:SERVEROUTPUT|DEFINE|ECHO|FEEDBACK|VERIFY|PAGESIZE|LINESIZE|TERMOUT|HEADING|TIMING|SCAN"
+                      r"|SQLBLANKLINES)\b|SPOOL\b|PROMPT\b|WHENEVER[ \t]+(?:SQLERROR|OSERROR)\b|ACCEPT\b|EXIT\b|CONNECT\b|@@?\S+)")
+
+
+@dataclass(frozen=True)
+class DirectiveDecision:
+    runners: tuple
+    supported: tuple      # directive classes the tool documents support for: its failures on them stay drafts
+    doc: str              # where the decision comes from
+    reason: str
+
+
+DIRECTIVE_DECISIONS = (
+    DirectiveDecision(("sqlglot",), (), "https://github.com/tobymao/sqlglot/blob/HEAD/README.md",
+                      "The README and docs describe parsing SQL in a dialect, nothing about client scripts. The T-SQL tokenizer lists "
+                      "GO as a command keyword (sqlglot/dialects/tsql.py) without documenting it as supported."),
+    DirectiveDecision(("sqllineage", "sqllineage-sqlparse", "sqllineage-sqlparser"), (),
+                      "https://github.com/reata/sqllineage/blob/HEAD/docs/behind_the_scene/how_sqllineage_work.rst",
+                      "sqllineage documents lineage from SQL statements; it names no client directive. Its sqlparse-based analyzers "
+                      "inherit sqlparse's GO splitting, which is sqlparse's documented feature, not a sqllineage one."),
+    DirectiveDecision(("sqlfluff",), ("go", "delimiter", "slash", "bteq"), "https://github.com/sqlfluff/sqlfluff/blob/HEAD/CHANGELOG.md",
+                      "SQLFluff parses these on purpose: GO batches for tsql (dialect_tsql.py BatchDelimiterGrammar, `T-SQL: allow leading GO`), "
+                      "the Oracle `/` batch delimiter (dialect_oracle.py, `Oracle: Redesign slash as buffer executor`), MySQL DELIMITER "
+                      "(`add lexer support for DELIMITER and SOURCE`) and BTEQ statements in the teradata dialect (BteqStatementSegment). "
+                      "Only `WHENEVER` and `SET SCAN` of SQL*Plus are covered, and no FastLoad or MultiLoad commands."),
+    DirectiveDecision(("sqlparse", "sqlparse-profile", "sqlparser"), (), "https://github.com/andialbrecht/sqlparse/blob/HEAD/CHANGELOG",
+                      "These runners only split. Splitting is about statement boundaries, which is where such lines matter "
+                      "(the changelog has `Improve splitting of Transact SQL when using GO keyword`), so their split findings are kept; "
+                      "they report no parse errors and no lineage."),
+    DirectiveDecision(("openlineage-sql",), (), "https://github.com/OpenLineage/OpenLineage/blob/HEAD/integration/sql/README.md",
+                      "The README lists the supported dialects and says it extracts lineage from SQL statements; no client directive is mentioned."),
+    DirectiveDecision(("datahub",), ("go",), "https://github.com/datahub-project/datahub/blob/HEAD/metadata-ingestion/src/datahub/sql_parsing/split_statements.py",
+                      "DataHub's splitter drops GO lines on purpose (`GO is a client batch separator ... GO lines carry no lineage and are dropped`). "
+                      "It documents nothing for DELIMITER, `/`, BTEQ or the loader scripts."),
+    DirectiveDecision(("flowscope",), (), "https://github.com/pondpilot/flowscope/blob/HEAD/docs/dialect-coverage.md",
+                      "FlowScope's dialect docs describe SQL syntax per dialect, with no client directive."),
+)
+SUPPORTS = {r: set(d.supported) for d in DIRECTIVE_DECISIONS for r in d.runners}
+SPLIT_SCOPE = {"sqlparse", "sqlparse-profile", "sqlparser"}   # runners whose job is statement boundaries
+NOT_SQL = "script_command"                                    # split.yaml type of a directive statement
+
+
+def directive_classes(unit: dict) -> set[str]:
+    """The client-side directive classes a unit's script contains."""
+    sql, d, out = unit["sql"], unit["dialect_id"], set()
+    if d in TSQL_FAMILY and _GO.search(sql):
+        out.add("go")
+    if d == "mysql" and _DELIMITER.search(sql):
+        out.add("delimiter")
+    if d == "oracle":
+        if _SLASH.search(sql):
+            out.add("slash")
+        if _SQLPLUS.search(sql):
+            out.add("sqlplus")
+    if any(s.get("type") == NOT_SQL for s in unit.get("statements") or []):
+        out.add("fastload-multiload" if "teradata-fastload-mload" in unit["case"].features else "bteq")
+    return out
+
+
+def clean_statements(unit: dict) -> list[dict]:
+    """The unit's statements without directives (split.yaml lists GO, `/` and DELIMITER lines as no statement at all and
+    types the Teradata commands `script_command`)."""
+    return [s for s in unit.get("statements") or [] if s.get("type") != NOT_SQL]
+
+
+def join_sql(stmts: list[dict]) -> str:
+    """Statements as one script. Batch separators and the like no longer divide them, so each gets a `;` of its own."""
+    texts = [s["text"].strip() for s in stmts]
+    return "\n\n".join(t if t.endswith(";") or i == len(texts) - 1 else t + ";" for i, t in enumerate(texts))
+
+
+def clean_sql(unit: dict) -> str:
+    st = clean_statements(unit)
+    return join_sql(st) if st else unit["sql"].strip("\n")
+
+
+# ---------------------------------------------------------------- probes: the tool, run on the repro alone
+
+def probes_path() -> Path:
+    return root() / "bench" / "issue-probes.json"
+
+
+def probe_key(runner: str, unit_key: str, sql: str) -> str:
+    return f"{runner}|{unit_key}|{hashlib.sha1(sql.encode('utf-8')).hexdigest()[:10]}"
+
+
+def load_probes(path: Path | None = None) -> dict:
+    p = path or probes_path()
+    try:
+        return json.loads(p.read_text(encoding="utf-8")).get("probes", {}) if p.is_file() else {}
+    except ValueError:
+        return {}
+
+
+def save_probes(probes: dict, path: Path | None = None) -> Path:
+    p = path or probes_path()
+    rows = ",\n".join(f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in sorted(probes.items()))
+    p.write_text('{"version": 1, "probes": {\n' + rows + "\n}}\n", encoding="utf-8")   # one probe a line: readable diffs
+    return p
+
+
+def run_probes(requests: list[tuple[str, str, str]], idx: dict[str, dict]) -> dict:
+    """Run each tool directly on each (runner, unit key, sql) with the unit's catalog and dialect, and score the answer against
+    the unit's expected lineage. {probe key: {version, ok, error, tables, columns}}. A runner that is not installed is skipped."""
+    from .bench import RUNNERS, execute, score_unit
+    by_runner: dict[str, dict[str, dict]] = defaultdict(dict)
+    for runner, key, sql in requests:
+        u = idx[key]
+        pk = probe_key(runner, key, sql)
+        by_runner[runner][pk] = {**{k: u[k] for k in ("case", "dialect_id", "dialect", "catalog", "lineage", "level")},
+                                 "key": pk, "sql": sql, "statements": [], "lexical": []}
+    out: dict = {}
+    for runner, us in by_runner.items():
+        try:
+            mod, res, skipped = execute(runner, list(us.values()))
+        except (ImportError, FileNotFoundError) as e:
+            print(f"probe: skip {runner}: {e}")
+            continue
+        ver = mod.version()
+        for pk, u in us.items():
+            if pk in skipped or pk not in res:
+                continue
+            s = score_unit(u, res[pk], getattr(mod, "NAME", runner), RUNNERS[runner][2] & {"L3", "L4"})
+            out[pk] = {"version": ver, "ok": s["ok"], "error": s.get("error"),
+                       **{k: {w: s[k].get(w, []) for w in ("missed", "extra")} for k in ("tables", "columns") if k in s}}
+    return out
+
+
+def reproduces(f: Finding, p: dict) -> Finding | None:
+    """The finding as the probe saw it, or None when the tool does not fail the same way on the repro alone."""
+    if f.kind == "parse-error":
+        return None if p.get("ok") else replace(f, message=p.get("error") or f.message)
+    if not p.get("ok"):
+        return None   # the repro does not even parse: a different problem
+    layer, which = f.kind.split("-")
+    seen = set((p.get(layer + "s") or {}).get(which, []))
+    keep = [x for x in getattr(f, which) if x in seen]
+    return replace(f, **{which: keep}) if keep else None
 
 
 # ---------------------------------------------------------------- signatures
@@ -289,36 +455,150 @@ def draft_id(runner: str, kind: str, sig: str) -> str:
     return f"{runner}:{kind}:{slug(sig.split(':', 1)[-1]) or 'x'}-{hashlib.sha1(sig.encode()).hexdigest()[:6]}"
 
 
+def dial(runner: str, unit: dict) -> str:
+    """The tool's own dialect name (what a maintainer calls it), else ETLAtlas's."""
+    return tool_dialect(runner, unit) or unit["dialect_id"] or ""
+
+
+def _share(left: list[Finding], idx: dict[str, dict], freq: Counter, by_stmt: bool) -> tuple | None:
+    """The feature tag (and statement kind, when by_stmt) that most of the failing cases share: the one most specific to the
+    failures, i.e. the largest share of the cases that have it. None when no two cases share one."""
+    by: dict = defaultdict(set)
+    for f in left:
+        for ft in idx[f.key]["case"].features:
+            by[(ft, f.stmt_kind if by_stmt else None)].add(f.case)
+    shared = [(len(cs) / freq[k[0]], len(cs), k) for k, cs in by.items() if len(cs) >= 2]
+    return max(shared, key=lambda t: (t[0], t[1], t[2]))[2] if shared else None
+
+
 def group(fs: list[Finding], idx: dict[str, dict]) -> dict[tuple, list[Finding]]:
-    """{(runner, kind, signature): findings}. Signature: the normalised error message; for a generic message, and for
-    every other kind, the feature tag the failing cases share (the one most specific to the failures: the largest
-    share of the cases that have it fail), within a dialect; else the single case."""
+    """{(runner, kind, signature): findings}, each one root cause in one dialect.
+
+    A parse error with a specific message groups by the message. A generic one ("Invalid expression", "Expected: ...") groups
+    by the failing statement kind and the construct at the error position, so each draft is one bug. Every other kind groups, in
+    one dialect, by the feature tag the failing cases share; the single cases left over are merged across dialects when they
+    share a feature tag and a statement kind; what remains is one draft per case."""
     freq = Counter(f for c in cases() for f in c.features)
     out: dict[tuple, list[Finding]] = defaultdict(list)
     rest: dict[tuple, list[Finding]] = defaultdict(list)
     for f in fs:
-        sig = normalise_message(f.message) if f.kind == "parse-error" else ""
-        if sig and not is_generic(sig):
-            out[(f.runner, f.kind, "msg:" + sig)].append(f)
+        dl = dial(f.runner, idx[f.key])
+        if f.kind == "parse-error":
+            norm = normalise_message(f.message)
+            if generic_message(norm):
+                cls = _CLASS.search(f.message)
+                sig = f"at:{dl}:{f.stmt_kind}|{f.construct}|{'' if f.construct else f.token}|{cls.group(1) if cls else ''}|{norm}"
+            else:
+                sig = f"msg:{dl}:{norm}"
+            out[(f.runner, f.kind, sig)].append(f)
         else:
-            rest[(f.runner, f.kind, idx[f.key]["dialect_id"])].append(f)
-    for (runner, kind, dialect), lst in rest.items():
+            rest[(f.runner, f.kind, dl)].append(f)
+    cross: dict[tuple, list[Finding]] = defaultdict(list)
+    for (runner, kind, dl), lst in rest.items():
         left = list(lst)
-        while left:
-            by_feature: dict[str, set[str]] = defaultdict(set)
-            for f in left:
-                for ft in idx[f.key]["case"].features:
-                    by_feature[ft].add(f.case)
-            shared = [(len(cs) / freq[ft], len(cs), ft) for ft, cs in by_feature.items() if len(cs) >= 2]
-            if not shared:
-                break
-            _, _, best = max(shared, key=lambda t: (t[0], t[1], t[2]))
-            take = [f for f in left if best in idx[f.key]["case"].features]
-            out[(runner, kind, f"feature:{best}@{dialect}")] += take
+        while (best := _share(left, idx, freq, False)):
+            take = [f for f in left if best[0] in idx[f.key]["case"].features]
+            out[(runner, kind, f"feature:{best[0]}@{dl}")] += take
+            left = [f for f in left if f not in take]
+        cross[(runner, kind)] += left
+    for (runner, kind), left in cross.items():
+        while (best := _share(left, idx, freq, True)):
+            take = [f for f in left if best[0] in idx[f.key]["case"].features and f.stmt_kind == best[1]]
+            out[(runner, kind, f"feature:{best[0]}/{(best[1] or 'script').lower().replace(' ', '-')}@*")] += take
             left = [f for f in left if f not in take]
         for f in left:
             out[(runner, kind, f"case:{f.key}")].append(f)
     return out
+
+
+# ---------------------------------------------------------------- where it failed: statement kind and construct
+
+_POSITION = re.compile(r"(?i)\bline:?\s*(\d+),?\s*(?:col(?:umn)?|position):?\s*(\d+)")
+_QUOTED_SQL = re.compile(r"'(?:[^']|'')*'|\"[^\"]*\"|`[^`]*`|--[^\n]*|/\*.*?\*/", re.S)
+_WORD = re.compile(r"[A-Za-z_]\w*")
+_CLASS = re.compile(r"<class '[\w.]*?(\w+)'>")
+# Words that name a clause or a construct, as opposed to a table, a column or glue like FROM and AS.
+_KEYWORDS = frozenset("""
+SELECT INSERT UPDATE DELETE MERGE INTO USING WITH WHERE GROUP HAVING ORDER JOIN LEFT RIGHT FULL INNER OUTER CROSS APPLY NATURAL UNION
+INTERSECT EXCEPT MINUS VALUES SET OUTPUT RETURNING TOP LIMIT OFFSET FETCH OVER PARTITION WINDOW QUALIFY PIVOT UNPIVOT LATERAL UNNEST
+FLATTEN OPENJSON OPENROWSET OPENQUERY OPENXML TABLESAMPLE SAMPLE CONNECT START PRIOR MATCHED WHEN CASE CREATE ALTER DROP TRUNCATE TABLE
+VIEW MATERIALIZED EXTERNAL DATA SOURCE FORMAT FILE LOCATION COPY UNLOAD GRANT REVOKE EXEC EXECUTE DECLARE BEGIN IF WHILE FOR LOOP CURSOR
+PROCEDURE FUNCTION PACKAGE BODY TRIGGER INDEX TEMPORARY TEMP DISTINCT CLUSTER DISTRIBUTE SORT STORED PARTITIONED REPLACE DUPLICATE KEY
+CONFLICT DO NOTHING MODEL RECURSIVE ROWS RANGE BULK COMMIT ROLLBACK TRANSACTION USE REFRESH OPTIMIZE REPAIR CLONE RENAME STAGE SCHEMA
+DATABASE SYNONYM CALL BLOCK ANALYZE VACUUM COMMENT TABLES FILES CREDENTIAL IDENTITY DISTRIBUTION TABLOCK HINT OPTION READ OF TO
+""".split())
+_NOISE = frozenset({"OF", "TO", "READ", "USE", "DO", "NOTHING", "IF", "FOR", "CASE", "WHEN", "OPTION"})
+
+
+def _offset(text: str, line: int, col: int) -> int:
+    lines = text.split("\n")
+    return sum(len(x) + 1 for x in lines[:line - 1]) + col - 1
+
+
+def statement_kind_name(stmt: dict | None, text: str = "") -> str:
+    if stmt and stmt.get("type"):
+        return stmt["type"].replace("_", " ").upper()
+    return " ".join(w.upper() for w in _WORD.findall(text)[:2])
+
+
+def locate(f: Finding, unit: dict) -> tuple[dict | None, int | None]:
+    """(failing statement, offset of the error inside it) for a parse error, from what the message says. Positions are in the
+    script for most tools and in the statement for DataHub, which parses statement by statement. Either may be None."""
+    msg = _ANSI.sub("", f.message)
+    stmts = unit.get("statements") or []
+    flat = lambda t: re.sub(r"\s+", " ", t).strip().lower()   # noqa: E731
+    named = re.search(r"(?:\bstatement:|\bSQL:\n)\s*(.{12,}?)(?:;\s*\w*(?:Error|Exception)\b|$)", msg, re.S)
+    pos = _POSITION.search(msg)
+    if named:
+        head = flat(named.group(1))[:30]
+        st = next((s for s in stmts if flat(s["text"]).startswith(head)), None)
+        if st and pos and f.runner == "datahub":
+            return st, _offset(st["text"], int(pos.group(1)), int(pos.group(2)))
+        return st, None
+    if not pos:
+        return None, None
+    line, col = int(pos.group(1)), int(pos.group(2))
+    if f.runner == "datahub":   # relative to a statement we cannot tell: only when there is just one
+        return (stmts[0], _offset(stmts[0]["text"], line, col)) if len(stmts) == 1 else (None, None)
+    for s in stmts:
+        a, b = _lines(s)
+        if a <= line <= b:
+            origin = _offset(unit["sql"], a, 1)
+            at = _offset(unit["sql"], line, col) - origin
+            return s, at if 0 <= at < len(s["text"]) + 2 else None
+    return None, None
+
+
+def construct_of(text: str, off: int | None, kind: str) -> tuple[str, str]:
+    """(keywords up to the error, class of the token there when it is not a keyword), e.g. ('OUTPUT INTO', '')."""
+    masked = _QUOTED_SQL.sub(lambda m: " " * len(m.group()), text)
+    words = [(m.start(), m.end(), m.group().upper()) for m in _WORD.finditer(masked)]
+    skip = set(kind.split()) | _NOISE
+    kws = [(a, b, w) for a, b, w in words if w in _KEYWORDS and w not in skip]
+    if off is None:
+        return " ".join(dict.fromkeys(w for _, _, w in kws[:3])), ""
+    path = list(dict.fromkeys(w for a, _, w in kws if a <= off))[-3:]
+    ch = text[off:off + 1]
+    at = next((w for a, b, w in words if a <= off < b), None)
+    if at in _KEYWORDS:
+        tok = ""
+    elif (ch and ch in "'\"`") or (off < len(text) and _QUOTED_SQL.match(text, off)):
+        tok = "string literal"
+    elif at:
+        tok = "identifier"
+    elif ch.isdigit():
+        tok = "number"
+    else:
+        tok = f"'{ch}'" if ch.strip() else ""
+    return " ".join(path), tok
+
+
+def generic_message(sig: str, msg: str = "") -> bool:
+    """A message that does not say what construct failed ('Invalid expression', 'Expected: ...', 'unparsable'): grouping by it
+    alone would lump unrelated failures."""
+    return is_generic(sig) or bool(re.search(
+        r"(?i)invalid expression|unexpected token|\bexpect(?:ed|ing)\b|required keyword|unsupported syntax for statement|"
+        r"no attribute|SQLLineageException", sig))
 
 
 # ---------------------------------------------------------------- repro
@@ -348,22 +628,149 @@ def hints(f: Finding) -> list[str]:
     return [h for h in dict.fromkeys(out) if h][:6]
 
 
-def pick_statements(unit: dict, f: Finding) -> str:
-    """The statement(s) that show the failure: those naming a table in the finding, else the whole script."""
-    sql, stmts = unit["sql"], unit.get("statements") or []
-    if len(stmts) < 2:
-        return sql.strip("\n")
+def pick(unit: dict, f: Finding, pool: list[dict]) -> list[dict]:
+    """The statements (from `pool`) that show a lineage failure: those naming a table in the finding; none when that is all
+    of them or none."""
+    if len(pool) < 2:
+        return []
     chosen = []
-    for s in stmts:
+    for s in pool:
         low = re.sub(r"\s+", " ", s["text"].lower())
         for h in hints(f):
             needle = re.sub(r"\s+", " ", h[4:].lower())[:25] if h.startswith("sql:") else _words(h)
             if needle and (needle in low if h.startswith("sql:") else re.search(rf"\b{re.escape(needle)}\b", low)):
                 chosen.append(s)
                 break
-    if not chosen or len(chosen) == len(stmts):
-        return sql.strip("\n")
-    return "\n\n".join(s["text"].strip() for s in chosen)
+    return [] if not chosen or len(chosen) == len(pool) else chosen
+
+
+def candidates(f: Finding, unit: dict, dirs: set[str]) -> list[tuple[str, dict | None]]:
+    """What to run the tool on, smallest first: [(sql, the statement it is, or None for a whole script)]. With directives the
+    tool does not support, they are left out of every candidate."""
+    out: list[tuple[str, dict | None]] = []
+    if f.kind == "parse-error":
+        st = locate(f, unit)[0]
+        if st and st.get("type") != NOT_SQL:
+            out.append((st["text"].strip(), st))
+    else:
+        chosen = pick(unit, f, clean_statements(unit) if dirs else unit.get("statements") or [])
+        if chosen:
+            out.append((join_sql(chosen) if dirs else "\n\n".join(s["text"].strip() for s in chosen), chosen[0]))
+    out.append((clean_sql(unit) if dirs else unit["sql"].strip("\n"), None))
+    seen: set[str] = set()
+    return [c for c in out if not (c[0] in seen or seen.add(c[0]))]
+
+
+def _msg_offset(sql: str, message: str) -> int | None:
+    m = _POSITION.search(_ANSI.sub("", message))
+    off = _offset(sql, int(m.group(1)), int(m.group(2))) if m else None
+    return off if off is not None and 0 <= off < len(sql) + 2 else None
+
+
+def shrinks(f: Finding, sql: str, unit: dict, dirs: set[str]) -> list[tuple[str, dict]]:
+    """A script that fails to parse, narrowed to single statements to try: the one the error position falls in, else each
+    statement, smallest first."""
+    pool = [s for s in (clean_statements(unit) if dirs else unit.get("statements") or []) if s["text"].strip() and s["text"].strip() != sql]
+    if len(pool) < 1 or len(pool) > 12:
+        return []
+    rest = sorted(((s["text"].strip(), s) for s in pool), key=lambda t: len(t[0]))
+    off = _msg_offset(sql, f.message) if f.runner != "datahub" else None
+    if off is not None:   # the located one first; some tools count lines from the statement, not the script, so try the rest too
+        for s in pool:
+            i = sql.find(s["text"].strip())
+            if 0 <= i <= off <= i + len(s["text"].strip()):
+                return [(s["text"].strip(), s)] + [t for t in rest if t[0] != s["text"].strip()]
+    return rest
+
+
+NO_TERMINATOR = "statements without a `;` between them"
+BOUNDARY = "statement boundary"
+
+
+def boundary_pair(f: Finding, sql: str, unit: dict, dirs: set[str]) -> tuple[str, str] | None:
+    """When every statement parses alone but the script does not: the two statements around the error position, as they stand
+    in the script, and which kind of boundary it is."""
+    off = _msg_offset(sql, f.message)
+    pool = [s for s in (clean_statements(unit) if dirs else unit.get("statements") or []) if s["text"].strip()]
+    if off is None:
+        return None
+    spans = [(sql.find(s["text"].strip()), s["text"].strip()) for s in pool]
+    spans = [(i, i + len(t)) for i, t in spans if i >= 0]
+    for n, (a, b) in enumerate(spans):
+        if a <= off <= b and n > 0:
+            before = sql[:a].rstrip()
+            return sql[spans[n - 1][0]:b], (NO_TERMINATOR if not before.endswith(";") else BOUNDARY)
+    return None
+
+
+def _annotate(f: Finding, unit: dict, sql: str, st: dict | None, probed: bool, boundary: str = "") -> Finding:
+    """Set the repro and, for a parse error, where it failed: statement kind, construct, token class."""
+    if boundary:
+        return replace(f, sql=sql, stmt_kind=boundary, construct="", token="")
+    if f.kind != "parse-error":
+        return replace(f, sql=sql, stmt_kind=statement_kind_name(st) if st else "")
+    off = _msg_offset(sql, f.message) if probed else (locate(f, unit)[1] if st else None)
+    if st is None and probed and off is not None and f.runner != "datahub":   # a whole script: which statement is it in?
+        for s in unit.get("statements") or []:
+            i = sql.find(s["text"].strip())
+            if s.get("type") != NOT_SQL and 0 <= i <= off <= i + len(s["text"].strip()):
+                st, sql_stmt, off = s, s["text"].strip(), off - i
+                construct, tok = construct_of(sql_stmt, off, statement_kind_name(st))
+                return replace(f, sql=sql, stmt_kind=statement_kind_name(st), construct=construct, token=tok)
+    kind = statement_kind_name(st) if st else ""
+    construct, tok = construct_of(sql, off, kind or statement_kind_name(None, sql))
+    return replace(f, sql=sql, stmt_kind=kind, construct=construct, token=tok)
+
+
+def refine(f: Finding, unit: dict, probes: dict, version: str, counts: Counter, need: list | None) -> Finding | None:
+    """Turn a finding into one a maintainer can act on: drop what client-side directives caused, and give it a repro, the
+    smallest statement(s) that still fail when the tool is run on them alone.
+
+    A probe (the tool run directly on the repro, see run_probes) decides. Without directives a missing probe is not fatal: the
+    benchmark already saw the failure. With directives the tool does not support a failure counts only if a probe shows it
+    survives their removal, so a missing probe drops the finding (`client-directives-unverified`)."""
+    dirs = directive_classes(unit) - SUPPORTS.get(f.runner, set())
+    if f.kind == "split":
+        if dirs and f.runner not in SPLIT_SCOPE:
+            counts["client-directives"] += 1
+            return None
+        return replace(f, sql=unit["sql"].strip("\n"))
+    missing = False
+
+    def probe(sql: str) -> Finding | None | bool:
+        """The finding as the tool shows it on `sql`; None: it does not fail there; False: not probed (yet)."""
+        p = probes.get(probe_key(f.runner, f.key, sql))
+        if p and p.get("version") == version:
+            return reproduces(f, p)
+        if need is not None:
+            need.append((f.runner, f.key, sql))
+        return False
+    cands = candidates(f, unit, dirs)
+    for sql, st in cands:
+        r = probe(sql)
+        if r is False:
+            missing = True
+            if not dirs:
+                return _annotate(f, unit, sql, st, False)   # not probed, but the benchmark saw it fail
+            continue
+        if r is None:
+            continue
+        if st is None and r.kind == "parse-error":          # a whole script: narrow it to the statement that fails
+            tried = True
+            for sub, sst in shrinks(r, sql, unit, dirs):
+                r2 = probe(sub)
+                if r2:
+                    return _annotate(r2, unit, sub, sst, True)
+                tried = tried and r2 is None
+            if tried and (pair := boundary_pair(r, sql, unit, dirs)):   # every statement parses alone: the boundary is the bug
+                r3 = probe(pair[0])
+                if r3:
+                    return _annotate(r3, unit, pair[0], None, True, pair[1])
+        return _annotate(r, unit, sql, st, True)
+    if dirs:
+        counts["client-directives-unverified" if missing else "client-directives"] += 1
+        return None
+    return _annotate(f, unit, cands[-1][0], None, False)   # every probe said no, though the benchmark saw it fail: the script
 
 
 def clip(text: str) -> tuple[str, bool]:
@@ -496,6 +903,7 @@ class Draft:
     fixed_in: str | None = None
     terms: list[str] = field(default_factory=list)
     unit_count: int = 0
+    priority: str = "top"           # top: among the project's TOP_PER_PROJECT most impactful drafts; lower: the rest
 
     def as_dict(self) -> dict:
         return {k: getattr(self, k) for k in self.__dataclass_fields__}
@@ -562,19 +970,37 @@ def render(style: dict, parts: dict[str, str]) -> str:
     return "\n".join(out).rstrip() + "\n"
 
 
-def make_title(prefix: str, kind: str, dialect_name: str, rep: Case, sig: str, ncases: int) -> str:
-    where = f"{dialect_name}: " if dialect_name else ""
-    if kind == "parse-error" and sig.startswith("msg:") and ncases > 1:
-        t = f"{where}parse error: {sig[4:]}"
-    else:
-        subject = rep.manifest.get("title", rep.id)
-        if sig.startswith("feature:"):
-            ft = sig[8:].split("@")[0]
-            subject = features().get(ft, {}).get("title", ft)
-        subject = re.sub(r"\s+", " ", subject).strip().rstrip(".")
-        what = {"parse-error": "fails to parse", "split": "wrong statement split", "table-missed": "misses tables",
-                "table-extra": "extra tables", "column-missed": "misses column lineage", "column-extra": "extra column lineage"}[kind]
-        t = f"{where}{subject} {what}" if kind == "parse-error" else f"{where}{subject}: {what}"
+def sig_dialect(sig: str) -> str | None:
+    """The tool dialect a signature is for; '' for a group across dialects; None for a single case (the rep's own)."""
+    if sig.startswith(("msg:", "at:")):
+        return sig.split(":", 2)[1]
+    if sig.startswith("feature:"):
+        d = sig.rsplit("@", 1)[-1]
+        return "" if d == "*" else d
+    return None
+
+
+def make_title(prefix: str, kind: str, dl: str, rep: Case, sig: str, subject_ft: str | None = None) -> str:
+    """Names the construct, never the raw error text: `tsql: DELETE ... OUTPUT ... INTO fails to parse`."""
+    where = f"{dl}: " if dl else ""
+    what = {"parse-error": "fails to parse", "split": "wrong statement split", "table-missed": "misses tables",
+            "table-extra": "extra tables", "column-missed": "misses column lineage", "column-extra": "extra column lineage"}[kind]
+    subject = rep.manifest.get("title", rep.id)
+    if sig.startswith("feature:"):
+        ft = sig[8:].split("@")[0].split("/")[0]
+        subject = features().get(ft, {}).get("title", ft)
+    elif subject_ft:
+        subject = features().get(subject_ft, {}).get("title", subject_ft)
+    if sig.startswith("at:"):
+        stmt, construct = (sig.split(":", 2)[2].split("|") + ["", ""])[:2]
+        if stmt == NO_TERMINATOR:
+            t = f"{where}{stmt} fail to parse"
+            return prefix + (t if len(t) <= 100 else t[:97].rstrip() + "...")
+        if stmt:
+            t = f"{where}{stmt} … " + " … ".join(construct.split()) + f" {what}" if construct else f"{where}{stmt} {what}"
+            return prefix + (t if len(t) <= 100 else t[:97].rstrip() + "...")
+    subject = re.sub(r"\s+", " ", subject).strip().rstrip(".")
+    t = f"{where}{subject} {what}" if kind == "parse-error" else f"{where}{subject}: {what}"
     return prefix + (t if len(t) <= 100 else t[:97].rstrip() + "...")
 
 
@@ -621,14 +1047,15 @@ def build_draft(runner: str, kind: str, sig: str, fs: list[Finding], idx: dict[s
     csmap = {c.id: c for c in (idx[f.key]["case"] for f in fs)}
     tr = {cid: trust_status(c) for cid, c in csmap.items()}
 
-    def rank(f):  # the most trusted case first, then the shortest script
-        return (trust_status(idx[f.key]["case"]) not in READY, len(idx[f.key]["sql"]), f.key)
+    def rank(f):  # the most trusted case first, then the shortest repro
+        return (trust_status(idx[f.key]["case"]) not in READY, len(f.sql or idx[f.key]["sql"]), f.key)
     rep = min(fs, key=rank)
     unit, repc = idx[rep.key], idx[rep.key]["case"]
     dname = (unit.get("dialect") or {}).get("name") or unit["dialect_id"] or ""
     did = unit["dialect_id"] or ""
     tdialect = tool_dialect(runner, unit)
-    sql, clipped = clip(pick_statements(unit, rep))
+    sql, clipped = clip(rep.sql or unit["sql"].strip("\n"))
+    dirs = directive_classes(unit) - SUPPORTS.get(runner, set())
     ver = res["version"]
     used = used_tables(unit, sql) if kind.startswith("column") else []
     schema_ddl = ddl(used)
@@ -639,9 +1066,12 @@ def build_draft(runner: str, kind: str, sig: str, fs: list[Finding], idx: dict[s
     others = [c for c in sorted(csmap) if c != repc.id]
     parts: dict[str, str] = {}
     scope = f" ({ccount} ETLAtlas cases fail this way)" if ccount > 1 else ""
-    parts["summary"] = (f"{proj['name']} {ver} {what} for `{unit['dialect_id']}` input{scope}. The repro below is the smallest affected case, "
-                        f"`{repc.id}`: {repc.manifest.get('title', '')}.")
-    parts["sql"] = ("Save as `repro.sql`" + (" (shortened: the first %d lines of the case)" % MAX_REPRO_LINES if clipped else "") + ":\n\n```sql\n"
+    parts["summary"] = (f"{proj['name']} {ver} {what} for `{unit['dialect_id']}` input{scope}. The repro below comes from the representative "
+                        f"case, `{repc.id}` ({trust_status(repc)}): {repc.manifest.get('title', '')}.")
+    left_out = (" Client-side lines the tool does not claim to handle (" + ", ".join(DIRECTIVES[d].split(" (")[0] for d in sorted(dirs))
+                + ") are left out: the statements are run on their own.") if dirs and kind != "split" else ""
+    parts["sql"] = ("Save as `repro.sql`" + (" (shortened: the first %d lines of the case)" % MAX_REPRO_LINES if clipped else "") + "." + left_out
+                    + "\n\n```sql\n"
                     + sql + "\n```" + (f"\n\nSchema the tool is given (only needed to resolve columns):\n\n```sql\n{schema_ddl}\n```" if schema_ddl else ""))
     parts["repro"] = ("```" + lang(runner) + "\n" + "\n".join(snip) + "\n```") if snip else ""
     parts["expected"] = exp
@@ -651,7 +1081,7 @@ def build_draft(runner: str, kind: str, sig: str, fs: list[Finding], idx: dict[s
     parts["config"] = "No configuration file: defaults, with the dialect passed in code."
     ref = repc.manifest.get("provenance", {}).get("reference")
     parts["docs"] = "SQL parser" if proj["style"] == "openlineage" else (ref or "")
-    parts["affected"] = ("Also affected (" + str(len(others)) + " more):\n\n" + "\n".join(
+    parts["affected"] = ("Also affected (" + str(len(others)) + " more; the label is how each case's expected result was checked):\n\n" + "\n".join(
         f"- [{o}]({case_url(o)}) ({csmap[o].dialect or csmap[o].tool}, {tr[o]})" for o in others[:15])
         + (f"\n- ... and {len(others) - 15} more" if len(others) > 15 else "")) if others else ""
     parts["evidence"] = evidence(repc) + (f" Reference: {ref}" if ref else "")
@@ -659,10 +1089,13 @@ def build_draft(runner: str, kind: str, sig: str, fs: list[Finding], idx: dict[s
                      "against answers taken from the real engines and vendor documentation. This issue was drafted with AI assistance "
                      "and filed by a person. Please say if it is out of scope for the project.")
     body = render(style, parts)
-    title = make_title(proj.get("title_prefix", ""), kind, did, repc, sig, ccount)
+    dl = sig_dialect(sig)
+    dl = dial(runner, unit) if dl is None else dl
+    ft = _share(fs, idx, Counter(f for c in cases() for f in c.features), False) if sig.startswith("msg:") and ccount > 1 else None
+    title = make_title(proj.get("title_prefix", ""), kind, dl, repc, sig, ft[0] if ft else None)
     url, link, note = make_url(proj.get("repo"), proj.get("template"), title, body, parts, style)
     return Draft(id=draft_id(runner, kind, sig), runner=runner, project=proj_key, kind=kind, signature=sig, title=title, body=body,
-                 tier="ready" if all(t in READY for t in tr.values()) else "needs a look", version=ver, dialect=dname,
+                 tier="ready" if tr[repc.id] in READY else "needs a look", version=ver, dialect=dname,
                  cases=sorted(csmap), case_dialects={k: v.dialect or v.tool or "" for k, v in csmap.items()}, trust=tr,
                  representative=repc.id, repo=proj.get("repo"), url=url, link=link, note=note,
                  terms=terms_for(sig, list(repc.features)), unit_count=len(fs))
@@ -689,9 +1122,12 @@ def match_ledger(d: Draft, ledger: dict) -> dict | None:
 
 
 def make_report(results: list[dict], ledger: dict | None = None, up: dict | None = None, runners: list[str] | None = None,
-                idx: dict[str, dict] | None = None) -> Report:
+                idx: dict[str, dict] | None = None, probes: dict | None = None, need: list | None = None) -> Report:
+    """`probes`: what the tools did on each repro alone (load_probes); without them, a failure that may come from a client-side
+    directive is not drafted. `need` collects the (runner, unit key, sql) that a probe is missing for."""
     up, ledger = up or load_upstreams(), ledger if ledger is not None else load_ledger()
     idx = idx if idx is not None else unit_index()
+    probes = probes or {}
     counts: Counter = Counter()
     skipped, unknown, drafts, seen, versions = {}, [], [], [], {}
     all_findings: list[Finding] = []
@@ -707,7 +1143,8 @@ def make_report(results: list[dict], ledger: dict | None = None, up: dict | None
             skipped[r] = m["skip"]
             continue
         versions[r] = res["version"]
-        kept = exclude_all(findings(res, idx), idx, counts)
+        kept = [g for f in exclude_all(findings(res, idx), idx, counts)
+                if (g := refine(f, idx[f.key], probes, res["version"], counts, need)) is not None]
         all_findings += kept
         for (rn, kind, sig), fs in sorted(group(kept, idx).items()):
             drafts.append(build_draft(rn, kind, sig, fs, idx, res, up))
@@ -726,17 +1163,21 @@ def make_report(results: list[dict], ledger: dict | None = None, up: dict | None
             continue
         fixed.append({"id": sid, "runner": e["runner"], "kind": e["kind"], "url": e.get("url"), "fixed_in": versions[e["runner"]],
                       "filed_version": e.get("version"), "cases": e.get("cases", [])})
+    by_project(drafts)   # sets each draft's priority
     return Report(drafts, counts, fixed, skipped, unknown, versions)
 
 
 def by_project(drafts: list[Draft]) -> dict[str, list[Draft]]:
-    """Visible drafts per project, most affected cases first; projects ordered by the cases they have affected."""
+    """Visible drafts per project: ready first, then most affected cases. The first TOP_PER_PROJECT are `top` priority, the rest
+    `lower`. Projects are ordered by the cases they have affected."""
     out: dict[str, list[Draft]] = defaultdict(list)
     for d in drafts:
         if d.state != "not-a-bug":
             out[d.project].append(d)
     for lst in out.values():
-        lst.sort(key=lambda d: (-len(d.cases), d.tier != "ready", d.id))
+        lst.sort(key=lambda d: (d.tier != "ready", -len(d.cases), d.id))
+        for i, d in enumerate(lst):
+            d.priority = "top" if i < TOP_PER_PROJECT else "lower"
     return dict(sorted(out.items(), key=lambda kv: (-len({c for d in kv[1] for c in d.cases}), kv[0])))
 
 
@@ -837,25 +1278,28 @@ def tiers(drafts: list[Draft]) -> Counter:
     return Counter((d.project, d.tier) for d in drafts if d.state != "not-a-bug")
 
 
-def to_markdown(rep: Report, up: dict, checks: dict | None = None) -> str:
+def to_markdown(rep: Report, up: dict, checks: dict | None = None, show_all: bool = False) -> str:
     checks = checks or {}
     vis = by_project(rep.drafts)
     out = ["# Upstream issue drafts", "",
            "Generated by `etlatlas issues` from the bench results. Nothing here is filed: open each draft's link or copy its "
            "Markdown, and record what you did in `bench/issues.yaml`.", ""]
-    out += ["| Project | Drafts | Ready | Needs a look | Cases affected |", "|---|---|---|---|---|"]
+    out += ["| Project | Drafts | Shown | Ready | Needs a look | Cases affected |", "|---|---|---|---|---|---|"]
     for k, lst in vis.items():
-        out.append(f"| {up['projects'][k]['name']} | {len(lst)} | {sum(d.tier == 'ready' for d in lst)} | "
-                   f"{sum(d.tier != 'ready' for d in lst)} | {len({c for d in lst for c in d.cases})} |")
+        out.append(f"| {up['projects'][k]['name']} | {len(lst)} | {len(lst) if show_all else min(len(lst), TOP_PER_PROJECT)} | "
+                   f"{sum(d.tier == 'ready' for d in lst)} | {sum(d.tier != 'ready' for d in lst)} | {len({c for d in lst for c in d.cases})} |")
+    out += ["", f"Each project shows its {TOP_PER_PROJECT} most impactful drafts (ready first, then by cases affected); "
+            "`etlatlas issues --all` lists the rest, marked lower priority."]
     if rep.excluded:
         out += ["", "Excluded as not the tool's fault: " + ", ".join(f"{k} ({v})" for k, v in sorted(rep.excluded.items())) + "."]
     for k, lst in vis.items():
         p = up["projects"][k]
         out += ["", f"## {p['name']}" + (f" ({p['label']})" if p.get("label") else "") + (f" - {p['repo']}" if p.get("repo") else " - no known repository")]
         latest = checks.get("latest", {}).get(k)
-        for d in lst:
+        for d in lst if show_all else lst[:TOP_PER_PROJECT]:
             out += ["", f"### {d.title}", "",
-                    f"- Tier: **{d.tier}** · {d.kind} · {len(d.cases)} case(s) · {d.runner} {d.version} · id `{d.id}`"]
+                    f"- Tier: **{d.tier}** · {d.kind} · {len(d.cases)} case(s) · {d.runner} {d.version} · id `{d.id}`"
+                    + (" · lower priority" if d.priority == "lower" else "")]
             if newer(latest, d.version):
                 out.append(f"- Benchmarked on {d.version}; the latest release is {latest}: re-check before filing.")
             if d.state == "filed":
@@ -869,6 +1313,8 @@ def to_markdown(rep: Report, up: dict, checks: dict | None = None) -> str:
             for x in checks.get("duplicates", {}).get(d.id, []):
                 out.append(f"- Possible duplicate: {x['repo']}#{x['number']} {x['title']} ({x['url']})")
             out += ["", "````markdown", d.body.rstrip(), "````"]
+        if len(lst) > TOP_PER_PROJECT and not show_all:
+            out += ["", f"{len(lst) - TOP_PER_PROJECT} more drafts for {p['name']} are lower priority: `etlatlas issues --all`."]
     if rep.fixed:
         out += ["", "## Appear fixed", ""]
         out += [f"- {f['id']}: {f['url']} appears fixed in {f['runner']} {f['fixed_in']}" for f in rep.fixed]

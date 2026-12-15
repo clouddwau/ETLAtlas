@@ -5,6 +5,15 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 
 ## Unreleased
 
+Changed:
+- Upstream issue drafts are one bug each: parse errors group within a dialect and, for generic messages, by statement kind and
+  the construct at the error position; titles name the construct. Client-side directives (`GO`, `DELIMITER`, `/`, SQL*Plus,
+  BTEQ, FastLoad/MultiLoad) are no longer drafted as parser bugs unless the tool documents support (per-tool decisions in
+  `docs/upstream-issues.md`); repros are the smallest single statement that still fails, checked by running the tool on it
+  (`etlatlas issues --probe`, results in `bench/issue-probes.json`). The tier comes from the representative case, single
+  cases sharing a feature tag and statement kind are merged, and each project shows its 10 most impactful drafts; the rest
+  are lower priority (`--all`, per-project page).
+
 Added:
 - Upstream issue drafts: `etlatlas issues` and an Issues page on the site list ready-to-file drafts for each benchmarked
   tool's repository (grouped by root cause, with a tier, a direct-call repro and a prefilled link). Nothing is filed

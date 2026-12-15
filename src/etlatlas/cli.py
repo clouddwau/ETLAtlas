@@ -79,7 +79,20 @@ def cmd_issues(a):
         print(f"no bench results in {res_dir}: run etlatlas bench first", file=sys.stderr)
         return 2
     up = iss.load_upstreams()
-    rep = iss.make_report(results, iss.load_ledger(Path(a.ledger) if a.ledger else None), up, a.runner or None)
+    ledger = iss.load_ledger(Path(a.ledger) if a.ledger else None)
+    probes_file = Path(a.probes) if a.probes else None
+    probes, need = iss.load_probes(probes_file), []
+    rep = iss.make_report(results, ledger, up, a.runner or None, probes=probes, need=need)
+    for _ in range(6 if a.probe else 0):   # each round's probes can name statements to narrow down to
+        if not need:
+            break
+        todo = list(dict.fromkeys(need))
+        print(f"probing: running {len(todo)} repro(s) directly on their tools", file=sys.stderr)
+        probes.update(iss.run_probes(todo, iss.unit_index()))
+        need = []
+        rep = iss.make_report(results, ledger, up, a.runner or None, probes=probes, need=need)
+    if a.probe:
+        print("wrote", iss.save_probes(probes, probes_file), file=sys.stderr)
     checks_path = Path(a.checks) if a.checks else None
     if a.check_upstream:
         checks = iss.check_upstream(rep, up, os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"), checks_path)
@@ -87,7 +100,7 @@ def cmd_issues(a):
             print("note: no GITHUB_TOKEN: duplicate search skipped", file=sys.stderr)
     else:
         checks = iss.load_checks(checks_path)
-    text = iss.to_json(rep, up, checks) if a.format == "json" else iss.to_markdown(rep, up, checks)
+    text = iss.to_json(rep, up, checks) if a.format == "json" else iss.to_markdown(rep, up, checks, a.all)
     if a.out:
         Path(a.out).write_text(text, encoding="utf-8")
         print(f"wrote {a.out}: {len(rep.drafts)} draft(s)")
@@ -205,6 +218,11 @@ def main(argv=None) -> int:
                    help="look up each tool's latest release and search its repository for duplicates (network; "
                         "GITHUB_TOKEN enables the search; at most 25 requests a minute)")
     p.add_argument("--checks", help="file for the --check-upstream results (also its cache), or to read them from")
+    p.add_argument("--all", action="store_true", help="list every draft, not each project's 10 most impactful")
+    p.add_argument("--probe", action="store_true",
+                   help="run each repro directly on its tool (installed in this environment) and cache what it did, so a failure caused "
+                        "only by a client-side directive (GO, DELIMITER, `/`, BTEQ) is not drafted")
+    p.add_argument("--probes", help="the probe cache (default: bench/issue-probes.json)")
     p.set_defaults(fn=cmd_issues)
     p = sub.add_parser("bench", help="score parsers against the corpus")
     p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, "
