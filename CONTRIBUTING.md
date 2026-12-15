@@ -3,6 +3,7 @@
 1. Read [docs/case-format.md](docs/case-format.md) and [docs/authoring-guide.md](docs/authoring-guide.md).
 2. Add a case under `corpus/sql/<dialect>/<slug>/` or `corpus/etl/<tool>/<slug>/`. The `id` in `case.yaml` must equal that path.
 3. Run `uv run etlatlas validate`, `uv run pytest` and `uv run etlatlas coverage` (CI fails if `docs/coverage.md` is stale).
+   `uv run etlatlas coverage --min-cases 2` lists the features that still have fewer than two cases, grouped by dialect or ETL tool; add `--fail` to exit non-zero when there are any.
 
 ## Rules
 - No customer or employer code, even anonymised, unless you own it and say so in `provenance`.
