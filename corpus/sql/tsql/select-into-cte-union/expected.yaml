@@ -1,0 +1,24 @@
+datasets:
+  o: dbo.orders
+  so: stg.orders
+  tmp: {name: "#priority_orders", kind: temp_table}
+  f: dw.fact_sales
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o, so]
+    writes: [tmp]
+    columns:
+      - {to: tmp.order_id, from: [o.order_id, so.order_id], transform: direct/identity}
+      - {to: tmp.customer_id, from: [o.customer_id, so.customer_id], transform: direct/identity}
+      - {to: tmp.amount, from: [o.amount, so.amount], transform: direct/identity}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [tmp]
+    writes: [f]
+    columns:
+      - {to: f.order_id, from: [tmp.order_id], transform: direct/identity}
+      - {to: f.customer_key, from: [tmp.customer_id], transform: direct/identity}
+      - {to: f.amount, from: [tmp.amount], transform: direct/identity}

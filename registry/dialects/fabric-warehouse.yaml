@@ -10,7 +10,7 @@ docs:
   - https://learn.microsoft.com/fabric/data-warehouse/tsql-surface-area
   - https://learn.microsoft.com/fabric/data-warehouse/data-warehousing
 default_namespace: mssql://{workspace}.datawarehouse.fabric.microsoft.com:1433
-parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: fabric, sqlparse: null}
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: fabric, sqlparse: null, openlineage-sql: mssql, datahub: mssql}
 lexical:
   extra_keywords: [QUALIFY, MEDIAN, QUANTILE, APPROX_MEDIAN, APPROX_QUANTILE, IDENTITY]
 notes:

@@ -31,6 +31,10 @@ Documentation = "https://github.com/clouddwau/ETLAtlas/tree/main/docs"
 [project.optional-dependencies]
 verify = ["ruamel.yaml>=0.18"]
 bench = ["sqlparse==0.6.1", "sqllineage>=1.5", "sqlglot>=27"]
+sqlfluff = ["sqlfluff>=3"]
+openlineage = ["openlineage-sql>=1.30"]
+# DataHub pins its own sqlglot: install it into a separate environment and set ETLATLAS_DATAHUB_PYTHON when it clashes
+datahub = ["acryl-datahub[sql-parser]>=1.0", "sqlparse"]
 
 [project.scripts]
 etlatlas = "etlatlas.cli:main"

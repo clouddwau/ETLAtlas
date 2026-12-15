@@ -1,0 +1,22 @@
+datasets: {c: stg.customers, vt: {name: vt_latest, kind: temp_table}, d: dw.dim_customer}
+processes:
+  - {id: s0, kind: statement, statement: 0, writes: [vt]}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [c]
+    writes: [vt]
+    columns:
+      - {to: vt.customer_id, from: [c.customer_id], transform: direct/identity}
+      - {to: vt.name, from: [c.name], transform: direct/identity}
+      - {to: vt.region, from: [c.region], transform: direct/identity}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [vt]
+    writes: [d]
+    columns:
+      - {to: d.name, from: [vt.name], transform: direct/identity}
+      - {to: d.region, from: [vt.region], transform: direct/identity}
+      - {to: d.name, from: [vt.customer_id], transform: indirect/join}
+      - {to: d.region, from: [vt.customer_id], transform: indirect/join}

@@ -89,4 +89,4 @@ The child pipeline `pl_sales_child_log` referenced by the ExecutePipeline activi
 
 The `SqlPoolStoredProcedure` type name was confirmed on 2026-12-10: https://learn.microsoft.com/azure/synapse-analytics/data-integration/sql-pool-stored-procedure-activity
 
-Unverified: whether Synapse exports always use the `sqlscript` wrapper shown in the example. No Microsoft Learn page found documents the sqlscript artifact JSON.
+No source found for whether Synapse exports always use the `sqlscript` wrapper shown in the example. No Microsoft Learn page found documents the sqlscript artifact JSON.

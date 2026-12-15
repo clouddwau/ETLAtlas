@@ -1,0 +1,20 @@
+datasets: {e: org.employees, v: {name: dw.reports_v, kind: view}, p: dw.dept_payroll}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [e]
+    writes: [v]
+    columns:
+      - {to: v.mgr_id, from: [e.mgr_id], transform: direct/identity}
+      - {to: v.emp_id, from: [e.emp_id], transform: direct/identity}
+      - {to: v.salary, from: [e.salary], transform: direct/identity}
+      - {to: v.depth, from: [e.emp_id, e.mgr_id], transform: indirect/join}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [v]
+    writes: [p]
+    columns:
+      - {to: p.dept_id, from: [v.mgr_id], transform: direct/identity}
+      - {to: p.total_salary, from: [v.salary], transform: direct/aggregation}

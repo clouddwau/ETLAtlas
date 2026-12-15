@@ -1,0 +1,21 @@
+datasets: {e: org.employees, v: {name: dw.org_tree_v, kind: view}, gt: {name: gt_org_paths, kind: temp_table}}
+processes:
+  - {id: s0, kind: statement, statement: 0, writes: [gt]}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [e]
+    writes: [v]
+    columns:
+      - {to: v.emp_id, from: [e.emp_id], transform: direct/identity}
+      - {to: v.mgr_id, from: [e.mgr_id], transform: direct/identity}
+      - {to: v.lvl, from: [e.emp_id, e.mgr_id], transform: indirect/join}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [v]
+    writes: [gt]
+    columns:
+      - {to: gt.emp_id, from: [v.emp_id], transform: direct/identity}
+      - {to: gt.mgr_id, from: [v.mgr_id], transform: direct/identity}
+      - {to: gt.lvl, from: [v.lvl], transform: direct/identity}

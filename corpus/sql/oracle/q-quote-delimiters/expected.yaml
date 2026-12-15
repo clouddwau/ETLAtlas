@@ -1,0 +1,4 @@
+datasets: {ctl: etl.control}
+processes:
+  - {id: s0, kind: statement, statement: 0, writes: [ctl]}
+  - {id: s1, kind: statement, statement: 1, writes: [ctl]}

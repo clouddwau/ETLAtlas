@@ -1,0 +1,9 @@
+id: sql/oracle/dblink-synonym-merge
+title: "Synonym for a remote table over a link, used as a MERGE source"
+dialect: oracle
+features: [oracle-database-link, oracle-synonym, merge, subquery]
+tier: hard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-SYNONYM.html", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-SYNONYM.html", "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Syntax-for-Schema-Objects-and-Parts-in-SQL-Statements.html"], notes: "Read the pages. CREATE SYNONYM lets you specify a dblink to create a synonym for a schema object on a remote database (FOR schema.object@dblink), and synonyms can be referred to in SELECT, INSERT, UPDATE, DELETE and MERGE. So the MERGE USING subquery over stg.remote_customers resolves to stg.customers@crm_link. No local engine can run it without a second database, so it is reviewed against the docs. Split and edges checked by hand."}}
+notes: >-
+  The synonym points at a table in another database, so the MERGE source resolves to stg.customers@crm_link. No local engine can run it without that link.

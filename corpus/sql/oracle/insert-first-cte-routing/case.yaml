@@ -1,0 +1,9 @@
+id: sql/oracle/insert-first-cte-routing
+title: "Conditional INSERT FIRST routing rows to three tables from a WITH source"
+dialect: oracle
+features: [oracle-insert-all, cte, case-expression]
+tier: hard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/INSERT.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded]}]}
+notes: >-
+  INSERT FIRST puts each row into the first branch whose WHEN is true, and the ELSE branch otherwise. The recent CTE is not a dataset; its filter on order_date is indirect and left out.

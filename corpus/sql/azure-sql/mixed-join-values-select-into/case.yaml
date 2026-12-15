@@ -1,0 +1,9 @@
+id: sql/azure-sql/mixed-join-values-select-into
+title: "SELECT INTO from a JOIN, a VALUES table constructor and a comma join"
+dialect: azure-sql
+features: [mixed-join-syntax, table-value-constructor, select-into, temp-table, join]
+tier: hard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  The VALUES constructor is not a dataset: its constants have no source column.
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded]}]}

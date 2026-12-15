@@ -1,0 +1,9 @@
+id: sql/oracle/connect-by-ctas-path
+title: "CREATE TABLE AS over a hierarchical query with SYS_CONNECT_BY_PATH"
+dialect: oracle
+features: [oracle-connect-by, create-table-as-select]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Hierarchical-Queries.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [execute, execute-seeded]}]}
+notes: >-
+  LEVEL is a pseudocolumn computed from the hierarchy, so t.lvl depends on the CONNECT BY columns only indirectly. The START WITH filter on mgr_id is also indirect and left out.

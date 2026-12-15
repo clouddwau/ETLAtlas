@@ -1,0 +1,14 @@
+datasets:
+  o: stg.orders
+  c: stg.customers
+  mv: {name: dw.mv_region_totals, kind: view}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o, c]
+    writes: [mv]
+    columns:
+      - {to: mv.region, from: [c.region], transform: direct/identity}
+      - {to: mv.total_amount, from: [o.amount], transform: direct/aggregation}
+  - {id: s1, kind: statement, statement: 1, reads: [o, c], writes: [mv]}

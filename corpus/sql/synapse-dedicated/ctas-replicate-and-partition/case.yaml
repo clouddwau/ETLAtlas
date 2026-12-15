@@ -1,0 +1,7 @@
+id: sql/synapse-dedicated/ctas-replicate-and-partition
+title: "Two CTAS statements: REPLICATE with a clustered index, HASH with partitions"
+dialect: synapse-dedicated
+features: [create-table-as-select, ctas-distribution-options, join]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse"], notes: "CTAS distribution options REPLICATE and HASH, CLUSTERED INDEX, CLUSTERED COLUMNSTORE INDEX and PARTITION RANGE RIGHT are valid table options; column list follows the SELECT; two create_table_as_select statements with identity edges"}}

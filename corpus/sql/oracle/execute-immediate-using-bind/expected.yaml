@@ -1,0 +1,13 @@
+datasets: {o: ods.orders, c: stg.orders_closed}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [c]
+    columns:
+      - {to: c.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: c.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: c.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: c.amount, from: [o.amount], transform: direct/identity}
+      - {to: c.order_id, from: [o.order_date], transform: indirect/filter}

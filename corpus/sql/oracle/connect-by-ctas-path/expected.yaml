@@ -1,0 +1,13 @@
+datasets: {e: org.employees, t: dw.org_tree}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [e]
+    writes: [t]
+    columns:
+      - {to: t.emp_id, from: [e.emp_id], transform: direct/identity}
+      - {to: t.mgr_id, from: [e.mgr_id], transform: direct/identity}
+      - {to: t.path, from: [e.emp_name], transform: direct/transformation}
+      - {to: t.root_id, from: [e.emp_id], transform: direct/transformation}
+      - {to: t.lvl, from: [e.emp_id, e.mgr_id], transform: indirect/join}
