@@ -16,7 +16,8 @@ the database or ETL tool really gives. You can see where a parser stands, and ca
   Data Factory and Mapping Data Flow, Synapse pipelines, SSIS, Informatica PowerCenter and IDMC, Talend,
   DataStage, Matillion).
 - **Expected results in layers**, so each tool is scored only on what it claims to do.
-- **8 parser runners benchmarked weekly**: sqlparse, sqlparser, sqllineage, FlowScope and sqlglot. The
+- **11 parser runners benchmarked weekly**: sqlparse, sqlparser, sqllineage, FlowScope, sqlglot, sqlfluff,
+  openlineage-sql and DataHub's SQL lineage. The
   [scoreboard and case browser](https://clouddwau.github.io/ETLAtlas/) show the results.
 - **Tool-neutral.** Expected results come from vendor documentation or real engine runs, never from a parser.
   See [the rules](https://github.com/clouddwau/ETLAtlas/blob/main/CONTRIBUTING.md#tool-neutrality).
@@ -25,13 +26,13 @@ the database or ETL tool really gives. You can see where a parser stands, and ca
 > real engine or reviewed by a maintainer: the
 > [review queue](https://clouddwau.github.io/ETLAtlas/review.html) shows what is left.
 
-| Layer | What is checked | sqlparse | sqllineage | FlowScope | sqlglot |
-|---|---|---|---|---|---|
-| L0 | parses without error | ✓ | ✓ | ✓ | ✓ |
-| L1 | statement split and statement type | ✓ | – | ✓ | ✓ |
-| L2 | token spot-checks | ✓ | – | – | ✓ |
-| L3 | table lineage | – | ✓ | ✓ | ✓ |
-| L4 | column lineage | – | ✓ | ✓ | ✓ |
+| Layer | What is checked | sqlparse | sqllineage | FlowScope | sqlglot | sqlfluff | openlineage-sql | DataHub |
+|---|---|---|---|---|---|---|---|---|
+| L0 | parses without error | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| L1 | statement split and statement type | ✓ | – | ✓ | ✓ | ✓ | – | – |
+| L2 | token spot-checks | ✓ | – | – | ✓ | ✓ | – | – |
+| L3 | table lineage | – | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| L4 | column lineage | – | ✓ | ✓ | ✓ | – | ✓ | ✓ |
 
 ## Quickstart
 

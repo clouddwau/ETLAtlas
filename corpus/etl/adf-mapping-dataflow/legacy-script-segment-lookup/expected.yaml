@@ -1,0 +1,25 @@
+# The customer source is an inline dataset (a linked service on the source, no dataset); its table comes from the
+# query. internal_note is drifted and dropped by the rule-based select, which keeps every other column by name.
+datasets:
+  s: stg.crm_customers
+  g: ref.segments
+  d: dw.dim_crm_customer
+  k: dw.segment_counts
+processes:
+  - id: flow
+    kind: job
+    name: df_crm_segments
+    reads: [s, g]
+    writes: [d, k]
+    columns:
+      - {to: d.customer_id, from: [s.customer_id], transform: direct/identity}
+      - {to: d.full_name, from: [s.full_name], transform: direct/identity}
+      - {to: d.email, from: [s.email], transform: direct/transformation}
+      - {to: d.status, from: [s.status], transform: direct/identity}
+      - {to: d.updated_at, from: [s.updated_at], transform: direct/identity}
+      - {to: d.segment_name, from: [g.segment_name], transform: direct/transformation}
+      - {to: d.segment_name, from: [s.segment_code, g.segment_code], transform: indirect/join}
+      - {to: d.customer_id, from: [s.status], transform: indirect/filter}
+      - {to: k.segment_name, from: [g.segment_name], transform: direct/transformation}
+      - {to: k.customer_count, from: [s.customer_id], transform: direct/aggregation}
+      - {to: k.customer_count, from: [g.segment_name], transform: indirect/group_by}

@@ -1,0 +1,9 @@
+id: sql/tsql/merge-output-audit
+title: "MERGE with OUTPUT $action INTO an audit table"
+dialect: tsql
+features: [merge, output-clause, subquery]
+tier: hard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  OUTPUT inserted.* returns the row as written to the target, and the target value is the source value in both branches (UPDATE SET and INSERT VALUES both take src.*), so the audit columns trace to dbo.customers. $action has no source column.
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 5 direct column edges traced, 0 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

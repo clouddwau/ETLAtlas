@@ -1,0 +1,1 @@
+context: {run_date: '2026-02-01', src_schema: inventory, tgt_schema: mart}

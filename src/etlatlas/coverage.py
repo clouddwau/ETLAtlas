@@ -28,6 +28,34 @@ def render() -> str:
     return "\n".join(lines) + "\n"
 
 
+def thin(n: int) -> dict[str, list[tuple[str, int]]]:
+    """Features with fewer than `n` cases, grouped by the dialect or ETL tool they belong to.
+
+    A feature lists `dialects` or `tools` in the registry; one with neither is shared by every dialect and is
+    grouped under `common`. Each group is a list of (feature id, case count), fewest cases first."""
+    by_f: Counter = Counter()
+    for c in cases():
+        by_f.update(c.features)
+    groups: dict[str, list[tuple[str, int]]] = {}
+    for i, f in features().items():
+        if by_f[i] >= n:
+            continue
+        for g in f.get("dialects") or f.get("tools") or ["common"]:
+            groups.setdefault(g, []).append((i, by_f[i]))
+    return {g: sorted(v, key=lambda x: (x[1], x[0])) for g, v in sorted(groups.items())}
+
+
+def render_thin(n: int) -> str:
+    g = thin(n)
+    lines = [f"Features with fewer than {n} case(s), by dialect or ETL tool:"]
+    for name, items in g.items():
+        lines.append(f"  {name} ({len(items)})")
+        lines += [f"    {i}: {c}" for i, c in items]
+    ids = {i for v in g.values() for i, _ in v}
+    lines.append(f"{len(ids)} feature(s) below {n}.")
+    return "\n".join(lines)
+
+
 def write(out: Path | None = None) -> str:
     """Write coverage.md to docs/ in a checkout, else to `out` (default: the current directory)."""
     p = out or (root() / "docs" / "coverage.md" if in_checkout() else Path("coverage.md"))

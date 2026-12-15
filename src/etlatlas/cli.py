@@ -58,7 +58,10 @@ def cmd_extract(a):
 
 
 def cmd_coverage(a):
-    from .coverage import write
+    from .coverage import render_thin, thin, write
+    if a.min_cases is not None:
+        print(render_thin(a.min_cases))
+        return 1 if a.fail and thin(a.min_cases) else 0
     print("wrote", write(Path(a.out) if a.out else None))
     return 0
 
@@ -153,6 +156,9 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_extract)
     p = sub.add_parser("coverage", help="write docs/coverage.md (coverage.md when installed from a wheel)")
     p.add_argument("--out", help="write here instead")
+    p.add_argument("--min-cases", type=int, metavar="N",
+                   help="instead of writing the file, list features with fewer than N cases, grouped by dialect or tool")
+    p.add_argument("--fail", action="store_true", help="with --min-cases, exit 1 if any feature is below N (for CI)")
     p.set_defaults(fn=cmd_coverage)
     p = sub.add_parser("site", help="build the static website: scoreboard, coverage, case browser, review queue")
     p.add_argument("--out", default="_site")
@@ -160,7 +166,7 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_site)
     p = sub.add_parser("bench", help="score parsers against the corpus")
     p.add_argument("--runner", action="append", help="sqlparse, sqlparse-profile, sqlparser, sqllineage, "
-                   "sqllineage-sqlparse, sqllineage-sqlparser, flowscope, sqlglot")
+                   "sqllineage-sqlparse, sqllineage-sqlparser, flowscope, sqlglot, sqlfluff, openlineage-sql, datahub")
     p.add_argument("--out", default=str(root() / "bench" / "results") if in_checkout() else "bench-results")
     _filters(p)
     p.set_defaults(fn=cmd_bench)

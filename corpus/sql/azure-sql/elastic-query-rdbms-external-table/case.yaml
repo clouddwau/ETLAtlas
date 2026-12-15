@@ -1,0 +1,9 @@
+id: sql/azure-sql/elastic-query-rdbms-external-table
+title: "Elastic query: external data source and table over a remote database, loaded locally"
+dialect: azure-sql
+features: [external-data-source, external-table-definition, elastic-query-external-table, insert-select]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  Assumes the master key and the database scoped credential remote_cred already exist. The external table maps to SalesDb.dbo.orders through DATABASE_NAME, SCHEMA_NAME and OBJECT_NAME.
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-query-horizontal-partitioning", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-table-transact-sql", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-data-source-transact-sql"], notes: "TYPE = RDBMS data source with LOCATION, DATABASE_NAME, CREDENTIAL; external table with column list, DATA_SOURCE, SCHEMA_NAME, OBJECT_NAME maps to the remote table; master key and credential are prerequisites"}}

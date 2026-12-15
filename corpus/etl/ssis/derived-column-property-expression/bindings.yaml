@@ -1,0 +1,4 @@
+# The property expression on "Clear ledger" is resolved with $Project::TargetSchema = dw (Project.params design value)
+# and User::TargetTable = ledger_entries (package variable). The whole expression text is replaced by the SQL it yields.
+replace:
+  '"DELETE FROM " + @[$Project::TargetSchema] + "." + @[User::TargetTable] + " WHERE paid_year = 2026"': "DELETE FROM dw.ledger_entries WHERE paid_year = 2026"

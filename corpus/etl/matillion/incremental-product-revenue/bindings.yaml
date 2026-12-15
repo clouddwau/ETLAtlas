@@ -1,0 +1,6 @@
+# ${analytics_schema} is a project variable (not declared in the pipeline files) whose default value, and the
+# value in the environment this case assumes, is analytics. ${watermark_date} is read from etl.revenue_watermark at
+# run time; its pipeline default 1970-01-01 is used here.
+replace:
+  "${analytics_schema}": analytics
+  "${watermark_date}": "1970-01-01"

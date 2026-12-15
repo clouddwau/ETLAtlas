@@ -1,0 +1,8 @@
+id: sql/redshift/spectrum-insert-unload-mv
+title: "Spectrum external table written with INSERT, UNLOAD with PARTITION BY, materialized view over AT TIME ZONE, REFRESH and GRANT"
+dialect: redshift
+features: [redshift-spectrum-external-schema, redshift-unload, refresh-materialized-view, at-time-zone, grant-revoke, insert-select, multi-statement-script]
+tier: hard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.aws.amazon.com/redshift/latest/dg/r_CREATE_EXTERNAL_TABLE.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_INSERT_external_table.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html", "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-create-sql-command.html", "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-refresh-sql-command.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_AT_TIME_ZONE.html", "https://docs.aws.amazon.com/redshift/latest/dg/r_GRANT.html"], notes: "External table DDL, INSERT without column list into an external table, UNLOAD PARQUET PARTITION BY with doubled quotes, MV with AT TIME ZONE, REFRESH and GRANT match docs; GRANT ON TABLE covering a materialized view is not stated explicitly in GRANT docs"}}
+notes: "The external schema spectrum already exists (see sql/redshift/spectrum-super-navigation for creating it). INSERT into an external table writes Parquet files under its LOCATION; the table is the recorded target. UNLOAD reads the tables named inside its quoted query and writes files under the S3 prefix; REFRESH recomputes the view from raw.events."

@@ -1,0 +1,12 @@
+datasets: {so: stg.orders, oo: ods.orders, f: dw.fact_sales}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [so, oo]
+    writes: [f]
+    columns:
+      - {to: f.order_id, from: [so.order_id, oo.order_id], transform: direct/identity}
+      - {to: f.customer_key, from: [so.customer_id, oo.customer_id], transform: direct/identity}
+      - {to: f.order_date, from: [so.order_date, oo.order_date], transform: direct/identity}
+      - {to: f.amount, from: [so.amount, oo.amount], transform: direct/identity}

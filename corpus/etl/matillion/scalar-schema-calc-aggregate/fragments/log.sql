@@ -1,0 +1,1 @@
+INSERT INTO etl.region_run_log (job_name, logged_at, row_count) SELECT 'region_totals', CURRENT_TIMESTAMP, COUNT(*) FROM mart.region_totals;

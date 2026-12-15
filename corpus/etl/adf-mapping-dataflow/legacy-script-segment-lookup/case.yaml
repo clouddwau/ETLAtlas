@@ -1,0 +1,10 @@
+id: etl/adf-mapping-dataflow/legacy-script-segment-lookup
+title: "Data flow with a legacy script string: inline SQL source, dataset lookup, column-pattern select, alter row and two sinks from one stream"
+tool: adf-mapping-dataflow
+features: [adf-dataflow-legacy-script-property, adf-dataflow-inline-dataset, adf-dataflow-source-query, adf-dataflow-source-dataset, adf-dataflow-sink-dataset, adf-dataflow-join-lookup, adf-dataflow-alter-row, adf-dataflow-schema-drift, adf-dataflow-stream-rerouting, adf-dataflow-derive-expression]
+tier: hard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/depth-etl.yaml
+default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/data-factory/data-flow-script", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-source", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-lookup", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-alter-row", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-select", "https://learn.microsoft.com/en-us/azure/data-factory/concepts-data-flow-schema-drift", "https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-sql-database"], notes: "Lookup, alterRow, rule-based mapColumn(each(match())) select and schema drift checked. Gaps: inline SQL source options undocumented; escaped quote inside the single-quoted query follows general script string rules, not a documented example; lineage expectations hand-derived."}}

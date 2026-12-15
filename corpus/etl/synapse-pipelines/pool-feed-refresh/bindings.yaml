@@ -1,0 +1,4 @@
+# One iteration of the ForEach, unrolled for the table in the parameter default.
+parameters: {batchId: 42, tables: [sales_feed]}
+item: sales_feed
+linkedService: {dbName: sqlpool01}

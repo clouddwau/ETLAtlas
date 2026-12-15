@@ -1,0 +1,67 @@
+type: "transformation"
+version: "1.0"
+pipeline:
+  components:
+    Read Order Lines:
+      type: "table-input"
+      parameters:
+        componentName: "Read Order Lines"
+        database: "[Environment Default]"
+        schema: "sales_core"
+        targetTable: "order_lines"
+        columnNames:
+        - "product_id"
+        - "quantity"
+        - "unit_price"
+        - "discount_pct"
+        - "line_date"
+    Recent Lines:
+      type: "sql"
+      sources:
+      - "Read Order Lines"
+      parameters:
+        componentName: "Recent Lines"
+        query: "SELECT product_id, quantity, unit_price, discount_pct FROM $T{Read Order Lines} WHERE line_date > '${watermark_date}'"
+    Line Revenue:
+      type: "calculator"
+      sources:
+      - "Recent Lines"
+      parameters:
+        componentName: "Line Revenue"
+        includeInputColumns: "Yes"
+        calculations:
+        - - "\"quantity\" * \"unit_price\" * (1 - \"discount_pct\" / 100)"
+          - "line_revenue"
+    Sum By Product:
+      type: "aggregate"
+      sources:
+      - "Line Revenue"
+      parameters:
+        componentName: "Sum By Product"
+        groupings:
+        - "product_id"
+        aggregations:
+        - - "line_revenue"
+          - "Sum"
+        - - "quantity"
+          - "Sum"
+        groupingType: "Group By"
+    Write Revenue:
+      type: "rewrite-table"
+      sources:
+      - "Sum By Product"
+      parameters:
+        componentName: "Write Revenue"
+        warehouse: "[Environment Default]"
+        database: "[Environment Default]"
+        schema: "${analytics_schema}"
+        targetTable: "product_revenue"
+        orderBy:
+  variables:
+    watermark_date:
+      metadata:
+        type: "TEXT"
+        description: "Last order line date already loaded"
+        scope: "COPIED"
+        visibility: "PRIVATE"
+      defaultValue: "1970-01-01"

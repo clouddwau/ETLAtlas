@@ -1,0 +1,18 @@
+# ${out_schema} resolves to its default (mart); the real value is read at run time from etl.region_run_config.
+datasets: {cfg: etl.region_run_config, o: raw.orders, c: ref.customers, t: mart.region_totals, lg: etl.region_run_log}
+processes:
+  - {id: scalar, kind: activity, name: "refresh_region_totals.Get Target Schema", reads: [cfg]}
+  - id: build
+    kind: job
+    name: region_totals
+    reads: [o, c]
+    writes: [t]
+    columns:
+      - {to: t.region, from: [c.region], transform: direct/identity}
+      - {to: t.sum_net_amount, from: [o.amount], transform: direct/aggregation}
+      - {to: t.sum_net_amount, from: [c.region], transform: indirect/group_by}
+      - {to: t.sum_net_amount, from: [o.status, o.amount], transform: indirect/filter}
+      - {to: t.sum_net_amount, from: [o.customer_id, c.customer_id], transform: indirect/join}
+      - {to: t.region, from: [o.status, o.amount], transform: indirect/filter}
+      - {to: t.region, from: [o.customer_id, c.customer_id], transform: indirect/join}
+  - {id: log, kind: activity, name: "refresh_region_totals.Log Run", reads: [t], writes: [lg]}

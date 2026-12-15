@@ -1,0 +1,15 @@
+datasets: {p: sales.payments, r: currency_rates, t: mart.spend_daily, lc: mart.load_control}
+processes:
+  - {id: clean, kind: activity, type: tDBRow, name: Refresh_Spend.tDBRow_1, writes: [t]}
+  - id: job
+    kind: job
+    name: Refresh_Spend
+    reads: [p, r]
+    writes: [t]
+    columns:
+      - {to: t.payment_id, from: [p.payment_id], transform: direct/identity}
+      - {to: t.customer_id, from: [p.customer_id], transform: direct/identity}
+      - {to: t.amount_usd, from: [p.amount, r.rate_to_usd], transform: direct/transformation}
+      - {to: t.amount_usd, from: [p.currency_code, r.currency_code], transform: indirect/join}
+      - {to: t.paid_date, from: [p.paid_at], transform: direct/transformation}
+  - {id: mark, kind: activity, type: tDBRow, name: Refresh_Spend.tDBRow_2, writes: [lc]}

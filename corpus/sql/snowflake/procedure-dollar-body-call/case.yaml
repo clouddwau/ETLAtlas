@@ -1,0 +1,8 @@
+id: sql/snowflake/procedure-dollar-body-call
+title: "CREATE PROCEDURE with a $$ Snowflake Scripting body, then CALL"
+dialect: snowflake
+features: [snowflake-scripting-block, create-or-replace, procedural-block, insert-select, delete, double-colon-cast, multi-statement-script]
+tier: standard
+catalog: ../../../_catalogs/depth-cloud.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.snowflake.com/en/sql-reference/sql/create-procedure", "https://docs.snowflake.com/en/sql-reference/sql/call", "https://docs.snowflake.com/en/developer-guide/stored-procedure/stored-procedures-snowflake-scripting"], notes: "SQL procedure with $$ BEGIN..END body, :arg binding and CALL with cast match docs; CALL process carries the body lineage"}}
+notes: "The procedure definition moves no data; the CALL carries the lineage of the body it runs."

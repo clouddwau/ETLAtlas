@@ -1,0 +1,24 @@
+# The Update Strategy flags each row insert or update from customer_key, so every target column also depends on
+# d.customer_key (optional conditional edges). The target is also read by the lookup.
+datasets: {f: crm.customer_feed, d: dw.customer_dim, a: etl.customer_load_audit}
+processes:
+  - {id: session, kind: activity, type: Session, name: wf_upsert_customer_dim.s_m_upsert_customer}
+  - id: mapping
+    kind: job
+    name: m_upsert_customer
+    parent: session
+    reads: [f, d]
+    writes: [d]
+    columns:
+      - {to: d.customer_key, from: [d.customer_key], transform: direct/identity}
+      - {to: d.customer_id, from: [f.customer_id], transform: direct/identity}
+      - {to: d.full_name, from: [f.first_name, f.last_name], transform: direct/transformation}
+      - {to: d.region_code, from: [f.region_code], transform: direct/identity}
+      - {to: d.customer_key, from: [f.customer_id], transform: indirect/join}
+      - {to: d.customer_id, from: [d.customer_key], transform: indirect/conditional}
+      - {to: d.full_name, from: [d.customer_key], transform: indirect/conditional}
+      - {to: d.region_code, from: [d.customer_key], transform: indirect/conditional}
+      - {to: d.customer_id, from: [f.updated_at], transform: indirect/filter}
+      - {to: d.full_name, from: [f.updated_at], transform: indirect/filter}
+      - {to: d.region_code, from: [f.updated_at], transform: indirect/filter}
+  - {id: post-sql, kind: statement, name: s_m_upsert_customer.customer_dim.Post SQL, parent: session, writes: [a]}

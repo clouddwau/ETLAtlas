@@ -1,0 +1,11 @@
+datasets: {s: dbo.shipments, t: dw.shipments_local}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [s]
+    writes: [t]
+    columns:
+      - {to: t.shipment_id, from: [s.shipment_id], transform: direct/identity}
+      - {to: t.shipped_at_local, from: [s.shipped_at], transform: direct/transformation}
+      - {to: t.region, from: [s.region], transform: direct/identity}

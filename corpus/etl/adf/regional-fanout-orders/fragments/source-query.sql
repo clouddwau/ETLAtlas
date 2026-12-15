@@ -1,0 +1,1 @@
+SELECT order_id, customer_id, order_date, amount FROM dbo.regional_orders WHERE region_code = 'EMEA' AND order_date = '2026-12-01'

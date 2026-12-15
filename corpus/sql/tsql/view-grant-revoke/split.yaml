@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-2", type: create_view, batch: 1}
+  - {lines: "4", type: grant, batch: 2}
+  - {lines: "5", type: revoke, batch: 2}

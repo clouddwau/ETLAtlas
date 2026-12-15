@@ -1,0 +1,9 @@
+id: sql/tsql/view-grant-revoke
+title: "View over a summary table, then GRANT and REVOKE on both objects"
+dialect: tsql
+features: [create-view, grant-revoke, select-basic, multi-statement-script]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  GRANT and REVOKE change permissions only: they read and write no data.
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 3 direct column edges traced, 0 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

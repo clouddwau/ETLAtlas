@@ -1,0 +1,4 @@
+# Parameter file named by the session attribute "Parameter Filename" (D:\infa_shared\BWParam\order_net.par):
+#   [ORDERS.WF:wf_load_order_net.ST:s_m_load_order_net]
+#   $$LOAD_DATE=2026-04-01
+replace: {"$$LOAD_DATE": "2026-04-01"}

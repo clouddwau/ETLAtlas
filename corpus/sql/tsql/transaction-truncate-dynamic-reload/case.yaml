@@ -1,0 +1,9 @@
+id: sql/tsql/transaction-truncate-dynamic-reload
+title: "Transaction that truncates, reloads through sp_executesql and fixes up with UPDATE ... FROM"
+dialect: tsql
+features: [transaction-control, truncate-table, dynamic-sql, sp-executesql, variables, update, update-from-join, multi-statement-script, no-terminators]
+tier: hard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  The string is resolved with the literals in the script; @since is a sp_executesql parameter, not a table. TRUNCATE empties dw.daily_sales and carries no column lineage.
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded]}]}

@@ -1,0 +1,2 @@
+{"name": "ds_region_order_totals", "properties": {"type": "AzureSqlTable", "linkedServiceName": {"referenceName": "ls_sales_sql", "type": "LinkedServiceReference"},
+ "typeProperties": {"schema": "dw", "table": "region_order_totals"}}}

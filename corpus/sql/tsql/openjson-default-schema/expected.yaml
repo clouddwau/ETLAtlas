@@ -1,0 +1,11 @@
+datasets: {e: dbo.events, t: stg.event_items}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [e]
+    writes: [t]
+    columns:
+      - {to: t.event_id, from: [e.event_id], transform: direct/identity}
+      - {to: t.sku, from: [e.payload], transform: direct/transformation}
+      - {to: t.qty, from: [e.payload], transform: direct/transformation}

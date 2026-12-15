@@ -11,7 +11,7 @@ docs:
   - https://docs.aws.amazon.com/redshift/latest/dg/r_COPY_command_examples.html
   - https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html
 default_namespace: redshift://{cluster}:5439
-parser_dialects: {sqlfluff: redshift, sqllineage: redshift, flowscope: redshift, sqlglot: redshift, sqlparse: null}
+parser_dialects: {sqlfluff: redshift, sqllineage: redshift, flowscope: redshift, sqlglot: redshift, sqlparse: null, openlineage-sql: redshift, datahub: redshift}
 lexical:
   identifier_quotes: ['""']
   string_quotes: ["''"]

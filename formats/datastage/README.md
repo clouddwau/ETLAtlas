@@ -75,7 +75,7 @@ See `locators.yaml`. Selects are regular expressions over the whole text, becaus
 The connector layout comes from public `.dsx` exports and test fixtures on GitHub (2026-12-11), not from an
 IBM specification. Re-check against a real export from your version.
 
-## Unverified
+## No public specification
 
 The full `.dsx` property layout (record identifiers, the `Command` sub-record of sequence activities,
 connector element names other than the ones listed above), escape rules for quotes inside values, and the internal layout of NextGen ZIP archives. The XML `.isx` form is

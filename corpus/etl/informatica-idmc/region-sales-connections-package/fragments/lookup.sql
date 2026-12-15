@@ -1,0 +1,1 @@
+SELECT store_id, region FROM ref.store_dim WHERE active = 1

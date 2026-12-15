@@ -1,0 +1,258 @@
+BEGIN HEADER
+   CharacterSet "CP1252"
+   ExportingTool "IBM InfoSphere DataStage Export"
+   ToolVersion "8"
+   ServerName "DSSERVER01"
+   ToolInstanceID "EXPORT03"
+   Date "2026-03-10"
+   ServerVersion "11.7"
+END HEADER
+BEGIN DSJOB
+   Identifier "LoadInvoiceFacts"
+   DateModified "2026-03-10"
+   TimeModified "08:15:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CJobDefn"
+      Readonly "0"
+      Name "LoadInvoiceFacts"
+      Description "Gross up posted invoices and band them"
+      JobType "3"
+      Parameters "CParameters"
+      BEGIN DSSUBRECORD
+         Name "DbParams"
+         Prompt "Database parameter set"
+         Default "(As pre-defined)"
+         ParamType "13"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S0"
+      OLEType "CCustomStage"
+      Readonly "0"
+      Name "src_invoices"
+      NextID "2"
+      OutputPins "V0S0P1"
+      StageType "ODBCConnectorPX"
+      Properties "CCustomProperty"
+      BEGIN DSSUBRECORD
+         Name "XMLProperties"
+         Value =+=+=+=
+<?xml version='1.0' encoding='UTF-16'?><Properties version='1.1'><Connection><DataSource modified='1' type='string'><![CDATA[BILLING_DSN]]></DataSource><Username modified='1' type='string'><![CDATA[etl_user]]></Username><Password modified='1' type='string'><![CDATA[<secret>]]></Password></Connection><Usage><SQL><SelectStatement modified='1' type='string'><![CDATA[SELECT i.INVOICE_ID, i.CUSTOMER_ID, i.NET_AMOUNT, i.TAX_AMOUNT, i.CURRENCY FROM #DbParams.$SRC_SCHEMA#.invoices i WHERE i.POSTED = 1]]></SelectStatement></SQL></Usage></Properties >
+=+=+=+=
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S0P1"
+      OLEType "CCustomOutput"
+      Readonly "0"
+      Name "lnk_src"
+      Partner "V0S1|V0S1P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1"
+      OLEType "CTransformerStage"
+      Readonly "0"
+      Name "xfm_gross"
+      InputPins "V0S1P1"
+      OutputPins "V0S1P2"
+      StageType "CTransformerStage"
+      StageVars "CStageVar"
+      BEGIN DSSUBRECORD
+         Name "svGross"
+         Expression "lnk_src.NET_AMOUNT + lnk_src.TAX_AMOUNT"
+         InitialValue "0"
+         SqlType "3"
+      END DSSUBRECORD
+      BEGIN DSSUBRECORD
+         Name "svBand"
+         Expression "If svGross > 5000 Then \"LARGE\" Else \"SMALL\""
+         InitialValue ""
+         SqlType "12"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1P1"
+      OLEType "CTrxInput"
+      Readonly "0"
+      Name "lnk_src"
+      Partner "V0S0|V0S0P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1P2"
+      OLEType "CTrxOutput"
+      Readonly "0"
+      Name "lnk_facts"
+      Partner "V0S2|V0S2P1"
+      Columns "COutputColumn"
+      BEGIN DSSUBRECORD
+         Name "INVOICE_ID"
+         SqlType "4"
+         Derivation "lnk_src.INVOICE_ID"
+      END DSSUBRECORD
+      BEGIN DSSUBRECORD
+         Name "CUSTOMER_ID"
+         SqlType "4"
+         Derivation "lnk_src.CUSTOMER_ID"
+      END DSSUBRECORD
+      BEGIN DSSUBRECORD
+         Name "GROSS_AMOUNT"
+         SqlType "3"
+         Derivation "svGross"
+         StageVars "svGross"
+      END DSSUBRECORD
+      BEGIN DSSUBRECORD
+         Name "BAND"
+         SqlType "12"
+         Derivation "svBand"
+         StageVars "svBand"
+      END DSSUBRECORD
+      BEGIN DSSUBRECORD
+         Name "CURRENCY"
+         SqlType "1"
+         Derivation "Upcase(lnk_src.CURRENCY)"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S2"
+      OLEType "CCustomStage"
+      Readonly "0"
+      Name "tgt_facts"
+      NextID "2"
+      InputPins "V0S2P1"
+      StageType "ODBCConnectorPX"
+      Properties "CCustomProperty"
+      BEGIN DSSUBRECORD
+         Name "XMLProperties"
+         Value =+=+=+=
+<?xml version='1.0' encoding='UTF-16'?><Properties version='1.1'><Connection><DataSource modified='1' type='string'><![CDATA[BILLING_DSN]]></DataSource><Username modified='1' type='string'><![CDATA[etl_user]]></Username><Password modified='1' type='string'><![CDATA[<secret>]]></Password></Connection><Usage><WriteMode modified='1' type='int'><![CDATA[0]]></WriteMode><GenerateSQL modified='1' type='bool'><![CDATA[1]]></GenerateSQL><TableName modified='1' type='string'><![CDATA[#DbParams.$TGT_SCHEMA#.invoice_facts]]></TableName></Usage></Properties >
+=+=+=+=
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S2P1"
+      OLEType "CCustomInput"
+      Readonly "0"
+      Name "lnk_facts"
+      Partner "V0S1|V0S1P2"
+   END DSRECORD
+END DSJOB
+BEGIN DSJOB
+   Identifier "AggInvoiceTotals"
+   DateModified "2026-03-10"
+   TimeModified "08:20:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CJobDefn"
+      Readonly "0"
+      Name "AggInvoiceTotals"
+      Description "Per-customer invoice totals"
+      JobType "3"
+      Parameters "CParameters"
+      BEGIN DSSUBRECORD
+         Name "DbParams"
+         Prompt "Database parameter set"
+         Default "(As pre-defined)"
+         ParamType "13"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S0"
+      OLEType "CCustomStage"
+      Readonly "0"
+      Name "src_facts"
+      NextID "2"
+      OutputPins "V0S0P1"
+      StageType "ODBCConnectorPX"
+      Properties "CCustomProperty"
+      BEGIN DSSUBRECORD
+         Name "XMLProperties"
+         Value =+=+=+=
+<?xml version='1.0' encoding='UTF-16'?><Properties version='1.1'><Connection><DataSource modified='1' type='string'><![CDATA[BILLING_DSN]]></DataSource><Username modified='1' type='string'><![CDATA[etl_user]]></Username><Password modified='1' type='string'><![CDATA[<secret>]]></Password></Connection><Usage><SQL><SelectStatement modified='1' type='string'><![CDATA[SELECT f.CUSTOMER_ID, COUNT(f.INVOICE_ID) AS INVOICE_COUNT, SUM(f.GROSS_AMOUNT) AS TOTAL_GROSS FROM #DbParams.$TGT_SCHEMA#.invoice_facts f GROUP BY f.CUSTOMER_ID]]></SelectStatement></SQL></Usage></Properties >
+=+=+=+=
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S0P1"
+      OLEType "CCustomOutput"
+      Readonly "0"
+      Name "lnk_agg"
+      Partner "V0S1|V0S1P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1"
+      OLEType "CCustomStage"
+      Readonly "0"
+      Name "tgt_totals"
+      NextID "2"
+      InputPins "V0S1P1"
+      StageType "ODBCConnectorPX"
+      Properties "CCustomProperty"
+      BEGIN DSSUBRECORD
+         Name "XMLProperties"
+         Value =+=+=+=
+<?xml version='1.0' encoding='UTF-16'?><Properties version='1.1'><Connection><DataSource modified='1' type='string'><![CDATA[BILLING_DSN]]></DataSource><Username modified='1' type='string'><![CDATA[etl_user]]></Username><Password modified='1' type='string'><![CDATA[<secret>]]></Password></Connection><Usage><WriteMode modified='1' type='int'><![CDATA[0]]></WriteMode><GenerateSQL modified='1' type='bool'><![CDATA[1]]></GenerateSQL><TableName modified='1' type='string'><![CDATA[#DbParams.$TGT_SCHEMA#.customer_totals]]></TableName></Usage></Properties >
+=+=+=+=
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "V0S1P1"
+      OLEType "CCustomInput"
+      Readonly "0"
+      Name "lnk_agg"
+      Partner "V0S0|V0S0P1"
+   END DSRECORD
+END DSJOB
+BEGIN DSJOB
+   Identifier "SeqInvoices"
+   DateModified "2026-03-10"
+   TimeModified "08:30:00"
+   BEGIN DSRECORD
+      Identifier "ROOT"
+      OLEType "CJobDefn"
+      Readonly "0"
+      Name "SeqInvoices"
+      Description "Load invoice facts, then totals"
+      JobType "2"
+      Parameters "CParameters"
+      BEGIN DSSUBRECORD
+         Name "DbParams"
+         Prompt "Database parameter set"
+         Default "(As pre-defined)"
+         ParamType "13"
+      END DSSUBRECORD
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "S1"
+      OLEType "CJSJobActivity"
+      Readonly "0"
+      Name "act_load"
+      StageType "CJobActivity"
+      Jobname "LoadInvoiceFacts"
+      OutputPins "S1P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "S1P1"
+      OLEType "CJSActivityOutput"
+      Readonly "0"
+      Name "ok"
+      Partner "S2|S2P1"
+      ConditionType "1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "S2"
+      OLEType "CJSJobActivity"
+      Readonly "0"
+      Name "act_totals"
+      StageType "CJobActivity"
+      Jobname "AggInvoiceTotals"
+      InputPins "S2P1"
+   END DSRECORD
+   BEGIN DSRECORD
+      Identifier "S2P1"
+      OLEType "CJSActivityInput"
+      Readonly "0"
+      Name "ok"
+      Partner "S1|S1P1"
+   END DSRECORD
+END DSJOB

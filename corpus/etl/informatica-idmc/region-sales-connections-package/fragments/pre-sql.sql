@@ -1,0 +1,1 @@
+TRUNCATE TABLE mart.region_daily_sales

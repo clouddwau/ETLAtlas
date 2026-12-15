@@ -1,0 +1,1 @@
+UPDATE etl.revenue_watermark SET loaded_through = (SELECT MAX(line_date) FROM sales_core.order_lines) WHERE job_name = 'product_revenue';

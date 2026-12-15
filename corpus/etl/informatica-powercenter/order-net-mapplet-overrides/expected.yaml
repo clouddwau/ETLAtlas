@@ -1,0 +1,33 @@
+# Run-time names: the session overrides the design-time owners (dev_ord, dev_rpt) with ord and rpt for the first
+# mapping, so lineage names ord.order_items and rpt.order_item_net. The mapplet mplt_net_amount is used by both
+# mappings. The Update Strategy flags a row delete or insert from cancel_flag, so each target column also depends on it.
+datasets: {oi: ord.order_items, oin: rpt.order_item_net, ri: ord.return_items, rin: rpt.return_item_net}
+processes:
+  - {id: s1, kind: activity, type: Session, name: wf_load_order_net.s_m_load_order_net}
+  - id: order-net
+    kind: job
+    name: m_load_order_net
+    parent: s1
+    reads: [oi]
+    writes: [oin]
+    columns:
+      - {to: oin.item_id, from: [oi.item_id], transform: direct/identity}
+      - {to: oin.customer_id, from: [oi.customer_id], transform: direct/identity}
+      - {to: oin.net_amount, from: [oi.amount, oi.discount], transform: direct/transformation}
+      - {to: oin.item_id, from: [oi.cancel_flag], transform: indirect/conditional}
+      - {to: oin.customer_id, from: [oi.cancel_flag], transform: indirect/conditional}
+      - {to: oin.net_amount, from: [oi.cancel_flag], transform: indirect/conditional}
+      - {to: oin.item_id, from: [oi.updated_at], transform: indirect/filter}
+      - {to: oin.customer_id, from: [oi.updated_at], transform: indirect/filter}
+      - {to: oin.net_amount, from: [oi.updated_at], transform: indirect/filter}
+  - {id: s2, kind: activity, type: Session, name: wf_load_order_net.s_m_load_return_net}
+  - id: return-net
+    kind: job
+    name: m_load_return_net
+    parent: s2
+    reads: [ri]
+    writes: [rin]
+    columns:
+      - {to: rin.item_id, from: [ri.item_id], transform: direct/identity}
+      - {to: rin.customer_id, from: [ri.customer_id], transform: direct/identity}
+      - {to: rin.net_amount, from: [ri.amount, ri.discount], transform: direct/transformation}

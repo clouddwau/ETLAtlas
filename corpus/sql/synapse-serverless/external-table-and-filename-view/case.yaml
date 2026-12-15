@@ -1,0 +1,9 @@
+id: sql/synapse-serverless/external-table-and-filename-view
+title: "External table over a folder and a view over OPENROWSET with a relative path and filename()"
+dialect: synapse-serverless
+features: [external-data-source, external-table-definition, openrowset-bulk, filepath-filename, create-view]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  The data source LOCATION is the root; the OPENROWSET path and the external table LOCATION are relative to it, so both resolve under /lake/raw. filename() is file metadata with no source column.
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-tables-external-tables", "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/query-specific-files", "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-file-format-transact-sql"], notes: "Serverless external data source LOCATION is a root, OPENROWSET and external table paths are relative to it; external table needs a column list; filename() is metadata; GO splits the batch so CREATE VIEW is first in its batch"}}

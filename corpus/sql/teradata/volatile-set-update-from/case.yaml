@@ -1,0 +1,9 @@
+id: sql/teradata/volatile-set-update-from
+title: "SET VOLATILE table filled by INSERT SELECT, then UPDATE ... FROM a join"
+dialect: teradata
+features: [teradata-volatile-table, teradata-set-multiset-table, temp-table, insert-select, update, update-from-join, multi-statement-script]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Commands/SQL-Data-Manipulation-Language/Statement-Syntax/UPDATE/UPDATE-Syntax-Basic-Form-FROM-Clause", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Commands/SQL-Data-Definition-Language/Table-Statements/CREATE-TABLE-and-CREATE-TABLE-AS/CREATE-TABLE-Syntax", "https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Commands/SQL-Data-Manipulation-Language/Statement-Syntax/UPDATE/UPDATE-Syntax-Basic-Form-FROM-Clause"], notes: "Read the pages. CREATE TABLE syntax: table_kind is [SET|MULTISET] [GLOBAL TEMPORARY|VOLATILE], PRIMARY INDEX, then table_preservation ON COMMIT {DELETE|PRESERVE} ROWS, so the CREATE SET VOLATILE TABLE form and clause order are valid. UPDATE FROM form: UPDATE {table|correlation} FROM table2 [AS] corr SET col = expr WHERE cond; with a correlation in FROM, the updated table is named by that correlation (UPDATE d FROM dw.dim_customer d, vt_latest v). Split, volatile source/target roles and column edges (name, region identity; customer_id join indirect) checked by hand."}}
+notes: >-
+  The correlation name d given in the FROM clause is also the name of the updated table in UPDATE d, as the UPDATE (Basic Form, FROM Clause) syntax requires. The updated table is the target of the update, so dw.dim_customer is written and vt_latest is the source.

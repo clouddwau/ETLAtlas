@@ -1,0 +1,48 @@
+type: "orchestration"
+version: "1.0"
+pipeline:
+  components:
+    Start:
+      type: "start"
+      transitions:
+        unconditional:
+        - "Get Watermark"
+      parameters:
+        componentName: "Start"
+    Get Watermark:
+      type: "query-to-scalar"
+      transitions:
+        success:
+        - "Build Product Revenue"
+      parameters:
+        componentName: "Get Watermark"
+        mode: "Advanced"
+        query: "SELECT MAX(loaded_through) AS last_loaded FROM etl.revenue_watermark WHERE job_name = 'product_revenue'"
+        scalarVariableMapping:
+        - - "watermark_date"
+          - "last_loaded"
+    Build Product Revenue:
+      type: "run-transformation"
+      transitions:
+        success:
+        - "Advance Watermark"
+      parameters:
+        componentName: "Build Product Revenue"
+        transformationJob: "product_revenue"
+        setScalarVariables:
+        - - "watermark_date"
+          - "${watermark_date}"
+        setGridVariables:
+    Advance Watermark:
+      type: "sql-script"
+      parameters:
+        componentName: "Advance Watermark"
+        sqlScript: "UPDATE etl.revenue_watermark SET loaded_through = (SELECT MAX(line_date) FROM sales_core.order_lines) WHERE job_name = 'product_revenue';"
+  variables:
+    watermark_date:
+      metadata:
+        type: "TEXT"
+        description: "Last order line date already loaded"
+        scope: "COPIED"
+        visibility: "PRIVATE"
+      defaultValue: "1970-01-01"

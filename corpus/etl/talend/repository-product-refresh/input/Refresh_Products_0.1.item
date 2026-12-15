@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ProcessType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.talend.org/mapper" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" defaultContext="Default">
+  <context confirmationNeeded="false" name="Default">
+    <contextParameter comment="" name="run_date" prompt="run_date?" promptNeeded="false" type="id_String" value="2026-02-01"/>
+    <contextParameter comment="" name="src_schema" prompt="src_schema?" promptNeeded="false" type="id_String" value="inventory"/>
+    <contextParameter comment="" name="tgt_schema" prompt="tgt_schema?" promptNeeded="false" type="id_String" value="mart"/>
+  </context>
+  <node componentName="tDBRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="48" posY="20">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_1"/>
+    <elementParameter field="TECHNICAL" name="PROPERTY_TYPE" value="REPOSITORY"/>
+    <elementParameter field="REPOSITORY_LIST" name="REPOSITORY_PROPERTY_TYPE" value="_Q8m1sPzQEe2xT4bHn6Jd0A"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;UPDATE &quot; + context.tgt_schema + &quot;.product_dim SET is_active = FALSE&quot;"/>
+  </node>
+  <node componentName="tDBInput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="48" posY="120">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBInput_1"/>
+    <elementParameter field="TECHNICAL" name="PROPERTY_TYPE" value="REPOSITORY"/>
+    <elementParameter field="REPOSITORY_LIST" name="REPOSITORY_PROPERTY_TYPE" value="_Q8m1sPzQEe2xT4bHn6Jd0A"/>
+    <elementParameter field="TABLE" name="TABLE" value="context.src_schema + &quot;.products&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT sku, name, list_price FROM products&quot;"/>
+    <metadata connector="FLOW" label="row1" name="tDBInput_1">
+      <column comment="" key="true" length="20" name="sku" nullable="false" type="id_String"/>
+      <column comment="" key="false" length="100" name="name" nullable="true" type="id_String"/>
+      <column comment="" key="false" length="12" name="list_price" nullable="true" precision="2" type="id_BigDecimal"/>
+    </metadata>
+  </node>
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="0" posX="304" posY="120">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_1"/>
+    <metadata connector="FLOW" label="out1" name="out1">
+      <column comment="" key="false" length="20" name="product_sku" nullable="true" type="id_String"/>
+      <column comment="" key="false" length="100" name="product_name" nullable="true" type="id_String"/>
+      <column comment="" key="false" length="12" name="list_price" nullable="true" precision="2" type="id_BigDecimal"/>
+      <column comment="" key="false" length="10" name="price_band" nullable="true" type="id_String"/>
+      <column comment="" key="false" length="10" name="refreshed_on" nullable="true" type="id_String"/>
+    </metadata>
+    <nodeData xsi:type="MapperData">
+      <uiProperties/>
+      <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
+      <outputTables sizeState="INTERMEDIATE" name="out1">
+        <mapperTableEntries name="product_sku" expression="row1.sku.toUpperCase() " type="id_String" nullable="true"/>
+        <mapperTableEntries name="product_name" expression="row1.name.trim() " type="id_String" nullable="true"/>
+        <mapperTableEntries name="list_price" expression="row1.list_price " type="id_BigDecimal" nullable="true"/>
+        <mapperTableEntries name="price_band" expression="row1.list_price.compareTo(new java.math.BigDecimal(&quot;100&quot;)) &gt; 0 ? &quot;HIGH&quot; : &quot;LOW&quot; " type="id_String" nullable="true"/>
+        <mapperTableEntries name="refreshed_on" expression="context.run_date " type="id_String" nullable="true"/>
+      </outputTables>
+      <inputTables sizeState="INTERMEDIATE" name="row1" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+        <mapperTableEntries name="sku" type="id_String" nullable="false"/>
+        <mapperTableEntries name="name" type="id_String" nullable="true"/>
+        <mapperTableEntries name="list_price" type="id_BigDecimal" nullable="true"/>
+      </inputTables>
+    </nodeData>
+  </node>
+  <node componentName="tDBOutput" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="560" posY="120">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBOutput_1"/>
+    <elementParameter field="TECHNICAL" name="PROPERTY_TYPE" value="REPOSITORY"/>
+    <elementParameter field="REPOSITORY_LIST" name="REPOSITORY_PROPERTY_TYPE" value="_Q8m1sPzQEe2xT4bHn6Jd0A"/>
+    <elementParameter field="TABLE" name="TABLE" value="context.tgt_schema + &quot;.product_dim&quot;"/>
+    <elementParameter field="CLOSED_LIST" name="DATA_ACTION" value="INSERT"/>
+    <metadata connector="FLOW" label="out1" name="tDBOutput_1">
+      <column comment="" key="false" length="20" name="product_sku" nullable="true" type="id_String"/>
+      <column comment="" key="false" length="100" name="product_name" nullable="true" type="id_String"/>
+      <column comment="" key="false" length="12" name="list_price" nullable="true" precision="2" type="id_BigDecimal"/>
+      <column comment="" key="false" length="10" name="price_band" nullable="true" type="id_String"/>
+      <column comment="" key="false" length="10" name="refreshed_on" nullable="true" type="id_String"/>
+    </metadata>
+  </node>
+  <node componentName="tDBRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="560" posY="260">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tDBRow_2"/>
+    <elementParameter field="TECHNICAL" name="PROPERTY_TYPE" value="REPOSITORY"/>
+    <elementParameter field="REPOSITORY_LIST" name="REPOSITORY_PROPERTY_TYPE" value="_Q8m1sPzQEe2xT4bHn6Jd0A"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;INSERT INTO &quot; + context.tgt_schema + &quot;.refresh_log (table_name, refreshed_on, row_count) SELECT 'product_dim', '&quot; + context.run_date + &quot;', COUNT(*) FROM &quot; + context.tgt_schema + &quot;.product_dim&quot;"/>
+  </node>
+  <connection connectorName="FLOW" label="row1" lineStyle="0" metaname="tDBInput_1" offsetLabelX="0" offsetLabelY="0" source="tDBInput_1" target="tMap_1"/>
+  <connection connectorName="FLOW" label="out1" lineStyle="0" metaname="out1" offsetLabelX="0" offsetLabelY="0" outputId="0" source="tMap_1" target="tDBOutput_1"/>
+  <connection connectorName="SUBJOB_OK" label="OnSubjobOk" lineStyle="1" metaname="tDBRow_1" offsetLabelX="0" offsetLabelY="0" source="tDBRow_1" target="tDBInput_1"/>
+  <connection connectorName="COMPONENT_OK" label="OnComponentOk" lineStyle="3" metaname="tDBOutput_1" offsetLabelX="0" offsetLabelY="0" source="tDBOutput_1" target="tDBRow_2"/>
+</talendfile:ProcessType>

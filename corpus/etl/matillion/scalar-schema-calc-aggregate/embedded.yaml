@@ -1,0 +1,31 @@
+fragments:
+  - id: scalar
+    file: input/orchestration/refresh_region_totals.orch.yaml
+    locator: '/pipeline/components/Get Target Schema/parameters/query'
+    locator_ref: orch-query-to-scalar
+    role: lookup_query
+    dialect: snowflake
+    sql: fragments/scalar.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: scalar
+  - id: log
+    file: input/orchestration/refresh_region_totals.orch.yaml
+    locator: '/pipeline/components/Log Run/parameters/sqlScript'
+    locator_ref: orch-sql-script
+    role: script
+    dialect: snowflake
+    sql: fragments/log.sql
+    split: {statements: [{lines: "1", type: insert}]}
+    process: log
+  - id: join
+    file: input/transformation/region_totals.tran.yaml
+    locator: '/pipeline/components/Join Orders To Region/parameters/query'
+    locator_ref: tran-table-input-sql
+    role: source_query
+    dialect: snowflake
+    sql: fragments/join.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: build
+  - {id: calc, file: input/transformation/region_totals.tran.yaml, locator: '/pipeline/components/Net Amount/parameters/calculations', locator_ref: tran-calculator-expressions, role: expression, process: build}
+  - {id: agg, file: input/transformation/region_totals.tran.yaml, locator: '/pipeline/components/Sum By Region/parameters/aggregations', locator_ref: tran-aggregate-expressions, role: expression, process: build}
+  - {id: run, file: input/orchestration/refresh_region_totals.orch.yaml, locator: '/pipeline/components/Build Region Totals/parameters/transformationJob', locator_ref: orch-run-transformation, role: other, process: build}

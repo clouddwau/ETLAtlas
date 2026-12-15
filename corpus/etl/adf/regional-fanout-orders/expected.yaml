@@ -1,0 +1,47 @@
+datasets:
+  ctl: etl.region_control
+  src: dbo.regional_orders
+  tgt: stg.orders_emea
+  aud: etl.load_audit
+  flg: dw.orders_flagged
+processes:
+  - {id: lookup, kind: activity, type: Lookup, name: pl_load_regions.GetRegions, reads: [ctl]}
+  - {id: foreach, kind: activity, type: ForEach, name: pl_load_regions.EachRegion}
+  - {id: pre-copy, kind: statement, name: CopyRegion.preCopyScript, parent: copy, writes: [tgt]}
+  - id: copy
+    kind: activity
+    type: Copy
+    name: pl_load_regions.EachRegion.CopyRegion
+    parent: foreach
+    reads: [src]
+    writes: [tgt]
+    columns:
+      - {to: tgt.order_key, from: [src.order_id], transform: direct/identity}
+      - {to: tgt.customer_key, from: [src.customer_id], transform: direct/identity}
+      - {to: tgt.order_date, from: [src.order_date], transform: direct/identity}
+      - {to: tgt.order_amount, from: [src.amount], transform: direct/identity}
+      - {to: tgt.order_key, from: [src.region_code, src.order_date], transform: indirect/filter}
+  - {id: child, kind: activity, type: ExecutePipeline, name: pl_load_regions.RunAudit}
+  - id: audit
+    kind: activity
+    type: Script
+    name: pl_audit_load.WriteAudit
+    parent: child
+    reads: [ctl]
+    writes: [aud]
+    columns:
+      - {to: aud.region_count, from: [ctl.region_code], transform: direct/aggregation}
+      - {to: aud.region_count, from: [ctl.enabled], transform: indirect/filter}
+  - {id: flowact, kind: activity, type: ExecuteDataFlow, name: pl_load_regions.FlagLargeOrders}
+  - id: flow
+    kind: job
+    name: df_flag_large_orders
+    parent: flowact
+    reads: [tgt]
+    writes: [flg]
+    columns:
+      - {to: flg.order_key, from: [tgt.order_key], transform: direct/identity}
+      - {to: flg.customer_key, from: [tgt.customer_key], transform: direct/identity}
+      - {to: flg.order_date, from: [tgt.order_date], transform: direct/identity}
+      - {to: flg.order_amount, from: [tgt.order_amount], transform: direct/identity}
+      - {to: flg.is_large, from: [tgt.order_amount], transform: direct/transformation}

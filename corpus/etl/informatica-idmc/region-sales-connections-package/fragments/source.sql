@@ -1,0 +1,1 @@
+SELECT sale_id, store_id, amount, discount FROM sales.sale_lines WHERE sale_date >= TO_DATE('2026-03-01', 'YYYY-MM-DD')

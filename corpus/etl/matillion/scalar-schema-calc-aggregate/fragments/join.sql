@@ -1,0 +1,1 @@
+SELECT c.region, o.amount FROM raw.orders o JOIN ref.customers c ON c.customer_id = o.customer_id WHERE o.status = 'OPEN' AND o.amount > 0

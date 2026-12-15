@@ -1,0 +1,5 @@
+statements:
+  - {lines: "1-2", type: create_external_data_source}
+  - {lines: "3", type: create_file_format}
+  - {lines: "4-5", type: create_external_table}
+  - {lines: "6-10", type: create_table_as_select}

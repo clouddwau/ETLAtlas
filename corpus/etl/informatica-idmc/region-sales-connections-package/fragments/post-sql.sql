@@ -1,0 +1,1 @@
+UPDATE mart.sales_load_control SET last_run = SYSDATE WHERE job_name = 'region_daily_sales'

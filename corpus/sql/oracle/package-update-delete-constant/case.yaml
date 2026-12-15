@@ -1,0 +1,9 @@
+id: sql/oracle/package-update-delete-constant
+title: "Package with a spec constant used by an UPDATE and DELETE procedure"
+dialect: oracle
+features: [oracle-package, procedural-block, update, delete, oracle-plsql-block, oracle-slash-terminator, transaction-control]
+tier: hard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/CREATE-PACKAGE-BODY-statement.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [execute, execute-seeded]}]}
+notes: >-
+  The constant c_closed holds the literal CLOSED, so the EXISTS subquery filters stg.customers by region and customer_id; no source value is copied into dw.dim_customer. The block on lines 19-21 runs the procedure, so the lineage is on that statement.

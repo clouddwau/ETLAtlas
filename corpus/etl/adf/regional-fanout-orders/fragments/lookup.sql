@@ -1,0 +1,1 @@
+SELECT region_code, target_table FROM etl.region_control WHERE enabled = 1

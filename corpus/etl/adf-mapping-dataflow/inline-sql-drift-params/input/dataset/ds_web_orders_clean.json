@@ -1,0 +1,2 @@
+{"name": "ds_web_orders_clean", "properties": {"type": "AzureSqlTable", "linkedServiceName": {"referenceName": "ls_sales_sql", "type": "LinkedServiceReference"},
+ "typeProperties": {"schema": "dw", "table": "web_orders_clean"}}}

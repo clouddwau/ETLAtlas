@@ -1,0 +1,6 @@
+# One iteration of the ForEach, unrolled for the first region the control table returns.
+parameters: {loadDate: "2026-12-01", dbName: sales}
+linkedService: {dbName: sales}
+item: {region_code: EMEA, target_table: orders_emea}
+activity:
+  GetRegions: {output: {value: [{region_code: EMEA, target_table: orders_emea}]}}
