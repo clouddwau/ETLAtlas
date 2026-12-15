@@ -22,7 +22,7 @@ jobs:
       - run: npm ci --prefix bench/runners/flowscope
       - run: uv sync --extra bench --extra sqlfluff --extra openlineage
       - run: uv pip install clouddw-sqlparser  # sqlparser runners: the latest release on PyPI
-      - name: DataHub gets its own environment: it pins a sqlglot that clashes with the sqlglot runner's
+      - name: "DataHub gets its own environment (it pins a sqlglot that clashes with the sqlglot runner's)"
         run: |
           uv venv .venv-datahub
           uv pip install -p .venv-datahub "acryl-datahub[sql-parser]" sqlparse
