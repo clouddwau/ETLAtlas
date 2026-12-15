@@ -5,6 +5,14 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 
 ## Unreleased
 
+Changed:
+- Registry accuracy pass on the remaining "Unverified" notes (2026-12-15). Resolved against vendor docs: Databricks has no
+  double-quoted identifiers (Identifiers page: backticks only); BTEQ IF condition operands (Teradata Testing Status
+  Values topic); the stale IDMC note now reflects the real-export rework. Reworded as open or no-public-source, with the
+  sources checked: Synapse dedicated SELECT INTO (Microsoft docs still contradict each other), Synapse serverless
+  system procedures, Synapse sqlscript wrapper, DataStage `.dsx`, Talend `.item`, PowerCenter `powrmart.dtd`. No
+  expectation changed.
+
 Added:
 - `etlatlas coverage --min-cases N` lists features with fewer than N cases, grouped by dialect or ETL tool (features
   with neither go under `common`); `--fail` exits 1 when any are listed, for CI.
