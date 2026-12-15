@@ -1,0 +1,9 @@
+id: sql/teradata/volatile-ctas-merge
+title: "MULTISET VOLATILE table created AS a subquery, then MERGE into a fact table"
+dialect: teradata
+features: [teradata-volatile-table, teradata-set-multiset-table, temp-table, create-table-as-select, merge]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Commands/SQL-Data-Manipulation-Language/Statement-Syntax/MERGE/MERGE-Syntax", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Commands/SQL-Data-Definition-Language/Table-Statements/CREATE-TABLE-and-CREATE-TABLE-AS/CREATE-TABLE-AS-Syntax", "https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Commands/SQL-Data-Manipulation-Language/Statement-Syntax/MERGE/MERGE-Syntax"], notes: "Read the pages. CREATE TABLE AS syntax allows table_kind [SET|MULTISET] [GLOBAL TEMPORARY|VOLATILE], AS source [subquery] WITH [NO] DATA and a trailing ON COMMIT {DELETE|PRESERVE} ROWS. MERGE syntax: MERGE [INTO] target [[AS] corr] USING source_table_name [AS] corr ON match_condition WHEN MATCHED THEN UPDATE SET col = expr WHEN NOT MATCHED THEN INSERT (cols) VALUES (...); target may be a volatile or global temporary table too; match condition must be equality on the target primary index (assumed order_id). Edges checked by hand: vt from stg.orders (filter on order_date indirect), fact_sales from vt."}}
+notes: >-
+  The MERGE source is a table name, because the MERGE syntax puts conditions on a subquery source. The match condition is an equality on order_id, which is assumed to be the primary index of dw.fact_sales, as MERGE requires.

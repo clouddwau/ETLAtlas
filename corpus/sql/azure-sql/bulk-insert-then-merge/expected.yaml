@@ -1,0 +1,16 @@
+datasets:
+  f: {namespace: "https://contosolanding.blob.core.windows.net", name: /landing/customers/customers.csv, kind: file}
+  sc: stg.customers
+  d: dw.dim_customer
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1, reads: [f], writes: [sc]}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [sc]
+    writes: [d]
+    columns:
+      - {to: d.customer_id, from: [sc.customer_id], transform: direct/identity}
+      - {to: d.name, from: [sc.name], transform: direct/identity}
+      - {to: d.region, from: [sc.region], transform: direct/identity}

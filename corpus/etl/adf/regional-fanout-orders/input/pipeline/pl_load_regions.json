@@ -1,0 +1,103 @@
+{
+  "name": "pl_load_regions",
+  "properties": {
+    "parameters": {
+      "loadDate": {"type": "String"},
+      "dbName": {"type": "String", "defaultValue": "sales"}
+    },
+    "activities": [
+      {
+        "name": "GetRegions",
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {"type": "AzureSqlSource", "sqlReaderQuery": "SELECT region_code, target_table FROM etl.region_control WHERE enabled = 1"},
+          "dataset": {
+            "referenceName": "DsSalesTable",
+            "type": "DatasetReference",
+            "parameters": {
+              "dbName": {"value": "@pipeline().parameters.dbName", "type": "Expression"},
+              "schemaName": "etl",
+              "tableName": "region_control"
+            }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "EachRegion",
+        "type": "ForEach",
+        "dependsOn": [{"activity": "GetRegions", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "items": {"value": "@activity('GetRegions').output.value", "type": "Expression"},
+          "isSequential": true,
+          "activities": [
+            {
+              "name": "CopyRegion",
+              "type": "Copy",
+              "inputs": [
+                {
+                  "referenceName": "DsSalesTable",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "dbName": {"value": "@pipeline().parameters.dbName", "type": "Expression"},
+                    "schemaName": "dbo",
+                    "tableName": "regional_orders"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "DsSalesTable",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "dbName": {"value": "@pipeline().parameters.dbName", "type": "Expression"},
+                    "schemaName": "stg",
+                    "tableName": {"value": "@item().target_table", "type": "Expression"}
+                  }
+                }
+              ],
+              "typeProperties": {
+                "source": {
+                  "type": "AzureSqlSource",
+                  "sqlReaderQuery": {"value": "SELECT order_id, customer_id, order_date, amount FROM dbo.regional_orders WHERE region_code = '@{item().region_code}' AND order_date = '@{pipeline().parameters.loadDate}'", "type": "Expression"}
+                },
+                "sink": {
+                  "type": "AzureSqlSink",
+                  "preCopyScript": {"value": "TRUNCATE TABLE stg.@{item().target_table}", "type": "Expression"}
+                },
+                "translator": {
+                  "type": "TabularTranslator",
+                  "mappings": [
+                    {"source": {"name": "order_id"}, "sink": {"name": "order_key"}},
+                    {"source": {"name": "customer_id"}, "sink": {"name": "customer_key"}},
+                    {"source": {"name": "order_date"}, "sink": {"name": "order_date"}},
+                    {"source": {"name": "amount"}, "sink": {"name": "order_amount"}}
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "RunAudit",
+        "type": "ExecutePipeline",
+        "dependsOn": [{"activity": "EachRegion", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "pipeline": {"referenceName": "pl_audit_load", "type": "PipelineReference"},
+          "parameters": {"loadDate": {"value": "@pipeline().parameters.loadDate", "type": "Expression"}},
+          "waitOnCompletion": true
+        }
+      },
+      {
+        "name": "FlagLargeOrders",
+        "type": "ExecuteDataFlow",
+        "dependsOn": [{"activity": "EachRegion", "dependencyConditions": ["Succeeded"]}],
+        "typeProperties": {
+          "dataflow": {"referenceName": "df_flag_large_orders", "type": "DataFlowReference"},
+          "compute": {"coreCount": 8, "computeType": "General"}
+        }
+      }
+    ]
+  }
+}

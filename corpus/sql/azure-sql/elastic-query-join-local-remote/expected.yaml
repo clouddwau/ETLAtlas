@@ -1,0 +1,17 @@
+datasets:
+  r: {namespace: "mssql://crm-srv.database.windows.net:1433", name: CrmDb.crm.accounts, kind: table}
+  x: {name: dbo.remote_customers, kind: external_table}
+  o: dbo.orders
+  ds: dw.daily_sales
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1, reads: [r], writes: [x]}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [o, x]
+    writes: [ds]
+    columns:
+      - {to: ds.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: ds.region, from: [x.region], transform: direct/identity}
+      - {to: ds.total_amount, from: [o.amount], transform: direct/aggregation}

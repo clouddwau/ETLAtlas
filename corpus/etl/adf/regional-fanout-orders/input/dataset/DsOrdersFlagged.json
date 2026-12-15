@@ -1,0 +1,3 @@
+{"name": "DsOrdersFlagged", "properties": {"type": "AzureSqlTable",
+ "linkedServiceName": {"referenceName": "LsSalesSql", "type": "LinkedServiceReference", "parameters": {"dbName": "sales"}},
+ "typeProperties": {"schema": "dw", "table": "orders_flagged"}}}

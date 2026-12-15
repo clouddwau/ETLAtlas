@@ -1,0 +1,1 @@
+SELECT MAX(loaded_through) AS last_loaded FROM etl.revenue_watermark WHERE job_name = 'product_revenue'

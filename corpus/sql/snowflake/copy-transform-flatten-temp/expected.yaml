@@ -1,0 +1,36 @@
+datasets:
+  st1: {name: "@raw.orders_stage/orders/", kind: stage}
+  st2: {name: "@raw.orders_stage/events/", kind: stage}
+  o: stg.orders
+  ev: raw.events_json
+  tmp: {name: tmp_event_items, kind: temp_table}
+  it: stg.event_items
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [st1]
+    writes: [o]
+    columns:
+      - {to: o.order_id, from: [st1.$1], transform: direct/identity}
+      - {to: o.customer_id, from: [st1.$2], transform: direct/identity}
+      - {to: o.amount, from: [st1.$4], transform: direct/identity}
+  - {id: s1, kind: statement, statement: 1, reads: [st2], writes: [ev]}
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [ev]
+    writes: [tmp]
+    columns:
+      - {to: tmp.event_id, from: [ev.v], transform: direct/transformation}
+      - {to: tmp.sku, from: [ev.v], transform: direct/transformation}
+      - {to: tmp.qty, from: [ev.v], transform: direct/transformation}
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [tmp]
+    writes: [it]
+    columns:
+      - {to: it.event_id, from: [tmp.event_id], transform: direct/identity}
+      - {to: it.sku, from: [tmp.sku], transform: direct/identity}
+      - {to: it.qty, from: [tmp.qty], transform: direct/identity}

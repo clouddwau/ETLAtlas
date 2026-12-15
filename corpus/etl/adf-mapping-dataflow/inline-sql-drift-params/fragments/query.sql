@@ -1,0 +1,1 @@
+select * from stg.web_orders where order_date >= '2025-01-01'

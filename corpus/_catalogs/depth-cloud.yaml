@@ -1,0 +1,23 @@
+# Schema context for the cloud-warehouse depth cases (Snowflake, Redshift, BigQuery, Databricks).
+# Self-contained: catalogs cannot include one another, so the sales tables these cases touch are repeated here.
+default_schema: dbo
+case_sensitivity: insensitive
+tables:
+  - {name: raw.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)]}
+  - {name: stg.orders, columns: [order_id int, customer_id int, order_date date, "amount decimal(18,2)", status varchar(10)]}
+  - {name: stg.customers, columns: [customer_id int, name varchar(100), region varchar(20), updated_at timestamp]}
+  - {name: stg.event_items, columns: [event_id int, sku varchar(20), qty int]}
+  - {name: dw.dim_customer, columns: [customer_key int, customer_id int, name varchar(100), region varchar(20), valid_from date, valid_to date, is_current boolean]}
+  - {name: dw.fact_sales, columns: [order_id int, customer_key int, order_date date, "amount decimal(18,2)"]}
+  - {name: dw.daily_sales, columns: [order_date date, region varchar(20), "total_amount decimal(18,2)", order_count int]}
+  - {name: dw.order_summary, columns: [order_id int, products varchar(4000), total_quantity int]}
+  - {name: raw.events_json, columns: [v variant]}
+  - {name: raw.events, columns: [event_id int, user_id int, event_ts timestamp]}
+  # hierarchy used by the recursive CTE cases, and the table one of them fills
+  - {name: ref.org_units, columns: [unit_id int, parent_id int, name varchar(100)]}
+  - {name: dw.org_paths, columns: [unit_id int, path varchar(1000), depth int]}
+  # Redshift SUPER events and BigQuery date-sharded sessions with nested arrays
+  - {name: raw.events_super, columns: [event_id int, event_ts timestamp, payload super]}
+  - {name: raw.sessions_20240101, columns: [session_id int, user_id int, started_at timestamp, "tags array<string>", "pages array<struct<url string, ms int>>"]}
+  - {name: dw.session_pages, columns: [session_id int, url string, ms int, first_tag string]}
+  - {name: dw.user_page_rollup, columns: [user_id int, "pages array<struct<url string, ms int>>"]}

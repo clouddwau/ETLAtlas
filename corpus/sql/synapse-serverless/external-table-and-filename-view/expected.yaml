@@ -1,0 +1,17 @@
+datasets:
+  fd: {namespace: "https://contoso.dfs.core.windows.net", name: /lake/raw/customers/, kind: file}
+  fw: {namespace: "https://contoso.dfs.core.windows.net", name: /lake/raw/customers/*.parquet, kind: file}
+  x: {name: dbo.customers_ext, kind: external_table}
+  v: {name: dbo.v_customer_files, kind: view}
+processes:
+  - {id: s0, kind: statement, statement: 0}
+  - {id: s1, kind: statement, statement: 1}
+  - {id: s2, kind: statement, statement: 2, reads: [fd], writes: [x]}
+  - id: s3
+    kind: statement
+    statement: 3
+    reads: [fw]
+    writes: [v]
+    columns:
+      - {to: v.customer_id, from: [fw.customer_id], transform: direct/identity}
+      - {to: v.name, from: [fw.name], transform: direct/identity}

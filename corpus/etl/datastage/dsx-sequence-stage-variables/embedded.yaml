@@ -1,0 +1,25 @@
+fragments:
+  - id: source
+    file: input/CustomerSpend.dsx
+    locator: '<SelectStatement[^>]*><!\[CDATA\[(.*?)\]\]>'
+    locator_ref: datastage-connector-sql
+    role: source_query
+    dialect: oracle
+    sql: fragments/source.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: build
+  - id: before
+    file: input/CustomerSpend.dsx
+    locator: '<before[^>]*><!\[CDATA\[(.*?)\]\]>'
+    locator_ref: datastage-connector-before-sql
+    role: pre_script
+    sql: fragments/before.sql
+    split: {statements: [{lines: "1", type: delete}]}
+    process: before
+  - {id: target, file: input/CustomerSpend.dsx, locator: '<TableName[^>]*><!\[CDATA\[(.*?)\]\]>', locator_ref: datastage-connector-table, role: table_ref, process: build}
+  - {id: sv-net, file: input/CustomerSpend.dsx, locator: 'Name "svNet"\s+Expression "((?:[^"\\]|\\.)*)"', role: column_mapping, process: build, notes: "Stage variable; Expression, not Derivation."}
+  - {id: sv-tier, file: input/CustomerSpend.dsx, locator: 'Name "svTier"\s+Expression "((?:[^"\\]|\\.)*)"', role: column_mapping, process: build}
+  - {id: drv-net, file: input/CustomerSpend.dsx, locator: 'Name "NET_AMOUNT"\s+SqlType "\d+"\s+Derivation "((?:[^"\\]|\\.)*)"', locator_ref: datastage-transformer-derivation, role: column_mapping, process: build}
+  - {id: drv-tier, file: input/CustomerSpend.dsx, locator: 'Name "TIER"\s+SqlType "\d+"\s+Derivation "((?:[^"\\]|\\.)*)"', locator_ref: datastage-transformer-derivation, role: column_mapping, process: build}
+  - {id: drv-cust, file: input/CustomerSpend.dsx, locator: 'Name "CUST_ID"\s+SqlType "\d+"\s+Derivation "((?:[^"\\]|\\.)*)"', locator_ref: datastage-transformer-derivation, role: column_mapping, process: build}
+  - {id: notify, file: input/CustomerSpend.dsx, locator: 'Name "Command"\s+Value "([^"]*)"', locator_ref: datastage-sequence-command, role: script, process: notify, notes: "Shell script, opaque to SQL parsers."}

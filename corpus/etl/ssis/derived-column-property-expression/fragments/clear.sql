@@ -1,0 +1,1 @@
+DELETE FROM dw.ledger_entries WHERE paid_year = 2026

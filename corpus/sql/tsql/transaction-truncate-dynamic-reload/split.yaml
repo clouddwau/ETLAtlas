@@ -1,0 +1,7 @@
+statements:
+  - {lines: "1", type: transaction}
+  - {lines: "2", type: truncate_table}
+  - {lines: "3-7", type: declare}
+  - {lines: "8", type: execute_dynamic}
+  - {lines: "9-10", type: update}
+  - {lines: "11", type: transaction}

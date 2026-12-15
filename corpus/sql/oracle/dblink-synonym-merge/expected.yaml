@@ -1,0 +1,12 @@
+datasets: {r: "stg.customers@crm_link", d: dw.dim_customer}
+processes:
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [r]
+    writes: [d]
+    columns:
+      - {to: d.customer_key, from: [r.customer_id], transform: direct/identity}
+      - {to: d.customer_id, from: [r.customer_id], transform: direct/identity}
+      - {to: d.name, from: [r.name], transform: direct/identity}
+      - {to: d.region, from: [r.region], transform: direct/identity}

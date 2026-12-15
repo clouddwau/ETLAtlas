@@ -1,0 +1,9 @@
+id: sql/synapse-serverless/cetas-filepath-filename
+title: "CETAS that keeps filepath() and filename() from OPENROWSET"
+dialect: synapse-serverless
+features: [cetas, openrowset-bulk, filepath-filename]
+tier: standard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  Assumes the data source curated and the file format parquet_ff already exist. filepath(1) and filename() are file metadata, not file columns, so they have no source column.
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-tables-cetas", "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/query-specific-files", "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/develop-openrowset"], notes: "CETAS may select from OPENROWSET; filepath(1) is the first wildcard match and filename() the file name, both metadata with no source column; WHERE may use filepath()"}}

@@ -1,0 +1,4 @@
+{"name": "DsPoolTable", "properties": {"type": "AzureSqlDWTable",
+ "linkedServiceName": {"referenceName": "LsSynapsePool", "type": "LinkedServiceReference", "parameters": {"dbName": "@dataset().dbName"}},
+ "parameters": {"dbName": {"type": "String", "defaultValue": "sqlpool01"}, "schemaName": {"type": "String"}, "tableName": {"type": "String"}},
+ "typeProperties": {"schema": {"value": "@dataset().schemaName", "type": "Expression"}, "table": {"value": "@dataset().tableName", "type": "Expression"}}}}

@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:ExecutableType="Microsoft.Package" DTS:ObjectName="LoadLedger" DTS:CreationName="Microsoft.Package">
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[SalesDW]" DTS:CreationName="OLEDB" DTS:ObjectName="SalesDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=sqlsrv01;Initial Catalog=SalesDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable DTS:Namespace="User" DTS:ObjectName="TargetTable" DTS:refId="Package.Variables[User::TargetTable]">
+      <DTS:VariableValue DTS:DataType="8">ledger_entries</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Clear ledger" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:ObjectName="Clear ledger">
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"DELETE FROM " + @[$Project::TargetSchema] + "." + @[User::TargetTable] + " WHERE paid_year = 2026"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="Package.ConnectionManagers[SalesDW]" SQLTask:SqlStatementSource="DELETE FROM dw.ledger_entries WHERE paid_year = 2026" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Load ledger" DTS:ExecutableType="Microsoft.Pipeline" DTS:CreationName="Microsoft.Pipeline" DTS:ObjectName="Load ledger">
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\Load ledger\Payments source" componentClassID="Microsoft.OLEDBSource" name="Payments source">
+              <properties>
+                <property name="SqlCommand">SELECT payment_id, customer_id, amount, currency_code, paid_at FROM dbo.payments WHERE channel &lt;&gt; 'test'</property>
+                <property name="AccessMode">2</property>
+              </properties>
+              <connections><connection refId="Package\Load ledger\Payments source.Connections[OleDbConnection]" connectionManagerRefId="Package.ConnectionManagers[SalesDW]" name="OleDbConnection" /></connections>
+              <outputs>
+                <output refId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[payment_id]" name="payment_id" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[payment_id]" />
+                    <outputColumn refId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[customer_id]" name="customer_id" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[customer_id]" />
+                    <outputColumn refId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[amount]" name="amount" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[amount]" />
+                    <outputColumn refId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[currency_code]" name="currency_code" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[currency_code]" />
+                    <outputColumn refId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[paid_at]" name="paid_at" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[paid_at]" />
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Load ledger\Derive ledger columns" componentClassID="Microsoft.DerivedColumn" name="Derive ledger columns">
+              <inputs>
+                <input refId="Package\Load ledger\Derive ledger columns.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn cachedName="amount" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[amount]" />
+                    <inputColumn cachedName="currency_code" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[currency_code]" />
+                    <inputColumn cachedName="paid_at" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[paid_at]" />
+                  </inputColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Load ledger\Derive ledger columns.Outputs[Derived Column Output]" name="Derived Column Output" exclusionGroup="1" synchronousInputId="Package\Load ledger\Derive ledger columns.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Load ledger\Derive ledger columns.Outputs[Derived Column Output].Columns[amount_usd]" name="amount_usd" lineageId="Package\Load ledger\Derive ledger columns.Outputs[Derived Column Output].Columns[amount_usd]" dataType="numeric" precision="18" scale="2">
+                      <properties>
+                        <property name="Expression">(DT_NUMERIC,18,2)(#{Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[amount]} * (#{Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[currency_code]} == "EUR" ? 1.08 : 1.0))</property>
+                        <property name="FriendlyExpression">(DT_NUMERIC,18,2)(amount * (currency_code == "EUR" ? 1.08 : 1.0))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Load ledger\Derive ledger columns.Outputs[Derived Column Output].Columns[paid_year]" name="paid_year" lineageId="Package\Load ledger\Derive ledger columns.Outputs[Derived Column Output].Columns[paid_year]" dataType="i4">
+                      <properties>
+                        <property name="Expression">YEAR(#{Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[paid_at]})</property>
+                        <property name="FriendlyExpression">YEAR(paid_at)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Load ledger\Customer key" componentClassID="Microsoft.Lookup" name="Customer key">
+              <properties>
+                <property name="SqlCommand">SELECT customer_key, customer_id FROM dw.dim_customer WHERE valid_to IS NULL</property>
+              </properties>
+              <connections><connection refId="Package\Load ledger\Customer key.Connections[OleDbConnection]" connectionManagerRefId="Package.ConnectionManagers[SalesDW]" name="OleDbConnection" /></connections>
+              <inputs>
+                <input refId="Package\Load ledger\Customer key.Inputs[Lookup Input]" name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn cachedName="customer_id" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[customer_id]"><properties><property name="JoinToReferenceColumn">customer_id</property></properties></inputColumn>
+                  </inputColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Load ledger\Customer key.Outputs[Lookup Match Output]" name="Lookup Match Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Load ledger\Customer key.Outputs[Lookup Match Output].Columns[customer_key]" name="customer_key" lineageId="Package\Load ledger\Customer key.Outputs[Lookup Match Output].Columns[customer_key]"><properties><property name="CopyFromReferenceColumn">customer_key</property></properties></outputColumn>
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Load ledger\Ledger destination" componentClassID="Microsoft.OLEDBDestination" name="Ledger destination">
+              <properties>
+                <property name="OpenRowset">[dw].[ledger_entries]</property>
+                <property name="AccessMode">3</property>
+              </properties>
+              <connections><connection refId="Package\Load ledger\Ledger destination.Connections[OleDbConnection]" connectionManagerRefId="Package.ConnectionManagers[SalesDW]" name="OleDbConnection" /></connections>
+              <inputs>
+                <input refId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn cachedName="payment_id" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[payment_id]" externalMetadataColumnId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_id]" />
+                    <inputColumn cachedName="customer_key" lineageId="Package\Load ledger\Customer key.Outputs[Lookup Match Output].Columns[customer_key]" externalMetadataColumnId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]" />
+                    <inputColumn cachedName="amount_usd" lineageId="Package\Load ledger\Derive ledger columns.Outputs[Derived Column Output].Columns[amount_usd]" externalMetadataColumnId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[amount_usd]" />
+                    <inputColumn cachedName="paid_year" lineageId="Package\Load ledger\Derive ledger columns.Outputs[Derived Column Output].Columns[paid_year]" externalMetadataColumnId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[paid_year]" />
+                    <inputColumn cachedName="paid_at" lineageId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output].Columns[paid_at]" externalMetadataColumnId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[paid_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[payment_id]" name="payment_id" />
+                    <externalMetadataColumn refId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]" name="customer_key" />
+                    <externalMetadataColumn refId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[amount_usd]" name="amount_usd" />
+                    <externalMetadataColumn refId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[paid_year]" name="paid_year" />
+                    <externalMetadataColumn refId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input].ExternalColumns[paid_at]" name="paid_at" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\Load ledger.Paths[OLE DB Source Output]" startId="Package\Load ledger\Payments source.Outputs[OLE DB Source Output]" endId="Package\Load ledger\Derive ledger columns.Inputs[Derived Column Input]" name="OLE DB Source Output" />
+            <path refId="Package\Load ledger.Paths[Derived Column Output]" startId="Package\Load ledger\Derive ledger columns.Outputs[Derived Column Output]" endId="Package\Load ledger\Customer key.Inputs[Lookup Input]" name="Derived Column Output" />
+            <path refId="Package\Load ledger.Paths[Lookup Match Output]" startId="Package\Load ledger\Customer key.Outputs[Lookup Match Output]" endId="Package\Load ledger\Ledger destination.Inputs[OLE DB Destination Input]" name="Lookup Match Output" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:From="Package\Clear ledger" DTS:To="Package\Load ledger" DTS:ObjectName="Constraint" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

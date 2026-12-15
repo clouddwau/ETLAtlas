@@ -1,0 +1,9 @@
+id: sql/oracle/merge-delete-where
+title: "MERGE with WHEN MATCHED UPDATE ... DELETE WHERE"
+dialect: oracle
+features: [merge, oracle-merge-delete]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/MERGE.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 4 direct column edges traced, 0 untraceable, 0 not direct/identity or direct/transformation skipped'}]}
+notes: >-
+  The DELETE WHERE clause inside WHEN MATCHED removes target rows that the update just changed; the delete is a row-level effect on dw.dim_customer, not a new lineage edge.

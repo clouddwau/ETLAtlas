@@ -1,0 +1,40 @@
+fragments:
+  - id: source
+    file: input/Explore/Sales/m_region_daily_sales.DTEMPLATE/bin/@3.json
+    locator: '/content/transformations/0/dataAdapter/object/customQuery'
+    locator_ref: source-sql-query
+    role: source_query
+    dialect: oracle
+    sql: fragments/source.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: mapping
+  - id: lookup
+    file: input/Explore/Sales/m_region_daily_sales.DTEMPLATE/bin/@3.json
+    locator: '/content/transformations/1/dataAdapter/object/customQuery'
+    locator_ref: lookup-sql
+    role: lookup_query
+    dialect: oracle
+    sql: fragments/lookup.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: mapping
+  - id: pre-sql
+    file: input/Explore/Sales/m_region_daily_sales.DTEMPLATE/bin/@3.json
+    locator: '/content/transformations/4/advancedProperties/1/value'
+    locator_ref: target-pre-sql
+    role: pre_script
+    dialect: oracle
+    sql: fragments/pre-sql.sql
+    split: {statements: [{lines: "1", type: truncate_table}]}
+    process: pre-sql
+  - id: post-sql
+    file: input/Explore/Sales/m_region_daily_sales.DTEMPLATE/bin/@3.json
+    locator: '/content/transformations/4/advancedProperties/2/value'
+    locator_ref: target-post-sql
+    role: post_script
+    dialect: oracle
+    sql: fragments/post-sql.sql
+    split: {statements: [{lines: "1", type: update}]}
+    process: post-sql
+  - {id: expression, file: input/Explore/Sales/m_region_daily_sales.DTEMPLATE/bin/@3.json, locator: '/content/transformations/2/fields/1/expression', locator_ref: expression-fields, role: expression, process: mapping}
+  - {id: aggregate, file: input/Explore/Sales/m_region_daily_sales.DTEMPLATE/bin/@3.json, locator: '/content/transformations/3/fields/0/expression', locator_ref: aggregator-fields, role: expression, process: mapping}
+  - {id: source-connection, file: input/Explore/Sales/m_region_daily_sales.DTEMPLATE/bin/@3.json, locator: '/content/transformations/0/dataAdapter/connectionId', locator_ref: source-connection, role: dataset_ref, process: mapping}

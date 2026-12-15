@@ -1,0 +1,81 @@
+type: "transformation"
+version: "1.0"
+pipeline:
+  components:
+    Read Orders:
+      type: "table-input"
+      parameters:
+        componentName: "Read Orders"
+        database: "[Environment Default]"
+        schema: "raw"
+        targetTable: "orders"
+        columnNames:
+        - "customer_id"
+        - "amount"
+        - "status"
+    Read Customers:
+      type: "table-input"
+      parameters:
+        componentName: "Read Customers"
+        database: "[Environment Default]"
+        schema: "ref"
+        targetTable: "customers"
+        columnNames:
+        - "customer_id"
+        - "region"
+    Join Orders To Region:
+      type: "sql"
+      sources:
+      - "Read Orders"
+      - "Read Customers"
+      parameters:
+        componentName: "Join Orders To Region"
+        query: "SELECT c.region, o.amount FROM $T{Read Orders} o JOIN $T{Read Customers} c ON c.customer_id = o.customer_id WHERE o.status = 'OPEN' AND o.amount > ${min_amount}"
+    Net Amount:
+      type: "calculator"
+      sources:
+      - "Join Orders To Region"
+      parameters:
+        componentName: "Net Amount"
+        includeInputColumns: "Yes"
+        calculations:
+        - - "\"amount\" * 0.9"
+          - "net_amount"
+    Sum By Region:
+      type: "aggregate"
+      sources:
+      - "Net Amount"
+      parameters:
+        componentName: "Sum By Region"
+        groupings:
+        - "region"
+        aggregations:
+        - - "net_amount"
+          - "Sum"
+        groupingType: "Group By"
+    Write Totals:
+      type: "rewrite-table"
+      sources:
+      - "Sum By Region"
+      parameters:
+        componentName: "Write Totals"
+        warehouse: "[Environment Default]"
+        database: "[Environment Default]"
+        schema: "${out_schema}"
+        targetTable: "region_totals"
+        orderBy:
+  variables:
+    out_schema:
+      metadata:
+        type: "TEXT"
+        description: "Schema that receives the region totals"
+        scope: "PUBLIC"
+        visibility: "PUBLIC"
+      defaultValue: "mart"
+    min_amount:
+      metadata:
+        type: "NUMBER"
+        description: "Smallest order amount to include"
+        scope: "COPIED"
+        visibility: "PRIVATE"
+      defaultValue: "0"

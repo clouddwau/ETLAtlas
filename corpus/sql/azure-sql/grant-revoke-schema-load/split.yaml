@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1", type: revoke}
+  - {lines: "2-5", type: insert}
+  - {lines: "6", type: grant}

@@ -1,0 +1,10 @@
+id: etl/adf-mapping-dataflow/enrich-join-lookup-alter-row
+title: "Data flow script: filter by parameter, join, lookup, select, alter row upsert and a rerouted aggregate branch"
+tool: adf-mapping-dataflow
+features: [adf-dataflow-script-lines, adf-dataflow-source-dataset, adf-dataflow-sink-dataset, adf-dataflow-derive-expression, adf-dataflow-join-lookup, adf-dataflow-alter-row, adf-dataflow-stream-rerouting, adf-dataflow-parameters]
+tier: hard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/depth-etl.yaml
+default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/data-factory/data-flow-script", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-source", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-join", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-lookup", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-alter-row", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-select", "https://learn.microsoft.com/en-us/azure/data-factory/parameters-data-flow", "https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-sql-database", "https://learn.microsoft.com/en-us/azure/templates/microsoft.datafactory/factories/dataflows"], notes: "Script grammar, join/lookup/alterRow/select option names and sink keys/upsertable checked. Gaps: the leading parameters{ name as type (default) } declaration is not shown in the docs; scriptLines comes from the ARM reference; lineage expectations are hand-derived."}}

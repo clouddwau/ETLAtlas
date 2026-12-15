@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-6", type: create_table}
+  - {lines: "7-15", type: create_view}
+  - {lines: "16-17", type: insert}

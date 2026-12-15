@@ -1,0 +1,9 @@
+id: sql/oracle/synonym-read-write
+title: "Synonyms used to read a source table and to write a target table"
+dialect: oracle
+features: [oracle-synonym, insert-select]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-SYNONYM.html", verified: [{engine: Oracle Database Free, version: 'Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 4 direct column edges traced, 0 untraceable, 0 not direct/identity or direct/transformation skipped'}]}
+notes: >-
+  A synonym is an alias, not a dataset: the INSERT reads ods.orders through stg.src_orders and writes dw.fact_sales through dw.sales. The two CREATE SYNONYM statements move no rows.

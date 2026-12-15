@@ -1,0 +1,1 @@
+SELECT customer_feed.customer_id, customer_feed.first_name, customer_feed.last_name, customer_feed.region_code FROM crm.customer_feed WHERE customer_feed.updated_at >= '2024-06-01'

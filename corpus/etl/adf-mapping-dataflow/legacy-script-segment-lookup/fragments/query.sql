@@ -1,0 +1,1 @@
+select customer_id, full_name, email, segment_code, status, updated_at, internal_note from stg.crm_customers where status <> 'X'

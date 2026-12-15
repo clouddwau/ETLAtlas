@@ -1,0 +1,23 @@
+datasets:
+  s: "contoso-dw.raw.sessions_*"
+  sp: dw.session_pages
+  ur: dw.user_page_rollup
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [s]
+    writes: [sp]
+    columns:
+      - {to: sp.session_id, from: [s.session_id], transform: direct/identity}
+      - {to: sp.url, from: [s.pages], transform: direct/identity}
+      - {to: sp.ms, from: [s.pages], transform: direct/identity}
+      - {to: sp.first_tag, from: [s.tags], transform: direct/transformation}
+  - id: s1
+    kind: statement
+    statement: 1
+    reads: [s]
+    writes: [ur]
+    columns:
+      - {to: ur.user_id, from: [s.user_id], transform: direct/identity}
+      - {to: ur.pages, from: [s.pages], transform: direct/aggregation}

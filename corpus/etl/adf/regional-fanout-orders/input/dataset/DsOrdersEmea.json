@@ -1,0 +1,3 @@
+{"name": "DsOrdersEmea", "properties": {"type": "AzureSqlTable",
+ "linkedServiceName": {"referenceName": "LsSalesSql", "type": "LinkedServiceReference", "parameters": {"dbName": "sales"}},
+ "typeProperties": {"schema": "stg", "table": "orders_emea"}}}

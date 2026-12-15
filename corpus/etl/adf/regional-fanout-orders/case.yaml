@@ -1,0 +1,10 @@
+id: etl/adf/regional-fanout-orders
+title: "Lookup of regions, ForEach copy with parameterized datasets and linked service, child pipeline and data flow"
+tool: adf
+features: [lookup-activity, foreach, copy-activity, copy-sql-reader-query, copy-pre-script, copy-column-mapping, execute-pipeline, pipeline-parameters, dynamic-content-expressions, parameterized-datasets, linked-service-parameters, script-activity, mapping-data-flow-reference]
+tier: hard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/depth-etl.yaml
+default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/data-factory/control-flow-lookup-activity", "https://learn.microsoft.com/en-us/azure/data-factory/control-flow-for-each-activity", "https://learn.microsoft.com/en-us/azure/data-factory/control-flow-execute-pipeline-activity", "https://learn.microsoft.com/en-us/azure/data-factory/control-flow-execute-data-flow-activity", "https://learn.microsoft.com/en-us/azure/data-factory/copy-activity-schema-and-type-mapping", "https://learn.microsoft.com/en-us/azure/data-factory/parameterize-linked-services", "https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-sql-database", "https://learn.microsoft.com/en-us/azure/data-factory/transform-data-using-script"], notes: "Activity shapes (Lookup source/firstRowOnly, ForEach items/isSequential, ExecutePipeline, ExecuteDataFlow, Script scripts[].text, TabularTranslator mappings, AzureSqlSink preCopyScript, linkedService() parameters) checked against the pages. Gaps: the dataset parameters block and dataset().x expression use are not shown verbatim on the cited pages; a single unrolled ForEach iteration is a modelling choice via bindings; expected indirect/filter edges are judgement."}}

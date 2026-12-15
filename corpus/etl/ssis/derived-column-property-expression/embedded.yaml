@@ -1,0 +1,34 @@
+fragments:
+  - id: clear
+    file: input/LoadLedger.dtsx
+    locator: "//dts:Executable[@dts:ObjectName='Clear ledger']/dts:PropertyExpression[@dts:Name='SqlStatementSource']"
+    locator_ref: execute-sql-property-expression
+    role: expression
+    dialect: tsql
+    sql: fragments/clear.sql
+    split: {statements: [{lines: "1", type: delete}]}
+    process: clear
+    notes: The static SqlStatementSource attribute of the task holds the design-time text; the property expression replaces it at run time.
+  - id: source
+    file: input/LoadLedger.dtsx
+    locator: "//component[@name='Payments source']/properties/property[@name='SqlCommand']"
+    locator_ref: oledb-source-sqlcommand
+    role: source_query
+    dialect: tsql
+    sql: fragments/source.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: dataflow
+  - id: lookup
+    file: input/LoadLedger.dtsx
+    locator: "//component[@name='Customer key']/properties/property[@name='SqlCommand']"
+    locator_ref: lookup-sql-command
+    role: lookup_query
+    dialect: tsql
+    sql: fragments/lookup.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: dataflow
+  - {id: amount-usd, file: input/LoadLedger.dtsx, locator: "//component[@componentClassID='Microsoft.DerivedColumn']//outputColumn[@name='amount_usd']/properties/property[@name='Expression']", locator_ref: derived-column-expression, role: expression, process: dataflow, notes: "SSIS expression language, not T-SQL; column references are stored as #{lineage refId}."}
+  - {id: paid-year, file: input/LoadLedger.dtsx, locator: "//component[@componentClassID='Microsoft.DerivedColumn']//outputColumn[@name='paid_year']/properties/property[@name='Expression']", locator_ref: derived-column-expression, role: expression, process: dataflow}
+  - {id: destination, file: input/LoadLedger.dtsx, locator: "//component[@name='Ledger destination']/properties/property[@name='OpenRowset']", locator_ref: oledb-destination-table, role: table_ref, process: dataflow}
+  - {id: target-variable, file: input/LoadLedger.dtsx, locator: "//dts:Variable[@dts:ObjectName='TargetTable']/dts:VariableValue", locator_ref: package-variable-value, role: other, process: clear}
+  - {id: target-schema-param, file: input/Project.params, locator: '<SSIS:Property SSIS:Name="Value">([^<]*)</SSIS:Property>', role: other, process: clear, notes: "Project parameter $Project::TargetSchema, design value; the file is a project-level Project.params, read as text."}

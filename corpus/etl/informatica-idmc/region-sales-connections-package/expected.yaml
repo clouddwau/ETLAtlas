@@ -1,0 +1,18 @@
+# Both connections are Oracle connections included as dependencies in the export package (SYS/*.Connection).
+datasets: {s: sales.sale_lines, st: ref.store_dim, t: mart.region_daily_sales, ctl: mart.sales_load_control}
+processes:
+  - {id: pre-sql, kind: statement, name: TGT_REGION_DAILY_SALES.preSQL, parent: mapping, writes: [t]}
+  - id: mapping
+    kind: job
+    name: m_region_daily_sales
+    reads: [s, st]
+    writes: [t]
+    columns:
+      - {to: t.net_total, from: [s.amount, s.discount], transform: direct/aggregation}
+      - {to: t.region_clean, from: [st.region], transform: direct/transformation}
+      - {to: t.net_total, from: [st.region], transform: indirect/group_by}
+      - {to: t.net_total, from: [s.store_id, st.store_id], transform: indirect/join}
+      - {to: t.region_clean, from: [s.store_id, st.store_id], transform: indirect/join}
+      - {to: t.net_total, from: [s.sale_date, st.active], transform: indirect/filter}
+      - {to: t.region_clean, from: [s.sale_date, st.active], transform: indirect/filter}
+  - {id: post-sql, kind: statement, name: TGT_REGION_DAILY_SALES.postSQL, parent: mapping, writes: [ctl]}

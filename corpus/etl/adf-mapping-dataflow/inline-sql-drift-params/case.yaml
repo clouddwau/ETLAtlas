@@ -1,0 +1,10 @@
+id: etl/adf-mapping-dataflow/inline-sql-drift-params
+title: "Data flow with a legacy script string: inline SQL query source built from parameters, schema drift and a column pattern"
+tool: adf-mapping-dataflow
+features: [adf-dataflow-legacy-script-property, adf-dataflow-inline-dataset, adf-dataflow-source-query, adf-dataflow-sink-dataset, adf-dataflow-schema-drift, adf-dataflow-parameters, adf-dataflow-derive-expression]
+tier: hard
+input: input/
+bindings: bindings.yaml
+catalog: ../../../_catalogs/depth-etl.yaml
+default_namespace: "mssql://sqlsrv-sales.database.windows.net:1433"
+provenance: {origin: authored, author: Claude, reviewed: false, ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://learn.microsoft.com/en-us/azure/data-factory/data-flow-script", "https://learn.microsoft.com/en-us/azure/data-factory/data-flow-source", "https://learn.microsoft.com/en-us/azure/data-factory/concepts-data-flow-schema-drift", "https://learn.microsoft.com/en-us/azure/data-factory/parameters-data-flow", "https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-sql-database"], notes: "Source query option with {$param} interpolation, format query, schema drift column patterns and byName checked. Gaps: parameters{} declaration and inline (linkedService-only) SQL source script options are undocumented; legacy single script string per the data-flow-script page; drifted-column lineage is hand-derived."}}

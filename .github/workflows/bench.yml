@@ -20,9 +20,15 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --prefix bench/runners/flowscope
-      - run: uv sync --extra bench
+      - run: uv sync --extra bench --extra sqlfluff --extra openlineage
       - run: uv pip install clouddw-sqlparser  # sqlparser runners: the latest release on PyPI
+      - name: DataHub gets its own environment: it pins a sqlglot that clashes with the sqlglot runner's
+        run: |
+          uv venv .venv-datahub
+          uv pip install -p .venv-datahub "acryl-datahub[sql-parser]" sqlparse
       - run: uv run etlatlas bench
+        env:
+          ETLATLAS_DATAHUB_PYTHON: ${{ github.workspace }}/.venv-datahub/bin/python
       - run: uv run etlatlas site --out _site --results bench/results
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:ExecutableType="Microsoft.Package" DTS:ObjectName="LoadReturns" DTS:CreationName="Microsoft.Package">
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[ReturnsDB]" DTS:CreationName="OLEDB" DTS:ObjectName="ReturnsDB">
+      <DTS:PropertyExpression DTS:Name="ConnectionString">"Data Source=" + @[$Project::ServerName] + ";Initial Catalog=Returns;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Data Source=localhost;Initial Catalog=Returns;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Clear stage" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:ObjectName="Clear stage">
+      <DTS:PropertyExpression DTS:Name="SqlStatementSource">"TRUNCATE TABLE " + @[$Project::StageSchema] + ".returns_clean"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" SQLTask:Connection="Package.ConnectionManagers[ReturnsDB]" SQLTask:SqlStatementSource="TRUNCATE TABLE stg.returns_clean" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Load returns" DTS:ExecutableType="Microsoft.Pipeline" DTS:CreationName="Microsoft.Pipeline" DTS:ObjectName="Load returns">
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\Load returns\Returns source" componentClassID="Microsoft.OLEDBSource" name="Returns source">
+              <properties>
+                <property name="SqlCommand">SELECT return_id, order_id, amount, reason, returned_at FROM dbo.returns WHERE status = 'APPROVED'</property>
+                <property name="AccessMode">2</property>
+              </properties>
+              <connections><connection refId="Package\Load returns\Returns source.Connections[OleDbConnection]" connectionManagerRefId="Package.ConnectionManagers[ReturnsDB]" name="OleDbConnection" /></connections>
+              <outputs>
+                <output refId="Package\Load returns\Returns source.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[return_id]" name="return_id" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[return_id]" />
+                    <outputColumn refId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[order_id]" name="order_id" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[order_id]" />
+                    <outputColumn refId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[amount]" name="amount" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[amount]" />
+                    <outputColumn refId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[reason]" name="reason" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[reason]" />
+                    <outputColumn refId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[returned_at]" name="returned_at" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[returned_at]" />
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Load returns\Clean returns" componentClassID="Microsoft.DerivedColumn" name="Clean returns">
+              <inputs>
+                <input refId="Package\Load returns\Clean returns.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn cachedName="amount" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[amount]" />
+                    <inputColumn cachedName="reason" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[reason]" />
+                    <inputColumn cachedName="returned_at" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[returned_at]" />
+                  </inputColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Load returns\Clean returns.Outputs[Derived Column Output]" name="Derived Column Output" exclusionGroup="1" synchronousInputId="Package\Load returns\Clean returns.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Load returns\Clean returns.Outputs[Derived Column Output].Columns[refund_amount]" name="refund_amount" lineageId="Package\Load returns\Clean returns.Outputs[Derived Column Output].Columns[refund_amount]" dataType="numeric" precision="18" scale="2">
+                      <properties>
+                        <property name="Expression">(DT_NUMERIC,18,2)ABS(#{Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[amount]})</property>
+                        <property name="FriendlyExpression">(DT_NUMERIC,18,2)ABS(amount)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Load returns\Clean returns.Outputs[Derived Column Output].Columns[reason_code]" name="reason_code" lineageId="Package\Load returns\Clean returns.Outputs[Derived Column Output].Columns[reason_code]" dataType="wstr" length="50">
+                      <properties>
+                        <property name="Expression">ISNULL(#{Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[reason]}) ? L"NONE" : UPPER(TRIM(#{Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[reason]}))</property>
+                        <property name="FriendlyExpression">ISNULL(reason) ? L"NONE" : UPPER(TRIM(reason))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\Load returns\Clean returns.Outputs[Derived Column Output].Columns[return_month]" name="return_month" lineageId="Package\Load returns\Clean returns.Outputs[Derived Column Output].Columns[return_month]" dataType="i4">
+                      <properties>
+                        <property name="Expression">MONTH(#{Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[returned_at]})</property>
+                        <property name="FriendlyExpression">MONTH(returned_at)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Load returns\Returns destination" componentClassID="Microsoft.OLEDBDestination" name="Returns destination">
+              <properties>
+                <property name="OpenRowset">[stg].[returns_clean]</property>
+                <property name="AccessMode">3</property>
+              </properties>
+              <connections><connection refId="Package\Load returns\Returns destination.Connections[OleDbConnection]" connectionManagerRefId="Package.ConnectionManagers[ReturnsDB]" name="OleDbConnection" /></connections>
+              <inputs>
+                <input refId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn cachedName="return_id" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[return_id]" externalMetadataColumnId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[return_id]" />
+                    <inputColumn cachedName="order_id" lineageId="Package\Load returns\Returns source.Outputs[OLE DB Source Output].Columns[order_id]" externalMetadataColumnId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[order_id]" />
+                    <inputColumn cachedName="refund_amount" lineageId="Package\Load returns\Clean returns.Outputs[Derived Column Output].Columns[refund_amount]" externalMetadataColumnId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[refund_amount]" />
+                    <inputColumn cachedName="reason_code" lineageId="Package\Load returns\Clean returns.Outputs[Derived Column Output].Columns[reason_code]" externalMetadataColumnId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[reason_code]" />
+                    <inputColumn cachedName="return_month" lineageId="Package\Load returns\Clean returns.Outputs[Derived Column Output].Columns[return_month]" externalMetadataColumnId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[return_month]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[return_id]" name="return_id" />
+                    <externalMetadataColumn refId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[order_id]" name="order_id" />
+                    <externalMetadataColumn refId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[refund_amount]" name="refund_amount" />
+                    <externalMetadataColumn refId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[reason_code]" name="reason_code" />
+                    <externalMetadataColumn refId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input].ExternalColumns[return_month]" name="return_month" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\Load returns.Paths[OLE DB Source Output]" startId="Package\Load returns\Returns source.Outputs[OLE DB Source Output]" endId="Package\Load returns\Clean returns.Inputs[Derived Column Input]" name="OLE DB Source Output" />
+            <path refId="Package\Load returns.Paths[Derived Column Output]" startId="Package\Load returns\Clean returns.Outputs[Derived Column Output]" endId="Package\Load returns\Returns destination.Inputs[OLE DB Destination Input]" name="Derived Column Output" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:From="Package\Clear stage" DTS:To="Package\Load returns" DTS:ObjectName="Constraint" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

@@ -1,0 +1,3 @@
+statements:
+  - {lines: "1-13", type: anonymous_block}
+  - {lines: "14-21", type: create_view}

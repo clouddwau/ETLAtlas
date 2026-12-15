@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE POWERMART SYSTEM "powrmart.dtd">
+<POWERMART CREATION_DATE="06/03/2024 09:00:00" REPOSITORY_VERSION="187.96">
+<REPOSITORY NAME="REP_DEV" VERSION="187" CODEPAGE="UTF-8" DATABASETYPE="Microsoft SQL Server">
+<FOLDER NAME="CRM" OWNER="etl" SHARED="NOTSHARED" PERMISSIONS="rwx---r--">
+  <SOURCE BUSINESSNAME="" DATABASETYPE="Microsoft SQL Server" DBDNAME="CRM" NAME="customer_feed" OWNERNAME="crm">
+    <SOURCEFIELD NAME="customer_id" DATATYPE="int" FIELDNUMBER="1" KEYTYPE="NOT A KEY" NULLABLE="NULL" PRECISION="10" SCALE="0"/>
+    <SOURCEFIELD NAME="first_name" DATATYPE="varchar" FIELDNUMBER="2" KEYTYPE="NOT A KEY" NULLABLE="NULL" PRECISION="50" SCALE="0"/>
+    <SOURCEFIELD NAME="last_name" DATATYPE="varchar" FIELDNUMBER="3" KEYTYPE="NOT A KEY" NULLABLE="NULL" PRECISION="50" SCALE="0"/>
+    <SOURCEFIELD NAME="region_code" DATATYPE="varchar" FIELDNUMBER="4" KEYTYPE="NOT A KEY" NULLABLE="NULL" PRECISION="10" SCALE="0"/>
+    <SOURCEFIELD NAME="updated_at" DATATYPE="datetime" FIELDNUMBER="5" KEYTYPE="NOT A KEY" NULLABLE="NULL" PRECISION="23" SCALE="0"/>
+  </SOURCE>
+  <TARGET BUSINESSNAME="" DATABASETYPE="Microsoft SQL Server" NAME="customer_dim" OWNERNAME="dw">
+    <TARGETFIELD NAME="customer_key" DATATYPE="int" FIELDNUMBER="1" KEYTYPE="NOT A KEY" NULLABLE="NULL" PRECISION="10" SCALE="0"/>
+    <TARGETFIELD NAME="customer_id" DATATYPE="int" FIELDNUMBER="2" KEYTYPE="NOT A KEY" NULLABLE="NULL" PRECISION="10" SCALE="0"/>
+    <TARGETFIELD NAME="full_name" DATATYPE="varchar" FIELDNUMBER="3" KEYTYPE="NOT A KEY" NULLABLE="NULL" PRECISION="101" SCALE="0"/>
+    <TARGETFIELD NAME="region_code" DATATYPE="varchar" FIELDNUMBER="4" KEYTYPE="NOT A KEY" NULLABLE="NULL" PRECISION="10" SCALE="0"/>
+  </TARGET>
+  <MAPPING NAME="m_upsert_customer" ISVALID="YES" REUSABLE="NO">
+    <TRANSFORMATION NAME="SQ_customer_feed" TYPE="Source Qualifier" REUSABLE="NO">
+      <TRANSFORMFIELD NAME="customer_id" DATATYPE="integer" PORTTYPE="INPUT/OUTPUT"/>
+      <TRANSFORMFIELD NAME="first_name" DATATYPE="string" PORTTYPE="INPUT/OUTPUT"/>
+      <TRANSFORMFIELD NAME="last_name" DATATYPE="string" PORTTYPE="INPUT/OUTPUT"/>
+      <TRANSFORMFIELD NAME="region_code" DATATYPE="string" PORTTYPE="INPUT/OUTPUT"/>
+      <TRANSFORMFIELD NAME="updated_at" DATATYPE="date/time" PORTTYPE="INPUT/OUTPUT"/>
+      <TABLEATTRIBUTE NAME="Sql Query" VALUE="SELECT customer_feed.customer_id, customer_feed.first_name, customer_feed.last_name, customer_feed.region_code FROM crm.customer_feed WHERE customer_feed.updated_at &gt;= &apos;$$LOAD_DATE&apos;"/>
+    </TRANSFORMATION>
+    <TRANSFORMATION NAME="LKP_customer_dim" TYPE="Lookup Procedure" REUSABLE="NO">
+      <TRANSFORMFIELD NAME="customer_key" DATATYPE="integer" PORTTYPE="LOOKUP/OUTPUT"/>
+      <TRANSFORMFIELD NAME="customer_id" DATATYPE="integer" PORTTYPE="LOOKUP"/>
+      <TRANSFORMFIELD NAME="in_customer_id" DATATYPE="integer" PORTTYPE="INPUT"/>
+      <TABLEATTRIBUTE NAME="Lookup Sql Override" VALUE="SELECT customer_dim.customer_key AS customer_key, customer_dim.customer_id AS customer_id FROM dw.customer_dim"/>
+      <TABLEATTRIBUTE NAME="Lookup table name" VALUE="customer_dim"/>
+      <TABLEATTRIBUTE NAME="Lookup condition" VALUE="customer_id = in_customer_id"/>
+    </TRANSFORMATION>
+    <TRANSFORMATION NAME="EXP_name" TYPE="Expression" REUSABLE="NO">
+      <TRANSFORMFIELD NAME="first_name" DATATYPE="string" PORTTYPE="INPUT"/>
+      <TRANSFORMFIELD NAME="last_name" DATATYPE="string" PORTTYPE="INPUT"/>
+      <TRANSFORMFIELD NAME="o_full_name" DATATYPE="string" PORTTYPE="OUTPUT" EXPRESSION="first_name || &apos; &apos; || last_name"/>
+    </TRANSFORMATION>
+    <TRANSFORMATION NAME="UPD_upsert" TYPE="Update Strategy" REUSABLE="NO">
+      <TRANSFORMFIELD NAME="customer_key" DATATYPE="integer" PORTTYPE="INPUT/OUTPUT"/>
+      <TRANSFORMFIELD NAME="customer_id" DATATYPE="integer" PORTTYPE="INPUT/OUTPUT"/>
+      <TRANSFORMFIELD NAME="full_name" DATATYPE="string" PORTTYPE="INPUT/OUTPUT"/>
+      <TRANSFORMFIELD NAME="region_code" DATATYPE="string" PORTTYPE="INPUT/OUTPUT"/>
+      <TABLEATTRIBUTE NAME="Update Strategy Expression" VALUE="IIF(ISNULL(customer_key), DD_INSERT, DD_UPDATE)"/>
+      <TABLEATTRIBUTE NAME="Forward Rejected Rows" VALUE="YES"/>
+    </TRANSFORMATION>
+    <INSTANCE NAME="customer_feed" TRANSFORMATION_NAME="customer_feed" TRANSFORMATION_TYPE="Source Definition" TYPE="SOURCE" DBDNAME="CRM"/>
+    <INSTANCE NAME="SQ_customer_feed" TRANSFORMATION_NAME="SQ_customer_feed" TRANSFORMATION_TYPE="Source Qualifier" TYPE="TRANSFORMATION" REUSABLE="NO"/>
+    <INSTANCE NAME="LKP_customer_dim" TRANSFORMATION_NAME="LKP_customer_dim" TRANSFORMATION_TYPE="Lookup Procedure" TYPE="TRANSFORMATION" REUSABLE="NO"/>
+    <INSTANCE NAME="EXP_name" TRANSFORMATION_NAME="EXP_name" TRANSFORMATION_TYPE="Expression" TYPE="TRANSFORMATION" REUSABLE="NO"/>
+    <INSTANCE NAME="UPD_upsert" TRANSFORMATION_NAME="UPD_upsert" TRANSFORMATION_TYPE="Update Strategy" TYPE="TRANSFORMATION" REUSABLE="NO"/>
+    <INSTANCE NAME="customer_dim" TRANSFORMATION_NAME="customer_dim" TRANSFORMATION_TYPE="Target Definition" TYPE="TARGET"/>
+    <CONNECTOR FROMINSTANCE="customer_feed" FROMINSTANCETYPE="Source Definition" FROMFIELD="customer_id" TOINSTANCE="SQ_customer_feed" TOINSTANCETYPE="Source Qualifier" TOFIELD="customer_id"/>
+    <CONNECTOR FROMINSTANCE="customer_feed" FROMINSTANCETYPE="Source Definition" FROMFIELD="first_name" TOINSTANCE="SQ_customer_feed" TOINSTANCETYPE="Source Qualifier" TOFIELD="first_name"/>
+    <CONNECTOR FROMINSTANCE="customer_feed" FROMINSTANCETYPE="Source Definition" FROMFIELD="last_name" TOINSTANCE="SQ_customer_feed" TOINSTANCETYPE="Source Qualifier" TOFIELD="last_name"/>
+    <CONNECTOR FROMINSTANCE="customer_feed" FROMINSTANCETYPE="Source Definition" FROMFIELD="region_code" TOINSTANCE="SQ_customer_feed" TOINSTANCETYPE="Source Qualifier" TOFIELD="region_code"/>
+    <CONNECTOR FROMINSTANCE="customer_feed" FROMINSTANCETYPE="Source Definition" FROMFIELD="updated_at" TOINSTANCE="SQ_customer_feed" TOINSTANCETYPE="Source Qualifier" TOFIELD="updated_at"/>
+    <CONNECTOR FROMINSTANCE="SQ_customer_feed" FROMINSTANCETYPE="Source Qualifier" FROMFIELD="customer_id" TOINSTANCE="LKP_customer_dim" TOINSTANCETYPE="Lookup Procedure" TOFIELD="in_customer_id"/>
+    <CONNECTOR FROMINSTANCE="SQ_customer_feed" FROMINSTANCETYPE="Source Qualifier" FROMFIELD="first_name" TOINSTANCE="EXP_name" TOINSTANCETYPE="Expression" TOFIELD="first_name"/>
+    <CONNECTOR FROMINSTANCE="SQ_customer_feed" FROMINSTANCETYPE="Source Qualifier" FROMFIELD="last_name" TOINSTANCE="EXP_name" TOINSTANCETYPE="Expression" TOFIELD="last_name"/>
+    <CONNECTOR FROMINSTANCE="LKP_customer_dim" FROMINSTANCETYPE="Lookup Procedure" FROMFIELD="customer_key" TOINSTANCE="UPD_upsert" TOINSTANCETYPE="Update Strategy" TOFIELD="customer_key"/>
+    <CONNECTOR FROMINSTANCE="SQ_customer_feed" FROMINSTANCETYPE="Source Qualifier" FROMFIELD="customer_id" TOINSTANCE="UPD_upsert" TOINSTANCETYPE="Update Strategy" TOFIELD="customer_id"/>
+    <CONNECTOR FROMINSTANCE="EXP_name" FROMINSTANCETYPE="Expression" FROMFIELD="o_full_name" TOINSTANCE="UPD_upsert" TOINSTANCETYPE="Update Strategy" TOFIELD="full_name"/>
+    <CONNECTOR FROMINSTANCE="SQ_customer_feed" FROMINSTANCETYPE="Source Qualifier" FROMFIELD="region_code" TOINSTANCE="UPD_upsert" TOINSTANCETYPE="Update Strategy" TOFIELD="region_code"/>
+    <CONNECTOR FROMINSTANCE="UPD_upsert" FROMINSTANCETYPE="Update Strategy" FROMFIELD="customer_key" TOINSTANCE="customer_dim" TOINSTANCETYPE="Target Definition" TOFIELD="customer_key"/>
+    <CONNECTOR FROMINSTANCE="UPD_upsert" FROMINSTANCETYPE="Update Strategy" FROMFIELD="customer_id" TOINSTANCE="customer_dim" TOINSTANCETYPE="Target Definition" TOFIELD="customer_id"/>
+    <CONNECTOR FROMINSTANCE="UPD_upsert" FROMINSTANCETYPE="Update Strategy" FROMFIELD="full_name" TOINSTANCE="customer_dim" TOINSTANCETYPE="Target Definition" TOFIELD="full_name"/>
+    <CONNECTOR FROMINSTANCE="UPD_upsert" FROMINSTANCETYPE="Update Strategy" FROMFIELD="region_code" TOINSTANCE="customer_dim" TOINSTANCETYPE="Target Definition" TOFIELD="region_code"/>
+    <MAPPINGVARIABLE NAME="$$LOAD_DATE" DATATYPE="string" ISPARAM="YES" DEFAULTVALUE="1900-01-01" PRECISION="10" SCALE="0" USERDEFINED="YES"/>
+  </MAPPING>
+  <WORKFLOW NAME="wf_upsert_customer_dim" ISVALID="YES" REUSABLE_SCHEDULER="NO">
+    <TASK NAME="Start" REUSABLE="NO" TYPE="Start"/>
+    <SESSION NAME="s_m_upsert_customer" MAPPINGNAME="m_upsert_customer" ISVALID="YES" REUSABLE="NO">
+      <SESSTRANSFORMATIONINST SINSTANCENAME="customer_dim" TRANSFORMATIONNAME="customer_dim" TRANSFORMATIONTYPE="Target Definition" PIPELINE="1" STAGE="1">
+        <ATTRIBUTE NAME="Post SQL" VALUE="UPDATE etl.customer_load_audit SET last_loaded_at = GETDATE() WHERE table_name = &apos;dw.customer_dim&apos;"/>
+      </SESSTRANSFORMATIONINST>
+      <SESSIONEXTENSION NAME="Relational Writer" SINSTANCENAME="customer_dim" SUBTYPE="Relational Writer" TRANSFORMATIONTYPE="Target Definition" TYPE="WRITER">
+        <CONNECTIONREFERENCE CNXREFNAME="DB Connection" CONNECTIONNAME="DW_TGT" CONNECTIONNUMBER="1" CONNECTIONSUBTYPE="Microsoft SQL Server" CONNECTIONTYPE="Relational" VARIABLE=""/>
+        <ATTRIBUTE NAME="Insert" VALUE="YES"/>
+        <ATTRIBUTE NAME="Update as Update" VALUE="YES"/>
+      </SESSIONEXTENSION>
+      <ATTRIBUTE NAME="Parameter Filename" VALUE="D:&#x5c;infa_shared&#x5c;BWParam&#x5c;crm_upsert.par"/>
+    </SESSION>
+    <TASKINSTANCE NAME="Start" TASKNAME="Start" TASKTYPE="Start" REUSABLE="NO" ISENABLED="YES"/>
+    <TASKINSTANCE NAME="s_m_upsert_customer" TASKNAME="s_m_upsert_customer" TASKTYPE="Session" REUSABLE="NO" ISENABLED="YES"/>
+    <WORKFLOWLINK CONDITION="" FROMTASK="Start" TOTASK="s_m_upsert_customer"/>
+  </WORKFLOW>
+</FOLDER>
+</REPOSITORY>
+</POWERMART>

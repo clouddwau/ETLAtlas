@@ -1,0 +1,12 @@
+fragments:
+  - id: query
+    file: input/dataflow/df_web_orders.json
+    locator: '/properties/typeProperties/script#webOrders.query'
+    locator_ref: dataflow-source-query
+    role: source_query
+    dialect: azure-sql
+    sql: fragments/query.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: flow
+  - {id: script, file: input/dataflow/df_web_orders.json, locator: /properties/typeProperties/script, locator_ref: dataflow-script-legacy, role: script, process: flow}
+  - {id: sink, file: input/dataflow/df_web_orders.json, locator: /properties/typeProperties/sinks/0/dataset/referenceName, locator_ref: dataflow-sink-dataset, role: dataset_ref, process: flow}

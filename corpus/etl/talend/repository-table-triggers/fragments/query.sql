@@ -1,0 +1,1 @@
+SELECT payment_id, customer_id, amount, currency_code, paid_at FROM sales.payments WHERE paid_at >= '2026-01-31'

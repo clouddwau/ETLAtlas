@@ -1,0 +1,1 @@
+DELETE FROM stg.sales_feed WHERE batch_id = 42

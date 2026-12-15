@@ -1,0 +1,14 @@
+fragments:
+  - id: source-filter
+    file: input/wf_load_order_net.xml
+    locator: "//TRANSFORMATION[@NAME='SQ_order_items']/TABLEATTRIBUTE[@NAME='Source Filter']/@VALUE"
+    locator_ref: source-qualifier-source-filter
+    role: expression
+    process: order-net
+    notes: "WHERE condition appended to the generated query, not a full statement; $$LOAD_DATE comes from the parameter file."
+  - {id: mapplet-net, file: input/wf_load_order_net.xml, locator: "//MAPPLET[@NAME='mplt_net_amount']/TRANSFORMATION[@NAME='exp_net']/TRANSFORMFIELD[@NAME='net_amount']/@EXPRESSION", locator_ref: expression-port, role: expression, process: order-net, notes: "Inside the shared mapplet, so it also feeds m_load_return_net."}
+  - {id: update-strategy, file: input/wf_load_order_net.xml, locator: "//TRANSFORMATION[@NAME='UPD_cancel']/TABLEATTRIBUTE[@NAME='Update Strategy Expression']/@VALUE", locator_ref: update-strategy-expression, role: expression, process: order-net}
+  - {id: source-owner, file: input/wf_load_order_net.xml, locator: "//SESSION[@NAME='s_m_load_order_net']/SESSTRANSFORMATIONINST[@SINSTANCENAME='order_items']/ATTRIBUTE[@NAME='Owner Name']/@VALUE", locator_ref: session-source-owner-name, role: dataset_ref, process: order-net, notes: "Overrides SOURCE OWNERNAME dev_ord at run time."}
+  - {id: target-prefix, file: input/wf_load_order_net.xml, locator: "//SESSION[@NAME='s_m_load_order_net']/SESSTRANSFORMATIONINST[@SINSTANCENAME='order_item_net']/ATTRIBUTE[@NAME='Table Name Prefix']/@VALUE", locator_ref: session-target-table-prefix, role: dataset_ref, process: order-net, notes: "Overrides TARGET OWNERNAME dev_rpt at run time."}
+  - {id: parameter-file, file: input/wf_load_order_net.xml, locator: "//SESSION[@NAME='s_m_load_order_net']/ATTRIBUTE[@NAME='Parameter Filename']/@VALUE", locator_ref: session-parameter-filename, role: other, process: order-net}
+  - {id: mapplet-instance-return, file: input/wf_load_order_net.xml, locator: "//MAPPING[@NAME='m_load_return_net']/INSTANCE[@TYPE='MAPPLET']/@TRANSFORMATION_NAME", locator_ref: mapplet-instance, role: other, process: return-net}

@@ -11,7 +11,7 @@ docs:
   - https://learn.microsoft.com/azure/synapse-analytics/sql/develop-openrowset
   - https://learn.microsoft.com/azure/synapse-analytics/sql/develop-tables-external-tables
 default_namespace: mssql://{workspace}-ondemand.sql.azuresynapse.net:1433
-parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null}
+parser_dialects: {sqlfluff: tsql, sqllineage: tsql, flowscope: mssql, sqlglot: tsql, sqlparse: null, openlineage-sql: mssql, datahub: mssql}
 lexical:
   extra_keywords: [FILEPATH, FILENAME, PARSER_VERSION, HEADER_ROW, FIELDTERMINATOR, ROWTERMINATOR, FIELDQUOTE, ESCAPE_CHAR, EXTERNAL, CREDENTIAL, DATA_SOURCE, FILE_FORMAT, FORMAT, MAXERRORS]
 notes:
@@ -22,4 +22,4 @@ notes:
   - OPENXML, OPENDATASOURCE and OPENQUERY are not available. OPENROWSET reads files; cross-database references use three-part names within the same workspace only.
   - Row-level security and data masking are not built in; use views as a workaround.
   - Reads files as the caller's Entra identity, SAS, or database-scoped credential; this is a security concern, not lineage.
-  - "Unverified: exact set of unsupported system procedures. Checked 2026-12-10: the feature overview lists user-defined procedures (in any user database, not master) and built-in function support, but has no row for system stored procedures. Source: https://learn.microsoft.com/azure/synapse-analytics/sql/overview-features"
+  - "No source found for the exact set of unsupported system procedures. Checked 2026-12-10 and 2026-12-15 (also the stored procedures article https://learn.microsoft.com/azure/synapse-analytics/sql/develop-stored-procedures, which only says unsupported features are listed in the overview): the feature overview lists user-defined procedures (in any user database, not master) and built-in function support, but has no row for system stored procedures. Source: https://learn.microsoft.com/azure/synapse-analytics/sql/overview-features"

@@ -1,0 +1,27 @@
+fragments:
+  - id: clear
+    file: input/LoadReturns.dtsx
+    locator: "//dts:Executable[@dts:ObjectName='Clear stage']/dts:PropertyExpression[@dts:Name='SqlStatementSource']"
+    locator_ref: execute-sql-property-expression
+    role: expression
+    dialect: tsql
+    sql: fragments/clear.sql
+    split: {statements: [{lines: "1", type: truncate_table}]}
+    process: clear
+    notes: The static SqlStatementSource attribute of the task holds the design-time text; the property expression replaces it at run time.
+  - id: source
+    file: input/LoadReturns.dtsx
+    locator: "//component[@name='Returns source']/properties/property[@name='SqlCommand']"
+    locator_ref: oledb-source-sqlcommand
+    role: source_query
+    dialect: tsql
+    sql: fragments/source.sql
+    split: {statements: [{lines: "1", type: select}]}
+    process: dataflow
+  - {id: refund-amount, file: input/LoadReturns.dtsx, locator: "//component[@componentClassID='Microsoft.DerivedColumn']//outputColumn[@name='refund_amount']/properties/property[@name='Expression']", locator_ref: derived-column-expression, role: expression, process: dataflow, notes: "SSIS expression language, not T-SQL; column references are stored as #{lineage refId}."}
+  - {id: reason-code, file: input/LoadReturns.dtsx, locator: "//component[@componentClassID='Microsoft.DerivedColumn']//outputColumn[@name='reason_code']/properties/property[@name='Expression']", locator_ref: derived-column-expression, role: expression, process: dataflow}
+  - {id: return-month, file: input/LoadReturns.dtsx, locator: "//component[@componentClassID='Microsoft.DerivedColumn']//outputColumn[@name='return_month']/properties/property[@name='Expression']", locator_ref: derived-column-expression, role: expression, process: dataflow}
+  - {id: destination, file: input/LoadReturns.dtsx, locator: "//component[@name='Returns destination']/properties/property[@name='OpenRowset']", locator_ref: oledb-destination-table, role: table_ref, process: dataflow}
+  - {id: connection-string, file: input/LoadReturns.dtsx, locator: "//dts:ConnectionManager[@dts:ObjectName='ReturnsDB']/dts:PropertyExpression[@dts:Name='ConnectionString']", locator_ref: connection-string-property-expression, role: other, process: dataflow, notes: "Connection-string property expression; the server comes from $Project::ServerName, so the namespace is mssql://sqlsrv02:1433."}
+  - {id: stage-schema-param, file: input/Project.params, locator: '<SSIS:Property SSIS:Name="Value">([^<]*)</SSIS:Property>', role: other, process: clear, notes: "Project parameter $Project::StageSchema, design value (first Value in the file)."}
+  - {id: server-name-param, file: input/Project.params, locator: '<SSIS:Property SSIS:Name="Value">(sqlsrv02)</SSIS:Property>', role: other, process: dataflow, notes: "Project parameter $Project::ServerName, design value."}

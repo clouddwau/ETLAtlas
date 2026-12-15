@@ -1,0 +1,9 @@
+id: sql/tsql/mixed-join-comma-after-join
+title: "Explicit JOIN followed by a comma join, with IN(SELECT"
+dialect: tsql
+features: [mixed-join-syntax, keyword-before-parenthesis, operators-without-spaces, join, subquery, insert-select]
+tier: hard
+catalog: ../../../_catalogs/depth-tsql.yaml
+notes: >-
+  A comma join after an explicit JOIN ... ON is valid T-SQL; dbo.regions joins through the WHERE clause. amount*1.2 has no spaces around the operator.
+provenance: {origin: authored, author: Claude, reviewed: false, verified: [{engine: SQL Server, version: '16.0.4325.4 (RTM-CU28, Developer Edition (64-bit))', date: '2026-12-15', harness: etlatlas verify 0.2.0, checks: [parse, compile, execute, execute-seeded, lineage-trace], notes: 'lineage-trace: 1 direct column edges traced (1 with *_id/*_key columns seeded alike and status/region plausibly, so joins and filters match), 2 untraceable, 0 not direct/identity or direct/transformation skipped'}]}

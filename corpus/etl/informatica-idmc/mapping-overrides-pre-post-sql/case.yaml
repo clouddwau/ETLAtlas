@@ -1,7 +1,7 @@
 id: etl/informatica-idmc/mapping-overrides-pre-post-sql
 title: "Cloud mapping export: source and lookup SQL, aggregator, target pre/post SQL with a $$ parameter"
 tool: informatica-idmc
-features: [informatica-source-sql-override, informatica-lookup-sql-override, informatica-expression-fields, informatica-aggregator-fields, informatica-target-pre-post-sql, informatica-mapping-parameters, informatica-field-links]
+features: [informatica-source-sql-override, informatica-lookup-sql-override, informatica-expression-fields, informatica-aggregator-fields, informatica-target-pre-post-sql, informatica-mapping-parameters, informatica-field-links, informatica-connection-reference]
 tier: standard
 input: input/
 bindings: bindings.yaml

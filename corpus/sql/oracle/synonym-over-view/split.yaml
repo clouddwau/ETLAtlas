@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1-4", type: create_view}
+  - {lines: "5", type: create_synonym}
+  - {lines: "6-7", type: insert}
