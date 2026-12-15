@@ -14,7 +14,7 @@ from urllib.parse import quote
 
 from . import __version__
 from .core import Case, cases, corpus_hash, dialects, features, in_checkout, root, tools, trust_status
-from .issues import load_checks
+from .issues import TOP_PER_PROJECT, load_checks
 
 REPO = "https://github.com/clouddwau/ETLAtlas"
 LAYERS = [("L1", "statement split and type"), ("L2", "token spot-checks"), ("L3", "table lineage"),
@@ -428,7 +428,7 @@ COPY_JS = """document.addEventListener("click", e => {
   const fallback = () => { t.hidden = false; t.select(); document.execCommand("copy"); t.hidden = true; done(); };
   navigator.clipboard ? navigator.clipboard.writeText(t.value).then(done, fallback) : fallback();
 });"""
-MAX_CARDS = 10
+MAX_CARDS = TOP_PER_PROJECT   # drafts shown per project; the rest go to the project's own page, marked lower priority
 
 
 def _card(d, up: dict, checks: dict, up_dir: str = "") -> str:
@@ -436,7 +436,10 @@ def _card(d, up: dict, checks: dict, up_dir: str = "") -> str:
     p = up["projects"][d.project]
     sid = re.sub(r"[^A-Za-z0-9_-]", "-", d.id)
     tier = d.tier.replace(" ", "-")
-    meta = [f'<span class="badge {tier}">{_e(d.tier)}</span>', f'<span class="badge">{_e(d.kind)}</span>',
+    meta = [f'<span class="badge {tier}">{_e(d.tier)}</span>', f'<span class="badge">{_e(d.kind)}</span>']
+    if d.priority == "lower":
+        meta.append('<span class="badge">lower priority</span>')
+    meta += [
             f'{len(d.cases)} case{"s" if len(d.cases) != 1 else ""}', f'<code>{_e(d.dialect)}</code>',
             f'{_e(d.runner)} <code>{_e(d.version)}</code>']
     notes = []
@@ -476,9 +479,9 @@ def _project_head(k: str, pr: dict, lst: list, level: str = "h2") -> str:
 
 def pages_issues(results: list[dict], checks: dict | None = None) -> dict[str, str]:
     """issues.html, plus issues/<project>.html for the drafts of a project beyond the first MAX_CARDS."""
-    from .issues import by_project, load_upstreams, make_report
+    from .issues import by_project, load_probes, load_upstreams, make_report
     up, checks = load_upstreams(), checks or {}
-    rep = make_report(results, up=up) if up["runners"] and results else None
+    rep = make_report(results, up=up, probes=load_probes() if in_checkout() else {}) if up["runners"] and results else None
     body = [f"""<h1>Issues</h1>
 <p class="lede">Where the benchmarked parsers fail the corpus, written up as issue drafts for their own repositories.
 Nothing is filed automatically: a person reads a draft, opens it on GitHub or copies the Markdown, and files it.</p>
@@ -501,7 +504,8 @@ Failures caused by our adapters, and dialects a tool does not support, are left 
         body += [_card(d, up, checks) for d in lst[:MAX_CARDS]]
         if len(lst) > MAX_CARDS:
             rest = lst[MAX_CARDS:]
-            body.append(f'<p><a href="issues/{_e(k)}.html">{len(rest)} more draft{"s" if len(rest) != 1 else ""} for {_e(pr["name"])}</a></p>')
+            body.append(f'<p><a href="issues/{_e(k)}.html">{len(rest)} more draft{"s" if len(rest) != 1 else ""} for {_e(pr["name"])}</a>'
+                        " (lower priority: fewer cases affected, or a case that is not yet verified)</p>")
             pages[f"issues/{k}.html"] = _page(f"Issues: {pr['name']}", f'<p><a href="../issues.html#p-{_e(k)}">All projects</a></p>'
                                               + _project_head(k, pr, rest, "h1") + "".join(_card(d, up, checks, "../") for d in rest)
                                               + f"<script>{COPY_JS}</script>", depth=1, on="issues")

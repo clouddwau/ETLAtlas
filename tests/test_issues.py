@@ -82,25 +82,27 @@ def test_message_normalisation_drops_position_and_identifiers():
 
 def test_same_root_cause_is_one_draft_listing_every_case(idx):
     a, b, c = (x.id for x in by_trust("sql", "engine-verified", 3, "tsql"))
-    res = result("sqlglot", {a: fail("ParseError: Expecting closing parenthesis here. Line 1, Col: 29."), b: fail("ParseError: Expecting closing parenthesis here. Line 9, Col: 4."),
-                             c: fail("ParseError: Required keyword: 'x' missing. Line 2, Col: 2.")})
+    res = result("sqlglot", {a: fail("ParseError: Cannot handle the frobnicate clause here. Line 1, Col: 29."),
+                             b: fail("ParseError: Cannot handle the frobnicate clause here. Line 9, Col: 4."),
+                             c: fail("ParseError: Unknown widget pragma blocks nothing. Line 2, Col: 2.")})
     rep = iss.make_report([res], {}, UP, idx=idx)
     assert len(rep.drafts) == 2
     big = max(rep.drafts, key=lambda d: len(d.cases))
     assert sorted(big.cases) == sorted([a, b]) and big.kind == "parse-error" and big.runner == "sqlglot"
-    assert big.id.startswith("sqlglot:parse-error:") and "Expecting closing parenthesis" in big.body
+    assert big.id.startswith("sqlglot:parse-error:") and "Cannot handle the frobnicate clause" in big.body
     assert big.repo == "tobymao/sqlglot" and big.project == "sqlglot"
 
 
-def test_generic_message_groups_by_shared_feature_then_case(idx):
+def test_lineage_kinds_group_by_shared_feature_then_case(idx):
     cs = [c for c in cases(kind="sql") if "insert-select" in c.features and c.dialect == "tsql"][:2]
-    solo = next(c for c in cases(kind="sql", dialect="oracle") if not set(c.features) & (set(cs[0].features) | set(cs[1].features)))
-    res = result("sqlfluff", {cs[0].id: fail("unparsable: x; Line 1"), cs[1].id: fail("unparsable: y; Line 3"), solo.id: fail("unparsable: z")})
+    used = set(cs[0].features) | set(cs[1].features)
+    solo = next(c for c in cases(kind="sql", dialect="oracle") if not set(c.features) & used and not iss.directive_classes(idx[c.id]))
+    res = result("sqlfluff", {c.id: lineage("tables", missed=["read dbo.nowhere"]) for c in (cs[0], cs[1], solo)})
     rep = iss.make_report([res], {}, UP, idx=idx)
-    sigs = Counter(d.signature.split(":")[0] for d in rep.drafts)
-    assert sigs["case"] >= 1 and sum(len(d.cases) for d in rep.drafts) == 3
+    assert sum(len(d.cases) for d in rep.drafts) == 3
     shared = [d for d in rep.drafts if d.signature.startswith("feature:")]
-    assert all(len(d.cases) >= 2 for d in shared)
+    assert shared and all(len(d.cases) >= 2 for d in shared)
+    assert any(d.signature.startswith("case:") for d in rep.drafts)
 
 
 def test_missed_and_extra_are_separate_kinds(idx):
@@ -152,15 +154,22 @@ def test_every_exclusion_has_a_reason_and_is_documented():
     doc = (Path(__file__).resolve().parent.parent / "docs" / "upstream-issues.md").read_text(encoding="utf-8")
     for ex in iss.EXCLUSIONS:
         assert len(ex.reason) > 40 and f"`{ex.id}`" in doc
+    for extra in ("client-directives", "client-directives-unverified"):
+        assert f"`{extra}`" in doc
 
 
-def test_tier_ready_only_when_every_case_is_engine_verified_or_reviewed(idx):
+def test_tier_comes_from_the_representative_case_and_the_others_keep_their_labels(idx):
     ev = by_trust("sql", "engine-verified", 2, "tsql")
-    ai = by_trust("sql", "ai-reviewed", 1)
-    msg = "ParseError: Expecting closing parenthesis here. Line 1, Col: 2."
+    ai = by_trust("sql", "ai-reviewed", 2)
+    msg = "ParseError: Cannot handle the frobnicate clause here. Line 1, Col: 2."
     ready = iss.make_report([result("sqlglot", {ev[0].id: fail(msg), ev[1].id: fail(msg)})], {}, UP, idx=idx).drafts
     mixed = iss.make_report([result("sqlglot", {ev[0].id: fail(msg), ai[0].id: fail(msg)})], {}, UP, idx=idx).drafts
-    assert [d.tier for d in ready] == ["ready"] and [d.tier for d in mixed] == ["needs a look"]
+    unsure = iss.make_report([result("sqlglot", {ai[0].id: fail(msg), ai[1].id: fail(msg)})], {}, UP, idx=idx).drafts
+    assert [d.tier for d in ready] == ["ready"]
+    assert len(mixed) == 1 and mixed[0].tier == "ready" and mixed[0].representative == ev[0].id   # the trusted case is the repro
+    assert mixed[0].trust == {ev[0].id: "engine-verified", ai[0].id: "ai-reviewed"}
+    assert f"[{ai[0].id}]" in mixed[0].body and "ai-reviewed" in mixed[0].body                     # the other case keeps its own label
+    assert [d.tier for d in unsure] == ["needs a look"]
     assert "execute" in ready[0].body or "reviewed" in ready[0].body
     assert "AI review" in iss.evidence(ai[0])
 
@@ -288,3 +297,68 @@ def test_cli_renders_markdown_and_json(tmp_path, capsys):
     text = out.read_text(encoding="utf-8")
     assert "# Upstream issue drafts" in text and "SQLFluff" in text and "````markdown" in text
     assert main(["issues", "--results", str(tmp_path / "none")]) == 2
+
+
+def test_directive_decisions_are_documented_with_links():
+    from pathlib import Path
+    doc = (Path(__file__).resolve().parent.parent / "docs" / "upstream-issues.md").read_text(encoding="utf-8")
+    from etlatlas.bench import RUNNERS
+    assert {r for d in iss.DIRECTIVE_DECISIONS for r in d.runners} >= set(RUNNERS)
+    for d in iss.DIRECTIVE_DECISIONS:
+        assert d.doc in doc and len(d.reason) > 40
+
+
+def test_directive_support_per_tool(idx):
+    assert "go" in iss.SUPPORTS["sqlfluff"] and "go" in iss.SUPPORTS["datahub"]
+    assert not iss.SUPPORTS["sqlglot"] and not iss.SUPPORTS["flowscope"]
+    assert iss.directive_classes(idx["sql/tsql/go-batches-temp-table"]) == {"go"}
+    assert iss.directive_classes(idx["sql/mysql/stored-procedure-delimiter"]) == {"delimiter"}
+    assert iss.directive_classes(idx["sql/oracle/plsql-block-slash"]) == {"slash"}
+    assert not iss.directive_classes(idx["sql/tsql/delete-output-into"])
+
+
+def test_generic_message_names_statement_and_construct_in_the_title(idx):
+    msg = "ParseError: Invalid expression / Unexpected token. Line 1, Col: 40."
+    a, b = "sql/tsql/delete-output-into", "sql/tsql/merge-output-audit"
+    rep = iss.make_report([result("sqlglot", {a: fail(msg), b: fail(msg)})], {}, UP, idx=idx)
+    assert len(rep.drafts) == 2                                    # one bug each, though the message is the same
+    titles = {d.title for d in rep.drafts}
+    assert any("DELETE" in t and "OUTPUT" in t for t in titles) and not any("Invalid expression" in t for t in titles)
+    assert all(d.title.startswith("tsql:") for d in rep.drafts)
+
+
+def test_directive_failure_without_probe_is_not_drafted(idx):
+    msg = "ParseError: Invalid expression / Unexpected token. Line 2, Col: 1."
+    k = "sql/tsql/go-batches-temp-table"
+    rep = iss.make_report([result("sqlglot", {k: fail(msg)})], {}, UP, idx=idx)
+    assert not rep.drafts and rep.excluded["client-directives-unverified"] == 1
+    sqlfl = iss.make_report([result("sqlfluff", {k: fail(msg)})], {}, UP, idx=idx)
+    assert len(sqlfl.drafts) == 1                                  # sqlfluff documents GO, so it stays a draft
+
+
+def test_probe_decides_whether_a_directive_failure_survives(idx):
+    msg = "ParseError: Invalid expression / Unexpected token. Line 2, Col: 1."
+    k = "sql/tsql/go-batches-temp-table"
+    res = result("sqlglot", {k: fail(msg)})
+    need = []
+    iss.make_report([res], {}, UP, idx=idx, probes={}, need=need)
+    assert need and all(r == "sqlglot" and key == k for r, key, _ in need)
+    passes = {iss.probe_key(*n): {"version": "1.0", "ok": True} for n in need}       # fine once GO is gone
+    rep = iss.make_report([res], {}, UP, idx=idx, probes=passes)
+    assert not rep.drafts and rep.excluded["client-directives"] == 1
+    fails = {iss.probe_key(*n): {"version": "1.0", "ok": False, "error": "ParseError: Invalid expression / Unexpected token. Line 1, Col: 5."}
+             for n in need}
+    rep = iss.make_report([res], {}, UP, idx=idx, probes=fails)
+    assert len(rep.drafts) == 1 and "GO" not in rep.drafts[0].body.split("```")[1].upper().split()   # no directive in the repro
+
+
+def test_top_ten_per_project_and_all(idx):
+    ids = [c.id for c in cases(kind="sql", dialect="tsql") if not iss.directive_classes(idx[c.id])][:14]
+    words = "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november".split()
+    units = {c: fail(f"ParseError: Cannot handle the {words[n]} clause anywhere. Line 1, Col: 2.") for n, c in enumerate(ids)}
+    rep = iss.make_report([result("sqlglot", units)], {}, UP, idx=idx)
+    md = iss.to_markdown(rep, UP, {})
+    full = iss.to_markdown(rep, UP, {}, show_all=True)
+    assert sum(d.priority == "top" for d in rep.drafts) == iss.TOP_PER_PROJECT
+    assert sum(d.priority == "lower" for d in rep.drafts) == len(rep.drafts) - iss.TOP_PER_PROJECT
+    assert len(md) < len(full) and "lower priority" in full
