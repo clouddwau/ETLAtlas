@@ -1,0 +1,13 @@
+statements:
+  - {lines: "1", type: script_command}
+  - {lines: "2", type: script_command}
+  - {lines: "3", type: script_command}
+  - {lines: "4-6", type: insert}
+  - {lines: "7", type: script_command}
+  - {lines: "8", type: transaction}
+  - {lines: "9-11", type: insert}
+  - {lines: "12", type: transaction}
+  - {lines: "13", type: script_command}
+  - {lines: "14", type: script_command}
+  - {lines: "15", type: script_command}
+  - {lines: "16", type: script_command}

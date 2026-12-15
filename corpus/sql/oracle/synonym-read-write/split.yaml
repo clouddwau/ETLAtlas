@@ -1,0 +1,4 @@
+statements:
+  - {lines: "1", type: create_synonym}
+  - {lines: "2", type: create_synonym}
+  - {lines: "3-4", type: insert}

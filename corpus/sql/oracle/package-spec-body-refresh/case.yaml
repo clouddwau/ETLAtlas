@@ -1,0 +1,9 @@
+id: sql/oracle/package-spec-body-refresh
+title: "Package spec and body with EXECUTE IMMEDIATE TRUNCATE, run from a block"
+dialect: oracle
+features: [oracle-package, procedural-block, oracle-execute-immediate, oracle-slash-terminator, oracle-plsql-block, transaction-control]
+tier: hard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/CREATE-PACKAGE-BODY-statement.html"}
+notes: >-
+  Creating the package only stores the code; rows move when the block on lines 18-20 calls refresh_daily_sales, so the lineage is on that statement (the same convention as sql/oracle/create-procedure-declarations). The TRUNCATE inside EXECUTE IMMEDIATE is a string, not a read.

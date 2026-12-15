@@ -1,0 +1,9 @@
+id: sql/oracle/connect-by-insert-rollup
+title: "INSERT SELECT aggregating over CONNECT BY NOCYCLE with a LEVEL filter"
+dialect: oracle
+features: [oracle-connect-by, insert-select, aggregate]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Hierarchical-Queries.html"}
+notes: >-
+  COUNT(*) has no source column; the rows it counts are chosen by the hierarchy, which is indirect.

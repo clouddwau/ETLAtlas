@@ -1,0 +1,7 @@
+id: sql/oracle/insert-all-unconditional-control
+title: "Unconditional INSERT ALL into a dimension and the control table, after a TRUNCATE"
+dialect: oracle
+features: [oracle-insert-all, truncate-table, transaction-control]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/INSERT.html"}

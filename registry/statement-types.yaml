@@ -46,3 +46,5 @@ statement_types:
   - {id: unload, category: dml, title: "UNLOAD / EXPORT DATA query results to files", maps: {sqlparse: UNKNOWN}}
   - {id: optimize, category: utility, title: "OPTIMIZE table files (compaction, Z-ordering)", maps: {sqlparse: UNKNOWN}}
   - {id: repair_table, category: utility, title: "MSCK REPAIR TABLE / REPAIR TABLE (sync partitions with storage)", maps: {sqlparse: UNKNOWN}}
+  - {id: create_package, category: ddl, title: "CREATE PACKAGE / PACKAGE BODY (PL/SQL)", maps: {sqlparse: [CREATE, CREATE OR REPLACE]}}
+  - {id: create_synonym, category: ddl, title: "CREATE SYNONYM (alias for a table, view or remote object)", maps: {sqlparse: [CREATE, CREATE OR REPLACE]}}

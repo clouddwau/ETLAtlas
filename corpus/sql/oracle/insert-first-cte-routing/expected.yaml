@@ -1,0 +1,23 @@
+datasets: {o: ods.orders, c: stg.orders_closed, b: stg.orders_big, p: stg.orders_open}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [o]
+    writes: [c, b, p]
+    columns:
+      - {to: c.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: c.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: c.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: c.amount, from: [o.amount], transform: direct/identity}
+      - {to: b.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: b.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: b.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: b.amount, from: [o.amount], transform: direct/identity}
+      - {to: p.order_id, from: [o.order_id], transform: direct/identity}
+      - {to: p.customer_id, from: [o.customer_id], transform: direct/identity}
+      - {to: p.order_date, from: [o.order_date], transform: direct/identity}
+      - {to: p.amount, from: [o.amount], transform: direct/transformation}
+      - {to: c.order_id, from: [o.status], transform: indirect/conditional}
+      - {to: b.order_id, from: [o.status, o.amount], transform: indirect/conditional}
+      - {to: p.order_id, from: [o.status, o.amount], transform: indirect/conditional}

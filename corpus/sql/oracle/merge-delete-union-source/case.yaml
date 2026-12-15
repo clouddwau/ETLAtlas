@@ -1,0 +1,9 @@
+id: sql/oracle/merge-delete-union-source
+title: "MERGE with DELETE WHERE over a UNION ALL subquery source"
+dialect: oracle
+features: [merge, oracle-merge-delete, union, subquery]
+tier: hard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/MERGE.html"}
+notes: >-
+  The USING subquery is not a dataset; each target column has one source column in each UNION ALL branch.

@@ -1,0 +1,10 @@
+datasets: {c: stg.customers, d: dw.dim_customer, ctl: etl.control}
+processes:
+  - id: s2
+    kind: statement
+    statement: 2
+    reads: [c]
+    writes: [d, ctl]
+    columns:
+      - {to: d.is_current, from: [c.customer_id, c.region], transform: indirect/filter}
+      - {to: d.valid_to, from: [c.customer_id, c.region], transform: indirect/filter}

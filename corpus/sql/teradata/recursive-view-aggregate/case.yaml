@@ -1,0 +1,9 @@
+id: sql/teradata/recursive-view-aggregate
+title: "Recursive view of all reports under each manager, summed into a payroll table"
+dialect: teradata
+features: [recursive-cte, cte, create-view, insert-select, aggregate, union]
+tier: hard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Commands/SQL-Data-Manipulation-Language/SELECT-Statements/WITH-Modifier/WITH-Modifier-Usage-Notes/RECURSIVE-Named-Query-in-a-WITH-Modifier", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Commands/SQL-Data-Manipulation-Language/SELECT-Statements/WITH-Modifier/WITH-Modifier-Usage-Notes/RECURSIVE-Named-Query-in-a-WITH-Modifier", "https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/SQL-Data-Definition-Language-Syntax-and-Examples/View-Statements/CREATE-VIEW-and-REPLACE-VIEW/CREATE-VIEW-and-REPLACE-VIEW-Examples"], notes: "Read the pages. The recursive named query form (column list, seed, UNION ALL, recursive step joining the named result to a base table, depth-control column) and its use as the body of CREATE VIEW match the docs. Edges: each view column traces to the one org.employees column the seed and recursive steps copy; the payroll insert sums salary (aggregation) and copies mgr_id; COUNT(*) has no source column."}}
+notes: >-
+  COUNT(*) has no source column. In the recursive step r.mgr_id, r.salary and e.emp_id all trace back to org.employees, so each view column has the one source shown.

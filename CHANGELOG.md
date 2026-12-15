@@ -6,6 +6,7 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Added:
+- Oracle, Teradata and BTEQ depth: 23 new cases (16 Oracle, 6 Teradata, 1 BTEQ) lifting oracle-merge-delete, oracle-insert-all, oracle-execute-immediate, oracle-package, oracle-connect-by, oracle-synonym, oracle-database-link, oracle-q-quote-literal, teradata-volatile-table, teradata-set-multiset-table, bteq-dot-commands and teradata-fastload-mload to two or more cases, plus recursive-cte, cte, merge, update, truncate-table and mixed-join-syntax. New catalog `corpus/_catalogs/depth-oracle-td.yaml`; statement types `create_package` and `create_synonym` added. Teradata and database-link cases are AI-reviewed against the docs pages named in each case; the others are engine-verified on Oracle.
 - AI review of `etl/informatica-powercenter/sq-override-lookup-pre-sql` against powrmart.dtd and real POWERMART
   exports (input layout confirmed; SQL attribute values now use `&apos;` as real exports do, TASKINSTANCE gets the
   DTD-required `REUSABLE`). Expectations unchanged.

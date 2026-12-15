@@ -1,0 +1,12 @@
+datasets: {e: org.employees, p: dw.dept_payroll}
+processes:
+  - id: s0
+    kind: statement
+    statement: 0
+    reads: [e]
+    writes: [p]
+    columns:
+      - {to: p.dept_id, from: [e.dept_id], transform: direct/identity}
+      - {to: p.total_salary, from: [e.salary], transform: direct/aggregation}
+      - {to: p.headcount, from: [e.emp_id, e.mgr_id], transform: indirect/join}
+      - {to: p.dept_id, from: [e.emp_id, e.mgr_id], transform: indirect/join}

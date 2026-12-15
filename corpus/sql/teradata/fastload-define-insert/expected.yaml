@@ -1,0 +1,13 @@
+datasets:
+  in: {namespace: "file://etl-host", name: /data/in/orders.dat, kind: file}
+  t: stg.orders_load
+processes:
+  - id: s4
+    kind: statement
+    statement: 4
+    reads: [in]
+    writes: [t]
+    columns:
+      - {to: t.order_id, from: [in.order_id], transform: direct/identity}
+      - {to: t.customer_id, from: [in.customer_id], transform: direct/identity}
+      - {to: t.status, from: [in.status], transform: direct/identity}

@@ -1,0 +1,9 @@
+id: sql/oracle/dblink-insert-select
+title: "INSERT SELECT reading a remote table through a database link"
+dialect: oracle
+features: [oracle-database-link, insert-select]
+tier: standard
+catalog: ../../../_catalogs/depth-oracle-td.yaml
+provenance: {origin: authored, author: Claude, reviewed: false, reference: "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Syntax-for-Schema-Objects-and-Parts-in-SQL-Statements.html", ai_reviewed: {reviewer: "Claude Sonnet 5.5", date: "2026-12-15", sources: ["https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Syntax-for-Schema-Objects-and-Parts-in-SQL-Statements.html"], notes: "Read the page: object references take the form schema.object@dblink, and the dblink qualifier refers to an object in a database other than the local one. INSERT ... SELECT with a remote table in FROM follows. No local engine can run it (it needs a database link to a second database), so it is reviewed against the docs. Remote dataset is named ods.orders@sales_link; edges are plain copies, order_date filter indirect."}}
+notes: >-
+  The remote table is named with its link, ods.orders@sales_link, because the link name decides which database it lives in. The case needs a database link that this corpus does not create, so no local engine runs it.
