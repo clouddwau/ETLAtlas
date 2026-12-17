@@ -1,6 +1,6 @@
 {
  "runner": "sqlfluff",
- "version": "4.5.0",
+ "version": "4.6.0",
  "etlatlas": "0.2.0",
  "corpus_sha256": "f931fdad6ea1242c3206e8c3e94098ead1c3486720fdacddac77d31954a37963",
  "layers": [
@@ -9,14 +9,14 @@
  ],
  "totals": {
   "units": 214,
-  "parse_ok": 190,
+  "parse_ok": 193,
   "split": {
-   "tp": 324,
-   "fp": 5,
-   "fn": 52,
-   "precision": 0.985,
-   "recall": 0.862,
-   "f1": 0.919
+   "tp": 329,
+   "fp": 4,
+   "fn": 49,
+   "precision": 0.988,
+   "recall": 0.87,
+   "f1": 0.925
   },
   "type_accuracy": 0.836,
   "lexical_accuracy": 0.849,
@@ -56,16 +56,16 @@
   },
   "databricks": {
    "units": 6,
-   "parse_ok": 5,
+   "parse_ok": 6,
    "split": {
-    "tp": 13,
-    "fp": 1,
-    "fn": 1,
-    "precision": 0.929,
-    "recall": 0.929,
-    "f1": 0.929
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    },
-   "type_accuracy": 0.692,
+   "type_accuracy": 0.643,
    "lexical_accuracy": 1.0
   },
   "fabric-warehouse": {
@@ -97,16 +97,16 @@
   },
   "oracle": {
    "units": 30,
-   "parse_ok": 26,
+   "parse_ok": 27,
    "split": {
-    "tp": 41,
+    "tp": 43,
     "fp": 0,
     "fn": 2,
     "precision": 1.0,
-    "recall": 0.953,
-    "f1": 0.976
+    "recall": 0.956,
+    "f1": 0.977
    },
-   "type_accuracy": 0.756,
+   "type_accuracy": 0.767,
    "lexical_accuracy": 0.4
   },
   "postgres": {
@@ -193,16 +193,16 @@
   },
   "teradata": {
    "units": 8,
-   "parse_ok": 4,
+   "parse_ok": 5,
    "split": {
-    "tp": 11,
+    "tp": 13,
     "fp": 0,
-    "fn": 22,
+    "fn": 20,
     "precision": 1.0,
-    "recall": 0.333,
-    "f1": 0.5
+    "recall": 0.394,
+    "f1": 0.565
    },
-   "type_accuracy": 0.818,
+   "type_accuracy": 0.846,
    "lexical_accuracy": 0.5
   },
   "trino": {
@@ -1611,25 +1611,18 @@
    ]
   },
   "sql/databricks/materialized-view-refresh": {
-   "ok": false,
-   "error": "unparsable: VIEW dw.mv_region_totals;; Line 6, Position 22: Found unparsable section: 'VIEW dw.mv_region_totals;'. Expected: Nothing else in FileSegment.",
+   "ok": true,
    "split": {
-    "tp": 1,
-    "fp": 1,
-    "fn": 1,
-    "precision": 0.5,
-    "recall": 0.5,
-    "f1": 0.5,
-    "missed": [
-     "REFRESH MATERIALIZED VIEW dw.mv_region_totals;"
-    ],
-    "extra": [
-     "REFRESH MATERIALIZED"
-    ]
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
    },
    "types": [
     1,
-    1
+    2
    ]
   },
   "sql/databricks/time-travel-overwrite-directory-optimize": {
@@ -1984,7 +1977,7 @@
   },
   "sql/oracle/insert-all-q-quote": {
    "ok": false,
-   "error": "unparsable: INSERT ALL\n  WHEN status = 'closed' THEN\n    INTO dw.fact_sa; Unable to lex characters: \"')\"",
+   "error": "unparsable: INSERT ALL\n  WHEN status = 'closed' THEN\n    INTO dw.fact_sa; Line 1, Position 1: Found unparsable section: \"INSERT ALL\\n  WHEN status = 'closed' THEN\\n    INTO dw.fact_sales (order_id, cu",
    "split": {
     "tp": 0,
     "fp": 0,
@@ -2130,8 +2123,19 @@
    ]
   },
   "sql/oracle/q-quote-delimiters": {
-   "ok": false,
-   "error": "AssertionError: Root variant not successfully parsed."
+   "ok": true,
+   "split": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "types": [
+    2,
+    2
+   ]
   },
   "sql/oracle/subquery-factoring-org-paths": {
    "ok": true,
@@ -3103,23 +3107,18 @@
    ]
   },
   "sql/teradata/multiset-copy-definition": {
-   "ok": false,
-   "error": "unparsable: CREATE MULTISET TABLE stg.orders_hist, NO FALLBACK AS stg.or; Line 1, Position 1: Found unparsable section: 'CREATE MULTISET TABLE stg.orders_hist, NO FALLBACK AS stg.orders WITH NO DATA\\n",
+   "ok": true,
    "split": {
-    "tp": 0,
+    "tp": 2,
     "fp": 0,
-    "fn": 2,
+    "fn": 0,
     "precision": 1.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "missed": [
-     "CREATE MULTISET TABLE stg.orders_hist, NO FALLBACK AS stg.orders WITH NO DATA PRIMARY INDEX (order_id);",
-     "INSERT INTO stg.orders_hist SELECT * FROM stg.orders;"
-    ]
+    "recall": 1.0,
+    "f1": 1.0
    },
    "types": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "sql/teradata/recursive-view-aggregate": {

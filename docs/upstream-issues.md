@@ -129,6 +129,23 @@ The bench workflow runs `etlatlas issues --check-upstream` after the bench and b
 Both are best effort: without a token or the network they are skipped and the page is built without them. The workflow keeps
 `contents: read` only.
 
-**Pins.** The bench does not install the latest release of everything: `uv sync` follows `uv.lock`, `sqlparse` is pinned in
-`pyproject.toml`, FlowScope in `bench/runners/flowscope/package.json`, while `clouddw-sqlparser` is unpinned. A draft states the
-version it was found on.
+## Tool versions
+
+**Policy: the bench always runs the latest release of each tool.** `uv.lock` and `bench/runners/flowscope/package.json` are a
+floor, not the version used by the weekly run: before benchmarking, `bench.yml` runs `uv lock --upgrade-package` for sqlglot,
+sqlfluff, sqllineage and openlineage-sql, and `npm install --no-save @pondpilot/flowscope-core@latest`, inside the
+job's checkout only (nothing is committed). `clouddw-sqlparser` and DataHub (its own venv, `ETLATLAS_DATAHUB_PYTHON`) are
+installed unpinned, so they are latest too. Without this, bugs a later release fixed (Oracle q-quotes in sqlglot and
+sqlfluff, `CREATE MATERIALIZED VIEW` in sqlfluff) kept counting as failures and kept producing issue drafts.
+
+The scoreboard's `Version` column and each `bench/results/<runner>.json` `version` field state the exact version a runner used;
+a draft states the version it was found on.
+
+Exceptions and notes:
+
+- `sqlparse` stays hard-pinned `==0.6.1` in `pyproject.toml`: the pin dates from the first commit and no reason is recorded
+  (`git log -S`, CHANGELOG, comments), but 0.6.1 is also the latest release today, so nothing is held back. It is the one
+  benchmarked tool that does not follow "latest" automatically: when sqlparse releases, bump the pin and refresh the results.
+- `acryl-datahub` pins its own `sqlglot` (30.22.x), so `pyproject.toml` declares the `bench` and `datahub` extras as
+  conflicting (`[tool.uv] conflicts`); otherwise the DataHub extra would hold the sqlglot runner back in `uv.lock`.
+- To refresh committed results locally, run the same three upgrade commands, then `uv run etlatlas bench`.

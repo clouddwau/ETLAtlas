@@ -19,7 +19,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --prefix bench/runners/flowscope
+      # Version policy (docs/upstream-issues.md, "Tool versions"): every run benchmarks the LATEST release of each tool.
+      # uv.lock and package.json are only the floor: the two steps below upgrade the benchmarked tools inside this job's
+      # checkout (nothing is committed), so a bug a newer release fixed never shows up as a failure or an issue draft.
+      # The scoreboard records the exact version each runner used. sqlparse stays at its hard pin in pyproject.toml (it is the latest, 0.6.1).
+      - name: Upgrade the benchmarked Python tools to their latest releases
+        run: uv lock --upgrade-package sqlglot --upgrade-package sqlfluff --upgrade-package sqllineage --upgrade-package openlineage-sql
+      - run: npm install --prefix bench/runners/flowscope --no-save @pondpilot/flowscope-core@latest
       - run: uv sync --extra bench --extra sqlfluff --extra openlineage
       - run: uv pip install clouddw-sqlparser  # sqlparser runners: the latest release on PyPI
       - name: "DataHub gets its own environment (it pins a sqlglot that clashes with the sqlglot runner's)"
@@ -41,9 +47,9 @@ jobs:
       # repositories), at most 25 searches a minute, and best effort: without the token or the network the page is
       # built without them. Nothing is ever filed from here.
       #
-      # Versions: `uv sync` installs what uv.lock says, not the latest release (and sqlparse is pinned in pyproject.toml,
-      # FlowScope in bench/runners/flowscope/package.json), so this step's "latest release" can be newer than the one
-      # benchmarked; the page then tells the reader to re-check before filing.
+      # Versions: the bench ran the latest releases (upgrade steps above), so the "latest release" here normally equals the
+      # benchmarked one; sqlparse (pinned in pyproject.toml) and a release published mid-run are the exceptions, and the
+      # page then tells the reader to re-check before filing.
       - name: Issue drafts - latest releases and possible duplicates
         continue-on-error: true
         run: uv run etlatlas issues --check-upstream --checks _checks/upstream.json --out _checks/issue-drafts.md
