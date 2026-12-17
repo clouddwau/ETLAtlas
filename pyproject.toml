@@ -63,3 +63,9 @@ packages = ["src/etlatlas"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# acryl-datahub pins its own sqlglot (==30.22.x at 1.9.0.5), which would hold the sqlglot runner back in uv.lock.
+# Declaring the extras as conflicting lets the lock resolve `bench` to the latest sqlglot; DataHub runs in its own
+# environment (ETLATLAS_DATAHUB_PYTHON) anyway.
+[tool.uv]
+conflicts = [[{ extra = "bench" }, { extra = "datahub" }]]
