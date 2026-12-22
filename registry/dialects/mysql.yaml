@@ -18,13 +18,13 @@ lexical:
   string_escapes: ["''", '\']
   string_prefixes: [N, X, B, _utf8mb4]
   comments: ['-- ', '#', '/* */']
+  nested_comments: false
   variables: ['@', '@@']
   parameters: ['?']
   temp_table_prefixes: []
   terminator: {char: ';', required: true}
   batch_separator: null
   block_delimiters: ['BEGIN/END', 'IF/END IF', 'LOOP/END LOOP', 'WHILE/END WHILE', 'REPEAT/END REPEAT', 'CASE/END CASE']
-  batch_statements: ['CREATE [DEFINER] PROCEDURE|FUNCTION|TRIGGER|EVENT']
   identifier_case: insensitive
   extra_keywords: [REPLACE, IGNORE, DUPLICATE, DELIMITER, UNSIGNED, AUTO_INCREMENT, STRAIGHT_JOIN, JSON_TABLE, LIMIT, ENGINE, DEFINER]
 notes:
@@ -33,4 +33,4 @@ notes:
   - "Comments: '# ...' and '-- ...' to the end of the line, and /* ... */. The double dash needs a space or control character after it, so a--1 is a minus minus 1, not a comment."
   - "Whether a table name is case sensitive depends on the server's lower_case_table_names (case sensitive on Linux by default); database names are schemas, so schema.table is database.table."
   - "INSERT ... ON DUPLICATE KEY UPDATE col = VALUES(col): VALUES() there is not the VALUES clause. It is deprecated since 8.0.20 in favour of a row alias (INSERT ... VALUES ... AS new), which INSERT ... SELECT does not support."
-  - "DELIMITER is a mysql client command, not SQL. Between DELIMITER // and DELIMITER ; the client reads a stored routine up to //, so its inner semicolons do not end the statement."
+  - "DELIMITER is a mysql client command, not SQL. Between DELIMITER // and DELIMITER ; the client reads a stored routine up to //, so its inner semicolons do not end the statement. The server itself takes the routine as one statement whose body is a BEGIN ... END block, so it is not a batch statement."

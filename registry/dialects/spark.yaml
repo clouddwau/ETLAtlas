@@ -19,6 +19,7 @@ lexical:
   string_escapes: ['\']
   string_prefixes: [R]
   comments: ['--', '/* */']
+  nested_comments: true
   variables: ['${var:name}']
   parameters: [':name', '?']
   temp_table_prefixes: []

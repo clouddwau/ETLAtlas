@@ -36,6 +36,7 @@
         "string_escapes": {"type": "array", "uniqueItems": true, "items": {"enum": ["''", "\\"]}, "description": "How a quote is written inside a quoted string: '' (doubled) and/or a backslash escape. Omitted = not yet recorded"},
         "string_prefixes": {"$ref": "#/$defs/strings", "description": "e.g. N E R B"},
         "comments": {"$ref": "#/$defs/strings", "description": "e.g. -- /* */ #"},
+        "nested_comments": {"type": "boolean", "description": "Whether a /* inside a block comment opens a nested comment that needs its own */. Omitted = not yet recorded"},
         "variables": {"$ref": "#/$defs/strings", "description": "Variable prefixes, e.g. @ @@ $"},
         "parameters": {"$ref": "#/$defs/strings", "description": "Bind parameter forms, e.g. ? :name $1"},
         "temp_table_prefixes": {"$ref": "#/$defs/strings"},

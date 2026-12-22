@@ -6,6 +6,8 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Changed:
+- PostgreSQL and MySQL no longer list `batch_statements`: neither has a batch separator, so a `DO` block or routine ends at
+  its own `;`. No case expectation changed.
 - Upstream issue drafts are one bug each: parse errors group within a dialect and, for generic messages, by statement kind and
   the construct at the error position; titles name the construct. Client-side directives (`GO`, `DELIMITER`, `/`, SQL*Plus,
   BTEQ, FastLoad/MultiLoad) are no longer drafted as parser bugs unless the tool documents support (per-tool decisions in
@@ -15,6 +17,8 @@ Changed:
   are lower priority (`--all`, per-project page).
 
 Added:
+- Dialect field `nested_comments`: whether `/* */` comments nest. Recorded from the vendor documentation for PostgreSQL,
+  Spark, Databricks and T-SQL (they nest) and MySQL and Trino (they do not); left out where not yet checked.
 - Upstream issue drafts: `etlatlas issues` and an Issues page on the site list ready-to-file drafts for each benchmarked
   tool's repository (grouped by root cause, with a tier, a direct-call repro and a prefilled link). Nothing is filed
   automatically. Ledger `bench/issues.yaml`, upstream map `bench/upstreams.yaml` (both validated), and the bench workflow

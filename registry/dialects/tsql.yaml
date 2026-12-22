@@ -15,6 +15,7 @@ lexical:
   string_escapes: ["''"]
   string_prefixes: [N]
   comments: ['--', '/* */']
+  nested_comments: true
   variables: ['@', '@@']
   parameters: ['@name']
   temp_table_prefixes: ['#', '##']
