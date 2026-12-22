@@ -18,18 +18,19 @@ lexical:
   string_escapes: ["''"]
   string_prefixes: [E, U&, B, X]
   comments: ['--', '/* */']
+  nested_comments: true
   variables: []
   parameters: ['$1', ':name']
   temp_table_prefixes: []
   terminator: {char: ';', required: true}
   batch_separator: null
   block_delimiters: ['$$/$$', 'BEGIN/END', 'IF/END IF', 'LOOP/END LOOP', 'CASE/END CASE']
-  batch_statements: ['DO', 'CREATE [OR REPLACE] PROCEDURE|FUNCTION']
   identifier_case: lower
   extra_keywords: [RETURNING, LATERAL, CONFLICT, EXCLUDED, MATERIALIZED, ILIKE, UNNEST, ORDINALITY, DISTINCT ON, TABLESAMPLE, MERGE, COPY, PLPGSQL, ROW_COUNT]
 notes:
   - Unquoted identifiers fold to lower case; quoted ones keep their case and may contain spaces, and a double quote inside is doubled.
   - "String constants: '' doubles a quote; an E'...' string also takes backslash escapes; $tag$ ... $tag$ is a string with no escapes, and the tag may be empty ($$). Function bodies and DO blocks are usually written this way, so a splitter that stops at ';' cuts them in half."
+  - "There is no batch separator, so no statement runs to one: a DO block or function body is a dollar-quoted string, or BEGIN ATOMIC ... END, and the statement still ends at the next ';'."
   - "Block comments nest: /* a /* b */ still a comment */. A tool that closes the comment at the first */ reads the rest as code."
   - "INSERT ... ON CONFLICT (cols) DO UPDATE SET ... needs a unique index on cols; EXCLUDED is the row proposed for insertion. MERGE exists from PostgreSQL 15."
   - "RETURNING makes INSERT, UPDATE and DELETE produce rows, and inside WITH they can feed a later statement; the DELETE in WITH moved AS (DELETE ... RETURNING ...) INSERT ... SELECT FROM moved is a source of the INSERT."

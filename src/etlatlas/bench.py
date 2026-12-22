@@ -99,8 +99,9 @@ def score_unit(u: dict, r: dict, tool: str, layers: set[str]) -> dict:
     if r.get("error"):
         s["error"] = r["error"]
     if "L1" in layers and u["statements"] and r["statements"] is not None:
-        sep = (u["dialect"] or {}).get("lexical", {}).get("batch_separator")
-        c, ok, total = score_split(u["statements"], r["statements"], tool, sep)
+        lex = (u["dialect"] or {}).get("lexical", {})
+        c, ok, total = score_split(u["statements"], r["statements"], tool, lex.get("batch_separator"),
+                                   lex.get("delimiter_command"))
         s["split"], s["types"] = _detail(c, _stmt), [ok, total]
     if "L2" in layers and u["lexical"] and r["tokens"]:
         hits = sum(chk["class"] in r["tokens"](_offset(u["sql"], chk["at"]), chk["text"]) for chk in u["lexical"])

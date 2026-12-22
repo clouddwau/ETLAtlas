@@ -6,6 +6,8 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Changed:
+- PostgreSQL and MySQL no longer list `batch_statements`: neither has a batch separator, so a `DO` block or routine ends at
+  its own `;`. No case expectation changed.
 - Upstream issue drafts are one bug each: parse errors group within a dialect and, for generic messages, by statement kind and
   the construct at the error position; titles name the construct. Client-side directives (`GO`, `DELIMITER`, `/`, SQL*Plus,
   BTEQ, FastLoad/MultiLoad) are no longer drafted as parser bugs unless the tool documents support (per-tool decisions in
@@ -13,8 +15,16 @@ Changed:
   (`etlatlas issues --probe`, results in `bench/issue-probes.json`). The tier comes from the representative case, single
   cases sharing a feature tag and statement kind are merged, and each project shows its 10 most impactful drafts; the rest
   are lower priority (`--all`, per-project page).
+- Split scoring ignores a dialect's delimiter commands (`DELIMITER //`) and the delimiter they set, for every tool, as it
+  already ignored batch separators: neither is SQL and no expectation lists them. No committed bench result changes, as no
+  release benchmarked so far returns them as statements; clouddw-sqlparser 0.9.0 will. `etlatlas survey` counts statements
+  the same way.
 
 Added:
+- Dialect fields `delimiter_command` (MySQL: `DELIMITER`) and `non_block_begins` (Teradata: `BEGIN LOADING`, which opens no
+  block).
+- Dialect field `nested_comments`: whether `/* */` comments nest. Recorded from the vendor documentation for PostgreSQL,
+  Spark, Databricks and T-SQL (they nest) and MySQL and Trino (they do not); left out where not yet checked.
 - Upstream issue drafts: `etlatlas issues` and an Issues page on the site list ready-to-file drafts for each benchmarked
   tool's repository (grouped by root cause, with a tier, a direct-call repro and a prefilled link). Nothing is filed
   automatically. Ledger `bench/issues.yaml`, upstream map `bench/upstreams.yaml` (both validated), and the bench workflow

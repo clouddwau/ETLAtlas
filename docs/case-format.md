@@ -37,7 +37,8 @@ Defaults: `input.sql` (sql) or `input/` (etl), `split.yaml`, `lexical.yaml`, `ex
 ## split.yaml (L1, required for sql cases)
 
 Statements in source order. `lines: "3-9"` covers whole lines; `start`/`end` (`line:col`, 1-based, inclusive) cover
-partial lines. Batch separators (`GO`, `/`) and blank lines sit outside every span. `type` comes from
+partial lines. Batch separators (`GO`, `/`), `DELIMITER` lines with the delimiters they set, and blank lines sit outside
+every span; a tool that reports them as statements loses nothing. `type` comes from
 [`registry/statement-types.yaml`](../registry/statement-types.yaml), which maps each type to each tool's own label,
 or to a list of labels when the tool names different forms of the type differently (any one of them is correct).
 Statements are compared after removing comments, collapsing whitespace and dropping a trailing `;`.

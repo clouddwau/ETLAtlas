@@ -68,9 +68,33 @@ def _greedy(exp: list, act: list, eq, weight=lambda e: 1) -> Counts:
     return c
 
 
-def score_split(expected: list[dict], actual: list[dict], tool: str, batch_separator: str | None = None):
+def drop_delimiters(stmts: list[dict], command: str | None) -> list[dict]:
+    """`stmts` without the client's delimiter commands (`DELIMITER //`) and the delimiters they set, for a dialect
+    with that `command` (its `delimiter_command`). Neither is SQL, so no expectation lists them. A tool may report
+    the delimiter on its own or leave it at the end of a statement, as with ';': both are accepted."""
+    if not command:
+        return stmts
+    out, delim = [], None
+    for s in stmts:
+        text = norm_sql(s["text"])  # DELIMITER ; is now the bare command
+        if m := re.fullmatch(rf"{re.escape(command)}(?: (\S+))?", text, re.I):
+            delim = (m[1] or "").strip("'\"`") or None
+            continue
+        if delim and text.endswith(delim):
+            text = text[:-len(delim)].strip()
+            if not text:
+                continue
+            raw = s["text"].rstrip()
+            s = {**s, "text": raw[:-len(delim)].rstrip() if raw.endswith(delim) else text}
+        out.append(s)
+    return out
+
+
+def score_split(expected: list[dict], actual: list[dict], tool: str, batch_separator: str | None = None,
+                delimiter_command: str | None = None):
     """Returns (split Counts, type_correct, type_total)."""
     sep = (batch_separator or "").upper()
+    actual = drop_delimiters(actual, delimiter_command)
     act = [a for a in actual if norm_sql(a["text"]) and norm_sql(a["text"]).upper() != sep]
     pool: dict[str, list[int]] = {}
     for i, a in enumerate(act):

@@ -51,8 +51,9 @@ tools, features and statement types. The JSON Schemas in [`schemas/v1/`](../sche
 - `catalog` is the schema context (tables and columns) that a lineage tool needs to resolve `SELECT *` and
   unqualified columns. It is present only when the case has one.
 - `split` (L1) lists the statements in source order. `lines: "3-9"` covers whole lines, and `start`/`end`
-  (`line:col`, 1-based, inclusive) cover partial lines. Batch separators such as `GO` and `/` sit outside every
-  span. Compare statement text after removing comments, collapsing whitespace and dropping a trailing `;`.
+  (`line:col`, 1-based, inclusive) cover partial lines. Batch separators such as `GO` and `/`, and MySQL
+  `DELIMITER` lines with the delimiters they set, sit outside every span. Compare statement text after removing
+  comments, collapsing whitespace and dropping a trailing `;`.
 - `lexical` (L2) checks the token class at a position.
 - `lineage` (L3/L4) gives datasets, then processes (one per statement), each with `reads`, `writes` and column
   edges. Edges whose `transform` starts with `indirect/` are optional unless `required: true`.
