@@ -2,7 +2,7 @@
  "runner": "datahub",
  "version": "1.9.0.5",
  "etlatlas": "0.2.0",
- "corpus_sha256": "f931fdad6ea1242c3206e8c3e94098ead1c3486720fdacddac77d31954a37963",
+ "corpus_sha256": "dddc9d8df58a4500dc97f8a40b065999f55307e78c12291a4a8ead07523b8433",
  "layers": [
   "L3",
   "L4"
@@ -10,6 +10,8 @@
  "totals": {
   "units": 165,
   "parse_ok": 107,
+  "failed": 58,
+  "no_output": 0,
   "tables": {
    "tp": 270,
    "fp": 22,
@@ -25,6 +27,24 @@
    "precision": 0.887,
    "recall": 0.605,
    "f1": 0.719
+  },
+  "with_failed": {
+   "tables": {
+    "tp": 270,
+    "fp": 22,
+    "fn": 78,
+    "precision": 0.925,
+    "recall": 0.776,
+    "f1": 0.844
+   },
+   "columns": {
+    "tp": 282,
+    "fp": 36,
+    "fn": 184,
+    "precision": 0.887,
+    "recall": 0.605,
+    "f1": 0.719
+   }
   },
   "skipped": 51
  },
@@ -85,6 +105,8 @@
   "azure-sql": {
    "units": 25,
    "parse_ok": 19,
+   "failed": 6,
+   "no_output": 0,
    "tables": {
     "tp": 24,
     "fp": 1,
@@ -100,11 +122,31 @@
     "precision": 1.0,
     "recall": 0.7,
     "f1": 0.824
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 24,
+     "fp": 1,
+     "fn": 9,
+     "precision": 0.96,
+     "recall": 0.727,
+     "f1": 0.828
+    },
+    "columns": {
+     "tp": 21,
+     "fp": 0,
+     "fn": 9,
+     "precision": 1.0,
+     "recall": 0.7,
+     "f1": 0.824
+    }
    }
   },
   "bigquery": {
    "units": 8,
    "parse_ok": 5,
+   "failed": 3,
+   "no_output": 0,
    "tables": {
     "tp": 18,
     "fp": 3,
@@ -120,11 +162,31 @@
     "precision": 0.654,
     "recall": 0.548,
     "f1": 0.596
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 18,
+     "fp": 3,
+     "fn": 7,
+     "precision": 0.857,
+     "recall": 0.72,
+     "f1": 0.783
+    },
+    "columns": {
+     "tp": 17,
+     "fp": 9,
+     "fn": 14,
+     "precision": 0.654,
+     "recall": 0.548,
+     "f1": 0.596
+    }
    }
   },
   "databricks": {
    "units": 6,
    "parse_ok": 3,
+   "failed": 3,
+   "no_output": 0,
    "tables": {
     "tp": 17,
     "fp": 1,
@@ -140,11 +202,31 @@
     "precision": 0.933,
     "recall": 0.5,
     "f1": 0.651
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 17,
+     "fp": 1,
+     "fn": 3,
+     "precision": 0.944,
+     "recall": 0.85,
+     "f1": 0.895
+    },
+    "columns": {
+     "tp": 14,
+     "fp": 1,
+     "fn": 14,
+     "precision": 0.933,
+     "recall": 0.5,
+     "f1": 0.651
+    }
    }
   },
   "fabric-warehouse": {
    "units": 4,
    "parse_ok": 3,
+   "failed": 1,
+   "no_output": 0,
    "tables": {
     "tp": 11,
     "fp": 0,
@@ -160,11 +242,31 @@
     "precision": 0.875,
     "recall": 0.875,
     "f1": 0.875
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 11,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.917,
+     "f1": 0.957
+    },
+    "columns": {
+     "tp": 7,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.875,
+     "recall": 0.875,
+     "f1": 0.875
+    }
    }
   },
   "oracle": {
    "units": 30,
    "parse_ok": 15,
+   "failed": 15,
+   "no_output": 0,
    "tables": {
     "tp": 37,
     "fp": 8,
@@ -180,11 +282,31 @@
     "precision": 0.719,
     "recall": 0.446,
     "f1": 0.55
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 37,
+     "fp": 8,
+     "fn": 15,
+     "precision": 0.822,
+     "recall": 0.712,
+     "f1": 0.763
+    },
+    "columns": {
+     "tp": 41,
+     "fp": 16,
+     "fn": 51,
+     "precision": 0.719,
+     "recall": 0.446,
+     "f1": 0.55
+    }
    }
   },
   "redshift": {
    "units": 10,
    "parse_ok": 3,
+   "failed": 7,
+   "no_output": 0,
    "tables": {
     "tp": 27,
     "fp": 1,
@@ -200,11 +322,31 @@
     "precision": 0.903,
     "recall": 0.7,
     "f1": 0.789
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 27,
+     "fp": 1,
+     "fn": 7,
+     "precision": 0.964,
+     "recall": 0.794,
+     "f1": 0.871
+    },
+    "columns": {
+     "tp": 28,
+     "fp": 3,
+     "fn": 12,
+     "precision": 0.903,
+     "recall": 0.7,
+     "f1": 0.789
+    }
    }
   },
   "snowflake": {
    "units": 23,
    "parse_ok": 19,
+   "failed": 4,
+   "no_output": 0,
    "tables": {
     "tp": 45,
     "fp": 1,
@@ -220,11 +362,31 @@
     "precision": 1.0,
     "recall": 0.842,
     "f1": 0.914
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 45,
+     "fp": 1,
+     "fn": 3,
+     "precision": 0.978,
+     "recall": 0.938,
+     "f1": 0.957
+    },
+    "columns": {
+     "tp": 64,
+     "fp": 0,
+     "fn": 12,
+     "precision": 1.0,
+     "recall": 0.842,
+     "f1": 0.914
+    }
    }
   },
   "synapse-dedicated": {
    "units": 7,
    "parse_ok": 2,
+   "failed": 5,
+   "no_output": 0,
    "tables": {
     "tp": 6,
     "fp": 0,
@@ -240,11 +402,31 @@
     "precision": 1.0,
     "recall": 0.0,
     "f1": 0.0
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 8,
+     "precision": 1.0,
+     "recall": 0.429,
+     "f1": 0.6
+    },
+    "columns": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 15,
+     "precision": 1.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   "synapse-serverless": {
    "units": 5,
    "parse_ok": 0,
+   "failed": 5,
+   "no_output": 0,
    "tables": {
     "tp": 3,
     "fp": 0,
@@ -260,11 +442,31 @@
     "precision": 1.0,
     "recall": 0.0,
     "f1": 0.0
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 8,
+     "precision": 1.0,
+     "recall": 0.273,
+     "f1": 0.429
+    },
+    "columns": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 9,
+     "precision": 1.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   "teradata": {
    "units": 8,
    "parse_ok": 5,
+   "failed": 3,
+   "no_output": 0,
    "tables": {
     "tp": 24,
     "fp": 4,
@@ -280,11 +482,31 @@
     "precision": 0.926,
     "recall": 0.595,
     "f1": 0.725
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 24,
+     "fp": 4,
+     "fn": 3,
+     "precision": 0.857,
+     "recall": 0.889,
+     "f1": 0.873
+    },
+    "columns": {
+     "tp": 25,
+     "fp": 2,
+     "fn": 17,
+     "precision": 0.926,
+     "recall": 0.595,
+     "f1": 0.725
+    }
    }
   },
   "tsql": {
    "units": 39,
    "parse_ok": 33,
+   "failed": 6,
+   "no_output": 0,
    "tables": {
     "tp": 58,
     "fp": 3,
@@ -300,6 +522,24 @@
     "precision": 0.942,
     "recall": 0.684,
     "f1": 0.793
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 58,
+     "fp": 3,
+     "fn": 14,
+     "precision": 0.951,
+     "recall": 0.806,
+     "f1": 0.872
+    },
+    "columns": {
+     "tp": 65,
+     "fp": 4,
+     "fn": 30,
+     "precision": 0.942,
+     "recall": 0.684,
+     "f1": 0.793
+    }
    }
   }
  },
@@ -519,9 +759,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.customers.region -> dw.dim_customer.region",
+     "stg.customers.customer_id -> dw.dim_customer.customer_id",
      "stg.customers.name -> dw.dim_customer.name",
-     "stg.customers.customer_id -> dw.dim_customer.customer_id"
+     "stg.customers.region -> dw.dim_customer.region"
     ]
    }
   },
@@ -544,8 +784,8 @@
     "recall": 0.333,
     "f1": 0.5,
     "missed": [
-     "dbo.events.payload -> stg.event_items.sku",
-     "dbo.events.payload -> stg.event_items.qty"
+     "dbo.events.payload -> stg.event_items.qty",
+     "dbo.events.payload -> stg.event_items.sku"
     ]
    }
   },
@@ -619,10 +859,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
      "stg.orders.order_id -> dw.fact_sales.order_id",
      "stg.orders.order_date -> dw.fact_sales.order_date",
-     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key",
-     "stg.orders.amount -> dw.fact_sales.amount"
+     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key"
     ]
    }
   },
@@ -804,8 +1044,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "raw.orders.amount -> stg.orders.amount",
-     "raw.orders.order_id -> stg.orders.order_id"
+     "raw.orders.order_id -> stg.orders.order_id",
+     "raw.orders.amount -> stg.orders.amount"
     ]
    }
   },
@@ -858,8 +1098,8 @@
     "recall": 0.4,
     "f1": 0.571,
     "missed": [
-     "org_tree.depth -> dw.org_paths.depth",
      "org_tree.unit_id -> dw.org_paths.unit_id",
+     "org_tree.depth -> dw.org_paths.depth",
      "org_tree.path -> dw.org_paths.path"
     ]
    }
@@ -889,8 +1129,8 @@
     "f1": 0.0,
     "missed": [
      "contoso-dw.raw.events_2024*.event_id -> stg.event_items.event_id",
-     "contoso-dw.raw.events_2024*.items -> stg.event_items.qty",
-     "contoso-dw.raw.events_2024*.items -> stg.event_items.sku"
+     "contoso-dw.raw.events_2024*.items -> stg.event_items.sku",
+     "contoso-dw.raw.events_2024*.items -> stg.event_items.qty"
     ],
     "extra": [
      "contoso-dw.raw.events_yyyymmdd.event_id -> stg.event_items.event_id",
@@ -923,12 +1163,12 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "contoso-dw.raw.sessions_*.tags -> dw.session_pages.first_tag",
-     "contoso-dw.raw.sessions_*.pages -> dw.session_pages.url",
-     "contoso-dw.raw.sessions_*.session_id -> dw.session_pages.session_id",
+     "contoso-dw.raw.sessions_*.pages -> dw.user_page_rollup.pages",
      "contoso-dw.raw.sessions_*.pages -> dw.session_pages.ms",
-     "contoso-dw.raw.sessions_*.user_id -> dw.user_page_rollup.user_id",
-     "contoso-dw.raw.sessions_*.pages -> dw.user_page_rollup.pages"
+     "contoso-dw.raw.sessions_*.tags -> dw.session_pages.first_tag",
+     "contoso-dw.raw.sessions_*.session_id -> dw.session_pages.session_id",
+     "contoso-dw.raw.sessions_*.pages -> dw.session_pages.url",
+     "contoso-dw.raw.sessions_*.user_id -> dw.user_page_rollup.user_id"
     ],
     "extra": [
      "contoso-dw.raw.sessions_yyyymmdd.pages -> dw.session_pages.ms",
@@ -981,14 +1221,14 @@
     "recall": 0.333,
     "f1": 0.5,
     "missed": [
-     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date",
-     "dw.fact_sales_delta.amount -> dw.fact_sales_snapshot.amount",
-     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key",
-     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id",
-     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
      "dw.fact_sales_delta.amount -> dw.fact_sales_dev.amount",
+     "dw.fact_sales_delta.amount -> dw.fact_sales_snapshot.amount",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_snapshot.order_date",
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key",
      "dw.fact_sales_delta.order_id -> dw.fact_sales_snapshot.order_id",
-     "dw.fact_sales_delta.order_date -> dw.fact_sales_snapshot.order_date"
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
+     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id"
     ]
    }
   },
@@ -1010,11 +1250,11 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "raw.orders.status -> stg.orders.status",
      "raw.orders.order_date -> stg.orders.order_date",
-     "raw.orders.customer_id -> stg.orders.customer_id",
+     "raw.orders.status -> stg.orders.status",
      "raw.orders.amount -> stg.orders.amount",
-     "raw.orders.order_id -> stg.orders.order_id"
+     "raw.orders.order_id -> stg.orders.order_id",
+     "raw.orders.customer_id -> stg.orders.customer_id"
     ]
    }
   },
@@ -1259,10 +1499,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.customers.region -> dw.dim_customer.region",
-     "stg.customers.name -> dw.dim_customer.name",
      "stg.customers.customer_id -> dw.dim_customer.customer_id",
-     "stg.customers.customer_id -> dw.dim_customer.customer_key"
+     "stg.customers.name -> dw.dim_customer.name",
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.region -> dw.dim_customer.region"
     ]
    }
   },
@@ -1310,9 +1550,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "stg.customers@crm_link.name -> dw.dim_customer.name",
      "stg.customers@crm_link.customer_id -> dw.dim_customer.customer_key",
      "stg.customers@crm_link.region -> dw.dim_customer.region",
-     "stg.customers@crm_link.name -> dw.dim_customer.name",
      "stg.customers@crm_link.customer_id -> dw.dim_customer.customer_id"
     ],
     "extra": [
@@ -1347,8 +1587,8 @@
     "missed": [
      "ods.orders.order_date -> stg.orders_closed.order_date",
      "ods.orders.order_id -> stg.orders_closed.order_id",
-     "ods.orders.amount -> stg.orders_closed.amount",
-     "ods.orders.customer_id -> stg.orders_closed.customer_id"
+     "ods.orders.customer_id -> stg.orders_closed.customer_id",
+     "ods.orders.amount -> stg.orders_closed.amount"
     ]
    }
   },
@@ -1376,14 +1616,14 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "ods.orders.amount -> stg.orders.amount",
      "ods.orders.order_date -> stg.orders.order_date",
-     "ods.orders.order_id -> dw.fact_sales.order_id",
-     "ods.orders.order_date -> dw.fact_sales.order_date",
-     "ods.orders.amount -> dw.fact_sales.amount",
-     "ods.orders.customer_id -> dw.fact_sales.customer_key",
      "ods.orders.order_id -> stg.orders.order_id",
-     "ods.orders.customer_id -> stg.orders.customer_id"
+     "ods.orders.order_id -> dw.fact_sales.order_id",
+     "ods.orders.amount -> stg.orders.amount",
+     "ods.orders.customer_id -> dw.fact_sales.customer_key",
+     "ods.orders.customer_id -> stg.orders.customer_id",
+     "ods.orders.amount -> dw.fact_sales.amount",
+     "ods.orders.order_date -> dw.fact_sales.order_date"
     ]
    }
   },
@@ -1409,11 +1649,11 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.customers.region -> dw.dim_customer.region",
-     "stg.customers.name -> etl.control.table_name",
-     "stg.customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers.name -> dw.dim_customer.name",
      "stg.customers.customer_id -> dw.dim_customer.customer_key",
-     "stg.customers.name -> dw.dim_customer.name"
+     "stg.customers.region -> dw.dim_customer.region",
+     "stg.customers.customer_id -> dw.dim_customer.customer_id",
+     "stg.customers.name -> etl.control.table_name"
     ]
    }
   },
@@ -1441,18 +1681,18 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "ods.orders.customer_id -> stg.orders_big.customer_id",
-     "ods.orders.amount -> stg.orders_big.amount",
-     "ods.orders.order_id -> stg.orders_open.order_id",
      "ods.orders.order_date -> stg.orders_closed.order_date",
-     "ods.orders.order_date -> stg.orders_open.order_date",
-     "ods.orders.customer_id -> stg.orders_open.customer_id",
      "ods.orders.order_id -> stg.orders_closed.order_id",
-     "ods.orders.amount -> stg.orders_closed.amount",
+     "ods.orders.customer_id -> stg.orders_open.customer_id",
+     "ods.orders.amount -> stg.orders_big.amount",
      "ods.orders.order_id -> stg.orders_big.order_id",
-     "ods.orders.order_date -> stg.orders_big.order_date",
+     "ods.orders.customer_id -> stg.orders_closed.customer_id",
      "ods.orders.amount -> stg.orders_open.amount",
-     "ods.orders.customer_id -> stg.orders_closed.customer_id"
+     "ods.orders.order_id -> stg.orders_open.order_id",
+     "ods.orders.order_date -> stg.orders_open.order_date",
+     "ods.orders.order_date -> stg.orders_big.order_date",
+     "ods.orders.customer_id -> stg.orders_big.customer_id",
+     "ods.orders.amount -> stg.orders_closed.amount"
     ]
    }
   },
@@ -1475,8 +1715,8 @@
     "recall": 0.75,
     "f1": 0.75,
     "missed": [
-     "stg.orders.customer_id -> dw.fact_sales.customer_key",
-     "ods.orders.customer_id -> dw.fact_sales.customer_key"
+     "ods.orders.customer_id -> dw.fact_sales.customer_key",
+     "stg.orders.customer_id -> dw.fact_sales.customer_key"
     ],
     "extra": [
      "ods.orders.customer_id -> dw.fact_sales.customer_id",
@@ -1503,10 +1743,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.customers.region -> dw.dim_customer.region",
-     "stg.customers.name -> dw.dim_customer.name",
      "stg.customers.customer_id -> dw.dim_customer.customer_id",
-     "stg.customers.customer_id -> dw.dim_customer.customer_key"
+     "stg.customers.name -> dw.dim_customer.name",
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.region -> dw.dim_customer.region"
     ]
    }
   },
@@ -1670,10 +1910,10 @@
     "recall": 0.5,
     "f1": 0.5,
     "missed": [
-     "stg.open_orders.order_date -> stg.orders_open.order_date",
      "stg.open_orders.amount -> stg.orders_open.amount",
-     "stg.open_orders.order_id -> stg.orders_open.order_id",
-     "stg.open_orders.customer_id -> stg.orders_open.customer_id"
+     "stg.open_orders.customer_id -> stg.orders_open.customer_id",
+     "stg.open_orders.order_date -> stg.orders_open.order_date",
+     "stg.open_orders.order_id -> stg.orders_open.order_id"
     ],
     "extra": [
      "stg.current_orders.amount -> stg.orders_open.amount",
@@ -1710,8 +1950,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "ods.orders.amount -> dw.fact_sales.amount",
      "ods.orders.customer_id -> dw.fact_sales.customer_key",
+     "ods.orders.amount -> dw.fact_sales.amount",
      "ods.orders.order_date -> dw.fact_sales.order_date",
      "ods.orders.order_id -> dw.fact_sales.order_id"
     ],
@@ -1866,9 +2106,9 @@
     "recall": 0.5,
     "f1": 0.5,
     "missed": [
-     "raw.events_super.payload -> dw.order_summary.order_id",
+     "raw.events_super.payload -> stg.event_items.sku",
      "raw.events_super.payload -> stg.event_items.qty",
-     "raw.events_super.payload -> stg.event_items.sku"
+     "raw.events_super.payload -> dw.order_summary.order_id"
     ],
     "extra": [
      "raw.events_super.payload.items -> stg.event_items.qty",
@@ -1903,10 +2143,10 @@
     "f1": 0.0,
     "missed": [
      "orders_load.order_id -> stg.orders.order_id",
-     "orders_load.amount -> stg.orders.amount",
      "orders_load.customer_id -> stg.orders.customer_id",
+     "orders_load.order_date -> stg.orders.order_date",
      "orders_load.status -> stg.orders.status",
-     "orders_load.order_date -> stg.orders.order_date"
+     "orders_load.amount -> stg.orders.amount"
     ]
    }
   },
@@ -1934,8 +2174,8 @@
     "missed": [
      "raw.events.event_ts -> stg.events.event_date",
      "raw.events.event_id -> stg.events.event_id",
-     "raw.events.user_id -> stg.events.user_id",
-     "raw.events.event_ts -> stg.events.event_ts_utc"
+     "raw.events.event_ts -> stg.events.event_ts_utc",
+     "raw.events.user_id -> stg.events.user_id"
     ]
    }
   },
@@ -2049,9 +2289,9 @@
     "recall": 0.667,
     "f1": 0.8,
     "missed": [
-     "@raw.orders_stage/orders/.$2 -> stg.orders.customer_id",
+     "@raw.orders_stage/orders/.$4 -> stg.orders.amount",
      "@raw.orders_stage/orders/.$1 -> stg.orders.order_id",
-     "@raw.orders_stage/orders/.$4 -> stg.orders.amount"
+     "@raw.orders_stage/orders/.$2 -> stg.orders.customer_id"
     ]
    }
   },
@@ -2247,15 +2487,15 @@
     "recall": 0.308,
     "f1": 0.471,
     "missed": [
-     "dw.fact_sales.amount -> dw.fact_sales_backup.amount",
      "stg.orders.order_date -> stg.orders_before_load.order_date",
+     "dw.fact_sales.amount -> dw.fact_sales_backup.amount",
      "dw.fact_sales.order_id -> dw.fact_sales_backup.order_id",
+     "stg.orders.status -> stg.orders_before_load.status",
      "dw.fact_sales.order_date -> dw.fact_sales_backup.order_date",
-     "stg.orders.order_id -> stg.orders_before_load.order_id",
      "dw.fact_sales.customer_key -> dw.fact_sales_backup.customer_key",
-     "stg.orders.amount -> stg.orders_before_load.amount",
      "stg.orders.customer_id -> stg.orders_before_load.customer_id",
-     "stg.orders.status -> stg.orders_before_load.status"
+     "stg.orders.amount -> stg.orders_before_load.amount",
+     "stg.orders.order_id -> stg.orders_before_load.order_id"
     ]
    }
   },
@@ -2305,10 +2545,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.orders.order_id -> dw.fact_sales_new.order_id",
      "dw.dim_customer.customer_key -> dw.fact_sales_new.customer_key",
-     "stg.orders.order_date -> dw.fact_sales_new.order_date",
-     "stg.orders.amount -> dw.fact_sales_new.amount"
+     "stg.orders.amount -> dw.fact_sales_new.amount",
+     "stg.orders.order_id -> dw.fact_sales_new.order_id",
+     "stg.orders.order_date -> dw.fact_sales_new.order_date"
     ]
    }
   },
@@ -2336,13 +2576,13 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "dbo.customers.region -> dw.dim_customer_copy.region",
+     "dbo.customers.customer_id -> dw.dim_customer_copy.customer_id",
      "dw.fact_sales.amount -> dw.fact_sales_p.amount",
      "dw.fact_sales.order_id -> dw.fact_sales_p.order_id",
-     "dbo.customers.region -> dw.dim_customer_copy.region",
+     "dw.fact_sales.order_date -> dw.fact_sales_p.order_date",
      "dbo.customers.name -> dw.dim_customer_copy.name",
-     "dbo.customers.customer_id -> dw.dim_customer_copy.customer_id",
-     "dw.fact_sales.customer_key -> dw.fact_sales_p.customer_key",
-     "dw.fact_sales.order_date -> dw.fact_sales_p.order_date"
+     "dw.fact_sales.customer_key -> dw.fact_sales_p.customer_key"
     ]
    }
   },
@@ -2369,10 +2609,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "dbo.orders_ext.customer_id -> stg.orders_copy.customer_id",
      "dbo.orders_ext.amount -> stg.orders_copy.amount",
+     "dbo.orders_ext.order_date -> stg.orders_copy.order_date",
      "dbo.orders_ext.order_id -> stg.orders_copy.order_id",
-     "dbo.orders_ext.order_date -> stg.orders_copy.order_date"
+     "dbo.orders_ext.customer_id -> stg.orders_copy.customer_id"
     ]
    }
   },
@@ -2425,8 +2665,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.orders_by_file.order_id",
-     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.orders_by_file.amount"
+     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.orders_by_file.amount",
+     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.orders_by_file.order_id"
     ]
    }
   },
@@ -2505,9 +2745,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.v_orders_raw.amount",
      "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.v_orders_raw.order_id",
-     "/lake/raw/orders/year=*/*.parquet.customer_id -> dbo.v_orders_raw.customer_id",
-     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.v_orders_raw.amount"
+     "/lake/raw/orders/year=*/*.parquet.customer_id -> dbo.v_orders_raw.customer_id"
     ]
    }
   },
@@ -2583,9 +2823,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "/data/in/sales.dat.amount -> dw.fact_sales.amount",
+     "/data/in/sales.dat.customer_key -> dw.fact_sales.customer_key",
      "/data/in/sales.dat.order_id -> dw.fact_sales.order_id",
-     "/data/in/sales.dat.customer_key -> dw.fact_sales.customer_key"
+     "/data/in/sales.dat.amount -> dw.fact_sales.amount"
     ]
    }
   },
@@ -2608,11 +2848,11 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.orders.order_date -> stg.orders_hist.order_date",
      "stg.orders.customer_id -> stg.orders_hist.customer_id",
+     "stg.orders.status -> stg.orders_hist.status",
      "stg.orders.amount -> stg.orders_hist.amount",
-     "stg.orders.order_id -> stg.orders_hist.order_id",
-     "stg.orders.status -> stg.orders_hist.status"
+     "stg.orders.order_date -> stg.orders_hist.order_date",
+     "stg.orders.order_id -> stg.orders_hist.order_id"
     ]
    }
   },
@@ -2653,10 +2893,10 @@
     "recall": 0.5,
     "f1": 0.667,
     "missed": [
-     "vt_day.order_date -> dw.fact_sales.order_date",
      "vt_day.order_id -> dw.fact_sales.order_id",
-     "vt_day.customer_id -> dw.fact_sales.customer_key",
-     "vt_day.amount -> dw.fact_sales.amount"
+     "vt_day.order_date -> dw.fact_sales.order_date",
+     "vt_day.amount -> dw.fact_sales.amount",
+     "vt_day.customer_id -> dw.fact_sales.customer_key"
     ]
    }
   },
@@ -2686,8 +2926,8 @@
     "recall": 0.6,
     "f1": 0.6,
     "missed": [
-     "vt_latest.name -> dw.dim_customer.name",
-     "vt_latest.region -> dw.dim_customer.region"
+     "vt_latest.region -> dw.dim_customer.region",
+     "vt_latest.name -> dw.dim_customer.name"
     ],
     "extra": [
      "stg.vt_latest.name -> stg.d.name",
@@ -2732,10 +2972,10 @@
     "recall": 0.2,
     "f1": 0.2,
     "missed": [
-     "stg.orders.amount -> dw.fact_sales.amount",
-     "stg.orders.order_date -> dw.dim_customer.valid_from",
+     "stg.orders.order_id -> dw.fact_sales.order_id",
      "stg.orders.order_date -> dw.fact_sales.order_date",
-     "stg.orders.order_id -> dw.fact_sales.order_id"
+     "stg.orders.amount -> dw.fact_sales.amount",
+     "stg.orders.order_date -> dw.dim_customer.valid_from"
     ],
     "extra": [
      "dw.dim_customer.customer_id -> dw.dim_customer.valid_from",
@@ -2810,9 +3050,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
      "stg.orders.order_id -> dw.fact_sales.order_id",
      "stg.orders.order_date -> dw.fact_sales.order_date",
-     "stg.orders.amount -> dw.fact_sales.amount",
      "stg.orders.customer_id -> dw.fact_sales.customer_key"
     ]
    }
@@ -2840,8 +3080,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "dbo.orders.order_id -> stg.orders.order_id",
-     "dbo.orders.amount -> stg.orders.amount"
+     "dbo.orders.amount -> stg.orders.amount",
+     "dbo.orders.order_id -> stg.orders.order_id"
     ]
    }
   },
@@ -2949,10 +3189,10 @@
     "f1": 0.0,
     "missed": [
      "dbo.customers.customer_id -> dw.dim_customer.customer_id",
-     "dbo.customers.name -> dw.dim_customer.name",
      "dbo.customers.region -> dw.dim_customer.region",
-     "dbo.customers.customer_id -> dw.customer_audit.customer_id",
-     "dbo.customers.name -> dw.customer_audit.name"
+     "dbo.customers.name -> dw.customer_audit.name",
+     "dbo.customers.name -> dw.dim_customer.name",
+     "dbo.customers.customer_id -> dw.customer_audit.customer_id"
     ]
    }
   },
@@ -3038,11 +3278,11 @@
     "f1": 0.5,
     "missed": [
      "dbo.orders.customer_id -> #priority_orders.customer_id",
+     "dbo.orders.order_id -> #priority_orders.order_id",
+     "stg.orders.order_id -> #priority_orders.order_id",
      "stg.orders.customer_id -> #priority_orders.customer_id",
      "dbo.orders.amount -> #priority_orders.amount",
-     "stg.orders.amount -> #priority_orders.amount",
-     "stg.orders.order_id -> #priority_orders.order_id",
-     "dbo.orders.order_id -> #priority_orders.order_id"
+     "stg.orders.amount -> #priority_orders.amount"
     ]
    }
   },
@@ -3125,9 +3365,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
      "stg.orders.order_id -> dw.fact_sales.order_id",
      "stg.orders.order_date -> dw.fact_sales.order_date",
-     "stg.orders.amount -> dw.fact_sales.amount",
      "stg.orders.customer_id -> dw.fact_sales.customer_key"
     ]
    }
@@ -3157,9 +3397,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "dbo.orders.amount -> dw.daily_sales.total_amount",
      "dbo.customers.region -> dw.daily_sales.region",
      "stg.orders.amount -> dw.fact_sales.amount",
+     "dbo.orders.amount -> dw.daily_sales.total_amount",
      "dbo.orders.order_date -> dw.daily_sales.order_date"
     ]
    }

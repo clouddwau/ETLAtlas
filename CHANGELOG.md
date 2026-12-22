@@ -6,6 +6,16 @@ corrected expectation, so a change in a parser's score can be traced to the pars
 ## Unreleased
 
 Changed:
+- Scoring: a unit a tool fails on without returning anything now counts as missed in the headline split, table and column
+  figures. Before, it dropped out of the totals, so failing could score higher than trying. The old figures stay next to
+  the new ones as "scored units only", and units skipped for want of a dialect are counted separately. No expectation
+  changed. Headline F1, before -> after: sqllineage tables 0.863 -> 0.778, columns 0.714 -> 0.650; sqllineage-sqlparse
+  0.837 -> 0.812, 0.594 -> 0.574; sqllineage-sqlparser 0.841 -> 0.816, 0.599 -> 0.579; openlineage-sql 0.621 -> 0.615,
+  0.339 -> 0.334. The other runners return output for every unit they fail on and do not move. Disclosure: sqlparser is
+  maintained by the same people as ETLAtlas, and this narrows the gap between sqllineage and sqllineage-sqlparser.
+  Result files gain `failed`, `no_output` and `with_failed`.
+- Refreshing the results also moves sqlparser 0.8.0's split F1 from 0.979 to 0.984. That is the PostgreSQL `batch_statements`
+  correction below, not the scoring change: the sqlparser runner takes its settings from the registry.
 - PostgreSQL and MySQL no longer list `batch_statements`: neither has a batch separator, so a `DO` block or routine ends at
   its own `;`. No case expectation changed.
 - Upstream issue drafts are one bug each: parse errors group within a dialect and, for generic messages, by statement kind and

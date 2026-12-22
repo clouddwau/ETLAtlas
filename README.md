@@ -95,6 +95,9 @@ uv run etlatlas site --out _site                        # build the website loca
 ```
 
 Runner notes:
+- When a tool fails on a script and returns nothing, everything expected there counts as missed. The scoreboard also
+  shows the figures without those units. Scripts in a dialect the tool has no parser for are skipped and counted
+  separately. See [how failures score](docs/adding-a-runner.md#1-the-adapter-module).
 - `etlatlas bench` skips runners whose tool isn't installed.
 - The `sqlparser` runners score [sqlparser](https://github.com/clouddwau/sqlparse), the clouddwau fork of
   sqlparse. Install it with `pip install clouddw-sqlparser`.

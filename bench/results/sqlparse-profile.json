@@ -2,7 +2,7 @@
  "runner": "sqlparse-profile",
  "version": "0.6.1",
  "etlatlas": "0.2.0",
- "corpus_sha256": "f931fdad6ea1242c3206e8c3e94098ead1c3486720fdacddac77d31954a37963",
+ "corpus_sha256": "dddc9d8df58a4500dc97f8a40b065999f55307e78c12291a4a8ead07523b8433",
  "layers": [
   "L1",
   "L2"
@@ -10,6 +10,8 @@
  "totals": {
   "units": 216,
   "parse_ok": 216,
+  "failed": 0,
+  "no_output": 0,
   "split": {
    "tp": 310,
    "fp": 55,
@@ -17,6 +19,16 @@
    "precision": 0.849,
    "recall": 0.773,
    "f1": 0.809
+  },
+  "with_failed": {
+   "split": {
+    "tp": 310,
+    "fp": 55,
+    "fn": 91,
+    "precision": 0.849,
+    "recall": 0.773,
+    "f1": 0.809
+   }
   },
   "type_accuracy": 0.961,
   "lexical_accuracy": 0.639,
@@ -27,6 +39,8 @@
   "azure-sql": {
    "units": 25,
    "parse_ok": 25,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 32,
     "fp": 1,
@@ -35,11 +49,23 @@
     "recall": 0.914,
     "f1": 0.941
    },
+   "with_failed": {
+    "split": {
+     "tp": 32,
+     "fp": 1,
+     "fn": 3,
+     "precision": 0.97,
+     "recall": 0.914,
+     "f1": 0.941
+    }
+   },
    "type_accuracy": 1.0
   },
   "bigquery": {
    "units": 8,
    "parse_ok": 8,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 13,
     "fp": 1,
@@ -48,12 +74,24 @@
     "recall": 0.812,
     "f1": 0.867
    },
+   "with_failed": {
+    "split": {
+     "tp": 13,
+     "fp": 1,
+     "fn": 3,
+     "precision": 0.929,
+     "recall": 0.812,
+     "f1": 0.867
+    }
+   },
    "type_accuracy": 1.0,
    "lexical_accuracy": 0.333
   },
   "databricks": {
    "units": 6,
    "parse_ok": 6,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 14,
     "fp": 0,
@@ -62,12 +100,24 @@
     "recall": 1.0,
     "f1": 1.0
    },
+   "with_failed": {
+    "split": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
    "type_accuracy": 0.929,
    "lexical_accuracy": 0.625
   },
   "fabric-warehouse": {
    "units": 4,
    "parse_ok": 4,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 6,
     "fp": 0,
@@ -76,11 +126,23 @@
     "recall": 1.0,
     "f1": 1.0
    },
+   "with_failed": {
+    "split": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
    "type_accuracy": 0.667
   },
   "mysql": {
    "units": 8,
    "parse_ok": 8,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 12,
     "fp": 1,
@@ -89,12 +151,24 @@
     "recall": 0.923,
     "f1": 0.923
    },
+   "with_failed": {
+    "split": {
+     "tp": 12,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.923,
+     "recall": 0.923,
+     "f1": 0.923
+    }
+   },
    "type_accuracy": 1.0,
    "lexical_accuracy": 0.8
   },
   "oracle": {
    "units": 30,
    "parse_ok": 30,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 32,
     "fp": 23,
@@ -103,12 +177,24 @@
     "recall": 0.711,
     "f1": 0.64
    },
+   "with_failed": {
+    "split": {
+     "tp": 32,
+     "fp": 23,
+     "fn": 13,
+     "precision": 0.582,
+     "recall": 0.711,
+     "f1": 0.64
+    }
+   },
    "type_accuracy": 1.0,
    "lexical_accuracy": 0.6
   },
   "postgres": {
    "units": 24,
    "parse_ok": 24,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 37,
     "fp": 0,
@@ -117,12 +203,24 @@
     "recall": 1.0,
     "f1": 1.0
    },
+   "with_failed": {
+    "split": {
+     "tp": 37,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
    "type_accuracy": 0.973,
    "lexical_accuracy": 0.25
   },
   "redshift": {
    "units": 10,
    "parse_ok": 10,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 23,
     "fp": 2,
@@ -131,12 +229,24 @@
     "recall": 0.767,
     "f1": 0.836
    },
+   "with_failed": {
+    "split": {
+     "tp": 23,
+     "fp": 2,
+     "fn": 7,
+     "precision": 0.92,
+     "recall": 0.767,
+     "f1": 0.836
+    }
+   },
    "type_accuracy": 0.87,
    "lexical_accuracy": 0.933
   },
   "snowflake": {
    "units": 23,
    "parse_ok": 23,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 35,
     "fp": 0,
@@ -145,12 +255,24 @@
     "recall": 1.0,
     "f1": 1.0
    },
+   "with_failed": {
+    "split": {
+     "tp": 35,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
    "type_accuracy": 0.914,
    "lexical_accuracy": 0.615
   },
   "spark": {
    "units": 8,
    "parse_ok": 8,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 13,
     "fp": 0,
@@ -159,12 +281,24 @@
     "recall": 1.0,
     "f1": 1.0
    },
+   "with_failed": {
+    "split": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
    "type_accuracy": 0.923,
    "lexical_accuracy": 0.6
   },
   "synapse-dedicated": {
    "units": 7,
    "parse_ok": 7,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 10,
     "fp": 1,
@@ -173,11 +307,23 @@
     "recall": 0.769,
     "f1": 0.833
    },
+   "with_failed": {
+    "split": {
+     "tp": 10,
+     "fp": 1,
+     "fn": 3,
+     "precision": 0.909,
+     "recall": 0.769,
+     "f1": 0.833
+    }
+   },
    "type_accuracy": 1.0
   },
   "synapse-serverless": {
    "units": 5,
    "parse_ok": 5,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 8,
     "fp": 2,
@@ -186,11 +332,23 @@
     "recall": 0.8,
     "f1": 0.8
    },
+   "with_failed": {
+    "split": {
+     "tp": 8,
+     "fp": 2,
+     "fn": 2,
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8
+    }
+   },
    "type_accuracy": 1.0
   },
   "teradata": {
    "units": 8,
    "parse_ok": 8,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 29,
     "fp": 1,
@@ -199,12 +357,24 @@
     "recall": 0.879,
     "f1": 0.921
    },
+   "with_failed": {
+    "split": {
+     "tp": 29,
+     "fp": 1,
+     "fn": 4,
+     "precision": 0.967,
+     "recall": 0.879,
+     "f1": 0.921
+    }
+   },
    "type_accuracy": 0.966,
    "lexical_accuracy": 1.0
   },
   "teradata-bteq": {
    "units": 2,
    "parse_ok": 2,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 2,
     "fp": 7,
@@ -213,11 +383,23 @@
     "recall": 0.087,
     "f1": 0.125
    },
+   "with_failed": {
+    "split": {
+     "tp": 2,
+     "fp": 7,
+     "fn": 21,
+     "precision": 0.222,
+     "recall": 0.087,
+     "f1": 0.125
+    }
+   },
    "type_accuracy": 1.0
   },
   "trino": {
    "units": 9,
    "parse_ok": 9,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 16,
     "fp": 0,
@@ -226,12 +408,24 @@
     "recall": 1.0,
     "f1": 1.0
    },
+   "with_failed": {
+    "split": {
+     "tp": 16,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
    "type_accuracy": 1.0,
    "lexical_accuracy": 0.5
   },
   "tsql": {
    "units": 39,
    "parse_ok": 39,
+   "failed": 0,
+   "no_output": 0,
    "split": {
     "tp": 28,
     "fp": 16,
@@ -239,6 +433,16 @@
     "precision": 0.636,
     "recall": 0.452,
     "f1": 0.528
+   },
+   "with_failed": {
+    "split": {
+     "tp": 28,
+     "fp": 16,
+     "fn": 34,
+     "precision": 0.636,
+     "recall": 0.452,
+     "f1": 0.528
+    }
    },
    "type_accuracy": 1.0,
    "lexical_accuracy": 0.667

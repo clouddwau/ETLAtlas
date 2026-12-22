@@ -52,6 +52,17 @@ Leave a layer as `None` if your parser does not report it. The runner is then no
 than scored zero. Set `ok=False` with a short `error` when the parser fails. Return what it did produce anyway:
 one bad statement should not hide the lineage of the others.
 
+How failures score:
+- **Failed with no output** (`ok=False` and the layer is `None`): everything expected there counts as missed in the
+  headline figures. The scoreboard's second view, "scored units only", leaves the unit out.
+- **Failed with partial output**: scored on what was returned, in both views.
+- **Skipped** (`DIALECT_AWARE` and no `parser_dialects` entry): counted separately, and in neither view.
+
+This applies to L1 split, L3 and L4. Statement type accuracy covers only matched statements, and L2 only units with
+tokens. In `bench/results/*.json`, `totals` and each `by_dialect` entry hold the scored-units figures under `split`,
+`tables` and `columns`, and the headline figures under `with_failed`. A unit's `no_output` lists the expected items
+it lost per layer.
+
 A minimal adapter:
 
 ```python
