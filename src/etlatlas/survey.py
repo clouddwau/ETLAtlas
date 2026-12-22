@@ -14,6 +14,7 @@ from pathlib import Path
 
 from .core import cases, dialects, features
 from .detect import blank_comments, detect, line_of
+from .score import drop_delimiters
 
 DEFAULT_RUNNERS = ("sqlparse", "sqlglot", "sqllineage", "flowscope")
 SPLITTERS = {"sqlparse", "sqlparse-profile", "sqlglot", "flowscope"}  # report statements
@@ -79,16 +80,17 @@ def _snippet(text: str) -> str:
     return re.sub(r"\s+", " ", blank_comments(text)).strip()[:80]
 
 
-def _real(stmts: list[dict], sep: str | None) -> list[dict]:
-    """Statements other than bare batch separators (GO, /)."""
-    seps = {x.upper() for x in (sep, "GO", "/") if x}
-    return [s for s in stmts if re.sub(r"[\s;]+", "", s.get("text", "")).upper() not in seps]
+def _real(stmts: list[dict], lex: dict) -> list[dict]:
+    """Statements other than bare batch separators (GO, /) and delimiter commands (DELIMITER //)."""
+    seps = {x.upper() for x in (lex.get("batch_separator"), "GO", "/") if x}
+    return [s for s in drop_delimiters(stmts, lex.get("delimiter_command"))
+            if re.sub(r"[\s;]+", "", s.get("text", "")).upper() not in seps]
 
 
 def survey(path: Path, dialect_id: str, runners=None, show_sql: bool = False, pattern: str = "*.sql") -> dict:
     from .bench import RUNNERS, execute
     d = dialects()[dialect_id]
-    sep = (d.get("lexical") or {}).get("batch_separator")
+    lex = d.get("lexical") or {}
     files = _files(path, pattern)
     base = path if path.is_dir() else path.parent
     texts = {f.relative_to(base).as_posix(): f.read_text(encoding="utf-8-sig", errors="replace") for f in files}
@@ -128,14 +130,14 @@ def survey(path: Path, dialect_id: str, runners=None, show_sql: bool = False, pa
             x = r["results"][k]
             info = {"ok": bool(x.get("ok")), "error": _err(x.get("error"), show_sql)}
             if name in SPLITTERS and x.get("statements") is not None:
-                info["statements"] = len(_real(x["statements"], sep))
+                info["statements"] = len(_real(x["statements"], lex))
             if name in LINEAGE and x.get("tables") is not None:
                 info["tables"] = sorted({n.lower() for _, n in x["tables"]})
             row["runners"][name] = info
         g = ran.get("sqlglot", {}).get("results", {}).get(k) if "sqlglot" in ran else None
         if g and g.get("statements") is not None:
             pos = 0
-            for s in _real(g["statements"], sep):
+            for s in _real(g["statements"], lex):
                 at = t.find(s["text"], pos)
                 pos = at + len(s["text"]) if at >= 0 else pos
                 hit = {"where": f"{k}:{line_of(t, max(at, 0))}", "node": s.get("node")}

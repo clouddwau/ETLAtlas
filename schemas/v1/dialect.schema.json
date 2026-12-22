@@ -50,7 +50,9 @@
         "batch_separator": {"type": ["string", "null"], "description": "Client-side separator such as GO or / on its own line"},
         "batch_statements": {"$ref": "#/$defs/strings", "description": "Statements whose bodies contain terminators, so that each one runs until the batch_separator or the end of the input. Each entry is the statement's leading words: A|B is a choice and words in [ ] may be left out, e.g. CREATE [OR REPLACE] PROCEDURE|FUNCTION"},
         "line_commands": {"$ref": "#/$defs/strings", "description": "Prefixes of client commands that take one line and are not SQL, e.g. . for BTEQ dot-commands. The prefix starts the line (after optional whitespace) and the command ends at the end of the line, without a terminator"},
+        "delimiter_command": {"type": "string", "pattern": "^[A-Za-z]+$", "description": "Client command that replaces the terminator for the statements after it, e.g. DELIMITER in the mysql client (DELIMITER //). It takes one line; its argument is the next word, which may be quoted. While another terminator is set, terminator.char ends no statement. The command and the terminator it sets are not SQL"},
         "block_delimiters": {"$ref": "#/$defs/strings", "description": "Procedural block forms that contain terminators, e.g. BEGIN/END, $$/$$"},
+        "non_block_begins": {"$ref": "#/$defs/strings", "description": "Statements whose first word opens a block elsewhere but not here, given by their leading words, e.g. BEGIN LOADING (FastLoad). Each ends at its own terminator"},
         "identifier_case": {"enum": ["insensitive", "sensitive", "upper", "lower"], "description": "How unquoted identifiers are folded/compared"},
         "extra_keywords": {"$ref": "#/$defs/strings", "description": "Keywords beyond ANSI that a lexer should know"}
       }

@@ -18,6 +18,7 @@ lexical:
   terminator: {char: ';', required: true}
   batch_separator: null
   block_delimiters: ['BEGIN/END', 'IF/END IF', 'WHILE/END WHILE', 'LOOP/END LOOP', 'REPEAT/END REPEAT', 'FOR/END FOR', 'CASE/END CASE']
+  non_block_begins: [BEGIN LOADING]
   identifier_case: insensitive
   extra_keywords: [SEL, INS, UPD, DEL, QUALIFY, VOLATILE, MULTISET, FALLBACK, LOCKING, COLLECT, STATISTICS, SAMPLE, MERGE, FASTLOAD, MLOAD, CASESPECIFIC, NOT CASESPECIFIC]
 notes:
@@ -26,4 +27,5 @@ notes:
   - QUALIFY filters on window function results. It is not standard ANSI; it is evaluated after window functions.
   - SET and MULTISET describe duplicate-row semantics of the table, not the query. The keyword appears in CREATE TABLE.
   - Teradata accepts ';' as a request terminator in multi-statement requests, but it is optional for a single statement sent from a client.
+  - "FastLoad scripts put BEGIN LOADING table ERRORFILES e1, e2; and END LOADING; around their DEFINE and INSERT. Each is a statement of its own that ends at its semicolon, not a BEGIN ... END block. MultiLoad commands take a leading period (.BEGIN IMPORT MLOAD, .END MLOAD), which already tells them apart from a block. Source: the FastLoad example in the Access Module guide cited by the case fastload-define-insert."
   - "Teradata publishes the full per-release list as Restricted Words (reserved and nonreserved) in SQL Fundamentals, also queryable through the SYSLIB.SQLRestrictedWords view; new releases add words. extra_keywords is a lexer subset, not that list. Located via the Object Names topic (https://docs.teradata.com/r/Lake-Working-with-SQL/SQL-Reference/SQL-Fundamentals/Basic-SQL-Syntax/Object-Names); the list itself was not fetched because docs.teradata.com refuses direct fetches."

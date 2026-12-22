@@ -15,8 +15,14 @@ Changed:
   (`etlatlas issues --probe`, results in `bench/issue-probes.json`). The tier comes from the representative case, single
   cases sharing a feature tag and statement kind are merged, and each project shows its 10 most impactful drafts; the rest
   are lower priority (`--all`, per-project page).
+- Split scoring ignores a dialect's delimiter commands (`DELIMITER //`) and the delimiter they set, for every tool, as it
+  already ignored batch separators: neither is SQL and no expectation lists them. No committed bench result changes, as no
+  release benchmarked so far returns them as statements; clouddw-sqlparser 0.9.0 will. `etlatlas survey` counts statements
+  the same way.
 
 Added:
+- Dialect fields `delimiter_command` (MySQL: `DELIMITER`) and `non_block_begins` (Teradata: `BEGIN LOADING`, which opens no
+  block).
 - Dialect field `nested_comments`: whether `/* */` comments nest. Recorded from the vendor documentation for PostgreSQL,
   Spark, Databricks and T-SQL (they nest) and MySQL and Trino (they do not); left out where not yet checked.
 - Upstream issue drafts: `etlatlas issues` and an Issues page on the site list ready-to-file drafts for each benchmarked

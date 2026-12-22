@@ -36,6 +36,32 @@ def test_score_split_ignores_batch_separator():
     assert (c.tp, c.fp, c.fn, ok, total) == (2, 0, 0, 2, 2)
 
 
+def test_score_split_ignores_delimiter_commands():
+    exp = [{"text": "CREATE PROCEDURE p() BEGIN SELECT 1; END", "type": "create_procedure"},
+           {"text": "CALL p();", "type": "execute"}]
+    proc = "CREATE PROCEDURE p()\nBEGIN\n  SELECT 1;\nEND"
+    # The command and the delimiter as statements of their own, or the delimiter left on the statement it ends.
+    for texts in ((["delimiter //", proc, "//", "-- back\nDELIMITER ;", "CALL p();"]),
+                  (["DELIMITER '$$'", proc + "\n$$", "DELIMITER ;", "CALL p();"]),
+                  (["DELIMITER ;;", proc + ";;", "DELIMITER ;", "CALL p()"])):
+        act = [{"text": t, "type": None} for t in texts]
+        c, _, _ = score_split(exp, act, "sqlparse", None, "DELIMITER")
+        assert (c.tp, c.fp, c.fn) == (2, 0, 0), texts
+        # Without the command in the dialect's profile they count as wrong statements.
+        c, _, _ = score_split(exp, act, "sqlparse")
+        assert c.fp >= 2
+    # A command glued to the routine is still one wrong statement and one missed.
+    act = [{"text": "DELIMITER //\n" + proc, "type": None}, {"text": "//", "type": None}, {"text": "CALL p();", "type": None}]
+    c, _, _ = score_split(exp, act, "sqlparse", None, "DELIMITER")
+    assert (c.tp, c.fp, c.fn) == (1, 2, 1)
+
+
+def test_delimiter_command_and_plain_begins_are_recorded():
+    from etlatlas.core import dialects
+    assert [i for i, d in dialects().items() if d.get("lexical", {}).get("delimiter_command")] == ["mysql"]
+    assert dialects()["teradata-bteq"]["lexical"]["non_block_begins"] == ["BEGIN LOADING"]  # inherited from teradata
+
+
 def test_score_split_accepts_any_mapped_label():
     # sqlparse labels BEGIN UNKNOWN but COMMIT as COMMIT, and keeps the source's spacing in CREATE OR REPLACE
     exp = [{"text": t, "type": ty} for t, ty in (("BEGIN", "transaction"), ("COMMIT", "transaction"),
