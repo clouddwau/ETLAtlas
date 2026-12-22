@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from . import __version__
+from .bench import FAILED_VIEW, SCORED_VIEW, VIEW_NOTES, headline
 from .core import Case, cases, corpus_hash, dialects, features, in_checkout, root, tools, trust_status
 from .issues import TOP_PER_PROJECT, load_checks
 
@@ -118,12 +119,20 @@ def _page(title: str, body: str, depth: int = 0, on: str = "") -> str:
 """
 
 
-def _f1(d: dict | None, key: str) -> str:
+def _f1(d: dict | None, key: str, recall: bool = False) -> str:
     if not d or key not in d:
         return '<td class="n muted">–</td>'
     x = d[key]
+    rec = f' / {x["recall"]:.2f}' if recall else ""
     return (f'<td class="n" title="precision {x["precision"]:.2f}, recall {x["recall"]:.2f}; '
-            f'tp {x["tp"]} fp {x["fp"]} fn {x["fn"]}">{x["f1"]:.2f}</td>')
+            f'tp {x["tp"]} fp {x["fp"]} fn {x["fn"]}">{x["f1"]:.2f}{rec}</td>')
+
+
+def _unit_f1(u: dict, key: str) -> str:
+    """Like _f1 for one unit; a failed unit with no output shows what was missed."""
+    if n := u.get("no_output", {}).get(key):
+        return f'<td class="n" title="failed with no output: {n} expected, all missed">0.00</td>'
+    return _f1(u, key)
 
 
 def _ratio(v) -> str:
@@ -176,28 +185,41 @@ etlatlas export --target bundle --out out/    # all cases as one JSON file, for 
         body.append("<p>F1 per layer; hover a cell for precision, recall and counts. "
                     + "; ".join(f"<b>{k}</b> {v}" for k, v in LAYERS)
                     + ". ETL cases contribute their SQL fragments at L1 only. A dash means the runner does not "
-                    "report that layer.</p>")
+                    "report that layer.</p>"
+                    f'<p><b>Headline figures.</b> {FAILED_VIEW} The <a href="#both-views">other view</a> is below.</p>')
         body.append('<table><tr><th>Runner</th><th>Version</th><th class="n">Units</th><th class="n">Parsed</th>'
-                    '<th class="n">L1 split</th><th class="n">L1 types</th><th class="n">L2 tokens</th>'
+                    '<th class="n">Failed</th><th class="n">Skipped</th><th class="n">L1 split</th><th class="n">L1 types</th><th class="n">L2 tokens</th>'
                     '<th class="n">L3 tables</th><th class="n">L4 columns</th></tr>')
         for r in results:
-            t = r["totals"]
+            t, h = r["totals"], headline(r["totals"])
             body.append(f'<tr><td>{_e(r["runner"])}</td><td><code>{_e(r["version"])}</code></td>'
-                        f'<td class="n">{t["units"]}</td><td class="n">{t["parse_ok"]}</td>{_f1(t, "split")}'
-                        f'{_ratio(t.get("type_accuracy"))}{_ratio(t.get("lexical_accuracy"))}{_f1(t, "tables")}{_f1(t, "columns")}</tr>')
+                        f'<td class="n">{t["units"]}</td><td class="n">{t["parse_ok"]}</td>'
+                        f'<td class="n">{t["units"] - t["parse_ok"]}</td><td class="n">{t["skipped"]}</td>{_f1(h, "split")}'
+                        f'{_ratio(t.get("type_accuracy"))}{_ratio(t.get("lexical_accuracy"))}{_f1(h, "tables")}{_f1(h, "columns")}</tr>')
         body.append("</table>")
-        skipped = [f'{_e(r["runner"])} {r["totals"]["skipped"]}' for r in results if r["totals"].get("skipped")]
-        if skipped:
-            body.append(f'<p class="muted">Units skipped because the tool has no parser for the dialect: {", ".join(skipped)}.</p>')
+        body.append('<p class="muted">Units = units the tool was run on (skipped ones are not included). Failed = the tool '
+                    'reported an error. Skipped = the tool has no parser for the dialect.</p>'
+                    f'<h2 id="both-views">Both views</h2><p>F1 / recall; hover a cell for precision and counts.</p><ul><li>{FAILED_VIEW}</li>'
+                    f'<li>{SCORED_VIEW}</li></ul><p>{VIEW_NOTES}</p>'
+                    '<table><tr><th rowspan="2">Runner</th><th class="n" rowspan="2">Failed</th><th class="n" rowspan="2">No output</th>'
+                    '<th class="n" rowspan="2">Skipped</th>'
+                    + "".join(f'<th class="n" colspan="2">{k}</th>' for k in ("L1 split", "L3 tables", "L4 columns"))
+                    + "</tr><tr>" + '<th class="n">failed as missed</th><th class="n">scored only</th>' * 3 + "</tr>")
+        for r in results:
+            t = r["totals"]
+            body.append(f'<tr><td>{_e(r["runner"])}</td><td class="n">{t["units"] - t["parse_ok"]}</td>'
+                        f'<td class="n">{t.get("no_output", "–")}</td><td class="n">{t["skipped"]}</td>'
+                        + "".join(_f1(headline(t), k, True) + _f1(t, k, True) for k in ("split", "tables", "columns")) + "</tr>")
+        body.append("</table>")
         ds = sorted({d for r in results for d in r["by_dialect"]})
         body.append("<h2>By dialect</h2><p>Main metric per runner: split F1 for sqlparse-family runners, column F1 "
-                    "(else table F1) for lineage tools.</p><table><tr><th>Dialect</th>"
+                    "(else table F1) for lineage tools. Failed units count as missed.</p><table><tr><th>Dialect</th>"
                     + "".join(f'<th class="n">{_e(r["runner"])}</th>' for r in results) + "</tr>")
         for d in ds:
             cells = []
             for r in results:
-                x = r["by_dialect"].get(d)
-                key = "split" if r["runner"].startswith("sqlparse") else ("columns" if x and "columns" in x else "tables")
+                x = headline(r["by_dialect"].get(d, {}))
+                key = "split" if r["runner"].startswith("sqlparse") else ("columns" if "columns" in x else "tables")
                 cells.append(_f1(x, key))
             name = dialects().get(d, {}).get("name", d)
             body.append(f'<tr><td><a href="coverage.html#d-{_e(d)}">{_e(name)}</a></td>{"".join(cells)}</tr>')
@@ -317,9 +339,9 @@ def _results_for(c: Case, results: list[dict]) -> str:
             types = u.get("types")
             lex = u.get("lexical")
             rows.append(f'<tr><td>{_e(r["runner"])}</td><td>{_e(unit)}</td>'
-                        f'<td class="{"yes" if u["ok"] else "err"}">{"yes" if u["ok"] else "no"}</td>{_f1(u, "split")}'
+                        f'<td class="{"yes" if u["ok"] else "err"}">{"yes" if u["ok"] else "no"}</td>{_unit_f1(u, "split")}'
                         f'<td class="n">{f"{types[0]}/{types[1]}" if types else "–"}</td>'
-                        f'<td class="n">{f"{lex[0]}/{lex[1]}" if lex else "–"}</td>{_f1(u, "tables")}{_f1(u, "columns")}'
+                        f'<td class="n">{f"{lex[0]}/{lex[1]}" if lex else "–"}</td>{_unit_f1(u, "tables")}{_unit_f1(u, "columns")}'
                         f'<td class="err">{_e(u.get("error", ""))[:300]}</td></tr>')
             miss = []
             for layer in ("split", "tables", "columns"):

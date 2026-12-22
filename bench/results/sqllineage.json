@@ -2,7 +2,7 @@
  "runner": "sqllineage",
  "version": "1.5.9",
  "etlatlas": "0.2.0",
- "corpus_sha256": "f931fdad6ea1242c3206e8c3e94098ead1c3486720fdacddac77d31954a37963",
+ "corpus_sha256": "dddc9d8df58a4500dc97f8a40b065999f55307e78c12291a4a8ead07523b8433",
  "layers": [
   "L3",
   "L4"
@@ -10,6 +10,8 @@
  "totals": {
   "units": 214,
   "parse_ok": 192,
+  "failed": 22,
+  "no_output": 21,
   "tables": {
    "tp": 302,
    "fp": 8,
@@ -26,6 +28,24 @@
    "recall": 0.681,
    "f1": 0.714
   },
+  "with_failed": {
+   "tables": {
+    "tp": 302,
+    "fp": 8,
+    "fn": 164,
+    "precision": 0.974,
+    "recall": 0.648,
+    "f1": 0.778
+   },
+   "columns": {
+    "tp": 355,
+    "fp": 118,
+    "fn": 264,
+    "precision": 0.751,
+    "recall": 0.574,
+    "f1": 0.65
+   }
+  },
   "skipped": 2
  },
  "skipped": [
@@ -36,6 +56,8 @@
   "azure-sql": {
    "units": 25,
    "parse_ok": 21,
+   "failed": 4,
+   "no_output": 4,
    "tables": {
     "tp": 18,
     "fp": 0,
@@ -51,11 +73,31 @@
     "precision": 0.889,
     "recall": 0.842,
     "f1": 0.865
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 18,
+     "fp": 0,
+     "fn": 15,
+     "precision": 1.0,
+     "recall": 0.545,
+     "f1": 0.706
+    },
+    "columns": {
+     "tp": 16,
+     "fp": 2,
+     "fn": 14,
+     "precision": 0.889,
+     "recall": 0.533,
+     "f1": 0.667
+    }
    }
   },
   "bigquery": {
    "units": 8,
    "parse_ok": 8,
+   "failed": 0,
+   "no_output": 0,
    "tables": {
     "tp": 20,
     "fp": 0,
@@ -71,11 +113,31 @@
     "precision": 0.677,
     "recall": 0.677,
     "f1": 0.677
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 5,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.889
+    },
+    "columns": {
+     "tp": 21,
+     "fp": 10,
+     "fn": 10,
+     "precision": 0.677,
+     "recall": 0.677,
+     "f1": 0.677
+    }
    }
   },
   "databricks": {
    "units": 6,
    "parse_ok": 6,
+   "failed": 0,
+   "no_output": 0,
    "tables": {
     "tp": 12,
     "fp": 0,
@@ -91,11 +153,31 @@
     "precision": 0.783,
     "recall": 0.643,
     "f1": 0.706
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 8,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.75
+    },
+    "columns": {
+     "tp": 18,
+     "fp": 5,
+     "fn": 10,
+     "precision": 0.783,
+     "recall": 0.643,
+     "f1": 0.706
+    }
    }
   },
   "fabric-warehouse": {
    "units": 4,
    "parse_ok": 2,
+   "failed": 2,
+   "no_output": 2,
    "tables": {
     "tp": 5,
     "fp": 0,
@@ -111,11 +193,31 @@
     "precision": 0.6,
     "recall": 1.0,
     "f1": 0.75
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 7,
+     "precision": 1.0,
+     "recall": 0.417,
+     "f1": 0.588
+    },
+    "columns": {
+     "tp": 3,
+     "fp": 2,
+     "fn": 5,
+     "precision": 0.6,
+     "recall": 0.375,
+     "f1": 0.462
+    }
    }
   },
   "mysql": {
    "units": 8,
    "parse_ok": 8,
+   "failed": 0,
+   "no_output": 0,
    "tables": {
     "tp": 19,
     "fp": 0,
@@ -131,11 +233,31 @@
     "precision": 0.733,
     "recall": 0.71,
     "f1": 0.721
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 19,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.826,
+     "f1": 0.905
+    },
+    "columns": {
+     "tp": 22,
+     "fp": 8,
+     "fn": 9,
+     "precision": 0.733,
+     "recall": 0.71,
+     "f1": 0.721
+    }
    }
   },
   "oracle": {
    "units": 30,
    "parse_ok": 26,
+   "failed": 4,
+   "no_output": 3,
    "tables": {
     "tp": 24,
     "fp": 5,
@@ -151,11 +273,31 @@
     "precision": 0.588,
     "recall": 0.448,
     "f1": 0.508
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 24,
+     "fp": 5,
+     "fn": 28,
+     "precision": 0.828,
+     "recall": 0.462,
+     "f1": 0.593
+    },
+    "columns": {
+     "tp": 30,
+     "fp": 21,
+     "fn": 62,
+     "precision": 0.588,
+     "recall": 0.326,
+     "f1": 0.42
+    }
    }
   },
   "postgres": {
    "units": 24,
    "parse_ok": 24,
+   "failed": 0,
+   "no_output": 0,
    "tables": {
     "tp": 29,
     "fp": 0,
@@ -171,11 +313,31 @@
     "precision": 0.696,
     "recall": 0.64,
     "f1": 0.667
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 29,
+     "fp": 0,
+     "fn": 9,
+     "precision": 1.0,
+     "recall": 0.763,
+     "f1": 0.866
+    },
+    "columns": {
+     "tp": 32,
+     "fp": 14,
+     "fn": 18,
+     "precision": 0.696,
+     "recall": 0.64,
+     "f1": 0.667
+    }
    }
   },
   "redshift": {
    "units": 10,
    "parse_ok": 6,
+   "failed": 4,
+   "no_output": 4,
    "tables": {
     "tp": 14,
     "fp": 1,
@@ -191,11 +353,31 @@
     "precision": 0.688,
     "recall": 0.611,
     "f1": 0.647
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 14,
+     "fp": 1,
+     "fn": 20,
+     "precision": 0.933,
+     "recall": 0.412,
+     "f1": 0.571
+    },
+    "columns": {
+     "tp": 11,
+     "fp": 5,
+     "fn": 29,
+     "precision": 0.688,
+     "recall": 0.275,
+     "f1": 0.393
+    }
    }
   },
   "snowflake": {
    "units": 23,
    "parse_ok": 23,
+   "failed": 0,
+   "no_output": 0,
    "tables": {
     "tp": 39,
     "fp": 0,
@@ -211,11 +393,31 @@
     "precision": 0.929,
     "recall": 0.684,
     "f1": 0.788
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 39,
+     "fp": 0,
+     "fn": 9,
+     "precision": 1.0,
+     "recall": 0.812,
+     "f1": 0.897
+    },
+    "columns": {
+     "tp": 52,
+     "fp": 4,
+     "fn": 24,
+     "precision": 0.929,
+     "recall": 0.684,
+     "f1": 0.788
+    }
    }
   },
   "spark": {
    "units": 8,
    "parse_ok": 7,
+   "failed": 1,
+   "no_output": 1,
    "tables": {
     "tp": 21,
     "fp": 0,
@@ -231,11 +433,31 @@
     "precision": 0.61,
     "recall": 0.735,
     "f1": 0.667
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 21,
+     "fp": 0,
+     "fn": 5,
+     "precision": 1.0,
+     "recall": 0.808,
+     "f1": 0.894
+    },
+    "columns": {
+     "tp": 25,
+     "fp": 16,
+     "fn": 12,
+     "precision": 0.61,
+     "recall": 0.676,
+     "f1": 0.641
+    }
    }
   },
   "synapse-dedicated": {
    "units": 7,
    "parse_ok": 4,
+   "failed": 3,
+   "no_output": 3,
    "tables": {
     "tp": 0,
     "fp": 0,
@@ -251,11 +473,31 @@
     "precision": 1.0,
     "recall": 0.0,
     "f1": 0.0
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 14,
+     "precision": 1.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "columns": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 15,
+     "precision": 1.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   "synapse-serverless": {
    "units": 5,
    "parse_ok": 5,
+   "failed": 0,
+   "no_output": 0,
    "tables": {
     "tp": 2,
     "fp": 0,
@@ -271,11 +513,31 @@
     "precision": 0.0,
     "recall": 0.0,
     "f1": 0.0
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 9,
+     "precision": 1.0,
+     "recall": 0.182,
+     "f1": 0.308
+    },
+    "columns": {
+     "tp": 0,
+     "fp": 5,
+     "fn": 9,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
    }
   },
   "teradata": {
    "units": 8,
    "parse_ok": 5,
+   "failed": 3,
+   "no_output": 3,
    "tables": {
     "tp": 16,
     "fp": 1,
@@ -291,11 +553,31 @@
     "precision": 0.897,
     "recall": 0.929,
     "f1": 0.912
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 16,
+     "fp": 1,
+     "fn": 11,
+     "precision": 0.941,
+     "recall": 0.593,
+     "f1": 0.727
+    },
+    "columns": {
+     "tp": 26,
+     "fp": 3,
+     "fn": 16,
+     "precision": 0.897,
+     "recall": 0.619,
+     "f1": 0.732
+    }
    }
   },
   "trino": {
    "units": 9,
    "parse_ok": 8,
+   "failed": 1,
+   "no_output": 1,
    "tables": {
     "tp": 23,
     "fp": 0,
@@ -311,11 +593,31 @@
     "precision": 0.647,
     "recall": 0.786,
     "f1": 0.71
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 23,
+     "fp": 0,
+     "fn": 8,
+     "precision": 1.0,
+     "recall": 0.742,
+     "f1": 0.852
+    },
+    "columns": {
+     "tp": 22,
+     "fp": 12,
+     "fn": 13,
+     "precision": 0.647,
+     "recall": 0.629,
+     "f1": 0.638
+    }
    }
   },
   "tsql": {
    "units": 39,
    "parse_ok": 39,
+   "failed": 0,
+   "no_output": 0,
    "tables": {
     "tp": 60,
     "fp": 1,
@@ -331,6 +633,24 @@
     "precision": 0.875,
     "recall": 0.811,
     "f1": 0.842
+   },
+   "with_failed": {
+    "tables": {
+     "tp": 60,
+     "fp": 1,
+     "fn": 12,
+     "precision": 0.984,
+     "recall": 0.833,
+     "f1": 0.902
+    },
+    "columns": {
+     "tp": 77,
+     "fp": 11,
+     "fn": 18,
+     "precision": 0.875,
+     "recall": 0.811,
+     "f1": 0.842
+    }
    }
   }
  },
@@ -555,11 +875,18 @@
   },
   "sql/azure-sql/bulk-insert-csv-blob": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE landing_blob\nWITH (TYPE = BLOB_STORAGE, LOCATION = 'https://contosolanding.blob.core.windows."
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE landing_blob\nWITH (TYPE = BLOB_STORAGE, LOCATION = 'https://contosolanding.blob.core.windows.",
+   "no_output": {
+    "tables": 2
+   }
   },
   "sql/azure-sql/bulk-insert-then-merge": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE landing_blob\nWITH (TYPE = BLOB_STORAGE, LOCATION = 'https://contosolanding.blob.core.windows."
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE landing_blob\nWITH (TYPE = BLOB_STORAGE, LOCATION = 'https://contosolanding.blob.core.windows.",
+   "no_output": {
+    "tables": 4,
+    "columns": 3
+   }
   },
   "sql/azure-sql/cross-apply-openjson": {
    "ok": true,
@@ -579,8 +906,8 @@
     "recall": 0.333,
     "f1": 0.333,
     "missed": [
-     "dbo.events.payload -> stg.event_items.sku",
-     "dbo.events.payload -> stg.event_items.qty"
+     "dbo.events.payload -> stg.event_items.qty",
+     "dbo.events.payload -> stg.event_items.sku"
     ],
     "extra": [
      "<default>.j.qty -> stg.event_items.qty",
@@ -590,11 +917,19 @@
   },
   "sql/azure-sql/elastic-query-join-local-remote": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE remote_crm\nWITH (TYPE = RDBMS, LOCATION = 'crm-srv.database.windows.net', DATABASE_NAME = 'Cr"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE remote_crm\nWITH (TYPE = RDBMS, LOCATION = 'crm-srv.database.windows.net', DATABASE_NAME = 'Cr",
+   "no_output": {
+    "tables": 5,
+    "columns": 3
+   }
   },
   "sql/azure-sql/elastic-query-rdbms-external-table": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE remote_sales\nWITH (TYPE = RDBMS, LOCATION = 'sales-srv.database.windows.net', DATABASE_NAME ="
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE remote_sales\nWITH (TYPE = RDBMS, LOCATION = 'sales-srv.database.windows.net', DATABASE_NAME =",
+   "no_output": {
+    "tables": 4,
+    "columns": 5
+   }
   },
   "sql/azure-sql/grant-revoke-schema-load": {
    "ok": true,
@@ -796,8 +1131,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "raw.orders.amount -> stg.orders.amount",
-     "raw.orders.order_id -> stg.orders.order_id"
+     "raw.orders.order_id -> stg.orders.order_id",
+     "raw.orders.amount -> stg.orders.amount"
     ]
    }
   },
@@ -849,8 +1184,8 @@
     "recall": 0.4,
     "f1": 0.571,
     "missed": [
-     "org_tree.depth -> dw.org_paths.depth",
      "org_tree.unit_id -> dw.org_paths.unit_id",
+     "org_tree.depth -> dw.org_paths.depth",
      "org_tree.path -> dw.org_paths.path"
     ]
    }
@@ -873,8 +1208,8 @@
     "recall": 0.333,
     "f1": 0.333,
     "missed": [
-     "contoso-dw.raw.events_2024*.items -> stg.event_items.qty",
-     "contoso-dw.raw.events_2024*.items -> stg.event_items.sku"
+     "contoso-dw.raw.events_2024*.items -> stg.event_items.sku",
+     "contoso-dw.raw.events_2024*.items -> stg.event_items.qty"
     ],
     "extra": [
      "<default>.i.qty -> stg.event_items.qty",
@@ -900,9 +1235,9 @@
     "recall": 0.5,
     "f1": 0.462,
     "missed": [
-     "contoso-dw.raw.sessions_*.pages -> dw.session_pages.url",
+     "contoso-dw.raw.sessions_*.pages -> dw.user_page_rollup.pages",
      "contoso-dw.raw.sessions_*.pages -> dw.session_pages.ms",
-     "contoso-dw.raw.sessions_*.pages -> dw.user_page_rollup.pages"
+     "contoso-dw.raw.sessions_*.pages -> dw.session_pages.url"
     ],
     "extra": [
      "<default>.p.ms -> dw.session_pages.ms",
@@ -958,14 +1293,14 @@
     "recall": 0.333,
     "f1": 0.5,
     "missed": [
-     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date",
-     "dw.fact_sales_delta.amount -> dw.fact_sales_snapshot.amount",
-     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key",
-     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id",
-     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
      "dw.fact_sales_delta.amount -> dw.fact_sales_dev.amount",
+     "dw.fact_sales_delta.amount -> dw.fact_sales_snapshot.amount",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_dev.order_date",
+     "dw.fact_sales_delta.order_date -> dw.fact_sales_snapshot.order_date",
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_snapshot.customer_key",
      "dw.fact_sales_delta.order_id -> dw.fact_sales_snapshot.order_id",
-     "dw.fact_sales_delta.order_date -> dw.fact_sales_snapshot.order_date"
+     "dw.fact_sales_delta.customer_key -> dw.fact_sales_dev.customer_key",
+     "dw.fact_sales_delta.order_id -> dw.fact_sales_dev.order_id"
     ]
    }
   },
@@ -1107,11 +1442,19 @@
   },
   "sql/fabric-warehouse/from-first-insert-group-by-all": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nFROM lakehouse_raw.dbo.orders AS o\nSELECT o.order_id, o.amount\nWHERE o.status = 'open';\n\nINSERT INTO dw.daily_sales\nFROM "
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nFROM lakehouse_raw.dbo.orders AS o\nSELECT o.order_id, o.amount\nWHERE o.status = 'open';\n\nINSERT INTO dw.daily_sales\nFROM ",
+   "no_output": {
+    "tables": 3,
+    "columns": 3
+   }
   },
   "sql/fabric-warehouse/group-by-all-view-from-first": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE VIEW dw.v_region_totals AS\nSELECT c.region, SUM(o.amount) AS total_amount, COUNT(*) AS order_count\nFROM stg.orders"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE VIEW dw.v_region_totals AS\nSELECT c.region, SUM(o.amount) AS total_amount, COUNT(*) AS order_count\nFROM stg.orders",
+   "no_output": {
+    "tables": 4,
+    "columns": 2
+   }
   },
   "sql/mysql/backticks-hash-comments-and-quotes": {
    "ok": true,
@@ -1154,8 +1497,8 @@
     "recall": 0.714,
     "f1": 0.714,
     "missed": [
-     "mart.latest_orders.order_date -> mart.customer_summary.last_order_date",
-     "mart.latest_orders.amount -> mart.customer_summary.lifetime_amount"
+     "mart.latest_orders.amount -> mart.customer_summary.lifetime_amount",
+     "mart.latest_orders.order_date -> mart.customer_summary.last_order_date"
     ],
     "extra": [
      "mart.latest_orders.amount -> mart.customer_summary.sum(amount)",
@@ -1203,8 +1546,8 @@
     "recall": 0.333,
     "f1": 0.333,
     "missed": [
-     "sales.events.payload -> mart.event_items.qty",
-     "sales.events.payload -> mart.event_items.sku"
+     "sales.events.payload -> mart.event_items.sku",
+     "sales.events.payload -> mart.event_items.qty"
     ],
     "extra": [
      "<default>.jt.qty -> mart.event_items.qty",
@@ -1252,9 +1595,9 @@
     "recall": 0.5,
     "f1": 0.667,
     "missed": [
-     "staging.customers.name -> mart.customer_summary.name",
+     "staging.customers.customer_id -> mart.customer_summary.customer_id",
      "staging.customers.region -> mart.customer_summary.region",
-     "staging.customers.customer_id -> mart.customer_summary.customer_id"
+     "staging.customers.name -> mart.customer_summary.name"
     ]
    }
   },
@@ -1326,9 +1669,9 @@
     "recall": 0.4,
     "f1": 0.444,
     "missed": [
-     "stg.customers.region -> dw.dim_customer.name",
+     "stg.customers.name -> dw.dim_customer.name",
      "stg.customers.customer_id -> dw.dim_customer.customer_key",
-     "stg.customers.name -> dw.dim_customer.name"
+     "stg.customers.region -> dw.dim_customer.name"
     ],
     "extra": [
      "stg.customers.name -> dw.dim_customer.c.name ||-- append the region; reports show this label\n       ' (' || c.region || ')",
@@ -1398,10 +1741,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.customers.region -> dw.dim_customer.region",
-     "stg.customers.name -> dw.dim_customer.name",
      "stg.customers.customer_id -> dw.dim_customer.customer_id",
-     "stg.customers.customer_id -> dw.dim_customer.customer_key"
+     "stg.customers.name -> dw.dim_customer.name",
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.region -> dw.dim_customer.region"
     ]
    }
   },
@@ -1429,10 +1772,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "ods.orders@sales_link.order_date -> stg.orders.order_date",
-     "ods.orders@sales_link.amount -> stg.orders.amount",
      "ods.orders@sales_link.customer_id -> stg.orders.customer_id",
      "ods.orders@sales_link.order_id -> stg.orders.order_id",
+     "ods.orders@sales_link.amount -> stg.orders.amount",
+     "ods.orders@sales_link.order_date -> stg.orders.order_date",
      "ods.orders@sales_link.status -> stg.orders.status"
     ],
     "extra": [
@@ -1468,9 +1811,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "stg.customers@crm_link.name -> dw.dim_customer.name",
      "stg.customers@crm_link.customer_id -> dw.dim_customer.customer_key",
      "stg.customers@crm_link.region -> dw.dim_customer.region",
-     "stg.customers@crm_link.name -> dw.dim_customer.name",
      "stg.customers@crm_link.customer_id -> dw.dim_customer.customer_id"
     ],
     "extra": [
@@ -1505,22 +1848,34 @@
     "missed": [
      "ods.orders.order_date -> stg.orders_closed.order_date",
      "ods.orders.order_id -> stg.orders_closed.order_id",
-     "ods.orders.amount -> stg.orders_closed.amount",
-     "ods.orders.customer_id -> stg.orders_closed.customer_id"
+     "ods.orders.customer_id -> stg.orders_closed.customer_id",
+     "ods.orders.amount -> stg.orders_closed.amount"
     ]
    }
   },
   "sql/oracle/insert-all-q-quote": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT ALL\n  WHEN status = 'closed' THEN\n    INTO dw.fact_sales (order_id, customer_key, order_date, amount)\n    VALUES ("
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT ALL\n  WHEN status = 'closed' THEN\n    INTO dw.fact_sales (order_id, customer_key, order_date, amount)\n    VALUES (",
+   "no_output": {
+    "tables": 3,
+    "columns": 8
+   }
   },
   "sql/oracle/insert-all-unconditional-control": {
    "ok": false,
-   "error": "SQLLineageException: "
+   "error": "SQLLineageException: ",
+   "no_output": {
+    "tables": 3,
+    "columns": 5
+   }
   },
   "sql/oracle/insert-first-cte-routing": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT FIRST\n  WHEN status = 'closed' THEN\n    INTO stg.orders_closed (order_id, customer_id, order_date, amount)\n    VAL"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT FIRST\n  WHEN status = 'closed' THEN\n    INTO stg.orders_closed (order_id, customer_id, order_date, amount)\n    VAL",
+   "no_output": {
+    "tables": 4,
+    "columns": 12
+   }
   },
   "sql/oracle/merge-delete-union-source": {
    "ok": true,
@@ -1611,9 +1966,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "stg.orders.order_date -> dw.daily_sales.order_date",
      "dw.dim_customer.region -> dw.daily_sales.region",
-     "stg.orders.order_date -> dw.daily_sales.order_date"
+     "stg.orders.amount -> dw.daily_sales.total_amount"
     ]
    }
   },
@@ -1664,9 +2019,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "stg.orders.order_date -> dw.daily_sales.order_date",
      "dw.dim_customer.region -> dw.daily_sales.region",
-     "stg.orders.order_date -> dw.daily_sales.order_date"
+     "stg.orders.amount -> dw.daily_sales.total_amount"
     ]
    }
   },
@@ -1736,10 +2091,10 @@
     "recall": 0.5,
     "f1": 0.5,
     "missed": [
-     "stg.open_orders.order_date -> stg.orders_open.order_date",
      "stg.open_orders.amount -> stg.orders_open.amount",
-     "stg.open_orders.order_id -> stg.orders_open.order_id",
-     "stg.open_orders.customer_id -> stg.orders_open.customer_id"
+     "stg.open_orders.customer_id -> stg.orders_open.customer_id",
+     "stg.open_orders.order_date -> stg.orders_open.order_date",
+     "stg.open_orders.order_id -> stg.orders_open.order_id"
     ],
     "extra": [
      "stg.current_orders.amount -> stg.orders_open.amount",
@@ -1775,8 +2130,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "ods.orders.amount -> dw.fact_sales.amount",
      "ods.orders.customer_id -> dw.fact_sales.customer_key",
+     "ods.orders.amount -> dw.fact_sales.amount",
      "ods.orders.order_date -> dw.fact_sales.order_date",
      "ods.orders.order_id -> dw.fact_sales.order_id"
     ],
@@ -1863,9 +2218,9 @@
     "f1": 0.0,
     "missed": [
      "public.orders.amount -> mart.daily_sales.total_amount",
-     "public.orders.order_date -> mart.daily_sales.order_date",
      "public.customers.region -> mart.daily_sales.region",
-     "public.orders.order_id -> mart.audit_log.message"
+     "public.orders.order_id -> mart.audit_log.message",
+     "public.orders.order_date -> mart.daily_sales.order_date"
     ]
    }
   },
@@ -1909,8 +2264,8 @@
     "recall": 0.333,
     "f1": 0.333,
     "missed": [
-     "public.events.payload -> mart.event_tags.tag",
-     "public.events.tags -> mart.event_tags.tag"
+     "public.events.tags -> mart.event_tags.tag",
+     "public.events.payload -> mart.event_tags.tag"
     ],
     "extra": [
      "<default>.t.tag -> mart.event_tags.tag",
@@ -1959,8 +2314,8 @@
     "f1": 0.0,
     "missed": [
      "staging.\"Customer Feed\".Region -> mart.customer_summary.region",
-     "staging.\"Customer Feed\".Full \"Legal\" Name -> mart.customer_summary.name",
-     "staging.\"Customer Feed\".Customer ID -> mart.customer_summary.customer_id"
+     "staging.\"Customer Feed\".Customer ID -> mart.customer_summary.customer_id",
+     "staging.\"Customer Feed\".Full \"Legal\" Name -> mart.customer_summary.name"
     ],
     "extra": [
      "staging.Customer Feed.Customer ID -> mart.customer_summary.Customer ID",
@@ -2014,11 +2369,11 @@
     "recall": 0.286,
     "f1": 0.4,
     "missed": [
-     "staging.orders.status -> public.orders.status",
-     "staging.orders.order_id -> public.orders.order_id",
-     "staging.orders.order_date -> public.orders.order_date",
      "staging.orders.amount -> public.orders.amount",
-     "staging.orders.customer_id -> public.orders.customer_id"
+     "staging.orders.order_date -> public.orders.order_date",
+     "staging.orders.status -> public.orders.status",
+     "staging.orders.customer_id -> public.orders.customer_id",
+     "staging.orders.order_id -> public.orders.order_id"
     ],
     "extra": [
      "public.orders.* -> mart.customer_summary.order_count"
@@ -2048,8 +2403,8 @@
     "recall": 0.778,
     "f1": 0.875,
     "missed": [
-     "public.customers.region -> mart.mv_region_sales.region",
-     "mart.v_live_orders.amount -> mart.mv_region_sales.total_amount"
+     "mart.v_live_orders.amount -> mart.mv_region_sales.total_amount",
+     "public.customers.region -> mart.mv_region_sales.region"
     ]
    }
   },
@@ -2113,8 +2468,8 @@
     "recall": 0.6,
     "f1": 0.667,
     "missed": [
-     "stg.customers.updated_at -> dw.dim_customer.valid_from",
-     "stg.customers.customer_id -> dw.dim_customer.customer_key"
+     "stg.customers.customer_id -> dw.dim_customer.customer_key",
+     "stg.customers.updated_at -> dw.dim_customer.valid_from"
     ],
     "extra": [
      "stg.customers.updated_at -> dw.dim_customer.cast(updated_at as date)"
@@ -2152,7 +2507,11 @@
   },
   "sql/redshift/spectrum-insert-unload-mv": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL TABLE spectrum.orders_curated (\n  order_id INT,\n  order_date DATE,\n  amount DECIMAL(18,2),\n  region VARCH"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL TABLE spectrum.orders_curated (\n  order_id INT,\n  order_date DATE,\n  amount DECIMAL(18,2),\n  region VARCH",
+   "no_output": {
+    "tables": 7,
+    "columns": 7
+   }
   },
   "sql/redshift/spectrum-super-navigation": {
    "ok": true,
@@ -2175,8 +2534,8 @@
     "recall": 0.333,
     "f1": 0.333,
     "missed": [
-     "spectrum.events.items -> stg.event_items.sku",
-     "spectrum.events.items -> stg.event_items.qty"
+     "spectrum.events.items -> stg.event_items.qty",
+     "spectrum.events.items -> stg.event_items.sku"
     ],
     "extra": [
      "e.items.qty -> stg.event_items.qty",
@@ -2186,15 +2545,27 @@
   },
   "sql/redshift/super-listagg-regex-bracket": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT INTO dw.order_summary (order_id, products, total_quantity)\nSELECT e.payload.order_id::INT,\n       LISTAGG(i.sku::V"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT INTO dw.order_summary (order_id, products, total_quantity)\nSELECT e.payload.order_id::INT,\n       LISTAGG(i.sku::V",
+   "no_output": {
+    "tables": 3,
+    "columns": 6
+   }
   },
   "sql/redshift/temp-stage-copy-merge-update": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nBEGIN;\nCREATE TEMP TABLE orders_load (LIKE stg.orders);\nCOPY orders_load\nFROM 's3://contoso-lake/raw/orders/manifest.json"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nBEGIN;\nCREATE TEMP TABLE orders_load (LIKE stg.orders);\nCOPY orders_load\nFROM 's3://contoso-lake/raw/orders/manifest.json",
+   "no_output": {
+    "tables": 5,
+    "columns": 5
+   }
   },
   "sql/redshift/timestamptz-cast-alias": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT INTO stg.events (event_id, user_id, event_ts_utc, event_date)\nSELECT event_id,\n       user_id,\n       event_ts::ti"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nINSERT INTO stg.events (event_id, user_id, event_ts_utc, event_date)\nSELECT event_id,\n       user_id,\n       event_ts::ti",
+   "no_output": {
+    "tables": 2,
+    "columns": 4
+   }
   },
   "sql/redshift/unload-query-to-s3": {
    "ok": true,
@@ -2293,10 +2664,10 @@
     "recall": 0.444,
     "f1": 0.533,
     "missed": [
-     "@raw.orders_stage/orders/.$2 -> stg.orders.customer_id",
+     "@raw.orders_stage/orders/.$4 -> stg.orders.amount",
      "raw.events_json.v -> tmp_event_items.sku",
      "@raw.orders_stage/orders/.$1 -> stg.orders.order_id",
-     "@raw.orders_stage/orders/.$4 -> stg.orders.amount",
+     "@raw.orders_stage/orders/.$2 -> stg.orders.customer_id",
      "raw.events_json.v -> tmp_event_items.qty"
     ],
     "extra": [
@@ -2328,10 +2699,10 @@
     "recall": 0.2,
     "f1": 0.333,
     "missed": [
-     "stg.orders.amount -> dw.daily_sales.total_amount",
-     "stg.orders.order_date -> dw.daily_sales.order_date",
      "stg.customers.region -> dw.daily_sales.region",
-     "ref.org_units.name -> dw.v_org_paths.path"
+     "stg.orders.amount -> dw.daily_sales.total_amount",
+     "ref.org_units.name -> dw.v_org_paths.path",
+     "stg.orders.order_date -> dw.daily_sales.order_date"
     ]
    }
   },
@@ -2461,10 +2832,10 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
      "stg.orders.order_id -> dw.fact_sales.order_id",
      "stg.orders.order_date -> dw.fact_sales.order_date",
-     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key",
-     "stg.orders.amount -> dw.fact_sales.amount"
+     "dw.dim_customer.customer_key -> dw.fact_sales.customer_key"
     ]
    }
   },
@@ -2528,21 +2899,25 @@
     "recall": 0.308,
     "f1": 0.471,
     "missed": [
-     "dw.fact_sales.amount -> dw.fact_sales_backup.amount",
      "stg.orders.order_date -> stg.orders_before_load.order_date",
+     "dw.fact_sales.amount -> dw.fact_sales_backup.amount",
      "dw.fact_sales.order_id -> dw.fact_sales_backup.order_id",
+     "stg.orders.status -> stg.orders_before_load.status",
      "dw.fact_sales.order_date -> dw.fact_sales_backup.order_date",
-     "stg.orders.order_id -> stg.orders_before_load.order_id",
      "dw.fact_sales.customer_key -> dw.fact_sales_backup.customer_key",
-     "stg.orders.amount -> stg.orders_before_load.amount",
      "stg.orders.customer_id -> stg.orders_before_load.customer_id",
-     "stg.orders.status -> stg.orders_before_load.status"
+     "stg.orders.amount -> stg.orders_before_load.amount",
+     "stg.orders.order_id -> stg.orders_before_load.order_id"
     ]
    }
   },
   "sql/spark/backticks-raw-strings-nested-comments": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\n/* load /* nested */ still inside the outer bracketed comment */\n-- line comment\nINSERT INTO `mart`.`customer_summary` (`"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\n/* load /* nested */ still inside the outer bracketed comment */\n-- line comment\nINSERT INTO `mart`.`customer_summary` (`",
+   "no_output": {
+    "tables": 2,
+    "columns": 3
+   }
   },
   "sql/spark/higher-order-functions": {
    "ok": true,
@@ -2611,9 +2986,9 @@
     "recall": 0.4,
     "f1": 0.4,
     "missed": [
-     "sales.events.items -> mart.event_items.sku",
      "sales.events.items -> mart.event_items.qty",
-     "sales.events.tags -> mart.event_tags.tag"
+     "sales.events.tags -> mart.event_tags.tag",
+     "sales.events.items -> mart.event_items.sku"
     ],
     "extra": [
      "<default>.i.qty -> mart.event_items.qty",
@@ -2663,8 +3038,8 @@
     "f1": 0.286,
     "missed": [
      "sales.orders.amount -> mart.region_status_amounts.cancelled",
-     "sales.orders.amount -> mart.region_status_amounts.pending",
-     "sales.orders.amount -> mart.region_status_amounts.shipped"
+     "sales.orders.amount -> mart.region_status_amounts.shipped",
+     "sales.orders.amount -> mart.region_status_amounts.pending"
     ],
     "extra": [
      "sales.orders.amount -> mart.region_status_amounts.amount",
@@ -2714,9 +3089,9 @@
     "recall": 0.769,
     "f1": 0.769,
     "missed": [
-     "recent_orders.status -> mart.orders_by_status.status",
+     "mart.orders_by_status.amount -> mart.customer_summary.lifetime_amount",
      "mart.orders_by_status.order_date -> mart.customer_summary.last_order_date",
-     "mart.orders_by_status.amount -> mart.customer_summary.lifetime_amount"
+     "recent_orders.status -> mart.orders_by_status.status"
     ],
     "extra": [
      "mart.orders_by_status.amount -> mart.customer_summary.sum(amount)",
@@ -2727,7 +3102,11 @@
   },
   "sql/synapse-dedicated/copy-into-from-lake": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCOPY INTO stg.orders (order_id, customer_id, order_date, amount, status)\nFROM 'https://contoso.dfs.core.windows.net/lake/"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCOPY INTO stg.orders (order_id, customer_id, order_date, amount, status)\nFROM 'https://contoso.dfs.core.windows.net/lake/",
+   "no_output": {
+    "tables": 2,
+    "columns": 0
+   }
   },
   "sql/synapse-dedicated/ctas-hash-distribution": {
    "ok": true,
@@ -2752,20 +3131,28 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "stg.orders.order_id -> dw.fact_sales_new.order_id",
      "dw.dim_customer.customer_key -> dw.fact_sales_new.customer_key",
-     "stg.orders.order_date -> dw.fact_sales_new.order_date",
-     "stg.orders.amount -> dw.fact_sales_new.amount"
+     "stg.orders.amount -> dw.fact_sales_new.amount",
+     "stg.orders.order_id -> dw.fact_sales_new.order_id",
+     "stg.orders.order_date -> dw.fact_sales_new.order_date"
     ]
    }
   },
   "sql/synapse-dedicated/ctas-replicate-and-partition": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE TABLE dw.dim_customer_copy\nWITH (DISTRIBUTION = REPLICATE, CLUSTERED INDEX (customer_id))\nAS\nSELECT customer_id, n"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE TABLE dw.dim_customer_copy\nWITH (DISTRIBUTION = REPLICATE, CLUSTERED INDEX (customer_id))\nAS\nSELECT customer_id, n",
+   "no_output": {
+    "tables": 5,
+    "columns": 7
+   }
   },
   "sql/synapse-dedicated/external-table-ctas-round-robin": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE lake_raw\nWITH (LOCATION = 'abfss://raw@contoso.dfs.core.windows.net', TYPE = HADOOP);\nCREATE "
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE EXTERNAL DATA SOURCE lake_raw\nWITH (LOCATION = 'abfss://raw@contoso.dfs.core.windows.net', TYPE = HADOOP);\nCREATE ",
+   "no_output": {
+    "tables": 4,
+    "columns": 4
+   }
   },
   "sql/synapse-serverless/cetas-external-objects": {
    "ok": true,
@@ -2816,8 +3203,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.orders_by_file.order_id",
-     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.orders_by_file.amount"
+     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.orders_by_file.amount",
+     "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.orders_by_file.order_id"
     ]
    }
   },
@@ -2896,9 +3283,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.v_orders_raw.amount",
      "/lake/raw/orders/year=*/*.parquet.order_id -> dbo.v_orders_raw.order_id",
-     "/lake/raw/orders/year=*/*.parquet.customer_id -> dbo.v_orders_raw.customer_id",
-     "/lake/raw/orders/year=*/*.parquet.amount -> dbo.v_orders_raw.amount"
+     "/lake/raw/orders/year=*/*.parquet.customer_id -> dbo.v_orders_raw.customer_id"
     ],
     "extra": [
      "<default>.r.amount -> dbo.v_orders_raw.amount",
@@ -2909,7 +3296,11 @@
   },
   "sql/teradata/fastload-define-insert": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nLOGON tdpid/etl_user,etl_password;\nDATABASE stg;\nBEGIN LOADING stg.orders_load\n  ERRORFILES stg.orders_load_err1, stg.ord"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nLOGON tdpid/etl_user,etl_password;\nDATABASE stg;\nBEGIN LOADING stg.orders_load\n  ERRORFILES stg.orders_load_err1, stg.ord",
+   "no_output": {
+    "tables": 2,
+    "columns": 3
+   }
   },
   "sql/teradata/global-temp-recursive-view": {
    "ok": true,
@@ -2932,7 +3323,11 @@
   },
   "sql/teradata/mload-layout-apply": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\n.LOGTABLE dw.fact_sales_log;\n.LOGON tdpid/etl_user,etl_password;\n.BEGIN IMPORT MLOAD TABLES dw.fact_sales CHECKPOINT 0;\n."
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\n.LOGTABLE dw.fact_sales_log;\n.LOGON tdpid/etl_user,etl_password;\n.BEGIN IMPORT MLOAD TABLES dw.fact_sales CHECKPOINT 0;\n.",
+   "no_output": {
+    "tables": 2,
+    "columns": 3
+   }
   },
   "sql/teradata/multiset-copy-definition": {
    "ok": true,
@@ -3019,8 +3414,8 @@
     "recall": 0.6,
     "f1": 0.6,
     "missed": [
-     "vt_latest.name -> dw.dim_customer.name",
-     "vt_latest.region -> dw.dim_customer.region"
+     "vt_latest.region -> dw.dim_customer.region",
+     "vt_latest.name -> dw.dim_customer.name"
     ],
     "extra": [
      "<default>.v.name -> <default>.d.name",
@@ -3030,11 +3425,19 @@
   },
   "sql/teradata/volatile-table-short-keywords": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE VOLATILE TABLE vt_orders AS (\n  SEL order_id, customer_id, order_date, amount\n  FROM stg.orders\n  QUALIFY ROW_NUMB"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE VOLATILE TABLE vt_orders AS (\n  SEL order_id, customer_id, order_date, amount\n  FROM stg.orders\n  QUALIFY ROW_NUMB",
+   "no_output": {
+    "tables": 5,
+    "columns": 8
+   }
   },
   "sql/trino/create-or-replace-view-security-definer": {
    "ok": false,
-   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE OR REPLACE VIEW mart.v_live_orders SECURITY DEFINER AS\nSELECT o.order_id, o.customer_id, o.order_date, o.amount\nFR"
+   "error": "InvalidSyntaxException: This SQL statement is unparsable, please check potential syntax error for SQL:\nCREATE OR REPLACE VIEW mart.v_live_orders SECURITY DEFINER AS\nSELECT o.order_id, o.customer_id, o.order_date, o.amount\nFR",
+   "no_output": {
+    "tables": 5,
+    "columns": 7
+   }
   },
   "sql/trino/cross-join-unnest": {
    "ok": true,
@@ -3054,9 +3457,9 @@
     "recall": 0.4,
     "f1": 0.4,
     "missed": [
-     "sales.events.items -> mart.event_items.sku",
      "sales.events.items -> mart.event_items.qty",
-     "sales.events.tags -> mart.event_tags.tag"
+     "sales.events.tags -> mart.event_tags.tag",
+     "sales.events.items -> mart.event_items.sku"
     ],
     "extra": [
      "<default>.i.qty -> mart.event_items.qty",
@@ -3083,8 +3486,8 @@
     "recall": 0.6,
     "f1": 0.6,
     "missed": [
-     "mart.orders_by_month.order_month -> mart.daily_sales.order_date",
-     "sales.orders.amount -> mart.orders_by_month.total_amount"
+     "sales.orders.amount -> mart.orders_by_month.total_amount",
+     "mart.orders_by_month.order_month -> mart.daily_sales.order_date"
     ],
     "extra": [
      "mart.orders_by_month.order_month -> mart.daily_sales.order_month",
@@ -3288,8 +3691,8 @@
     "recall": 0.333,
     "f1": 0.333,
     "missed": [
-     "dbo.orders.amount -> dw.daily_sales.total_amount",
-     "dbo.customers.region -> dw.daily_sales.region"
+     "dbo.customers.region -> dw.daily_sales.region",
+     "dbo.orders.amount -> dw.daily_sales.total_amount"
     ],
     "extra": [
      "dbo.customers.region -> dw.daily_sales.REPLACE(c.region, '\\', '/')",
@@ -3320,9 +3723,9 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
+     "stg.orders.amount -> dw.fact_sales.amount",
      "stg.orders.order_id -> dw.fact_sales.order_id",
      "stg.orders.order_date -> dw.fact_sales.order_date",
-     "stg.orders.amount -> dw.fact_sales.amount",
      "stg.orders.customer_id -> dw.fact_sales.customer_key"
     ]
    }
@@ -3349,8 +3752,8 @@
     "recall": 0.0,
     "f1": 0.0,
     "missed": [
-     "dbo.orders.order_id -> stg.orders.order_id",
-     "dbo.orders.amount -> stg.orders.amount"
+     "dbo.orders.amount -> stg.orders.amount",
+     "dbo.orders.order_id -> stg.orders.order_id"
     ]
    }
   },
@@ -3458,8 +3861,8 @@
     "recall": 0.6,
     "f1": 0.75,
     "missed": [
-     "dbo.customers.customer_id -> dw.customer_audit.customer_id",
-     "dbo.customers.name -> dw.customer_audit.name"
+     "dbo.customers.name -> dw.customer_audit.name",
+     "dbo.customers.customer_id -> dw.customer_audit.customer_id"
     ]
    }
   },
@@ -3528,8 +3931,8 @@
     "recall": 0.333,
     "f1": 0.333,
     "missed": [
-     "dbo.events.payload -> stg.event_items.sku",
-     "dbo.events.payload -> stg.event_items.qty"
+     "dbo.events.payload -> stg.event_items.qty",
+     "dbo.events.payload -> stg.event_items.sku"
     ],
     "extra": [
      "<default>.i.value -> stg.event_items.qty",
@@ -3665,8 +4068,8 @@
     "recall": 0.25,
     "f1": 0.4,
     "missed": [
-     "dbo.orders.amount -> dw.daily_sales.total_amount",
      "dbo.customers.region -> dw.daily_sales.region",
+     "dbo.orders.amount -> dw.daily_sales.total_amount",
      "dbo.orders.order_date -> dw.daily_sales.order_date"
     ]
    }

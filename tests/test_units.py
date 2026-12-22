@@ -206,3 +206,75 @@ def test_survey_with_sqlglot(tmp_path):
     assert [h["where"] for h in r["unparsed_statements"]["SELECT"]] == ["a.sql:2"]
     assert "secret_tbl" not in json.dumps(r)
     assert "secret_tbl" in json.dumps(survey(tmp_path, "tsql", runners=["sqlglot"], show_sql=True))
+
+
+def _lineage_unit(key, dialect="tsql", parser="x"):
+    lin = {"datasets": {"s": "dbo.s", "t": "dbo.t"},
+           "processes": [{"reads": ["s"], "writes": ["t"], "columns": [
+               {"from": ["s.a"], "to": "t.a"}, {"from": ["s.b"], "to": "t.b"},
+               {"from": ["s.k"], "to": "t.a", "transform": "indirect/filter"}]}]}  # optional: never missed
+    return {"key": key, "sql": "", "dialect_id": dialect, "dialect": {"parser_dialects": {"fake": parser}},
+            "catalog": None, "statements": [{"text": "SELECT 1", "type": "select"}], "lineage": lin,
+            "level": "column", "lexical": []}
+
+
+def _bench(monkeypatch, us, outputs):
+    """run_runner on made-up units with a fake dialect-aware tool that returns `outputs` by unit key."""
+    from types import SimpleNamespace
+
+    from etlatlas import bench
+    mod = SimpleNamespace(NAME="fake", DIALECT_AWARE=True, version=lambda: "1",
+                          run_many=lambda units, **_: {u["key"]: outputs[u["key"]] for u in units})
+    monkeypatch.setitem(bench.RUNNERS, "fake", ("fake", {}, {"L1", "L3", "L4"}))
+    monkeypatch.setattr(bench.importlib, "import_module", lambda *_: mod)
+    monkeypatch.setattr(bench, "units", lambda c: [c])
+    return bench.run_runner("fake", us)
+
+
+GOOD = {"ok": True, "error": None, "tokens": None, "statements": [{"text": "SELECT 1", "type": None}],
+        "tables": [("read", "dbo.s"), ("write", "dbo.t")],
+        "columns": [("dbo.s", "a", "dbo.t", "a"), ("dbo.s", "b", "dbo.t", "b")]}
+FAILED = {"ok": False, "error": "boom", "tokens": None, "statements": None, "tables": None, "columns": None}
+
+
+def test_failed_unit_counts_as_missed(monkeypatch):
+    r = _bench(monkeypatch, [_lineage_unit("good"), _lineage_unit("bad")], {"good": GOOD, "bad": FAILED})
+    t = r["totals"]
+    assert (t["units"], t["parse_ok"], t["failed"], t["no_output"], t["skipped"]) == (2, 1, 1, 1, 0)
+    assert r["units"]["bad"]["no_output"] == {"split": 1, "tables": 2, "columns": 2}
+    for k, n in (("split", 1), ("tables", 2), ("columns", 2)):
+        assert (t[k]["tp"], t[k]["fn"], t[k]["f1"]) == (n, 0, 1.0)  # scored units only
+        x = t["with_failed"][k]
+        assert (x["tp"], x["fp"], x["fn"], x["recall"], x["f1"]) == (n, 0, n, 0.5, 0.667)
+    assert r["by_dialect"]["tsql"]["with_failed"] == t["with_failed"]
+
+
+def test_skipped_unit_is_not_missed(monkeypatch):
+    r = _bench(monkeypatch, [_lineage_unit("good"), _lineage_unit("other", "teradata", None)], {"good": GOOD})
+    t = r["totals"]
+    assert (t["units"], t["failed"], t["no_output"], t["skipped"], r["skipped"]) == (1, 0, 0, 1, ["other"])
+    assert all(t["with_failed"][k] == t[k] and t[k]["fn"] == 0 for k in ("split", "tables", "columns"))
+
+
+def test_partial_output_and_unreported_layers(monkeypatch):
+    partial = {**FAILED, "statements": [], "tables": [("read", "dbo.s")], "columns": []}  # failed, but returned something
+    no_columns = {**GOOD, "columns": None}  # parsed, and does not report the layer
+    r = _bench(monkeypatch, [_lineage_unit("p"), _lineage_unit("n")], {"p": partial, "n": no_columns})
+    t = r["totals"]
+    assert (t["failed"], t["no_output"]) == (1, 0) and "no_output" not in r["units"]["p"]
+    assert t["with_failed"] == {k: t[k] for k in ("split", "tables", "columns")}
+    assert (t["tables"]["fn"], t["columns"]["fn"]) == (1, 2)
+
+
+def test_scoreboard_and_site_show_both_views(monkeypatch):
+    from etlatlas.bench import FAILED_VIEW, SCORED_VIEW, scoreboard
+    from etlatlas.site import page_index
+    r = _bench(monkeypatch, [_lineage_unit("good"), _lineage_unit("bad"), _lineage_unit("other", "teradata", None)],
+               {"good": GOOD, "bad": FAILED})
+    md, html = scoreboard([r]), page_index([], [r])
+    assert "| fake | 1 | 2 | 1 | 1 | 1 | 0.67 (1.00/0.50) |" in md  # headline
+    assert "| fake | 1 | 1 | 1 | 0.667/0.500 | 1.000/1.000 |" in md
+    assert "| `tsql` | 0.67 |" in md
+    for text in (md, html):
+        assert FAILED_VIEW in text and SCORED_VIEW in text
+    assert 'recall 0.50; tp 2 fp 0 fn 2">0.67 / 0.50</td>' in html and 'recall 1.00; tp 2 fp 0 fn 0">1.00 / 1.00</td>' in html
